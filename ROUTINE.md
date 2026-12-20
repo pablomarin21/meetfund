@@ -1,6 +1,6 @@
 # Daily update
 
-A cloud scheduled task runs this every evening (19:30, Europe/Madrid). By hand it is the same steps.
+`scripts/daily.sh` runs this every evening at 19:30 (Europe/Madrid) and writes to `work/daily.log`; launchd starts it (`com.raised-europe.daily`). By hand it is the same steps.
 
 1. `python3 -I pipeline/fetch_new.py`. If it prints `0 new articles`, stop: there is nothing to commit.
    If it exits with `NETWORK:` (a sandbox that cannot reach eu-startups.com), read the feed with WebFetch instead:
