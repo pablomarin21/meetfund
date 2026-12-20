@@ -156,7 +156,7 @@ Deno.serve(async req => {
     if (req.method === 'GET') {
       const rows = await sql`select id, data, created, updated from raised.listings where status = 'live' order by created desc limit 500`;
       const inv = await sql`select id, data, created, updated from raised.investors where status = 'live' order by created desc limit 500`;
-      return json(200, { updated: new Date().toISOString(), startups: rows.map(row), investors: inv.map(irow) }, { 'Cache-Control': 'public, max-age=30' });
+      return json(200, { updated: new Date().toISOString(), startups: rows.map(r => row(r)), investors: inv.map(irow) }, { 'Cache-Control': 'public, max-age=30' });
     }
     if (req.method !== 'POST') throw new Fail('method', null, 405);
     const raw = await req.text();
