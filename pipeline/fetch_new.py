@@ -5,6 +5,10 @@ For each new article it
   - writes the first paragraphs to work/new.jsonl, which is git-ignored, so the extraction step can read them (see pipeline/EXTRACT.md).
 The paywalled "Weekly funding round-up" is skipped.
 Run: python3 -I pipeline/fetch_new.py        prints how many articles are new
+     exit 3 and "NETWORK:" when the feed cannot be reached from this machine. Then read the feed another way (see ROUTINE.md),
+     save its items as JSON lines in work/feed.jsonl, one {title, link, pubDate, categories, links, text} per line, and run
+     python3 -I pipeline/fetch_new.py --from work/feed.jsonl
+     exit 4 and "MORE:" means every item in that file is new, so older ones may be missing: add the next feed page to the file and run it again.
 """
 import html, json, os, re, subprocess, sys, time, datetime
 from email.utils import parsedate_to_datetime
@@ -47,6 +51,19 @@ def items(page):
         yield dict(title=title, link=link, date=d, cats=cats, text='\n'.join(paras[:6]), links=links[:6])
 
 
+def from_file(path):
+    for line in open(path):
+        line = line.strip()
+        if not line.startswith('{'):
+            continue
+        g = json.loads(line)
+        d = g.get('date') or g.get('pubDate') or ''
+        if not re.match(r'\d{4}-\d{2}-\d{2}$', d):
+            d = parsedate_to_datetime(d).strftime('%Y-%m-%d')
+        yield dict(title=html.unescape(g['title']).strip(), link=g['link'].strip(), date=d, cats=g.get('categories') or g.get('cats') or [],
+                   text=(g.get('text') or '').strip(), links=[l for l in (g.get('links') or []) if 'eu-startups.com' not in l][:6])
+
+
 def main():
     arts = json.load(open(ART))
     known = {a['link'] for a in arts}
@@ -54,8 +71,27 @@ def main():
     floor = (datetime.date.fromisoformat(newest) - datetime.timedelta(days=10)).isoformat()
     nid = max(a['id'] for a in arts) + 1
     new = []
+    if '--from' in sys.argv:
+        got = list(from_file(sys.argv[sys.argv.index('--from') + 1]))
+        if got and all(g['link'] not in known for g in got) and min(g['date'] for g in got) >= newest:
+            print(f'MORE: all {len(got)} items are new; add the next feed page (?paged=N) to the file and run again')
+            sys.exit(4)
+        pages = [got]
+    else:
+        pages = None
     for page in range(1, 15):
-        got = list(items(page))
+        if pages is not None:
+            if page > len(pages):
+                break
+            got = pages[page - 1]
+        else:
+            try:
+                got = list(items(page))
+            except RuntimeError as ex:
+                if page == 1:
+                    print(f'NETWORK: {ex}')
+                    sys.exit(3)
+                raise
         if not got:
             break
         fresh = [g for g in got if g['link'] not in known and g['date'] >= floor]

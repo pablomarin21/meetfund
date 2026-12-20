@@ -5,10 +5,13 @@
 window.RaisedGlobe = (() => {
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   let libs = null;
-  const libsOnce = base => libs || (libs = Promise.all([
-    window.Globe ? 0 : load(base + 'vendor/globe.gl.min.js'),
-    window.topojson ? 0 : load(base + 'vendor/topojson-client.min.js'),
-  ]).then(() => fetch(base + 'vendor/countries-110m.json')).then(r => r.json())
+  // vendor/ on the public site; the same pinned files from jsDelivr where the page is a preview without them
+  const CDN = { globe: 'https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js', topo: 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js',
+    map: 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json' };
+  const libsOnce = (base, cdn) => libs || (libs = Promise.all([
+    window.Globe ? 0 : load(cdn ? CDN.globe : base + 'vendor/globe.gl.min.js'),
+    window.topojson ? 0 : load(cdn ? CDN.topo : base + 'vendor/topojson-client.min.js'),
+  ]).then(() => fetch(cdn ? CDN.map : base + 'vendor/countries-110m.json')).then(r => { if (!r.ok) throw new Error('map ' + r.status); return r.json(); })
     .then(topo => topojson.feature(topo, topo.objects.countries).features.map(clean).filter(Boolean))
     .catch(e => { libs = null; throw e; }));
   // drop degenerate rings (the 110m map has a one-point polygon that breaks the hex layer)
@@ -26,7 +29,7 @@ window.RaisedGlobe = (() => {
 
   async function mount(el, o) {
     if (!webgl()) throw new Error('nowebgl');
-    const feats = await libsOnce(o.base);
+    const feats = await libsOnce(o.base, o.cdn);
     const byId = new Map(), byName = new Map();
     feats.forEach(f => { byId.set(String(f.id), f); byName.set(f.properties.name, f); });
     const small = () => el.clientWidth < 640;

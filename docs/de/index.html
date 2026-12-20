@@ -97,7 +97,7 @@ nav .links a.hot::before{content:"";width:7px;height:7px;border-radius:50%;backg
 .gl .sh p{color:#9db3a8}
 .glg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
 #gl{height:clamp(340px,48vw,620px);position:relative;border-radius:18px;touch-action:pan-y}
-.glmsg{position:absolute;inset:0;display:grid;place-items:center;color:#9db3a8;font-size:15px;text-align:center;padding:20px}
+.glmsg{position:absolute;inset:0;display:grid;place-items:center;color:#9db3a8;font-size:15px;text-align:center;padding:20px}.glmsg a{color:#ffd6e0}.glmsg span{position:relative;max-width:22em}
 .glmsg::before{content:"";position:absolute;width:min(70%,420px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(16,184,119,.35);box-shadow:0 0 80px rgba(16,184,119,.18) inset}
 .seg{display:flex;gap:10px;flex-wrap:wrap}
 .seg div{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(16,184,119,.35);border-radius:999px;padding:3px}
@@ -435,6 +435,9 @@ const HTML=document.documentElement;
 const BASE=new URL(HTML.dataset.root||'./',location.href).href;
 const PATHLANG=HTML.dataset.pathLang||'';
 const API='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups';
+const SITE='https://pablomarin21.github.io/raised-europe/';
+const PREVIEW=!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const liveLink=()=>PREVIEW?` <a href="${SITE}${LANG==='en'?'':LANG+'/'}" target="_blank" rel="noopener">${esc(t('prev.live'))}</a>`:'';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let LANG=PATHLANG||(()=>{const s=store.get('raised-lang');if(I.LANGS.includes(s))return s;return(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>I.LANGS.includes(x))||'en'})();
@@ -584,9 +587,9 @@ async function mountGlobe(){
  if(GS.g||GS.loading||GS.failed)return;GS.loading=true;
  try{
   if(!window.RaisedGlobe)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=BASE+'globe.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-  GS.g=await window.RaisedGlobe.mount($('#gl'),{base:BASE,countries:GA.co.filter(c=>c.iso),cities:GA.ci,recent:GA.recent,mode:GS.mode,metric:GS.metric,label:gLabel,reduced:RM,
+  GS.g=await window.RaisedGlobe.mount($('#gl'),{base:BASE,cdn:PREVIEW,countries:GA.co.filter(c=>c.iso),cities:GA.ci,recent:GA.recent,mode:GS.mode,metric:GS.metric,label:gLabel,reduced:RM,
    onPick:(kind,x)=>pickGeo(kind,kind==='co'?x.name:x.name+'|'+x.co)});
- }catch(e){GS.failed=true;$('#gl').innerHTML=`<div class="glmsg">${esc(t('g.nowebgl'))}</div>`;console.warn(e)}
+ }catch(e){GS.failed=true;$('#gl').innerHTML=`<div class="glmsg"><span>${esc(t('g.nowebgl'))}${liveLink()}</span></div>`;console.warn(e)}
  GS.loading=false;
 }
 new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&D)mountGlobe()},{rootMargin:'400px'}).observe($('#globe'));
@@ -739,7 +742,7 @@ function scard(s){
 const ctaCard=()=>`<div class="cta-card"><p>${esc(t(SL&&SL.length?'st.homep':'st.none'))}</p><a class="btn" href="#list">${esc(t('st.cta'))}</a></div>`;
 async function startupsHome(){
  const el=$('#s-home');await loadSL();
- el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}</p>${ctaCard()}`:SL.slice(0,2).map(scard).join('')+ctaCard();
+ el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.slice(0,2).map(scard).join('')+ctaCard();
 }
 async function raisingView(){
  const el=$('#s-list');await loadSL();
@@ -748,7 +751,7 @@ async function raisingView(){
  const m=mine();const own=SL.filter(s=>m[s.id]);
  $('#s-mine').innerHTML=own.map(s=>`<div class="mine"><b>${esc(t('st.yours'))}:</b> ${esc(s.name)} <a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a></div>`).join('');
  $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t('st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.raising',{a:''}).trim())}</span></div>`:'';
- el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}</p>${ctaCard()}`:(rows.map(scard).join('')+(SL.length&&!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
+ el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:(rows.map(scard).join('')+(SL.length&&!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
 }
 function openStartup(id){
  const s=(SL||[]).find(x=>x.id===id);if(!s){loadSL(true).then(()=>{if((SL||[]).some(x=>x.id===id))openStartup(id)});return}
