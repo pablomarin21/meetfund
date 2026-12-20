@@ -83,7 +83,7 @@ window.RaisedGlobe = (() => {
         .ringColor(() => t => `rgba(255,214,224,${Math.max(0, 1 - t)})`)
         .ringMaxRadius(3.2).ringPropagationSpeed(2.2).ringRepeatPeriod(1600).ringAltitude(0.004);
     }
-    g.pointOfView({ lat: 50, lng: 10, altitude: small() ? 2.05 : 1.62 }, 0);
+    g.pointOfView({ lat: 28, lng: -25, altitude: small() ? 2.6 : 2.15 }, 0);
     const ctr = g.controls();
     ctr.autoRotate = !o.reduced; ctr.autoRotateSpeed = 0.32; ctr.enableZoom = false; ctr.enablePan = false;
     const stopSpin = () => { ctr.autoRotate = false; };

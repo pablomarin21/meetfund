@@ -3,7 +3,7 @@ Usage: python3 -I pipeline/geocode.py [max_lookups]   (also called from build.py
 import json, os, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'data', 'geo_cities.json')
-UA = 'raised-europe-geocoder/1.0'
+UA = 'raised-geocoder/1.0'
 
 def load():
     try:
