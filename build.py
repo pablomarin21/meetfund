@@ -262,15 +262,15 @@ for lg in LANGS[1:]:
               ensure_ascii=False, separators=(',', ':'))
 
 # pages: one per language, same app; the language comes from the folder
-TITLE = {'en': 'Raised · Startup funding rounds worldwide, with sources', 'es': 'Raised · Rondas de startups de todo el mundo, con fuente',
-         'fr': 'Raised · Levées de fonds des startups du monde entier, avec sources', 'de': 'Raised · Finanzierungsrunden von Startups weltweit, mit Quellen',
-         'it': 'Raised · Round delle startup di tutto il mondo, con le fonti', 'pt': 'Raised · Rondas de startups de todo o mundo, com fonte'}
-DESC = {'en': 'Startup funding rounds from around the world, each with its source: who raised, how much, at what stage and from which investors. A 3D globe, the most active investors, new funds and startups raising now. Updated daily.',
-        'es': 'Rondas de financiación de startups de todo el mundo, cada una con su fuente: quién levantó, cuánto, en qué fase y con qué inversores. Globo 3D, inversores más activos, fondos nuevos y startups que buscan inversión. Se actualiza a diario.',
-        'fr': 'Les levées de fonds des startups du monde entier, chacune avec sa source : qui a levé, combien, à quel stade et auprès de quels investisseurs. Globe 3D, investisseurs les plus actifs, nouveaux fonds et startups qui lèvent. Mis à jour chaque jour.',
-        'de': 'Finanzierungsrunden von Startups aus aller Welt, jede mit Quelle: wer wie viel in welcher Phase von welchen Investoren erhalten hat. 3D-Globus, aktivste Investoren, neue Fonds und Startups, die Kapital suchen. Täglich aktualisiert.',
-        'it': 'I round di finanziamento delle startup di tutto il mondo, ognuno con la sua fonte: chi ha raccolto, quanto, in che fase e da quali investitori. Globo 3D, investitori più attivi, nuovi fondi e startup in raccolta. Aggiornato ogni giorno.',
-        'pt': 'Rondas de financiamento de startups de todo o mundo, cada uma com a sua fonte: quem levantou, quanto, em que fase e com que investidores. Globo 3D, investidores mais ativos, novos fundos e startups à procura de investimento. Atualizado todos os dias.'}
+TITLE = {'en': 'Raised · Startups meet investors. Funding rounds worldwide, sourced', 'es': 'Raised · Startups e inversores se encuentran. Rondas con fuente',
+         'fr': 'Raised · Startups et investisseurs se rencontrent. Levées sourcées', 'de': 'Raised · Startups treffen Investoren. Finanzierungsrunden mit Quelle',
+         'it': 'Raised · Startup e investitori si incontrano. Round con le fonti', 'pt': 'Raised · Startups e investidores encontram-se. Rondas com fonte'}
+DESC = {'en': 'Investors set sector, stage, region and minimum ticket and see the startups that fit; founders see the investors that fit them. Behind it, startup funding rounds from around the world, each with its source. Updated daily.',
+        'es': 'El inversor pone sector, fase, región y ticket mínimo y ve las startups que encajan; el fundador ve los inversores que encajan con él. Detrás, rondas de startups de todo el mundo, cada una con su fuente. Se actualiza a diario.',
+        'fr': 'L’investisseur indique secteur, stade, région et ticket minimum et voit les startups qui correspondent ; le fondateur voit les investisseurs qui lui correspondent. Derrière, les levées de fonds du monde entier, chacune avec sa source. Mis à jour chaque jour.',
+        'de': 'Investoren legen Sektor, Phase, Region und Mindestticket fest und sehen passende Startups; Gründer sehen die Investoren, die zu ihnen passen. Dahinter: Finanzierungsrunden aus aller Welt, jede mit Quelle. Täglich aktualisiert.',
+        'it': 'L’investitore indica settore, fase, regione e ticket minimo e vede le startup in linea; il founder vede gli investitori in linea con lui. Dietro, i round delle startup di tutto il mondo, ognuno con la sua fonte. Aggiornato ogni giorno.',
+        'pt': 'O investidor indica setor, fase, região e ticket mínimo e vê as startups que encaixam; o fundador vê os investidores que encaixam consigo. Por trás, rondas de startups de todo o mundo, cada uma com a sua fonte. Atualizado diariamente.'}
 tpl = open(os.path.join(SRC, 'index.html')).read()
 alt = ''.join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{"" if lg == "en" else lg + "/"}">' for lg in LANGS) + \
       f'<link rel="alternate" hreflang="x-default" href="{SITE}">'

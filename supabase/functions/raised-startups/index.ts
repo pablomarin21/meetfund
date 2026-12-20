@@ -1,7 +1,8 @@
 // @ts-nocheck
-// Raised · "Startups raising now" API, a Supabase Edge Function.
-// GET  .../functions/v1/raised-startups            -> public listings
+// Raised · the directory API, a Supabase Edge Function: startups raising now and investors looking for startups.
+// GET  .../functions/v1/raised-startups            -> public listings: {startups, investors}
 // POST .../functions/v1/raised-startups {op: ...}   -> create | get | update | delete | report | admin
+//      with kind: 'investor' the operation applies to an investor profile; without it, to a startup listing.
 // Bodies are text/plain JSON so browsers make a simple request (no preflight).
 // Data lives in its own schema, raised, which the project's public API does not expose; only this function reads or writes it.
 import postgres from 'npm:postgres@3.4.5';
@@ -38,6 +39,8 @@ const COUNTRIES = [
   "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "US Virgin Islands", "Uzbekistan", "Vanuatu",
   "Vatican City", "Venezuela", "Vietnam", "Wallis and Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"];
 const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt'];
+const REGIONS = ['EU', 'NA', 'LA', 'AS', 'ME', 'AF', 'OC'];
+const ITYPES = ['VC', 'Angel', 'CVC', 'Family office', 'Accelerator', 'Other'];
 const MAX_PER_HOUR = 20;      // all new listings, everywhere
 const MAX_PER_IP_DAY = 3;     // new listings from one connection
 const HIDE_AT = 3;            // reports from different connections that hide a listing
@@ -86,9 +89,39 @@ function clean(b) {
   d.lang = LANGS.includes(b.lang) ? b.lang : 'en';
   return d;
 }
+// an investor profile: who they are, what they look for (empty list = any) and how to reach them
+function cleanInv(b) {
+  const bad = f => { throw new Fail('invalid', f); };
+  const d = {};
+  d.name = line(b.name, 80); if (d.name.length < 2) bad('name');
+  d.firm = line(b.firm, 80);
+  d.type = ITYPES.includes(b.type) ? b.type : bad('type');
+  const pick = (v, all, f) => {
+    if (v == null || v === '') return [];
+    if (!Array.isArray(v) || v.length > all.length || v.some(x => !all.includes(x))) bad(f);
+    return all.filter(x => v.includes(x));
+  };
+  d.sectors = pick(b.sectors, SECTORS, 'sectors');
+  d.stages = pick(b.stages, STAGES, 'stages');
+  d.regions = pick(b.regions, REGIONS, 'regions');
+  const amt = (v, f) => { const s = String(v ?? '').replace(/\D/g, ''); if (!s) return null; const n = Number(s); if (!(n >= 1000 && n <= 5e9)) bad(f); return n; };
+  d.tmin = amt(b.tmin, 'tmin'); d.tmax = amt(b.tmax, 'tmax');
+  if (d.tmin && d.tmax && d.tmin > d.tmax) bad('tmax');
+  d.thesis = line(b.thesis, 300);
+  d.country = b.country ? (COUNTRIES.includes(b.country) ? b.country : bad('country')) : '';
+  d.website = b.website ? (link(b.website) || bad('website')) : '';
+  d.linkedin = b.linkedin ? (link(b.linkedin) || bad('linkedin')) : '';
+  d.calendar = b.calendar ? (link(b.calendar) || bad('calendar')) : '';
+  d.email = line(b.email, 120).toLowerCase(); if (d.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/.test(d.email)) bad('email');
+  if (!d.email && !d.calendar && !d.linkedin) bad('contact');
+  d.lang = LANGS.includes(b.lang) ? b.lang : 'en';
+  return d;
+}
+const IPUBLIC = ['id', 'name', 'firm', 'type', 'sectors', 'stages', 'regions', 'tmin', 'tmax', 'thesis', 'country', 'website', 'linkedin', 'calendar', 'email',
+  'lang', 'created', 'updated'];
 const PUBLIC = ['id', 'name', 'website', 'pitch', 'about', 'sector', 'country', 'city', 'founded', 'team', 'stage', 'target', 'raised', 'traction', 'deck',
   'founder', 'role', 'email', 'calendar', 'linkedin', 'lang', 'created', 'updated'];
-const pub = d => Object.fromEntries(PUBLIC.map(k => [k, d[k] ?? null]));
+const pub = (d, keys = PUBLIC) => Object.fromEntries(keys.map(k => [k, d[k] ?? null]));
 
 const owner = (r, token) => r && typeof token === 'string' && token.length > 20 && same(sha(token), r.th);
 
@@ -102,11 +135,17 @@ function init() {
       created timestamptz not null default now(), updated timestamptz not null default now())`;
     await sql`create unique index if not exists listings_host on raised.listings (host)`;
     await sql`create index if not exists listings_created on raised.listings (created)`;
+    await sql`create table if not exists raised.investors (
+      id text primary key, data jsonb not null, th text not null, ih text not null,
+      status text not null default 'live', reports text[] not null default '{}',
+      created timestamptz not null default now(), updated timestamptz not null default now())`;
+    await sql`create index if not exists investors_created on raised.investors (created)`;
     await sql`revoke all on schema raised from anon, authenticated`;
   })().catch(e => { ready = null; throw e; });
   return ready;
 }
-const row = r => ({ ...pub({ ...r.data, id: r.id, created: new Date(r.created).toISOString(), updated: new Date(r.updated).toISOString() }) });
+const row = (r, keys = PUBLIC) => ({ ...pub({ ...r.data, id: r.id, created: new Date(r.created).toISOString(), updated: new Date(r.updated).toISOString() }, keys) });
+const irow = r => row(r, IPUBLIC);
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type, authorization, apikey, x-client-info', 'Access-Control-Max-Age': '86400' };
 const json = (status, obj, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', ...extra } });
 
@@ -116,7 +155,8 @@ Deno.serve(async req => {
     await init();
     if (req.method === 'GET') {
       const rows = await sql`select id, data, created, updated from raised.listings where status = 'live' order by created desc limit 500`;
-      return json(200, { updated: new Date().toISOString(), startups: rows.map(row) }, { 'Cache-Control': 'public, max-age=30' });
+      const inv = await sql`select id, data, created, updated from raised.investors where status = 'live' order by created desc limit 500`;
+      return json(200, { updated: new Date().toISOString(), startups: rows.map(row), investors: inv.map(irow) }, { 'Cache-Control': 'public, max-age=30' });
     }
     if (req.method !== 'POST') throw new Fail('method', null, 405);
     const raw = await req.text();
@@ -126,6 +166,45 @@ Deno.serve(async req => {
     const ip = String(req.headers.get('x-forwarded-for') || req.headers.get('cf-connecting-ip') || '').split(',')[0].trim();
     const ih = sha(SALT + ip).slice(0, 16);
     const one = async id => (await sql`select * from raised.listings where id = ${String(id || '')}`)[0];
+    const newId = () => randomBytes(9).toString('base64url').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8).toLowerCase();
+
+    if (b.kind === 'investor') {
+      const ione = async id => (await sql`select * from raised.investors where id = ${String(id || '')}`)[0];
+      if (b.op === 'create') {
+        if (b.hp) return json(200, { ok: true, id: 'x', token: 'x' });
+        if (!(Number(b.el) >= 4000)) throw new Fail('slow');
+        if (b.consent !== true) throw new Fail('invalid', 'consent');
+        const d = cleanInv(b);
+        const token = randomBytes(24).toString('base64url');
+        const id = newId();
+        await sql.begin(async tx => {
+          await tx`select pg_advisory_xact_lock(727173)`;
+          const [{ h }] = await tx`select count(*)::int as h from raised.investors where created > now() - interval '1 hour'`;
+          if (h >= MAX_PER_HOUR) throw new Fail('rate', null, 429);
+          const [{ n }] = await tx`select count(*)::int as n from raised.investors where ih = ${ih} and created > now() - interval '1 day'`;
+          if (n >= MAX_PER_IP_DAY) throw new Fail('rate', null, 429);
+          await tx`insert into raised.investors (id, data, th, ih) values (${id}, ${tx.json(d)}, ${sha(token)}, ${ih})`;
+        });
+        return json(201, { ok: true, id, token });
+      }
+      if (b.op === 'report') {
+        const r = await ione(b.id);
+        if (!r) throw new Fail('not_found', null, 404);
+        await sql`update raised.investors set reports = case when ${ih} = any(reports) or cardinality(reports) >= 50 then reports else array_append(reports, ${ih}) end where id = ${r.id}`;
+        await sql`update raised.investors set status = 'hidden' where id = ${r.id} and status = 'live' and cardinality(reports) >= ${HIDE_AT}`;
+        return json(200, { ok: true });
+      }
+      if (b.op === 'get' || b.op === 'update' || b.op === 'delete') {
+        const d = b.op === 'update' ? cleanInv(b) : null;
+        const r = await ione(b.id);
+        if (!r || !owner(r, b.token)) throw new Fail('not_found', null, 404);
+        if (b.op === 'get') return json(200, { ok: true, investor: { ...irow(r), status: r.status } });
+        if (b.op === 'delete') { await sql`delete from raised.investors where id = ${r.id}`; return json(200, { ok: true }); }
+        const [u] = await sql`update raised.investors set data = ${sql.json(d)}, updated = now() where id = ${r.id} returning id, data, created, updated`;
+        return json(200, { ok: true, investor: irow(u) });
+      }
+      throw new Fail('invalid', 'op');
+    }
 
     if (b.op === 'create') {
       if (b.hp) return json(200, { ok: true, id: 'x', token: 'x' }); // honeypot filled: a bot
@@ -133,7 +212,7 @@ Deno.serve(async req => {
       if (b.consent !== true) throw new Fail('invalid', 'consent');
       const d = clean(b);
       const token = randomBytes(24).toString('base64url');
-      const id = randomBytes(9).toString('base64url').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8).toLowerCase();
+      const id = newId();
       await sql.begin(async tx => {
         await tx`select pg_advisory_xact_lock(727172)`;
         const [{ h }] = await tx`select count(*)::int as h from raised.listings where created > now() - interval '1 hour'`;
