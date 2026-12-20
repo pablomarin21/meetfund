@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pablomarin21.github.io/raised-europe/sitemap.xml

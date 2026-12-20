@@ -1,0 +1,14 @@
+# article text is never committed: only metadata lives in data/
+work/
+data/es_raw.json
+data/out_*.json
+fetch.py
+site/
+api-vercel/
+node_modules/
+.env
+.env.*
+*.pem
+.DS_Store
+__pycache__/
+supabase/.temp/

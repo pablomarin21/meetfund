@@ -1,0 +1,7801 @@
+[
+{
+"id": 1,
+"kind": "round",
+"company": "simpleclub",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [
+"Mayfair Equity Partners"
+],
+"sector": "Edtech & HR",
+"what": "AI-powered professional development platform for corporate customers."
+},
+{
+"id": 2,
+"kind": "round",
+"company": "Candela",
+"city": null,
+"country": "Sweden",
+"founded": 2014,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"ReOcean Fund",
+"Hubbadu Capital",
+"EQT Ventures",
+"SEB Private Equity",
+"Ocean Zero LLC",
+"KanDela"
+],
+"sector": "Mobility & logistics",
+"what": "Electric hydrofoil vessels for urban transport, scaling P-12 production."
+},
+{
+"id": 3,
+"kind": "round",
+"company": "enmacc",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 75000000,
+"amount_text": "€75 million",
+"stage": "Series C",
+"lead_investors": [
+"Sixth Street"
+],
+"investors": [
+"Sixth Street",
+"Illuminate Financial"
+],
+"sector": "Fintech",
+"what": "Digital marketplace for OTC trading of energy commodities, adding agentic trading."
+},
+{
+"id": 4,
+"kind": "round",
+"company": "Sablefell",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 6500000,
+"amount_text": "€6.5 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Balderton"
+],
+"investors": [
+"Balderton",
+"Revent",
+"Seedcamp",
+"Entrepreneurs First"
+],
+"sector": "Cybersecurity",
+"what": "AI cyber defences for critical infrastructure, enterprises and governments."
+},
+{
+"id": 5,
+"kind": "fund",
+"company": "Yield Lab Europe",
+"city": null,
+"country": "Ireland",
+"founded": null,
+"amount_eur": 50000000,
+"amount_text": "€50 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"EIF",
+"Enterprise Ireland",
+"Valterra Capital",
+"Beeches Group"
+],
+"sector": "Agrifood",
+"what": "Fund backing European AgriFoodTech startups from Seed to Series A."
+},
+{
+"id": 6,
+"kind": "round",
+"company": "SOLAR MATERIALS",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Series B",
+"lead_investors": [
+"Révolution Environnementale et Solidaire"
+],
+"investors": [
+"Révolution Environnementale et Solidaire",
+"EIC Fund"
+],
+"sector": "Industrial & materials",
+"what": "Recovers over 99% of raw materials from solar panels for reuse."
+},
+{
+"id": 7,
+"kind": "round",
+"company": "ORCA Computing",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 38220000,
+"amount_text": "€38.22 million",
+"stage": "Series B",
+"lead_investors": [
+"Quantonation",
+"Moulton Goodies Limited"
+],
+"investors": [
+"Quantonation",
+"Moulton Goodies Limited",
+"National Security Strategic Investment Fund (NSSIF)",
+"Verve Ventures",
+"Paeonia",
+"TISI"
+],
+"sector": "Quantum & semiconductors",
+"what": "Photonic quantum accelerators bringing quantum-accelerated AI to data centres."
+},
+{
+"id": 8,
+"kind": "round",
+"company": "Sencure",
+"city": "Enschede",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 8500000,
+"amount_text": "€8.5 million",
+"stage": "Series B",
+"lead_investors": [
+"Waves Capital Partners",
+"Cottonwood Technology Fund"
+],
+"investors": [
+"Waves Capital Partners",
+"Cottonwood Technology Fund"
+],
+"sector": "Quantum & semiconductors",
+"what": "Designs ultra-low-power biosensing chips, launching its SNCE800 analogue front-end family."
+},
+{
+"id": 9,
+"kind": "round",
+"company": "BYOHM",
+"city": "Coventry",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 5980000,
+"amount_text": "€5.98 million",
+"stage": "Series A",
+"lead_investors": [
+"TSP Ventures"
+],
+"investors": [
+"TSP Ventures",
+"Midlands Mindforge",
+"Green Angel Ventures"
+],
+"sector": "Energy & climate",
+"what": "Bioelectrochemical technology turning wastewater treatment into energy and biomethane."
+},
+{
+"id": 10,
+"kind": "round",
+"company": "QphoX",
+"city": "Delft",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Series A",
+"lead_investors": [
+"Wind Capital",
+"Santander Climate Fund"
+],
+"investors": [
+"Wind Capital",
+"Santander Climate Fund",
+"imec.xpand",
+"Waves Capital",
+"Ground State Ventures",
+"EIC Fund",
+"Quantonation",
+"High-Tech Gründerfonds",
+"Speedinvest",
+"Paeonia Capital",
+"QAI Ventures"
+],
+"sector": "Quantum & semiconductors",
+"what": "Optical-fibre interconnects linking quantum processors together."
+},
+{
+"id": 11,
+"kind": "round",
+"company": "GoDutch",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 12000000,
+"amount_text": "over €12 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"FJ Labs",
+"Swan Capital",
+"Luxembourg Finance House",
+"Quantum Leap Capital"
+],
+"sector": "Fintech",
+"what": "Financial operating system for small and medium-sized businesses."
+},
+{
+"id": 12,
+"kind": "round",
+"company": "Nocla",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Medley"
+],
+"investors": [
+"Medley",
+"EIFO",
+"Too Good To Go"
+],
+"sector": "Agrifood",
+"what": "Fermented ingredients for industrial food manufacturers, scaling pilot production."
+},
+{
+"id": 13,
+"kind": "round",
+"company": "Doctario",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 915000,
+"amount_text": "€915k",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [
+"altitude",
+"Maximilian Greschke",
+"Carla Naumann"
+],
+"sector": "Health & medtech",
+"what": "Digital billing service simplifying private medical invoices with AI."
+},
+{
+"id": 14,
+"kind": "round",
+"company": "BEO",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 44000000,
+"amount_text": "€44 million",
+"stage": "Series A",
+"lead_investors": [
+"QED Investors"
+],
+"investors": [
+"QED Investors",
+"Cherry Ventures"
+],
+"sector": "Energy & climate",
+"what": "Installs and runs AI-optimised industrial batteries to cut energy bills."
+},
+{
+"id": 15,
+"kind": "round",
+"company": "Morpheus Logistik",
+"city": "Dortmund",
+"country": "Germany",
+"founded": null,
+"amount_eur": 10400000,
+"amount_text": "€10.4 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"Ralf Rottmann",
+"Andreas Schröter",
+"Eisen Fendt GmbH",
+"Wild family",
+"Einkaufsbüro Deutscher Eisenhändler GmbH",
+"TFSKUH eGbR"
+],
+"sector": "Mobility & logistics",
+"what": "Drone logistics startup running unmanned cargo flights under an airline model."
+},
+{
+"id": 16,
+"kind": "round",
+"company": "Metari Technologies",
+"city": "London",
+"country": "United Kingdom",
+"founded": 2026,
+"amount_eur": 1900000,
+"amount_text": "€1.9 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Skybound Venture Capital"
+],
+"investors": [
+"Skybound Venture Capital",
+"Haatch",
+"Ventures Together"
+],
+"sector": "Industrial & materials",
+"what": "Scanning, sorting and refinery technology to tackle global e-waste."
+},
+{
+"id": 17,
+"kind": "fund",
+"company": "Proximity Capital",
+"city": "Milan",
+"country": "Italy",
+"founded": null,
+"amount_eur": 40000000,
+"amount_text": "€40 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"CDP Venture Capital"
+],
+"sector": "B2B software",
+"what": "VC fund investing in pre-Seed and Seed B2B software startups in Italy."
+},
+{
+"id": 18,
+"kind": "round",
+"company": "IonKraft",
+"city": "Aachen",
+"country": "Germany",
+"founded": null,
+"amount_eur": 9000000,
+"amount_text": "€9 million",
+"stage": "Series A",
+"lead_investors": [
+"Planet A"
+],
+"investors": [
+"Planet A",
+"Beiersdorf",
+"Henkel Ventures",
+"M Ventures",
+"TVF",
+"HTGF"
+],
+"sector": "Industrial & materials",
+"what": "Plasma technology making hard-to-recycle barrier plastic packaging recyclable."
+},
+{
+"id": 19,
+"kind": "fund",
+"company": "Bootstrap Europe",
+"city": "Luxembourg",
+"country": "Luxembourg",
+"founded": null,
+"amount_eur": 372460000,
+"amount_text": "over €372.46 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Fintech",
+"what": "Venture and growth debt firm providing growth debt to technology businesses."
+},
+{
+"id": 20,
+"kind": "round",
+"company": "Calcore",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 31000000,
+"amount_text": "€31 million",
+"stage": "Seed",
+"lead_investors": [
+"Serena",
+"Impala"
+],
+"investors": [
+"Serena",
+"Impala"
+],
+"sector": "AI & data",
+"what": "Builds and operates energy-first AI data centres across Europe."
+},
+{
+"id": 21,
+"kind": "round",
+"company": "Zinco",
+"city": "Madrid",
+"country": "Spain",
+"founded": null,
+"amount_eur": 23280000,
+"amount_text": "€23.28 million",
+"stage": "Series A",
+"lead_investors": [
+"Left Lane Capital"
+],
+"investors": [
+"Left Lane Capital",
+"Concept Ventures"
+],
+"sector": "Fintech",
+"what": "AI-native firm acquiring and modernising accounting and advisory practices for SMEs."
+},
+{
+"id": 22,
+"kind": "round",
+"company": "Monzo",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 453000000,
+"amount_text": "€453 million",
+"stage": "Growth",
+"lead_investors": [
+"D. E. Shaw Ventures"
+],
+"investors": [
+"D. E. Shaw Ventures",
+"Amex Ventures",
+"ICONIQ",
+"GIC"
+],
+"sector": "Fintech",
+"what": "UK digital bank expanding across Europe and deepening its home market."
+},
+{
+"id": 23,
+"kind": "round",
+"company": "Breathment",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 1200000,
+"amount_text": "€1.2 million",
+"stage": "Seed",
+"lead_investors": [
+"Diffusion Capital Partners",
+"APY Ventures"
+],
+"investors": [
+"Diffusion Capital Partners",
+"APY Ventures",
+"İTÜ ARI Teknokent (Istanbul Technical University Fund)",
+"ZOHO.VC"
+],
+"sector": "Health & medtech",
+"what": "AI software digitising pulmonary rehabilitation for clinicians and patients at home."
+},
+{
+"id": 24,
+"kind": "round",
+"company": "CarbonX",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Invest International"
+],
+"sector": "Industrial & materials",
+"what": "Builds independent battery anode supply chains with patented production technology."
+},
+{
+"id": 25,
+"kind": "round",
+"company": "PulpoSemi",
+"city": "Cork",
+"country": "Ireland",
+"founded": null,
+"amount_eur": 9740000,
+"amount_text": "€9.74 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"ArcTern Ventures"
+],
+"investors": [
+"ArcTern Ventures",
+"UMC Capital",
+"Foothill Ventures",
+"WakeUp Capital",
+"Silicon Catalyst Ventures"
+],
+"sector": "Quantum & semiconductors",
+"what": "Power-delivery chips reducing energy waste when powering AI processors."
+},
+{
+"id": 26,
+"kind": "grant",
+"company": "planqc",
+"city": "Garching",
+"country": "Germany",
+"founded": null,
+"amount_eur": 16770000,
+"amount_text": "nearly €16.77 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Quantum & semiconductors",
+"what": "Neutral-atom quantum computers; leads a UK fault-tolerant quantum computing contract."
+},
+{
+"id": 28,
+"kind": "other",
+"company": "Invest Europe",
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Report on European infrastructure fund commitments, reaching €300.2 billion since 2020."
+},
+{
+"id": 29,
+"kind": "round",
+"company": "noew",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 400000,
+"amount_text": "€400k",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Personalised supplement advice from wearable data to end blind supplement use."
+},
+{
+"id": 30,
+"kind": "round",
+"company": "Manugy",
+"city": "Cologne",
+"country": "Germany",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "€6 million",
+"stage": "Seed",
+"lead_investors": [
+"neoteq ventures"
+],
+"investors": [
+"neoteq ventures",
+"KSK-Wagniskapital GmbH",
+"NRW.BANK"
+],
+"sector": "Industrial & materials",
+"what": "Modular production systems letting manufacturers build their own battery cells."
+},
+{
+"id": 31,
+"kind": "round",
+"company": "Priothera",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 83100000,
+"amount_text": "€83.1 million",
+"stage": "Series B",
+"lead_investors": [
+"Bioqube Ventures",
+"Korys"
+],
+"investors": [
+"Bioqube Ventures",
+"Korys",
+"4See Ventures",
+"Vesalius Biocapital IV",
+"SPRIM Global Investments",
+"Aberdeen",
+"HealthCap",
+"Fountain Healthcare Partners"
+],
+"sector": "Biotech & pharma",
+"what": "Late-stage biopharma developing mocravimod to treat blood cancers."
+},
+{
+"id": 32,
+"kind": "round",
+"company": "Blynt",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 5560000,
+"amount_text": "€5.56 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Daphni"
+],
+"investors": [
+"Daphni",
+"Ovni Capital",
+"Drysdale Ventures",
+"Irregular Expressions",
+"Heartcore",
+"Oprtrs Club",
+"Kima Ventures",
+"Station F",
+"Arthur Mensch",
+"Romain Niccoli",
+"Charles Gorintin",
+"Cédric O"
+],
+"sector": "AI & data",
+"what": "Helps companies train and run their own voice AI models."
+},
+{
+"id": 33,
+"kind": "round",
+"company": "Hubber",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 18560000,
+"amount_text": "€18.56 million",
+"stage": "Seed",
+"lead_investors": [
+"Energy Impact Partners",
+"Extant",
+"Zero Infinity Partners"
+],
+"investors": [
+"Energy Impact Partners",
+"Extant",
+"Zero Infinity Partners"
+],
+"sector": "Mobility & logistics",
+"what": "Secures grid-connected urban land and builds charging hubs for professional fleets."
+},
+{
+"id": 34,
+"kind": "round",
+"company": "lemlist",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 83000000,
+"amount_text": "€83 million",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [
+"Noteus Partners"
+],
+"sector": "B2B software",
+"what": "Sales engagement platform used by over 30,000 sales teams worldwide."
+},
+{
+"id": 35,
+"kind": "round",
+"company": "Beebop",
+"city": "Antwerp",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 18400000,
+"amount_text": "€18.4 million",
+"stage": "Series A",
+"lead_investors": [
+"Left Lane Capital"
+],
+"investors": [
+"Left Lane Capital",
+"Acclimate Ventures",
+"Susquehanna Sustainable Investments",
+"Angular Ventures",
+"Contrarian Ventures"
+],
+"sector": "Energy & climate",
+"what": "Orchestration software for distributed energy assets, easing grid constraints."
+},
+{
+"id": 36,
+"kind": "fund",
+"company": "Parkwalk",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": null,
+"amount_text": "£1 million – £4 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "EIS fund investing in early-stage spinouts from northern UK universities."
+},
+{
+"id": 37,
+"kind": "round",
+"company": "MINML",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 8270000,
+"amount_text": "€8.27 million",
+"stage": "Seed",
+"lead_investors": [
+"Contrarian Ventures",
+"Visionaries Tomorrow"
+],
+"investors": [
+"Contrarian Ventures",
+"Visionaries Tomorrow",
+"Eka Ventures",
+"Cambridge Enterprise Ventures",
+"Sean Wade",
+"Andy Phillipps"
+],
+"sector": "Industrial & materials",
+"what": "Uses AI to find mineral deposits and develop its own critical-mineral projects."
+},
+{
+"id": 38,
+"kind": "round",
+"company": "Nava Holdings",
+"city": "Warsaw",
+"country": "Poland",
+"founded": null,
+"amount_eur": 35000000,
+"amount_text": "over €35 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"EBRD Venture Capital",
+"6 Degrees Capital",
+"Inovo VC",
+"Montmere",
+"Prologue",
+"Mati Staniszewski",
+"Bogo Giertler",
+"Fryderyk Wiatrowski",
+"Maciej Zużałek",
+"Adam Janczewski"
+],
+"sector": "Proptech & construction",
+"what": "Builds a group of residential property management firms across Poland and CEE."
+},
+{
+"id": 39,
+"kind": "round",
+"company": "Citizens of Soil",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 3500000,
+"amount_text": "€3.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Growth Partner"
+],
+"investors": [
+"Growth Partner",
+"FIGR Ventures",
+"DOEN Ventures",
+"Rianta Capital"
+],
+"sector": "Agrifood",
+"what": "Extra virgin olive oil brand expanding in UK and US retail and online."
+},
+{
+"id": 40,
+"kind": "round",
+"company": "LatentWorlds",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 28000000,
+"amount_text": "€28 million",
+"stage": "Seed",
+"lead_investors": [
+"Northzone"
+],
+"investors": [
+"Northzone",
+"Forward One",
+"Graduate Ventures",
+"Inception Fund",
+"Creator Fund",
+"ZeroPrime",
+"DCG",
+"Illusian",
+"Vasu Sharma",
+"Nitin Gupta",
+"Mehdi Ghissassi"
+],
+"sector": "AI & data",
+"what": "Data infrastructure company for physical AI, expanding deployments globally."
+},
+{
+"id": 41,
+"kind": "round",
+"company": "Rivan Industries",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 92000000,
+"amount_text": "€92 million",
+"stage": "Series B",
+"lead_investors": [
+"Ribbit Capital"
+],
+"investors": [
+"Ribbit Capital",
+"Hummingbird",
+"Plural",
+"IQ Capital"
+],
+"sector": "Energy & climate",
+"what": "Manufactures synthetic fuels hardware, scaling production and a second factory."
+},
+{
+"id": 42,
+"kind": "round",
+"company": "Trame Labs",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 3600000,
+"amount_text": "€3.6 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"SISTAFUND"
+],
+"investors": [
+"SISTAFUND",
+"Passion Capital",
+"Arāya Ventures"
+],
+"sector": "Fintech",
+"what": "Autonomous finance engineer platform making AI-powered finance reliable and auditable."
+},
+{
+"id": 43,
+"kind": "round",
+"company": "Burger Index",
+"city": "Madrid",
+"country": "Spain",
+"founded": null,
+"amount_eur": 3600000,
+"amount_text": "€3.6 million",
+"stage": "Seed",
+"lead_investors": [
+"Vision Ventures"
+],
+"investors": [
+"Vision Ventures",
+"Sparking Capital",
+"Optiscape"
+],
+"sector": "AI & data",
+"what": "AI answer engine unifying live and historical online food and grocery data."
+},
+{
+"id": 44,
+"kind": "round",
+"company": "IQM Quantum Computers",
+"city": "Espoo",
+"country": "Finland",
+"founded": 2018,
+"amount_eur": 82500000,
+"amount_text": "€82.5 million",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [],
+"sector": "Quantum & semiconductors",
+"what": "Superconducting quantum computer maker raising capital via Nasdaq Helsinki placement."
+},
+{
+"id": 45,
+"kind": "round",
+"company": "helloBill",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4100000,
+"amount_text": "€4.1 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Haatch Ventures",
+"Side by Side",
+"Wealth Club",
+"Mark Blandford"
+],
+"sector": "Fintech",
+"what": "Personal AI agent that manages household bills, integrating GoCardless payments."
+},
+{
+"id": 46,
+"kind": "round",
+"company": "Dotfile",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 11040000,
+"amount_text": "€11.04 million",
+"stage": "Series A",
+"lead_investors": [
+"Proofpoint Capital",
+"Companyon Ventures"
+],
+"investors": [
+"Proofpoint Capital",
+"Companyon Ventures",
+"Seaya Ventures",
+"Serena Capital",
+"Hexa"
+],
+"sector": "Fintech",
+"what": "Compliance platform automating customer verification and AML checks for financial institutions."
+},
+{
+"id": 47,
+"kind": "round",
+"company": "Nyon Connect",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1300000,
+"amount_text": "€1.3 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"NPIF II – Mercia Equity Finance"
+],
+"sector": "Legal & govtech",
+"what": "AI platform improving NHS buying, helping smaller suppliers compete for public contracts."
+},
+{
+"id": 48,
+"kind": "round",
+"company": "Electrogenos",
+"city": "Oxford",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 6710000,
+"amount_text": "€6.71 million",
+"stage": "Seed",
+"lead_investors": [
+"The Jeremy and Hannelore Grantham Environmental Trust",
+"boisei investments"
+],
+"investors": [
+"The Jeremy and Hannelore Grantham Environmental Trust",
+"boisei investments",
+"Atlantic"
+],
+"sector": "Energy & climate",
+"what": "Develops electrolysis materials and systems for megawatt-class green hydrogen electrolysers."
+},
+{
+"id": 49,
+"kind": "grant",
+"company": "Fractile, OLIX and Lumai",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 175500000,
+"amount_text": "€175.5 million (£146.8 million)",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Quantum & semiconductors",
+"what": "Three UK AI hardware startups win combined government contracts as early customer."
+},
+{
+"id": 50,
+"kind": "round",
+"company": "Arondite",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 27640000,
+"amount_text": "€27.64 million",
+"stage": "Series A",
+"lead_investors": [
+"HV"
+],
+"investors": [
+"HV",
+"Schroders Capital",
+"Paladin Capital Group",
+"Index Ventures",
+"Concept Ventures",
+"Creator Fund"
+],
+"sector": "Defence & security",
+"what": "Foundational defence software, AI and integrated command-and-control solutions."
+},
+{
+"id": 51,
+"kind": "round",
+"company": "Sky Spy",
+"city": null,
+"country": "Estonia",
+"founded": null,
+"amount_eur": 6180000,
+"amount_text": "€6.18 million",
+"stage": "Seed",
+"lead_investors": [
+"Tech Horizons",
+"Expeditions"
+],
+"investors": [
+"Tech Horizons",
+"Expeditions",
+"HENSOLDT",
+"Superangel",
+"Robin Capital",
+"Freedom Fund",
+"Actus Equity",
+"Better Angle",
+"Crosscourt Ventures",
+"Katana Venture Capital"
+],
+"sector": "Defence & security",
+"what": "Compact multi-domain signal intelligence systems for civilian and defence markets."
+},
+{
+"id": 53,
+"kind": "grant",
+"company": "Bionomic",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1900000,
+"amount_text": "€1.9 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Agrifood",
+"what": "Biological crop protection against soil-borne fungal pathogens, scaling production."
+},
+{
+"id": 54,
+"kind": "round",
+"company": "Oxford Medical Products",
+"city": "Oxford",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 17130000,
+"amount_text": "€17.13 million",
+"stage": "Series A",
+"lead_investors": [
+"Adjuvo"
+],
+"investors": [
+"Adjuvo",
+"Joyance Partners",
+"Nesta Impact Investments",
+"Craig Marshall",
+"Nicholas Edwards"
+],
+"sector": "Health & medtech",
+"what": "Drug-free medical technology for obesity treatment."
+},
+{
+"id": 55,
+"kind": "round",
+"company": "InSpace",
+"city": "Eindhoven",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 7500000,
+"amount_text": "€7.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"ALLSAFE Group",
+"Rabobank"
+],
+"investors": [
+"ALLSAFE Group",
+"Rabobank"
+],
+"sector": "B2B software",
+"what": "Autonomous AI marketing platform improving businesses' SEO and GEO visibility."
+},
+{
+"id": 56,
+"kind": "round",
+"company": "Silent Waves",
+"city": "Grenoble",
+"country": "France",
+"founded": 2022,
+"amount_eur": 8000000,
+"amount_text": "€8 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Pléiade Venture",
+"French Tech Seed"
+],
+"investors": [
+"Pléiade Venture",
+"French Tech Seed",
+"BNP Paribas Développement",
+"Avenir Industrie Auvergne Rhône-Alpes Regional Fund",
+"C2AD"
+],
+"sector": "Quantum & semiconductors",
+"what": "Cryogenic readout chips for quantum computers, funding a dedicated cleanroom."
+},
+{
+"id": 57,
+"kind": "round",
+"company": "Podimo",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 31000000,
+"amount_text": "€31 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"83North",
+"Highland Capital Partners",
+"Headline",
+"Heartcore",
+"EIFO"
+],
+"sector": "Consumer & commerce",
+"what": "Podcast and audiobook subscription platform, now growing through acquisitions."
+},
+{
+"id": 58,
+"kind": "round",
+"company": "Hiverge",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 37000000,
+"amount_text": "€37 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Plural"
+],
+"investors": [
+"Plural",
+"NVIDIA"
+],
+"sector": "AI & data",
+"what": "Discovery engine that supercharges algorithms for complex science and industry problems."
+},
+{
+"id": 59,
+"kind": "fund",
+"company": "Wire Group",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 50000000,
+"amount_text": "€50 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"VSB Vermogensfonds"
+],
+"sector": "Other",
+"what": "Fund-of-funds investing in solutions to social challenges across the Benelux."
+},
+{
+"id": 60,
+"kind": "round",
+"company": "Planted",
+"city": "Zürich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Agrifood",
+"what": "Plant-based meat from natural ingredients, expanding fermentation capacity in Germany."
+},
+{
+"id": 61,
+"kind": "round",
+"company": "Aikido Security",
+"city": null,
+"country": "Belgium",
+"founded": null,
+"amount_eur": 342000000,
+"amount_text": "€342 million",
+"stage": "Series C",
+"lead_investors": [
+"PSG Equity"
+],
+"investors": [
+"PSG Equity",
+"Abu Dhabi Investment Authority (ADIA)",
+"Headline",
+"Macquarie Capital Venture Capital",
+"Teachers' Venture Growth (TVG)"
+],
+"sector": "Cybersecurity",
+"what": "Belgian cybersecurity startup, Europe's most valuable private cybersecurity company."
+},
+{
+"id": 62,
+"kind": "round",
+"company": "Assuric",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2390000,
+"amount_text": "€2.39 million",
+"stage": "Seed",
+"lead_investors": [
+"Eka Ventures"
+],
+"investors": [
+"Eka Ventures",
+"Founders Capital",
+"Proximo Ventures"
+],
+"sector": "Health & medtech",
+"what": "Agentic compliance platform helping healthcare adopt AI safely."
+},
+{
+"id": 63,
+"kind": "round",
+"company": "Askel Healthcare",
+"city": null,
+"country": "Finland",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"EIC Fund"
+],
+"sector": "Health & medtech",
+"what": "Biodegradable knee cartilage repair implant in development."
+},
+{
+"id": 64,
+"kind": "round",
+"company": "Suprema",
+"city": "Rome",
+"country": "Italy",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Seed",
+"lead_investors": [
+"Vsquared Ventures",
+"Balderton Capital"
+],
+"investors": [
+"Vsquared Ventures",
+"Balderton Capital",
+"Logos",
+"201",
+"Tech4Planet",
+"CDP Venture Capital",
+"2100",
+"United Ventures",
+"Connect Ventures",
+"Vento",
+"Entropy Industrial"
+],
+"sector": "Energy & climate",
+"what": "Produces high-temperature superconducting tape for fusion, grids and AI data centres."
+},
+{
+"id": 65,
+"kind": "round",
+"company": "Initiativ",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 4000000,
+"amount_text": "€4 million",
+"stage": "Seed",
+"lead_investors": [
+"ISAI",
+"Vireo Ventures"
+],
+"investors": [
+"ISAI",
+"Vireo Ventures",
+"Kima Ventures",
+"1st Kind (Établissements Peugeot Frères)",
+"U-Investors",
+"Holmarcom Group"
+],
+"sector": "Fintech",
+"what": "Developing InEx, an exchange for energy and carbon trading built for the AI economy."
+},
+{
+"id": 66,
+"kind": "fund",
+"company": "Planet A",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 200000000,
+"amount_text": "€200 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund",
+"Provinzial",
+"BarmeniaGothaer",
+"Abendrot",
+"KfW Capital",
+"EIFO",
+"REWE Group"
+],
+"sector": "Other",
+"what": "Early-stage DeepTech VC fund backing energy, manufacturing and infrastructure."
+},
+{
+"id": 67,
+"kind": "round",
+"company": "Sones",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 920600,
+"amount_text": "€920.6k",
+"stage": "Pre-seed",
+"lead_investors": [
+"Future Present"
+],
+"investors": [
+"Future Present",
+"Riverside Ventures"
+],
+"sector": "AI & data",
+"what": "Personal AI company building a multiplayer agent that acts on users' behalf."
+},
+{
+"id": 68,
+"kind": "round",
+"company": "Thermosphr",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 9000000,
+"amount_text": "€9 million",
+"stage": "Series A",
+"lead_investors": [
+"Noria"
+],
+"investors": [
+"Noria"
+],
+"sector": "Energy & climate",
+"what": "Automation and energy management autopilot for commercial real estate buildings."
+},
+{
+"id": 69,
+"kind": "round",
+"company": "LionVolt",
+"city": "Eindhoven",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 31000000,
+"amount_text": "€31 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"Innovation Industries",
+"TNO",
+"Brabant Development Agency (BOM)"
+],
+"sector": "Energy & climate",
+"what": "Lithium-metal battery cells on a 3D anode architecture, graphite-free."
+},
+{
+"id": 70,
+"kind": "grant",
+"company": "VentureCampus Pfalz",
+"city": "Rülzheim",
+"country": "Germany",
+"founded": null,
+"amount_eur": 2500000,
+"amount_text": "approximately €2.5 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Venture-building initiative turning scientific research into commercial startups."
+},
+{
+"id": 71,
+"kind": "round",
+"company": "Sunrise Robotics",
+"city": "Ljubljana",
+"country": "Slovenia",
+"founded": null,
+"amount_eur": 36620000,
+"amount_text": "€36.62 million",
+"stage": "Series A",
+"lead_investors": [
+"Atomico"
+],
+"investors": [
+"Atomico",
+"Plural",
+"Seedcamp",
+"Tapestry",
+"Speedinvest",
+"InMotion Ventures",
+"Balnord",
+"Faber",
+"Heliad",
+"Thomas Wolf",
+"Markus Villig"
+],
+"sector": "Robotics & hardware",
+"what": "Builds intelligent robotic cells for factories to address labour shortages."
+},
+{
+"id": 72,
+"kind": "round",
+"company": "Reonic",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 40000000,
+"amount_text": "more than €40 million",
+"stage": "Series B",
+"lead_investors": [
+"Lazard Elaia Capital (LEC)"
+],
+"investors": [
+"Lazard Elaia Capital (LEC)",
+"Acton Capital",
+"Rabo Investments",
+"Northzone",
+"Point Nine"
+],
+"sector": "Energy & climate",
+"what": "AI operating system for renewable energy installers, expanding to new markets."
+},
+{
+"id": 73,
+"kind": "round",
+"company": "Quandela",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 130000000,
+"amount_text": "€130 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"ALC Capital",
+"Firgun Ventures",
+"Equans",
+"Habert Dassault Finance",
+"King William Street",
+"574 Invest",
+"Bpifrance",
+"EIC Fund",
+"Crédit Mutuel Innovation",
+"Omnes Capital"
+],
+"sector": "Quantum & semiconductors",
+"what": "Photonic quantum computers built around semiconductor light sources."
+},
+{
+"id": 74,
+"kind": "round",
+"company": "Newtwen",
+"city": "Padua",
+"country": "Italy",
+"founded": null,
+"amount_eur": 7500000,
+"amount_text": "€7.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Future Energy Ventures (FEV)"
+],
+"investors": [
+"Future Energy Ventures (FEV)",
+"Orano Venture Fund",
+"Join Capital",
+"CDP Venture Capital's Fondo Acceleratori"
+],
+"sector": "AI & data",
+"what": "Embedded intelligence software letting hardware monitor and predict its physical conditions."
+},
+{
+"id": 76,
+"kind": "round",
+"company": "Riverlane",
+"city": "Cambridge",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 128340000,
+"amount_text": "€128.34 million",
+"stage": "Series D+",
+"lead_investors": [
+"Planet First Partners"
+],
+"investors": [
+"Planet First Partners",
+"NVIDIA",
+"AMD Ventures",
+"Rigetti Computing",
+"Fidelity International",
+"Ten Eleven Ventures",
+"Railpen",
+"Liberty Global",
+"Future Planet Capital",
+"Cambridge Innovation Capital",
+"ETF Partners",
+"Paeonia Group"
+],
+"sector": "Quantum & semiconductors",
+"what": "Develops quantum error-correction technology, now valued above €1.1 billion."
+},
+{
+"id": 77,
+"kind": "fund",
+"company": "Bridgepoint Group",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 598000000,
+"amount_text": "€598 million (£500 million)",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"UK Ministry of Defence"
+],
+"sector": "Defence & security",
+"what": "Partnership with UK MoD to fund DefenceTech scaleups between venture and growth stages."
+},
+{
+"id": 78,
+"kind": "round",
+"company": "Briqs",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1500000,
+"amount_text": "€1.5 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Arches Capital"
+],
+"investors": [
+"Arches Capital"
+],
+"sector": "Fintech",
+"what": "Business finance infrastructure letting payment companies offer own-brand merchant financing."
+},
+{
+"id": 79,
+"kind": "round",
+"company": "BugBiome",
+"city": "Norwich",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2990000,
+"amount_text": "€2.99 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"SOSV",
+"Cambridge Angels",
+"Rockstart",
+"AgVentures Alliance",
+"Angel Academe",
+"South East Angels",
+"Gen-Re"
+],
+"sector": "Agrifood",
+"what": "Discovers microbe-derived insecticides for safer pest control."
+},
+{
+"id": 80,
+"kind": "round",
+"company": "nextesy",
+"city": "Zurich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 9480000,
+"amount_text": "€9.48 million",
+"stage": "Seed",
+"lead_investors": [
+"Swisscom Ventures"
+],
+"investors": [
+"Swisscom Ventures",
+"HIAG Beteiligung Holding AG",
+"Fifth Quarter Ventures",
+"Herbert VC",
+"Look AI Ventures"
+],
+"sector": "B2B software",
+"what": "AI agents automating business administration for companies."
+},
+{
+"id": 81,
+"kind": "round",
+"company": "Korben",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 10200000,
+"amount_text": "€10.2 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"TIRESIAS Angels",
+"BPIFrance"
+],
+"sector": "Robotics & hardware",
+"what": "Robotics software and AI platform publisher for service robots."
+},
+{
+"id": 82,
+"kind": "round",
+"company": "SPCTR",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 2800000,
+"amount_text": "€2.8 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"VGZ Voorop in Zorg fund",
+"Future Tech Ventures",
+"NV NOM",
+"European Just Transition Fund (JTF)"
+],
+"sector": "Health & medtech",
+"what": "AI optical technology letting surgeons assess tumour margins during cancer surgery."
+},
+{
+"id": 83,
+"kind": "round",
+"company": "Lampsy Health",
+"city": "Lisbon",
+"country": "Portugal",
+"founded": null,
+"amount_eur": 1100000,
+"amount_text": "€1.1 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Fundação Ageas",
+"Portugal Ventures"
+],
+"investors": [
+"Fundação Ageas",
+"Portugal Ventures",
+"Angels Way",
+"Phira Ventures",
+"Edward Tomordy",
+"Izi Mizrahi",
+"João Miguel Maia",
+"Susana de Sousa",
+"Ellie Asgari",
+"Peter Kirkham",
+"Toy Ogunkua",
+"Jona Stark",
+"Gesa Reuter"
+],
+"sector": "Health & medtech",
+"what": "AI bedside lamp that detects epileptic seizures during sleep."
+},
+{
+"id": 84,
+"kind": "round",
+"company": "Starforge",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 6600000,
+"amount_text": "€6.6 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"AENU",
+"First Momentum Ventures"
+],
+"investors": [
+"AENU",
+"First Momentum Ventures",
+"Auxxo",
+"Kvanted",
+"Silicon Roundabout Ventures",
+"UnternehmerTUM Funding for Innovators",
+"Arcas"
+],
+"sector": "Energy & climate",
+"what": "Fusion company building compact reactors on factory production lines."
+},
+{
+"id": 85,
+"kind": "round",
+"company": "Synature",
+"city": "Lausanne",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 5480000,
+"amount_text": "€5.48 million",
+"stage": "Seed",
+"lead_investors": [
+"Anaïs Ventures"
+],
+"investors": [
+"Anaïs Ventures",
+"Bloom Foundation",
+"Tim Gardner"
+],
+"sector": "AI & data",
+"what": "Converts animal sounds into actionable biodiversity data using AI."
+},
+{
+"id": 86,
+"kind": "round",
+"company": "WaterSense",
+"city": "Warsaw",
+"country": "Poland",
+"founded": null,
+"amount_eur": 5750000,
+"amount_text": "€5.75 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"b2venture",
+"Movens Capital"
+],
+"investors": [
+"b2venture",
+"Movens Capital",
+"vastpoint"
+],
+"sector": "AI & data",
+"what": "Water intelligence infrastructure for Europe using AI and satellite data."
+},
+{
+"id": 87,
+"kind": "round",
+"company": "ARK Capture Solutions",
+"city": "Louvain-la-Neuve",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 5400000,
+"amount_text": "over €5.4 million",
+"stage": "Seed",
+"lead_investors": [
+"Aperam Ventures"
+],
+"investors": [
+"Aperam Ventures",
+"Wallonie Entreprendre",
+"Noshaq",
+"Invest.BW",
+"Seeder Fund",
+"BeAngels",
+"Encevo",
+"VITO"
+],
+"sector": "Energy & climate",
+"what": "Fully electric equipment capturing CO2 from industrial flue gases."
+},
+{
+"id": 88,
+"kind": "round",
+"company": "Salvia BioElectronics",
+"city": "Eindhoven",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Health & medtech",
+"what": "Neuromodulation implants for resistant chronic migraine, in clinical development."
+},
+{
+"id": 89,
+"kind": "round",
+"company": "elbic",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 2700000,
+"amount_text": "around €2.7 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Repeat Ventures"
+],
+"investors": [
+"Repeat Ventures",
+"Rebel Fund",
+"Y Combinator",
+"Maik Mahlkow",
+"David Nordhausen",
+"Erik Ziegler"
+],
+"sector": "AI & data",
+"what": "Sovereign voice AI keeping European customer calls off US servers."
+},
+{
+"id": 90,
+"kind": "fund",
+"company": "Eleven",
+"city": "Sofia",
+"country": "Bulgaria",
+"founded": null,
+"amount_eur": 57000000,
+"amount_text": "€57 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund (EIF)",
+"Hellenic Development Bank of Investments (HDBI)"
+],
+"sector": "Other",
+"what": "Early-stage VC firm's Fund IV first close, targeting a €100 million raise."
+},
+{
+"id": 91,
+"kind": "round",
+"company": "Bound",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 45720000,
+"amount_text": "€45.72 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Viola Credit"
+],
+"sector": "Fintech",
+"what": "AI-powered FX risk management platform for mid-market companies."
+},
+{
+"id": 92,
+"kind": "round",
+"company": "Bcomp",
+"city": "Fribourg",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Industrial & materials",
+"what": "Flax-fibre materials as alternatives to carbon fibre, glass fibre and plastics."
+},
+{
+"id": 93,
+"kind": "round",
+"company": "Good Heat",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"SET Ventures"
+],
+"investors": [
+"SET Ventures",
+"Shell Ventures",
+"Investible"
+],
+"sector": "Energy & climate",
+"what": "Delivers zero-carbon heat as a service to industrial users via heat batteries."
+},
+{
+"id": 94,
+"kind": "fund",
+"company": "CommerzVentures",
+"city": "Frankfurt",
+"country": "Germany",
+"founded": null,
+"amount_eur": 50000000,
+"amount_text": "€50 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Commerzbank"
+],
+"sector": "Fintech",
+"what": "Early-stage VC focused on financial services, fintech and AI."
+},
+{
+"id": 95,
+"kind": "other",
+"company": "Adyen",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Fintech",
+"what": "Dutch payments company; co-founder Pieter van der Does retiring as Co-CEO."
+},
+{
+"id": 96,
+"kind": "round",
+"company": "Playbook",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 8000000,
+"amount_text": "€8 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Heal Capital"
+],
+"investors": [
+"Heal Capital",
+"Bayern Kapital",
+"Capnamic"
+],
+"sector": "Biotech & pharma",
+"what": "AI that turns pharma documents into data AI can read but not alter."
+},
+{
+"id": 97,
+"kind": "round",
+"company": "Agon",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 63870000,
+"amount_text": "€63.87 million",
+"stage": "Series A",
+"lead_investors": [
+"Northzone"
+],
+"investors": [
+"Northzone",
+"Lakestar",
+"XYZ",
+"Lux Capital",
+"Global Founders Capital",
+"UK Government's Sovereign AI Fund",
+"National Security Strategic Investment Fund (NSSIF)",
+"Roelof Botha"
+],
+"sector": "Defence & security",
+"what": "Sovereign defence AI infrastructure for autonomous military systems."
+},
+{
+"id": 98,
+"kind": "round",
+"company": "Theseus Robotics",
+"city": null,
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 455000,
+"amount_text": "€455k",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Y Combinator"
+],
+"sector": "Robotics & hardware",
+"what": "AI-powered robots automating shelf restocking and online grocery order picking."
+},
+{
+"id": 99,
+"kind": "round",
+"company": "Acorda",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2150000,
+"amount_text": "€2.15 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Concept Ventures"
+],
+"investors": [
+"Concept Ventures",
+"NFG Ventures"
+],
+"sector": "Fintech",
+"what": "Shared risk data helping payment providers stop financial scams before money moves."
+},
+{
+"id": 100,
+"kind": "round",
+"company": "coprod",
+"city": null,
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 5450000,
+"amount_text": "€5.45 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Founderful",
+"PROTOTYPE"
+],
+"investors": [
+"Founderful",
+"PROTOTYPE",
+"General Catalyst",
+"Pace Ventures",
+"Tiny Supercomputer Investment Company",
+"Kima Ventures",
+"SDAC",
+"Unruly Capital",
+"Venturekick",
+"Thomas Wolf",
+"Dassault Family",
+"Florent Perrichon"
+],
+"sector": "Robotics & hardware",
+"what": "Modular hardware components for robotics and physical AI applications."
+},
+{
+"id": 101,
+"kind": "round",
+"company": "HoloSolis",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "more than €15 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"Crédit Agricole Group",
+"Algebris",
+"Trina Solar",
+"StarCharge",
+"Calès Technologies",
+"Forming",
+"Ecolab"
+],
+"sector": "Energy & climate",
+"what": "Solar manufacturing startup building Europe's next solar gigafactory in France."
+},
+{
+"id": 103,
+"kind": "grant",
+"company": "Clarity Sensors",
+"city": "Cambridge",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2200000,
+"amount_text": "€2.2 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Photon-counting CT detectors making advanced medical imaging affordable and accessible."
+},
+{
+"id": 104,
+"kind": "round",
+"company": "Archer",
+"city": "London",
+"country": "United Kingdom",
+"founded": 2014,
+"amount_eur": 9100000,
+"amount_text": "€9.1 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Volition Capital"
+],
+"investors": [
+"Volition Capital",
+"AVP"
+],
+"sector": "Edtech & HR",
+"what": "AI recruiting agents serving employers and job seekers."
+},
+{
+"id": 105,
+"kind": "other",
+"company": "Quantum Systems",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": null,
+"amount_text": "more than €10 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Defence & security",
+"what": "Drone maker committing over €10 million to support unmanned systems in Ukraine."
+},
+{
+"id": 106,
+"kind": "round",
+"company": "Wilco",
+"city": "Madrid",
+"country": "Spain",
+"founded": null,
+"amount_eur": 2500000,
+"amount_text": "€2.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Samaipata"
+],
+"investors": [
+"Samaipata",
+"ABAC Nest Ventures"
+],
+"sector": "Health & medtech",
+"what": "AI voice and messaging agents for patient follow-up in healthcare clinic groups."
+},
+{
+"id": 107,
+"kind": "round",
+"company": "Gradyent",
+"city": "Rotterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Energy & climate",
+"what": "SaaS for digital optimisation of district heating, cooling and industrial networks."
+},
+{
+"id": 108,
+"kind": "round",
+"company": "Mistral",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 100000000,
+"amount_text": "€100 million",
+"stage": "Series D+",
+"lead_investors": [],
+"investors": [
+"T.Capital Tech Fund"
+],
+"sector": "AI & data",
+"what": "French AI unicorn building AI models; extends its Series D with new funding."
+},
+{
+"id": 109,
+"kind": "round",
+"company": "Vetaion",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 5700000,
+"amount_text": "€5.7 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Visionaries Tomorrow",
+"UVC Partners"
+],
+"investors": [
+"Visionaries Tomorrow",
+"UVC Partners",
+"2100 Ventures",
+"Viessmann Generations Group"
+],
+"sector": "Robotics & hardware",
+"what": "Automates custom electrical control cabinet manufacturing with AI and robotics."
+},
+{
+"id": 110,
+"kind": "round",
+"company": "Elysian Aircraft",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 12000000,
+"amount_text": "over €12 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"FideFlux",
+"SecFund",
+"ROM InWest"
+],
+"sector": "Mobility & logistics",
+"what": "Battery-electric aircraft technologies for dual-use aviation and unmanned aircraft."
+},
+{
+"id": 111,
+"kind": "round",
+"company": "LATO",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4280000,
+"amount_text": "€4.28 million",
+"stage": "Seed",
+"lead_investors": [
+"Air Street Capital",
+"Axiom Partners"
+],
+"investors": [
+"Air Street Capital",
+"Axiom Partners",
+"Y Combinator",
+"Montis VC",
+"Inception Fund",
+"Paul Graham"
+],
+"sector": "Fintech",
+"what": "AI research agents automating commercial due diligence for investment funds."
+},
+{
+"id": 112,
+"kind": "round",
+"company": "IntelliProve",
+"city": "Ghent",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 2700000,
+"amount_text": "€2.7 million",
+"stage": "Seed",
+"lead_investors": [
+"Miles Ahead"
+],
+"investors": [
+"Miles Ahead",
+"Wit-Gele Kruis",
+"imec.istart"
+],
+"sector": "Health & medtech",
+"what": "Measures vital signs via a 30-second face scan with any phone or laptop camera."
+},
+{
+"id": 113,
+"kind": "round",
+"company": "Disseqt AI",
+"city": "Dublin",
+"country": "Ireland",
+"founded": null,
+"amount_eur": 7300000,
+"amount_text": "€7.3 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Gresham House Ventures"
+],
+"investors": [
+"Gresham House Ventures",
+"Sure Valley Ventures (SVV)",
+"Delta Partners",
+"Enterprise Ireland",
+"Rahul Dravid"
+],
+"sector": "AI & data",
+"what": "AI assurance platform helping enterprises deploy AI agents safely and compliantly."
+},
+{
+"id": 114,
+"kind": "round",
+"company": "Payhawk",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 255140000,
+"amount_text": "€255.14 million",
+"stage": "Series C",
+"lead_investors": [
+"Goldman Sachs Alternatives"
+],
+"investors": [
+"Goldman Sachs Alternatives",
+"QED",
+"Greenoaks",
+"Lightspeed",
+"Hedosophia",
+"Bek Ventures",
+"Galdana Ventures",
+"Cogito Capital",
+"Inveready",
+"Invus",
+"Tomas Okmanas",
+"Didac Lee"
+],
+"sector": "Fintech",
+"what": "AI-native spend management platform building a global finance operating system."
+},
+{
+"id": 115,
+"kind": "round",
+"company": "MountAIn",
+"city": "Grenoble",
+"country": "France",
+"founded": null,
+"amount_eur": 7300000,
+"amount_text": "€7.3 million",
+"stage": "Seed",
+"lead_investors": [
+"360 Capital",
+"Supernova Invest"
+],
+"investors": [
+"360 Capital",
+"Supernova Invest",
+"Crédit Agricole Alpes Développement (C2AD)",
+"Bpifrance"
+],
+"sector": "AI & data",
+"what": "Runs advanced AI on low-cost microcontrollers using frugal AI infrastructure."
+},
+{
+"id": 116,
+"kind": "round",
+"company": "Iconic",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 9100000,
+"amount_text": "€9.1 million",
+"stage": "Seed",
+"lead_investors": [
+"Peak Capital"
+],
+"investors": [
+"Peak Capital",
+"Bridford Group",
+"Common Magic",
+"Graduate Ventures",
+"NP-Hard",
+"Tiny VC"
+],
+"sector": "Proptech & construction",
+"what": "AI operating system for large capital projects, with five major clients onboard."
+},
+{
+"id": 117,
+"kind": "round",
+"company": "Perry AI",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Seed",
+"lead_investors": [
+"Haatch"
+],
+"investors": [
+"Haatch",
+"Antler",
+"Syncorp Ventures",
+"Araya Ventures",
+"Kelsey Chase"
+],
+"sector": "Legal & govtech",
+"what": "AI-powered legal operating system for private equity and venture capital funds."
+},
+{
+"id": 118,
+"kind": "round",
+"company": "Isomorphic Labs",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4500000000,
+"amount_text": "€4.5 billion",
+"stage": "Series C",
+"lead_investors": [
+"Greenoaks",
+"Sequoia Capital"
+],
+"investors": [
+"Greenoaks",
+"Sequoia Capital",
+"Andreessen Horowitz",
+"Alphabet",
+"Thrive Capital",
+"MGX",
+"GV",
+"CapitalG",
+"Temasek",
+"UK Sovereign AI Fund"
+],
+"sector": "Biotech & pharma",
+"what": "AI company designing and developing new medicines."
+},
+{
+"id": 119,
+"kind": "round",
+"company": "Model ML",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 227000000,
+"amount_text": "€227 million",
+"stage": "Series B",
+"lead_investors": [
+"General Atlantic",
+"QED Investors"
+],
+"investors": [
+"General Atlantic",
+"QED Investors",
+"Evolution Equity Partners",
+"Airtree",
+"Forestay Capital",
+"Y Combinator",
+"FT Partners",
+"Latitude",
+"Inception Fund",
+"13Books Capital"
+],
+"sector": "Fintech",
+"what": "Personalised AI agents for financial and professional services firms."
+},
+{
+"id": 120,
+"kind": "round",
+"company": "Fermat",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 7260000,
+"amount_text": "€7.26 million",
+"stage": "Seed",
+"lead_investors": [
+"Kibo Ventures",
+"Lunar Ventures"
+],
+"investors": [
+"Kibo Ventures",
+"Lunar Ventures",
+"PROfounders Capital",
+"Masia",
+"Blue Wire Capital",
+"Common Magic",
+"Betaworks",
+"Dídac Lee"
+],
+"sector": "Consumer & commerce",
+"what": "AI platform taking fashion designs through to full garment production."
+},
+{
+"id": 121,
+"kind": "round",
+"company": "Commit Biologics",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 54000000,
+"amount_text": "€54 million",
+"stage": "Seed",
+"lead_investors": [
+"Ackermans & van Haaren"
+],
+"investors": [
+"Ackermans & van Haaren",
+"AbbVie Ventures",
+"M Ventures",
+"Bioqube Ventures",
+"Korys",
+"Novo Holdings"
+],
+"sector": "Biotech & pharma",
+"what": "Develops treatments for cancer and autoimmune diseases, nearing clinical trials."
+},
+{
+"id": 122,
+"kind": "round",
+"company": "Previsia",
+"city": "Toulouse",
+"country": "France",
+"founded": null,
+"amount_eur": 3800000,
+"amount_text": "€3.8 million",
+"stage": "Seed",
+"lead_investors": [
+"IRDI",
+"ARIS"
+],
+"investors": [
+"IRDI",
+"ARIS"
+],
+"sector": "Fintech",
+"what": "AI risk-prevention platform for businesses, brokers and insurers."
+},
+{
+"id": 123,
+"kind": "round",
+"company": "Treat",
+"city": "Helsinki",
+"country": "Finland",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"byFounders"
+],
+"investors": [
+"byFounders",
+"Illusian"
+],
+"sector": "Health & medtech",
+"what": "AI HealthTech startup streamlining private healthcare services."
+},
+{
+"id": 124,
+"kind": "round",
+"company": "RHISE AI Technologies",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 2660000,
+"amount_text": "€2.66 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Andy Bechtolsheim",
+"Prince Max von und zu Liechtenstein",
+"Klaus Kleinfeld",
+"Michael Baum",
+"Raoul Heraeus",
+"Leon Goretzka",
+"Jonas Rieke",
+"Fabian Heilemann"
+],
+"sector": "AI & data",
+"what": "Builds Lucie, a personal AI assistant designed for Europe."
+},
+{
+"id": 125,
+"kind": "round",
+"company": "Alecto",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 18000000,
+"amount_text": "€18 million",
+"stage": "Seed",
+"lead_investors": [
+"Insight Partners"
+],
+"investors": [
+"Insight Partners",
+"Firstminute Capital",
+"Blue Lion Global",
+"Andrena Ventures",
+"FJ Labs",
+"Antiportfolio Ventures",
+"Rigby Group",
+"Mishcon de Reya LLP",
+"Simon Rogerson",
+"Jon Reynolds"
+],
+"sector": "Legal & govtech",
+"what": "AI-native law firm expanding beyond property transactions into consumer law."
+},
+{
+"id": 126,
+"kind": "round",
+"company": "Stark Future",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 150000000,
+"amount_text": "exceeding €150 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Highland Europe"
+],
+"investors": [
+"Highland Europe",
+"Morgan Stanley Investment Management (1GT)",
+"Axon Partners Group"
+],
+"sector": "Mobility & logistics",
+"what": "Premium electric motorcycle and technology company, Europe's first electric motorcycle unicorn."
+},
+{
+"id": 127,
+"kind": "round",
+"company": "Intergrid",
+"city": "Helsinki",
+"country": "Finland",
+"founded": null,
+"amount_eur": 23500000,
+"amount_text": "€23.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Kvanted",
+"Tesi"
+],
+"investors": [
+"Kvanted",
+"Tesi",
+"True Ventures",
+"Lifeline Ventures",
+"First Fellow Partners"
+],
+"sector": "Energy & climate",
+"what": "Enables fully autonomous industrial energy operations through its Autopilot product."
+},
+{
+"id": 128,
+"kind": "fund",
+"company": "Plural",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1000000000,
+"amount_text": "€1 billion",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Early-stage fund led by founders and operators, backing frontier founders."
+},
+{
+"id": 129,
+"kind": "round",
+"company": "Valeria",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 5500000,
+"amount_text": "€5.5 million",
+"stage": "Seed",
+"lead_investors": [
+"BlackFin"
+],
+"investors": [
+"BlackFin",
+"VentureFriends",
+"Fortino",
+"GoHub Ventures"
+],
+"sector": "Edtech & HR",
+"what": "AI-powered payroll and HR platform for high-turnover businesses."
+},
+{
+"id": 130,
+"kind": "round",
+"company": "Daisytuner",
+"city": "Darmstadt",
+"country": "Germany",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "€6 million",
+"stage": "Seed",
+"lead_investors": [
+"Elaia",
+"LEA Ventures"
+],
+"investors": [
+"Elaia",
+"LEA Ventures",
+"Amadeus APEX Technology Fund",
+"Seedcamp"
+],
+"sector": "AI & data",
+"what": "Automates AI model performance engineering so models run efficiently on any chip."
+},
+{
+"id": 132,
+"kind": "round",
+"company": "NeuralSat",
+"city": "Würzburg",
+"country": "Germany",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Capnamic Ventures",
+"Bayern Kapital"
+],
+"investors": [
+"Capnamic Ventures",
+"Bayern Kapital",
+"ZOHO.VC",
+"Robin Capital",
+"BAB – Die Förderbank für Bremen und Bremerhaven",
+"KIEMIS Holding",
+"Mission E Capital"
+],
+"sector": "Space",
+"what": "Builds a satellite network for faster data transmission and computing in orbit."
+},
+{
+"id": 133,
+"kind": "round",
+"company": "ValkaAI",
+"city": null,
+"country": "Czech Republic",
+"founded": null,
+"amount_eur": 13000000,
+"amount_text": "€13 million",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [
+"Look AI Ventures",
+"ff Venture Capital"
+],
+"sector": "AI & data",
+"what": "Real-time generative AI letting digital personas react to live events."
+},
+{
+"id": 134,
+"kind": "round",
+"company": "Pro Climbing League",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 3800000,
+"amount_text": "€3.8 million",
+"stage": "Seed",
+"lead_investors": [
+"Redrice Ventures"
+],
+"investors": [
+"Redrice Ventures",
+"The International Bouldering Alliance",
+"Active Partners",
+"Accelerate Ventures"
+],
+"sector": "Consumer & commerce",
+"what": "Professional climbing competition aiming to become a mainstream global phenomenon."
+},
+{
+"id": 135,
+"kind": "round",
+"company": "Incision",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 4000000,
+"amount_text": "€4 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"HERAN Partners"
+],
+"sector": "Health & medtech",
+"what": "Healthcare software preparing operating room and sterile processing teams for procedures."
+},
+{
+"id": 136,
+"kind": "round",
+"company": "VectorY Therapeutics",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 74500000,
+"amount_text": "€74.5 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Angelini Ventures",
+"Invest-NL",
+"European Investment Bank",
+"Forbion",
+"EQT Life Sciences",
+"MRL Ventures",
+"Insight Partners",
+"BGV",
+"Eli Lilly and Company",
+"ALS Investment Fund"
+],
+"sector": "Biotech & pharma",
+"what": "Vectorised antibody therapies for neurodegenerative diseases such as ALS."
+},
+{
+"id": 137,
+"kind": "round",
+"company": "Orakl Oncology",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 30000000,
+"amount_text": "€30 million",
+"stage": "Series A",
+"lead_investors": [
+"Norrsken VC",
+"Singular"
+],
+"investors": [
+"Norrsken VC",
+"Singular",
+"InfraVia Capital Partners",
+"Serena",
+"Patient Autonome Fund (Bpifrance)",
+"Teampact Ventures",
+"Plug and Play",
+"Verve Ventures VC",
+"Speedinvest",
+"HCVC",
+"Dorothy Chou",
+"Thomas Wolf",
+"Stanislas Polu",
+"Jacques Boitreaud",
+"Mostafa ElSayed"
+],
+"sector": "Biotech & pharma",
+"what": "Uses AI and patient biology to predict how cancer drugs will perform in trials."
+},
+{
+"id": 138,
+"kind": "round",
+"company": "SE3",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 27040000,
+"amount_text": "€27.04 million",
+"stage": "Series A",
+"lead_investors": [
+"Accel"
+],
+"investors": [
+"Accel",
+"Keen",
+"Lakestar",
+"Seedcamp"
+],
+"sector": "Defence & security",
+"what": "Spatial intelligence for autonomous systems, focused on defence applications."
+},
+{
+"id": 139,
+"kind": "round",
+"company": "Griffin",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 18020000,
+"amount_text": "€18.02 million",
+"stage": "Series B",
+"lead_investors": [
+"Octagon Partners"
+],
+"investors": [
+"Octagon Partners",
+"Notion Capital",
+"A+ Ventures",
+"Nordic Ninja",
+"Breega"
+],
+"sector": "Fintech",
+"what": "London bank built for FinTechs and platforms, expanding into cards and stablecoins."
+},
+{
+"id": 140,
+"kind": "round",
+"company": "Biomatter",
+"city": "Vilnius",
+"country": "Lithuania",
+"founded": null,
+"amount_eur": 16200000,
+"amount_text": "€16.2 million",
+"stage": "Series A",
+"lead_investors": [
+"Astanor"
+],
+"investors": [
+"Astanor",
+"UVC Partners",
+"Inventure",
+"Metaplanet"
+],
+"sector": "Industrial & materials",
+"what": "AI-designed custom enzymes, not found in nature, for industrial catalysts."
+},
+{
+"id": 141,
+"kind": "round",
+"company": "Nebuly",
+"city": "Turin",
+"country": "Italy",
+"founded": null,
+"amount_eur": 18950000,
+"amount_text": "€18.95 million",
+"stage": "Series A",
+"lead_investors": [
+"Planven"
+],
+"investors": [
+"Planven",
+"Exor Ventures",
+"Tenacity Capital",
+"TGVG Capital",
+"Fastweb+Vodafone (via Founders Factory)",
+"CDP Venture Capital SGR"
+],
+"sector": "AI & data",
+"what": "Helps enterprises measure the return on investment from their AI agents."
+},
+{
+"id": 142,
+"kind": "round",
+"company": "Fractile",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 649000000,
+"amount_text": "€649 million",
+"stage": "Series C",
+"lead_investors": [
+"Thrive Capital",
+"Founders Fund",
+"Lightspeed",
+"Redpoint"
+],
+"investors": [
+"Thrive Capital",
+"Founders Fund",
+"Lightspeed",
+"Redpoint",
+"CapitalG",
+"Dragoneer Investment Group",
+"DST Global",
+"Elad Gil",
+"BlackRock",
+"Bain Capital Ventures",
+"T. Rowe Price",
+"SV Angel",
+"Sovereign AI",
+"British Business Bank",
+"Shopify Ventures",
+"Felicis",
+"Gigascale Capital",
+"20VC",
+"Balderton"
+],
+"sector": "Quantum & semiconductors",
+"what": "Advanced AI inference chips and systems, aiming to challenge Nvidia's GPUs."
+},
+{
+"id": 143,
+"kind": "round",
+"company": "Tendrils",
+"city": "Cambridge",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 26000000,
+"amount_text": "€26 million",
+"stage": "Seed",
+"lead_investors": [
+"Benchmark"
+],
+"investors": [
+"Benchmark",
+"Visionaries Club",
+"UK Sovereign AI Fund",
+"FR8",
+"Antimatter",
+"Cloudberry VC",
+"Conviction",
+"Embassy Ventures",
+"SV Angels"
+],
+"sector": "Quantum & semiconductors",
+"what": "Designs a general-purpose processor architecture with thousands of parallel cores."
+},
+{
+"id": 144,
+"kind": "round",
+"company": "Planky",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 6900000,
+"amount_text": "€6.9 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Innovation Global",
+"Azimut Venture Capital Digitech Europe1"
+],
+"investors": [
+"Innovation Global",
+"Azimut Venture Capital Digitech Europe1"
+],
+"sector": "Fintech",
+"what": "AI-driven financial data platform moving from Open Banking analytics to real-time decisioning."
+},
+{
+"id": 145,
+"kind": "fund",
+"company": "Course Corrected",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 80000000,
+"amount_text": "€80 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund (EIF)",
+"Saminvest",
+"SEB Life & Pension",
+"SEB-Stiftelsen"
+],
+"sector": "Energy & climate",
+"what": "Venture fund backing founders building energy and resource transition companies."
+},
+{
+"id": 146,
+"kind": "round",
+"company": "sennder",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 228000000,
+"amount_text": "€228 million",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [
+"Coface",
+"European Investment Bank",
+"cflox",
+"Deutsche Bank"
+],
+"sector": "Mobility & logistics",
+"what": "Europe's leading digital road freight forwarder, targeting €1 billion revenue in 2026."
+},
+{
+"id": 147,
+"kind": "round",
+"company": "Sparxity",
+"city": "Dresden",
+"country": "Germany",
+"founded": null,
+"amount_eur": 80000000,
+"amount_text": "€80 million",
+"stage": "Series A",
+"lead_investors": [
+"ICM HPQC Fund"
+],
+"investors": [
+"ICM HPQC Fund",
+"Lockheed Martin Ventures",
+"GlobalFoundries",
+"GS Futures",
+"Cloudberry Ventures",
+"TGFS",
+"EIC Fund",
+"Richard Socher",
+"Nancy Xu",
+"Atlantic",
+"Silicon Catalyst"
+],
+"sector": "Quantum & semiconductors",
+"what": "Sparse-native AI computing hardware, formerly SpiNNcloud, after rebranding."
+},
+{
+"id": 148,
+"kind": "round",
+"company": "Neobe Therapeutics",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 6100000,
+"amount_text": "€6.1 million",
+"stage": "Seed",
+"lead_investors": [
+"ARC Ventures"
+],
+"investors": [
+"ARC Ventures",
+"Faber",
+"Macmillan Ventures",
+"Proven Connect",
+"Empirical Ventures",
+"2048 Ventures"
+],
+"sector": "Biotech & pharma",
+"what": "Engineered bacteria breaking down tumour barriers so cancer drugs reach tumours."
+},
+{
+"id": 149,
+"kind": "round",
+"company": "Sumary",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 22000000,
+"amount_text": "€22 million",
+"stage": "Seed",
+"lead_investors": [
+"Singular"
+],
+"investors": [
+"Singular",
+"byFounders",
+"Partech",
+"Tenity",
+"Steve Anavi",
+"Tuomas Artman",
+"Stanislas Polu",
+"Steffen Tjerrild",
+"Jannick Malling",
+"Ben Freeman"
+],
+"sector": "Fintech",
+"what": "Danish AI operating system automating accounting workflows across Europe."
+},
+{
+"id": 150,
+"kind": "round",
+"company": "triPica",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 12400000,
+"amount_text": "€12.4 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"TiLT Capital Partners"
+],
+"sector": "B2B software",
+"what": "CRM and billing platform for energy suppliers and telecom operators."
+},
+{
+"id": 151,
+"kind": "round",
+"company": "Numina",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 1100000,
+"amount_text": "€1.1 million",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [
+"Nebular",
+"Emblem",
+"Founders A/S",
+"The Nordic Web",
+"Bjarke Klinge Staun",
+"Jonathan Sanders",
+"Alen Cvisic"
+],
+"sector": "Fintech",
+"what": "Free accounting platform for small businesses across Europe."
+},
+{
+"id": 152,
+"kind": "fund",
+"company": "redalpine",
+"city": null,
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 222530000,
+"amount_text": "€222.53 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Aviva Investors",
+"Flexstone Partners",
+"KfW"
+],
+"sector": "Other",
+"what": "Swiss early-stage VC fund backing European software and science companies."
+},
+{
+"id": 153,
+"kind": "round",
+"company": "PORT",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 14500000,
+"amount_text": "€14.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"EBRD",
+"Balnord"
+],
+"investors": [
+"EBRD",
+"Balnord"
+],
+"sector": "Mobility & logistics",
+"what": "Turns underused city spaces into EV hubs, developing autonomous delivery vehicles."
+},
+{
+"id": 154,
+"kind": "round",
+"company": "Memora",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 1700000,
+"amount_text": "€1.7 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"True Collective"
+],
+"investors": [
+"True Collective"
+],
+"sector": "B2B software",
+"what": "Platform connecting cemetery managers, gardeners and families for administration and communication."
+},
+{
+"id": 155,
+"kind": "round",
+"company": "SRTD Biotech",
+"city": "Jülich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 31500000,
+"amount_text": "€31.5 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [],
+"sector": "Biotech & pharma",
+"what": "Develops precision mRNA therapies that target diseased cells."
+},
+{
+"id": 156,
+"kind": "round",
+"company": "Onodrim",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 268010000,
+"amount_text": "€268.01 million",
+"stage": "Series A",
+"lead_investors": [
+"Lux Capital"
+],
+"investors": [
+"Lux Capital",
+"General Catalyst",
+"Lakestar",
+"Altimeter",
+"Strike Capital",
+"137 Ventures",
+"8090",
+"Expeditions"
+],
+"sector": "Defence & security",
+"what": "Defence and industrial scale-up platform reaching a €1.16 billion valuation."
+},
+{
+"id": 157,
+"kind": "fund",
+"company": "BlackPeak Capital",
+"city": null,
+"country": "Bulgaria",
+"founded": null,
+"amount_eur": 125000000,
+"amount_text": "€125 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund (EIF)",
+"European Bank for Reconstruction and Development (EBRD)",
+"Erste Asset Management",
+"International Finance Corporation (IFC)"
+],
+"sector": "Other",
+"what": "Southeast Europe growth equity fund investing in fast-growing companies."
+},
+{
+"id": 158,
+"kind": "grant",
+"company": "Calogena",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 40000000,
+"amount_text": "€40 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Energy & climate",
+"what": "Small modular nuclear reactor developer for low-carbon district heating."
+},
+{
+"id": 159,
+"kind": "round",
+"company": "Marble Imaging",
+"city": "Bremen",
+"country": "Germany",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "€6 million",
+"stage": "Seed",
+"lead_investors": [
+"Cherry Ventures"
+],
+"investors": [
+"Cherry Ventures"
+],
+"sector": "Space",
+"what": "Building Germany's first commercial very-high-resolution Earth observation satellite constellation."
+},
+{
+"id": 161,
+"kind": "other",
+"company": "TEKEVER",
+"city": null,
+"country": "Portugal",
+"founded": null,
+"amount_eur": 520000000,
+"amount_text": "€520 million",
+"stage": "Series D+",
+"lead_investors": [],
+"investors": [
+"EIFO"
+],
+"sector": "Defence & security",
+"what": "Portuguese DefenceTech scale-up, valued at €5.7 billion, strengthening Nordic ties."
+},
+{
+"id": 162,
+"kind": "round",
+"company": "Candi Solar",
+"city": null,
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 44000000,
+"amount_text": "€44 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Pentagreen Capital"
+],
+"sector": "Energy & climate",
+"what": "Swiss clean-energy company building solar-plus-storage projects across India."
+},
+{
+"id": 163,
+"kind": "round",
+"company": "Bioliberty",
+"city": "Edinburgh",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2950000,
+"amount_text": "€2.95 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"TGH Ventures",
+"Ballad Ventures",
+"Whiterock",
+"25m Health"
+],
+"sector": "Health & medtech",
+"what": "AI-powered rehabilitation technology bringing therapy into the home."
+},
+{
+"id": 164,
+"kind": "round",
+"company": "Alethio Therapeutics",
+"city": "Abingdon-on-Thames",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 80460000,
+"amount_text": "€80.46 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [],
+"sector": "Biotech & pharma",
+"what": "Biopharma developing next-generation therapies for myeloproliferative neoplasms."
+},
+{
+"id": 165,
+"kind": "round",
+"company": "Vensum Power",
+"city": "Helsinki",
+"country": "Finland",
+"founded": 2018,
+"amount_eur": 9000000,
+"amount_text": "€9 million",
+"stage": "Series A",
+"lead_investors": [
+"Lifeline Ventures"
+],
+"investors": [
+"Lifeline Ventures",
+"Larsen & Toubro Group",
+"Eviny Ventures",
+"Grid.vc",
+"Harjavalta Ventures"
+],
+"sector": "Energy & climate",
+"what": "Software-defined power conversion platform for energy systems."
+},
+{
+"id": 166,
+"kind": "other",
+"company": "European Innovation Council (EIC)",
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": "€1.8 billion",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Commission adopts 2027 EIC work programme allocating €1.8 billion to startups."
+},
+{
+"id": 167,
+"kind": "round",
+"company": "VÆRIDION",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 30000000,
+"amount_text": "€30 million",
+"stage": "Series A",
+"lead_investors": [
+"SHIFT Invest",
+"Invest-NL"
+],
+"investors": [
+"SHIFT Invest",
+"Invest-NL",
+"World Fund",
+"Project A",
+"Vsquared Ventures",
+"Alexander Rittweger"
+],
+"sector": "Mobility & logistics",
+"what": "Develops electric aircraft for regional flights, backed by an EU grant."
+},
+{
+"id": 168,
+"kind": "round",
+"company": "Green Voltis",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 13500000,
+"amount_text": "€13.5 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"Lochpine Capital"
+],
+"sector": "Energy & climate",
+"what": "AI platform for operating and trading battery storage across European power markets."
+},
+{
+"id": 169,
+"kind": "round",
+"company": "Kabilio",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Picus Capital",
+"Visionaries"
+],
+"investors": [
+"Picus Capital",
+"Visionaries",
+"CDTI"
+],
+"sector": "Fintech",
+"what": "AI platform for accounting firms and the small businesses they serve."
+},
+{
+"id": 170,
+"kind": "fund",
+"company": "Sequoia Capital",
+"city": null,
+"country": "United States",
+"founded": null,
+"amount_eur": 8890000000,
+"amount_text": "€8.89 billion ($10 billion)",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Silicon Valley VC firm raising €8.89 billion in new funds, closing London office."
+},
+{
+"id": 171,
+"kind": "round",
+"company": "FluoRok",
+"city": "Oxford",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 26640000,
+"amount_text": "€26.64 million",
+"stage": "Series A",
+"lead_investors": [
+"Orano Ventures Fund/Supernova Invest"
+],
+"investors": [
+"Orano Ventures Fund/Supernova Invest",
+"Bidra Innovation Ventures",
+"Oxford Science Enterprises",
+"BGF",
+"GGF",
+"Volta Energy Technologies",
+"University of Oxford"
+],
+"sector": "Industrial & materials",
+"what": "Fluorochemical production without hazardous hydrogen fluoride, using a patented process."
+},
+{
+"id": 172,
+"kind": "round",
+"company": "Titan OS",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 40000000,
+"amount_text": "€40 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Highland Europe",
+"Mangrove Capital Partners",
+"BlackRock"
+],
+"sector": "Consumer & commerce",
+"what": "Smart TV operating system and advertising technology company."
+},
+{
+"id": 173,
+"kind": "round",
+"company": "Return",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 835000000,
+"amount_text": "€835 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Deutsche Bank",
+"Rabobank"
+],
+"sector": "Energy & climate",
+"what": "Builds large-scale battery storage systems and energy flexibility services."
+},
+{
+"id": 174,
+"kind": "other",
+"company": "European Innovation Council (EIC)",
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Ranking of the EIC's ten largest startup investments made so far in 2026."
+},
+{
+"id": 175,
+"kind": "round",
+"company": "Biograil",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Oral device delivering therapeutics that would otherwise need injections."
+},
+{
+"id": 176,
+"kind": "round",
+"company": "Hardt Hyperloop",
+"city": "Rotterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": null,
+"amount_text": "multi-million-euro",
+"stage": "Undisclosed",
+"lead_investors": [
+"Green Rock"
+],
+"investors": [
+"Green Rock",
+"Perpetuum Ventures",
+"Urban Impact Ventures"
+],
+"sector": "Mobility & logistics",
+"what": "Mobility systems developer securing new investment after a subsidiary's bankruptcy."
+},
+{
+"id": 177,
+"kind": "round",
+"company": "JawBuddy",
+"city": "Leipzig",
+"country": "Germany",
+"founded": null,
+"amount_eur": 818000,
+"amount_text": "€818k",
+"stage": "Pre-seed",
+"lead_investors": [
+"HALBZEIT"
+],
+"investors": [
+"HALBZEIT",
+"Siegfried Marquardt",
+"Guido Sigron",
+"Mittelständische Beteiligungsgesellschaft Sachsen (MBG)",
+"Christophe Barriolade",
+"Aldrich Huang",
+"Jens Kosche",
+"Marc Scheidegger"
+],
+"sector": "Health & medtech",
+"what": "HealthTech startup helping people reduce jaw pain, bruxism and TMJ tension."
+},
+{
+"id": 178,
+"kind": "round",
+"company": "Crediflow AI",
+"city": "Manchester",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1800000,
+"amount_text": "€1.8 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"NPIF II – PXN Equity Finance"
+],
+"investors": [
+"NPIF II – PXN Equity Finance",
+"Haatch"
+],
+"sector": "Fintech",
+"what": "Automates manual work in commercial loan processing with AI."
+},
+{
+"id": 179,
+"kind": "round",
+"company": "Tallia",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4000000,
+"amount_text": "€4 million",
+"stage": "Seed",
+"lead_investors": [
+"Outward VC",
+"Institute of Chartered Accountants in England and Wales (ICAEW)"
+],
+"investors": [
+"Outward VC",
+"Institute of Chartered Accountants in England and Wales (ICAEW)",
+"Portfolio Ventures",
+"Expedite Capital",
+"Paul Forster",
+"Angus Miln"
+],
+"sector": "Fintech",
+"what": "AI research and drafting platform for tax and accountancy professionals."
+},
+{
+"id": 180,
+"kind": "round",
+"company": "Viridi",
+"city": "Southampton",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2600000,
+"amount_text": "€2.6 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Odyssey Ventures"
+],
+"investors": [
+"Odyssey Ventures",
+"Alphatron Impact Ventures",
+"TOP Ventures"
+],
+"sector": "Industrial & materials",
+"what": "Transforms waste carbon dioxide into chemical products."
+},
+{
+"id": 181,
+"kind": "fund",
+"company": "Evertrue Capital",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "€15 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Phoenix Court",
+"British Business Bank",
+"Better Society Capital",
+"Bootstrap 4F",
+"Allocator One"
+],
+"sector": "Other",
+"what": "Debut VC fund backing pre-seed founders of frontier technologies."
+},
+{
+"id": 182,
+"kind": "round",
+"company": "Conlio",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 6400000,
+"amount_text": "€6.4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Piton Capital"
+],
+"investors": [
+"Piton Capital",
+"Haufe Group Ventures",
+"WaVe-X (WALTER GROUP)",
+"F-LOG Ventures",
+"System.One",
+"Puzzle Ventures",
+"Booom Ventures",
+"Yellow"
+],
+"sector": "Fintech",
+"what": "AI-powered financial operations platform for road freight forwarders."
+},
+{
+"id": 183,
+"kind": "round",
+"company": "Tumbleweed",
+"city": null,
+"country": "Austria",
+"founded": null,
+"amount_eur": 6900000,
+"amount_text": "€6.9 million",
+"stage": "Seed",
+"lead_investors": [
+"PactVC"
+],
+"investors": [
+"PactVC",
+"Vanagon Ventures",
+"Prototype Capital",
+"EWOR"
+],
+"sector": "Space",
+"what": "Austrian SpaceTech company that put the country's first commercial satellite in orbit."
+},
+{
+"id": 184,
+"kind": "fund",
+"company": "Robin Capital",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "€15 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Early-stage VC firm's second fund backing AI, robotics and space startups."
+},
+{
+"id": 185,
+"kind": "round",
+"company": "Roleo",
+"city": null,
+"country": "Estonia",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Practica Capital"
+],
+"investors": [
+"Practica Capital",
+"Inventure"
+],
+"sector": "Edtech & HR",
+"what": "Personal AI career agent helping tech professionals discover job opportunities."
+},
+{
+"id": 186,
+"kind": "fund",
+"company": "Creandum",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 668000000,
+"amount_text": "€668 million ($750 million)",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Stockholm VC firm's largest fund, backing pre-seed to Series A tech startups."
+},
+{
+"id": 187,
+"kind": "round",
+"company": "Hypersonica",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 100000000,
+"amount_text": "€100 million",
+"stage": "Series B",
+"lead_investors": [
+"Lightspeed",
+"General Catalyst"
+],
+"investors": [
+"Lightspeed",
+"General Catalyst",
+"Plural",
+"201 Ventures"
+],
+"sector": "Defence & security",
+"what": "Sovereign hypersonic deep-strike systems for Europe and its allies."
+},
+{
+"id": 188,
+"kind": "round",
+"company": "Gallium Defense",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 7100000,
+"amount_text": "€7.1 million",
+"stage": "Seed",
+"lead_investors": [
+"Keen Venture Partners",
+"360 Capital"
+],
+"investors": [
+"Keen Venture Partners",
+"360 Capital",
+"Omnes Capital",
+"Polytechnique Ventures"
+],
+"sector": "Defence & security",
+"what": "Affordable drone detection at a fraction of legacy systems' cost."
+},
+{
+"id": 189,
+"kind": "round",
+"company": "Marble Cognition",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 3350000,
+"amount_text": "€3.35 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"Heartcore",
+"Seedcamp"
+],
+"investors": [
+"Heartcore",
+"Seedcamp"
+],
+"sector": "AI & data",
+"what": "AI coworkers that learn how work is executed before automating business processes."
+},
+{
+"id": 190,
+"kind": "round",
+"company": "Seamoretech",
+"city": "Porto",
+"country": "Portugal",
+"founded": null,
+"amount_eur": 1100000,
+"amount_text": "€1.1 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"Rypples",
+"7Seas Capital",
+"Crédito Agrícola"
+],
+"sector": "Industrial & materials",
+"what": "Converts desalination brine into freshwater and critical minerals."
+},
+{
+"id": 191,
+"kind": "round",
+"company": "Talky Labs",
+"city": "Madrid",
+"country": "Spain",
+"founded": null,
+"amount_eur": 1500000,
+"amount_text": "€1.5 million",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [
+"HelloWorld",
+"Silence VC",
+"Motive Force",
+"Aera Capital",
+"Sebastián Gunningham",
+"Paul Golbaum",
+"Javier Morenés"
+],
+"sector": "Fintech",
+"what": "AI technology automating accounting and financial operations for companies."
+},
+{
+"id": 192,
+"kind": "round",
+"company": "PaperFoam",
+"city": null,
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Invest International"
+],
+"sector": "Industrial & materials",
+"what": "Manufactures biodegradable starch-based packaging from starch and natural fibres."
+},
+{
+"id": 193,
+"kind": "round",
+"company": "Easol",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 26780000,
+"amount_text": "€26.78 million",
+"stage": "Series A",
+"lead_investors": [
+"Y Combinator"
+],
+"investors": [
+"Y Combinator",
+"Tiger Global",
+"Foundation Capital",
+"FMZ Ventures",
+"Notion Capital",
+"Eight Roads",
+"Viola Credit"
+],
+"sector": "Consumer & commerce",
+"what": "Experience commerce platform launching AI agents for experience businesses."
+},
+{
+"id": 194,
+"kind": "round",
+"company": "Ares Intelligence",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Creandum",
+"Lakestar"
+],
+"sector": "AI & data",
+"what": "Evidence-based platform turning employee insights into AI adoption plans."
+},
+{
+"id": 195,
+"kind": "round",
+"company": "Pixel Systems",
+"city": null,
+"country": "Sweden",
+"founded": null,
+"amount_eur": 2700000,
+"amount_text": "€2.7 million",
+"stage": "Seed",
+"lead_investors": [
+"Unconventional Ventures"
+],
+"investors": [
+"Unconventional Ventures"
+],
+"sector": "AI & data",
+"what": "Technology that identifies AI-generated and manipulated images and documents."
+},
+{
+"id": 196,
+"kind": "round",
+"company": "Bleu Robotics",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 5000000,
+"amount_text": "€5 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Contrarian Ventures",
+"OVNI Capital"
+],
+"investors": [
+"Contrarian Ventures",
+"OVNI Capital",
+"Kvanted",
+"WEPA Ventures",
+"Motier Ventures",
+"Charlie Songhurst"
+],
+"sector": "Robotics & hardware",
+"what": "AI models teaching industrial humanoid robots new tasks with fewer demonstrations."
+},
+{
+"id": 197,
+"kind": "round",
+"company": "StrollMe",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 22000000,
+"amount_text": "€22 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Hanse Ventures",
+"HGDF",
+"JOSS",
+"Kristina Schreiner",
+"BMH Beteiligungs-Managementgesellschaft Hessen mbH",
+"Growth Credit Partners"
+],
+"sector": "Consumer & commerce",
+"what": "Subscription provider of children's bikes, strollers and car seats across Europe."
+},
+{
+"id": 198,
+"kind": "fund",
+"company": "Entourage",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 100000000,
+"amount_text": "€100 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Early-stage VC firm that closed its second fund."
+},
+{
+"id": 199,
+"kind": "round",
+"company": "VUSE XR",
+"city": "Freiburg",
+"country": "Germany",
+"founded": null,
+"amount_eur": 1200000,
+"amount_text": "€1.2 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"IACD"
+],
+"investors": [
+"IACD"
+],
+"sector": "Edtech & HR",
+"what": "Enterprise software for AI-powered mixed reality training."
+},
+{
+"id": 200,
+"kind": "fund",
+"company": "Auriga Partners",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 80000000,
+"amount_text": "€80 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Bpifrance",
+"European Investment Fund"
+],
+"sector": "Cybersecurity",
+"what": "Paris VC firm's second fund, dedicated exclusively to cybersecurity investments."
+},
+{
+"id": 201,
+"kind": "round",
+"company": "Braid",
+"city": null,
+"country": "Netherlands",
+"founded": 2023,
+"amount_eur": 34130000,
+"amount_text": "€34.13 million",
+"stage": "Series A",
+"lead_investors": [
+"Octopus Ventures"
+],
+"investors": [
+"Octopus Ventures",
+"KPN Ventures"
+],
+"sector": "B2B software",
+"what": "Enables enterprises to launch their own branded mobile connectivity services."
+},
+{
+"id": 202,
+"kind": "round",
+"company": "Magic Vision",
+"city": null,
+"country": "Italy",
+"founded": null,
+"amount_eur": 600000,
+"amount_text": "€600k",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"SixS"
+],
+"sector": "Health & medtech",
+"what": "AI computer vision technology monitoring older and vulnerable people."
+},
+{
+"id": 203,
+"kind": "fund",
+"company": "AP Ventures",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 269620000,
+"amount_text": "€269.62 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Energy & climate",
+"what": "London VC investing in early-stage industrial and energy technology startups."
+},
+{
+"id": 204,
+"kind": "round",
+"company": "Autofixer",
+"city": null,
+"country": "Poland",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Orbit Capital"
+],
+"sector": "Consumer & commerce",
+"what": "Online car parts platform expanding across Europe."
+},
+{
+"id": 205,
+"kind": "round",
+"company": "Artiso",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "over €3 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Criteria Venture Tech"
+],
+"investors": [
+"Criteria Venture Tech",
+"Swanlaab Venture Factory",
+"Bynd Venture Capital",
+"David Tomás",
+"Nicolaj Reffstrup"
+],
+"sector": "Consumer & commerce",
+"what": "AI operating system built for fashion teams."
+},
+{
+"id": 206,
+"kind": "round",
+"company": "Samplix",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"WLanholding GmbH"
+],
+"investors": [
+"WLanholding GmbH"
+],
+"sector": "Biotech & pharma",
+"what": "Droplet microfluidics platform for single-cell analysis and antibody discovery."
+},
+{
+"id": 207,
+"kind": "round",
+"company": "Querio",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4480000,
+"amount_text": "€4.48 million",
+"stage": "Seed",
+"lead_investors": [
+"BMW i Ventures"
+],
+"investors": [
+"BMW i Ventures",
+"LAUNCH",
+"Haatch Ventures",
+"Araya",
+"Forum Ventures",
+"Secways"
+],
+"sector": "AI & data",
+"what": "Analytics platform for data teams and their AI agents."
+},
+{
+"id": 208,
+"kind": "round",
+"company": "Impress",
+"city": null,
+"country": "Spain",
+"founded": null,
+"amount_eur": 40000000,
+"amount_text": "€40 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Health & medtech",
+"what": "Digital orthodontics network operating over 110 clinics worldwide."
+},
+{
+"id": 209,
+"kind": "fund",
+"company": "Aquiti",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 60000000,
+"amount_text": "nearly €60 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "French VC backing pre-Seed and Seed founders outside major hubs."
+},
+{
+"id": 210,
+"kind": "round",
+"company": "Lovey",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 298000000,
+"amount_text": "up to €298 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Pollen Street Capital"
+],
+"sector": "Fintech",
+"what": "British fintech providing SME lending and brokerage services."
+},
+{
+"id": 211,
+"kind": "round",
+"company": "Arctic RAVN",
+"city": "Espoo",
+"country": "Finland",
+"founded": null,
+"amount_eur": 2500000,
+"amount_text": "€2.5 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Defence & security",
+"what": "Defence startup developing drone components ahead of its first product launch."
+},
+{
+"id": 212,
+"kind": "round",
+"company": "Cortas",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 1470000,
+"amount_text": "€1.47 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"PSV Tech"
+],
+"investors": [
+"PSV Tech",
+"JRNY Capital"
+],
+"sector": "Proptech & construction",
+"what": "PropTech building a new operating model for property management."
+},
+{
+"id": 213,
+"kind": "round",
+"company": "Nevis",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 62000000,
+"amount_text": "€62 million",
+"stage": "Series B",
+"lead_investors": [
+"EQT Ventures"
+],
+"investors": [
+"EQT Ventures",
+"The Charles Schwab Corporation",
+"QuantumLight",
+"Sequoia Capital",
+"ICONIQ",
+"Ribbit Capital"
+],
+"sector": "Fintech",
+"what": "AI operating system for wealth management and financial advisory workflows."
+},
+{
+"id": 214,
+"kind": "fund",
+"company": "Eureka! Venture",
+"city": null,
+"country": "Italy",
+"founded": null,
+"amount_eur": 35000000,
+"amount_text": "over €35 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"CDP Venture Capital SGR",
+"Zest",
+"Lazio Innova",
+"Fondazione Compagnia di San Paolo"
+],
+"sector": "Other",
+"what": "Italian VC fund backing AI and UrbanTech startups, at first close."
+},
+{
+"id": 215,
+"kind": "round",
+"company": "Volare",
+"city": null,
+"country": "Finland",
+"founded": null,
+"amount_eur": 7100000,
+"amount_text": "€7.1 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Springvest",
+"Maki.vc"
+],
+"sector": "Agrifood",
+"what": "Turns food-industry side streams into high-quality insect protein."
+},
+{
+"id": 216,
+"kind": "round",
+"company": "Sonexos",
+"city": "Lausanne",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 5400000,
+"amount_text": "€5.4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Valquest Partners"
+],
+"investors": [
+"Valquest Partners",
+"Robert Bosch Venture Capital GmbH"
+],
+"sector": "Industrial & materials",
+"what": "Solid-state noise control technology for fans, compressors and data centres."
+},
+{
+"id": 217,
+"kind": "round",
+"company": "QuoIntelligence",
+"city": "Frankfurt",
+"country": "Germany",
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Christian Lindner Beteiligungsgesellschaft"
+],
+"sector": "Cybersecurity",
+"what": "Frankfurt cybersecurity startup receiving investment from Christian Lindner."
+},
+{
+"id": 219,
+"kind": "round",
+"company": "Phononic Vibes",
+"city": "Milan",
+"country": "Italy",
+"founded": null,
+"amount_eur": 25000000,
+"amount_text": "€25 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Jolt Capital"
+],
+"investors": [
+"Jolt Capital",
+"Eureka! Venture SGR",
+"CDP Venture Capital SGR",
+"Simest SpA"
+],
+"sector": "Industrial & materials",
+"what": "Milan noise and vibration control products for rail, energy and industry."
+},
+{
+"id": 220,
+"kind": "round",
+"company": "Cognitive Credit",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 35730000,
+"amount_text": "€35.73 million",
+"stage": "Growth",
+"lead_investors": [
+"Summit Partners"
+],
+"investors": [
+"Summit Partners",
+"ETFS Capital"
+],
+"sector": "Fintech",
+"what": "Corporate credit data, analytics and AI technology for credit markets."
+},
+{
+"id": 221,
+"kind": "round",
+"company": "Cygrid",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 2660000,
+"amount_text": "€2.66 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Atlantic"
+],
+"investors": [
+"Atlantic",
+"D11Z Ventures",
+"Boris Gorin",
+"Andreas Bermig",
+"Vlad Tropko"
+],
+"sector": "Cybersecurity",
+"what": "Identity-enforcement platform stopping AI agents from accessing confidential data."
+},
+{
+"id": 222,
+"kind": "round",
+"company": "Intuitivo",
+"city": null,
+"country": "Portugal",
+"founded": null,
+"amount_eur": 1350000,
+"amount_text": "€1.35 million",
+"stage": "Seed",
+"lead_investors": [
+"Caixa Capital",
+"Impact Innovation Fund"
+],
+"investors": [
+"Caixa Capital",
+"Impact Innovation Fund",
+"Techstars",
+"COREangels Lisboa",
+"COREangels Porto",
+"Angels Way"
+],
+"sector": "Edtech & HR",
+"what": "EdTech startup that lightens teachers' administrative workload."
+},
+{
+"id": 223,
+"kind": "round",
+"company": "Indurex",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 7000000,
+"amount_text": "€7 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Contrarian Ventures"
+],
+"investors": [
+"Contrarian Ventures",
+"Axeleo Capital",
+"Curiosity"
+],
+"sector": "Cybersecurity",
+"what": "AI-native platform for cyber-physical systems security."
+},
+{
+"id": 224,
+"kind": "fund",
+"company": "Seaya",
+"city": null,
+"country": "Spain",
+"founded": null,
+"amount_eur": 600000000,
+"amount_text": "€600 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund"
+],
+"sector": "Other",
+"what": "Investment platform launching Seaya Nova growth fund for European tech companies."
+},
+{
+"id": 225,
+"kind": "round",
+"company": "Beyond Vision",
+"city": "Lisbon",
+"country": "Portugal",
+"founded": null,
+"amount_eur": 28000000,
+"amount_text": "over €28 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Índico Capital Partners",
+"Lince Capital"
+],
+"investors": [
+"Índico Capital Partners",
+"Lince Capital",
+"ActiveCap"
+],
+"sector": "Defence & security",
+"what": "Lisbon drone maker scaling AI unmanned aerial systems for civilian and defence markets."
+},
+{
+"id": 226,
+"kind": "fund",
+"company": "Masia",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 18000000,
+"amount_text": "€18 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "AI & data",
+"what": "Barcelona VC platform with debut fund for early-stage AI and frontier tech."
+},
+{
+"id": 227,
+"kind": "round",
+"company": "Enact Intelligence",
+"city": "Zurich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 26680000,
+"amount_text": "€26.68 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"redalpine",
+"Notion Capital",
+"firstminute capital",
+"Arthur Mensch",
+"Yann LeCun",
+"Andrew Lonsberry"
+],
+"sector": "Robotics & hardware",
+"what": "Physical AI startup emerging from stealth; product not described in text."
+},
+{
+"id": 228,
+"kind": "round",
+"company": "Legora",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 489000000,
+"amount_text": "€489 million",
+"stage": "Series D+",
+"lead_investors": [
+"Atreides Management"
+],
+"investors": [
+"Atreides Management",
+"Baron Capital",
+"Capital Research",
+"Fidelity Management & Research Company",
+"Glade Brook Capital Partners",
+"Accel",
+"Benchmark",
+"Bessemer Venture Partners",
+"General Catalyst",
+"ICONIQ",
+"Insight Venture Partners",
+"Redpoint Ventures",
+"Salesforce Ventures",
+"Sands Capital"
+],
+"sector": "Legal & govtech",
+"what": "Agentic operating system for legal professionals and law firms."
+},
+{
+"id": 229,
+"kind": "round",
+"company": "Photon Bridge",
+"city": "Eindhoven",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Amadeus APEX Technology Fund",
+"360 Capital"
+],
+"investors": [
+"Amadeus APEX Technology Fund",
+"360 Capital",
+"Innovation Industries",
+"Faber",
+"Brabant Development Agency (BOM)"
+],
+"sector": "Quantum & semiconductors",
+"what": "Eindhoven startup building optical engines for AI and telecom infrastructure."
+},
+{
+"id": 230,
+"kind": "round",
+"company": "Skyfly Technologies",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 8910000,
+"amount_text": "€8.91 million",
+"stage": "Seed",
+"lead_investors": [
+"HICO Investment Group"
+],
+"investors": [
+"HICO Investment Group",
+"Archangel"
+],
+"sector": "Mobility & logistics",
+"what": "British developer of electric and hybrid-electric vertical take-off aircraft."
+},
+{
+"id": 231,
+"kind": "round",
+"company": "YGO",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 8000000,
+"amount_text": "€8 million",
+"stage": "Series A",
+"lead_investors": [
+"Ventech"
+],
+"investors": [
+"Ventech",
+"Sake Bosch",
+"Caesar"
+],
+"sector": "Consumer & commerce",
+"what": "AI infrastructure layer making travel inventory bookable through AI agents."
+},
+{
+"id": 232,
+"kind": "round",
+"company": "EstateMin",
+"city": null,
+"country": "Ireland",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"NDRC",
+"First Port Syndicate",
+"Enterprise Ireland",
+"Mike Hanrahan",
+"Moira McKenna",
+"Conor Stanley"
+],
+"sector": "Legal & govtech",
+"what": "AI-powered platform helping trust and estate law firms manage estate values."
+},
+{
+"id": 233,
+"kind": "round",
+"company": "Cellbox Solutions",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 5000000,
+"amount_text": "€5 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"Baltic Business Angels Invest GmbH",
+"NRW.BANK",
+"Fraunhofer Venture"
+],
+"sector": "Mobility & logistics",
+"what": "Warm-chain logistics technology for sensitive biological materials."
+},
+{
+"id": 234,
+"kind": "fund",
+"company": "BackingMinds",
+"city": null,
+"country": "Sweden",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "around €20 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Fund"
+],
+"sector": "Other",
+"what": "Swedish VC backing underrepresented founders through its third fund."
+},
+{
+"id": 235,
+"kind": "round",
+"company": "Coherence Quantum",
+"city": "Espoo",
+"country": "Finland",
+"founded": null,
+"amount_eur": 2780000,
+"amount_text": "€2.78 million",
+"stage": "Seed",
+"lead_investors": [
+"Lifeline Ventures"
+],
+"investors": [
+"Lifeline Ventures",
+"Mårten Mickos"
+],
+"sector": "Quantum & semiconductors",
+"what": "Cryogenic signalling and control platform for quantum computers."
+},
+{
+"id": 236,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Analysis: 20 startups among 77 EU net-zero projects selected for funding."
+},
+{
+"id": 237,
+"kind": "round",
+"company": "Emerald",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1660000,
+"amount_text": "€1.66 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Sequel",
+"Highgoal"
+],
+"sector": "Health & medtech",
+"what": "Preventive healthcare platform based in London."
+},
+{
+"id": 238,
+"kind": "round",
+"company": "XRlabs",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 7480000,
+"amount_text": "€7.48 million",
+"stage": "Seed",
+"lead_investors": [
+"Playground Global"
+],
+"investors": [
+"Playground Global",
+"Eka Ventures"
+],
+"sector": "Health & medtech",
+"what": "Surgical intelligence company bringing AI into the operating room."
+},
+{
+"id": 239,
+"kind": "round",
+"company": "Plinto",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"People Ventures",
+"Emblem"
+],
+"investors": [
+"People Ventures",
+"Emblem"
+],
+"sector": "Fintech",
+"what": "AI for real-time financial controlling that helps finance teams catch errors."
+},
+{
+"id": 240,
+"kind": "fund",
+"company": "Turbine Capital",
+"city": null,
+"country": "Sweden",
+"founded": null,
+"amount_eur": 54000000,
+"amount_text": "€54 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Mycronic",
+"Saab",
+"Scania",
+"Volvo Cars",
+"Stena",
+"Saminvest",
+"European Investment Fund"
+],
+"sector": "Other",
+"what": "Nordic VC fund focused on early-stage DeepTech companies."
+},
+{
+"id": 241,
+"kind": "round",
+"company": "Linkener",
+"city": "Valencia",
+"country": "Spain",
+"founded": null,
+"amount_eur": 7500000,
+"amount_text": "€7.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Klima Energy Transition Fund"
+],
+"investors": [
+"Klima Energy Transition Fund",
+"GoHub Ventures"
+],
+"sector": "Energy & climate",
+"what": "Platform digitising and optimising energy management for businesses with AI."
+},
+{
+"id": 242,
+"kind": "fund",
+"company": "Enzo Ventures",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Barcelona/Madrid VC launching Enzo Ventures II pre-Seed fund for Southern European founders."
+},
+{
+"id": 243,
+"kind": "grant",
+"company": "Siloton",
+"city": "Bristol",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 9980000,
+"amount_text": "€9.98 million",
+"stage": "Grant",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Handheld eye imaging system for detecting and monitoring retinal diseases."
+},
+{
+"id": 244,
+"kind": "round",
+"company": "Nouscom",
+"city": "Basel",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 120000000,
+"amount_text": "€120 million",
+"stage": "Series D+",
+"lead_investors": [
+"M Ventures",
+"Revelation Partners"
+],
+"investors": [
+"M Ventures",
+"Revelation Partners",
+"Angelini Ventures",
+"EIB",
+"Neva SGR",
+"5AM Ventures",
+"Andera Partners",
+"Bpifrance",
+"CDP Venture Capital",
+"EQT Life Sciences",
+"Indaco Venture Partners",
+"Panakes Partners",
+"Versant Ventures",
+"XGEN Ventures"
+],
+"sector": "Biotech & pharma",
+"what": "Clinical-stage company developing off-the-shelf neoantigen cancer immunotherapies."
+},
+{
+"id": 245,
+"kind": "round",
+"company": "Vessla",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 2940000,
+"amount_text": "€2.94 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Seedcamp"
+],
+"investors": [
+"Seedcamp",
+"Inception Fund",
+"Tiny VC",
+"Lukas Saari",
+"Fredrik Hjelm"
+],
+"sector": "Proptech & construction",
+"what": "Agentic operating system for real estate and property management."
+},
+{
+"id": 246,
+"kind": "round",
+"company": "Huppa",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"NL SportTech Ventures"
+],
+"sector": "B2B software",
+"what": "All-in-one platform for gyms, CrossFit boxes and studios."
+},
+{
+"id": 248,
+"kind": "round",
+"company": "OMass Therapeutics",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 275000000,
+"amount_text": "€275 million",
+"stage": "Series C",
+"lead_investors": [
+"Bain Capital Life Sciences",
+"Forbion",
+"Novo Holdings"
+],
+"investors": [
+"Bain Capital Life Sciences",
+"Forbion",
+"Novo Holdings",
+"Janus Henderson Investors",
+"SV Health Investors",
+"Jefferson Life Sciences",
+"Syncona",
+"Oxford Science Enterprises",
+"GV",
+"Northpond Ventures",
+"Sanofi Ventures",
+"British Business Bank",
+"University of Oxford"
+],
+"sector": "Biotech & pharma",
+"what": "Develops small-molecule therapeutics against validated disease target ecosystems."
+},
+{
+"id": 249,
+"kind": "round",
+"company": "Microbiotica",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 42000000,
+"amount_text": "€42 million",
+"stage": "Series C",
+"lead_investors": [
+"British Business Bank"
+],
+"investors": [
+"British Business Bank",
+"Tencent",
+"IP Group",
+"Cambridge Innovation Capital",
+"Flerie Invest",
+"Seventure Partners"
+],
+"sector": "Biotech & pharma",
+"what": "Clinical-stage biopharma making orally-dosed precision microbiome medicines."
+},
+{
+"id": 250,
+"kind": "round",
+"company": "Neonomics",
+"city": null,
+"country": "Norway",
+"founded": null,
+"amount_eur": 3550000,
+"amount_text": "€3.55 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Fintech",
+"what": "Full-stack open finance platform providing financial data and payment infrastructure."
+},
+{
+"id": 251,
+"kind": "round",
+"company": "Unravel Health",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2960000,
+"amount_text": "€2.96 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Conduit EIS Impact Fund",
+"Wrightwood"
+],
+"investors": [
+"Conduit EIS Impact Fund",
+"Wrightwood",
+"Leo Capital",
+"Embryo Ventures",
+"Hermesa",
+"Zinc VC"
+],
+"sector": "Health & medtech",
+"what": "Palm-sized lab device measuring hormones from saliva for home testing."
+},
+{
+"id": 252,
+"kind": "round",
+"company": "LearnUpon",
+"city": "Dublin",
+"country": "Ireland",
+"founded": null,
+"amount_eur": 44500000,
+"amount_text": "€44.5 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Claret Capital Partners"
+],
+"sector": "Edtech & HR",
+"what": "Enterprise learning platform scaling its agentic learning offering."
+},
+{
+"id": 253,
+"kind": "round",
+"company": "Goodweek",
+"city": "Los Angeles",
+"country": "United States",
+"founded": null,
+"amount_eur": 10690000,
+"amount_text": "€10.69 million",
+"stage": "Seed",
+"lead_investors": [
+"Adara Ventures"
+],
+"investors": [
+"Adara Ventures",
+"Anamcara Capital",
+"BGV",
+"BY Venture Partners",
+"CentraleSupélec Venture",
+"FJ Labs",
+"Interlace Ventures",
+"True Ventures",
+"Bpifrance"
+],
+"sector": "AI & data",
+"what": "One-stop AI management platform for small and medium-sized businesses."
+},
+{
+"id": 254,
+"kind": "round",
+"company": "Elevatry",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"Bayern Kapital",
+"H&Z",
+"Jan Henner-Theißen",
+"Martin Berr-Sorokin",
+"Mike Simon",
+"Markus Ehrle",
+"Andreas Junck",
+"Alexander Bruehl"
+],
+"sector": "B2B software",
+"what": "AI platform automating strategic procurement workflows."
+},
+{
+"id": 255,
+"kind": "fund",
+"company": "Panakès Partners",
+"city": "Milan",
+"country": "Italy",
+"founded": null,
+"amount_eur": 8500000,
+"amount_text": "€8.5 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Lombardia Venture STEP"
+],
+"sector": "Health & medtech",
+"what": "Milan VC launching an investment vehicle for Lombardy life sciences and MedTech."
+},
+{
+"id": 256,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Analysis of Nvidia's recent investments and collaborations across Europe."
+},
+{
+"id": 257,
+"kind": "round",
+"company": "Holo",
+"city": "Vilnius",
+"country": "Lithuania",
+"founded": null,
+"amount_eur": 5000000,
+"amount_text": "€5 million",
+"stage": "Seed",
+"lead_investors": [
+"Market One Capital"
+],
+"investors": [
+"Market One Capital",
+"Silicon Gardens",
+"FirstPick",
+"Leonis Capital",
+"NGL",
+"Tekton Ventures"
+],
+"sector": "B2B software",
+"what": "AI platform that plans and runs marketing for small businesses."
+},
+{
+"id": 258,
+"kind": "round",
+"company": "Solvera",
+"city": "Oslo",
+"country": "Norway",
+"founded": null,
+"amount_eur": 5620000,
+"amount_text": "€5.62 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Seedcamp"
+],
+"investors": [
+"Seedcamp",
+"Construct Venture",
+"Inception Fund",
+"Momentum",
+"Obos Ventures",
+"PSV Tech",
+"Sondo",
+"The Nordic Web Ventures",
+"Anders Kvåle",
+"Håvard Haukeland"
+],
+"sector": "Proptech & construction",
+"what": "AI-native engineering firm for the construction industry."
+},
+{
+"id": 259,
+"kind": "round",
+"company": "Dougs",
+"city": "Lyon",
+"country": "France",
+"founded": null,
+"amount_eur": 50000000,
+"amount_text": "€50 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Expedition Growth Capital"
+],
+"sector": "Fintech",
+"what": "Regulated accounting and financial management services for small businesses."
+},
+{
+"id": 260,
+"kind": "fund",
+"company": "Nauta",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 60000000,
+"amount_text": "€60 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"British Business Bank",
+"SETT",
+"Merifin Capital",
+"Institut Català de Finances"
+],
+"sector": "Other",
+"what": "Pan-European VC investing in B2B software and DeepTech from pre-Seed to Series A."
+},
+{
+"id": 261,
+"kind": "round",
+"company": "Skeleton Technologies",
+"city": "Tallinn",
+"country": "Estonia",
+"founded": null,
+"amount_eur": null,
+"amount_text": "9-digit investment",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Siemens"
+],
+"sector": "Energy & climate",
+"what": "High-power energy storage systems for AI data-centre power."
+},
+{
+"id": 262,
+"kind": "round",
+"company": "FLÆ Robotics",
+"city": null,
+"country": "Czech Republic",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "over €1 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"Purple Ventures",
+"Garage Angels"
+],
+"sector": "Consumer & commerce",
+"what": "AI hospitality agent, BE-A, integrating with hotel systems."
+},
+{
+"id": 263,
+"kind": "round",
+"company": "Ambio",
+"city": "Helsinki",
+"country": "Finland",
+"founded": null,
+"amount_eur": 5100000,
+"amount_text": "€5.1 million",
+"stage": "Seed",
+"lead_investors": [
+"b2venture"
+],
+"investors": [
+"b2venture",
+"Montis",
+"Lifeline Ventures"
+],
+"sector": "Industrial & materials",
+"what": "AI-native procurement platform for recycled plastics."
+},
+{
+"id": 264,
+"kind": "round",
+"company": "Qilimanjaro Quantum Tech",
+"city": null,
+"country": "Spain",
+"founded": null,
+"amount_eur": 19600000,
+"amount_text": "€19.6 million",
+"stage": "Series A",
+"lead_investors": [
+"Indra Group"
+],
+"investors": [
+"Indra Group",
+"SETT"
+],
+"sector": "Quantum & semiconductors",
+"what": "Full-stack quantum computing company based in Spain."
+},
+{
+"id": 265,
+"kind": "other",
+"company": "NVIDIA",
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Planned minority investments in four French startups: Doctolib, Entalpic, Genesis AI, Pigment."
+},
+{
+"id": 266,
+"kind": "round",
+"company": "Coding Giants",
+"city": "Warsaw",
+"country": "Poland",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "up to €6 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Orbit Capital"
+],
+"sector": "Edtech & HR",
+"what": "International STEM education platform for children and teenagers."
+},
+{
+"id": 267,
+"kind": "round",
+"company": "Obsero",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Seed",
+"lead_investors": [
+"SFC Capital"
+],
+"investors": [
+"SFC Capital"
+],
+"sector": "AI & data",
+"what": "AI search platform and consultancy helping brands improve AI search visibility."
+},
+{
+"id": 268,
+"kind": "round",
+"company": "Undecimal Bio",
+"city": "Cambridge",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 16000000,
+"amount_text": "€16 million",
+"stage": "Seed",
+"lead_investors": [
+"4BIO Capital",
+"IQ Capital"
+],
+"investors": [
+"4BIO Capital",
+"IQ Capital",
+"Verve Ventures",
+"Harel Tech",
+"Entree Capital",
+"Kerna Ventures",
+"Saras Capital"
+],
+"sector": "Biotech & pharma",
+"what": "Develops AI-enabled platform directing RNA medicines to specific cell types."
+},
+{
+"id": 269,
+"kind": "other",
+"company": "Whiterock",
+"city": "Belfast",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": null,
+"amount_text": "€82 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Belfast fund manager investing €82M in Northern Ireland SMEs."
+},
+{
+"id": 270,
+"kind": "round",
+"company": "ID Finance",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 545000000,
+"amount_text": "€545 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Spice Expeditions",
+"WashU",
+"Kingsway Capital",
+"i80 Group"
+],
+"sector": "Fintech",
+"what": "Barcelona fintech group behind consumer finance app Plazo."
+},
+{
+"id": 271,
+"kind": "round",
+"company": "reebuild",
+"city": "Vienna",
+"country": "Austria",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Seed",
+"lead_investors": [
+"Fortino Ventures"
+],
+"investors": [
+"Fortino Ventures",
+"Rise PropTech",
+"CuriosityVC",
+"Hansmann Family Office"
+],
+"sector": "Proptech & construction",
+"what": "AI-native back-office automation platform for construction and real estate."
+},
+{
+"id": 272,
+"kind": "round",
+"company": "CarbonFarm",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 7000000,
+"amount_text": "€7 million",
+"stage": "Series A",
+"lead_investors": [
+"Colam Impact"
+],
+"investors": [
+"Colam Impact",
+"Proparco",
+"Suma Capital",
+"elea",
+"Working Capital Fund",
+"Albo",
+"BPI France",
+"Serena & make sense",
+"Technmind"
+],
+"sector": "Energy & climate",
+"what": "Decarbonises rice farming to cut methane emissions."
+},
+{
+"id": 273,
+"kind": "round",
+"company": "HyLight",
+"city": null,
+"country": "France",
+"founded": 2022,
+"amount_eur": 13000000,
+"amount_text": "€13 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Rubio Impact Ventures",
+"DRW",
+"Teampact Ventures",
+"Y Combinator",
+"Ring Capital"
+],
+"sector": "Robotics & hardware",
+"what": "Autonomous hydrogen-powered airships inspecting critical infrastructure."
+},
+{
+"id": 274,
+"kind": "fund",
+"company": "Gaius Capital",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 50000000,
+"amount_text": "€50 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Berlin PE firm for business succession in DACH Mittelstand companies."
+},
+{
+"id": 275,
+"kind": "round",
+"company": "Wiremind",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 35000000,
+"amount_text": "€35 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"IronWave",
+"Bpifrance Investissement",
+"Seaya Andromeda"
+],
+"sector": "B2B software",
+"what": "AI software for transport, air cargo and events industries."
+},
+{
+"id": 277,
+"kind": "fund",
+"company": "Monte Carlo Capital",
+"city": "Monaco",
+"country": "Monaco",
+"founded": null,
+"amount_eur": 13000000,
+"amount_text": "€13 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Monaco early-stage VC investing at Seed in DeepTech and tech innovators."
+},
+{
+"id": 278,
+"kind": "round",
+"company": "SpectaCell",
+"city": "Ghent",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "€6 million",
+"stage": "Seed",
+"lead_investors": [
+"imec.xpand"
+],
+"investors": [
+"imec.xpand",
+"PMV's Flanders Future Tech Fund",
+"InnovationQuarter Capital",
+"Qbic",
+"VIB"
+],
+"sector": "Biotech & pharma",
+"what": "Cell therapy analytics platform for immunotherapy development."
+},
+{
+"id": 279,
+"kind": "round",
+"company": "Sava Technologies",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 32080000,
+"amount_text": "€32.08 million",
+"stage": "Series B",
+"lead_investors": [
+"Ascensia"
+],
+"investors": [
+"Ascensia",
+"Balderton Capital",
+"Norrsken VC",
+"Simplyhealth Ventures",
+"JamJar Investments",
+"Pentland Ventures"
+],
+"sector": "Health & medtech",
+"what": "Wearable biosensor platform detecting molecules just beneath the skin."
+},
+{
+"id": 280,
+"kind": "round",
+"company": "Klarent",
+"city": "Zurich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 7130000,
+"amount_text": "€7.13 million",
+"stage": "Seed",
+"lead_investors": [
+"Mosaic Ventures"
+],
+"investors": [
+"Mosaic Ventures",
+"Moonfire Ventures",
+"Jürgen Galler",
+"Harris Barton",
+"AngelInvest Ventures"
+],
+"sector": "B2B software",
+"what": "Autonomous software testing platform using agentic AI."
+},
+{
+"id": 281,
+"kind": "round",
+"company": "Besso",
+"city": "Bern",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 4290000,
+"amount_text": "€4.29 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "B2B software",
+"what": "AI-powered platform helping companies manage international trade regulations."
+},
+{
+"id": 282,
+"kind": "round",
+"company": "Elvy",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Leonardo DiCaprio"
+],
+"sector": "Energy & climate",
+"what": "Energy-as-a-Service company focused on household energy transition."
+},
+{
+"id": 283,
+"kind": "round",
+"company": "Universal Quantum",
+"city": "Brighton",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 89000000,
+"amount_text": "over €89 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [],
+"sector": "Quantum & semiconductors",
+"what": "Builds large-scale modular quantum computers for real-world use."
+},
+{
+"id": 284,
+"kind": "fund",
+"company": "PSV Tech",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 56000000,
+"amount_text": "€56 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Chr. Augustinus Fabrikker",
+"Nordea-fonden",
+"ATP",
+"EIFO",
+"IDA",
+"Christian Lund",
+"Henrik Printzlau",
+"Sebastian Knutsson",
+"Morten Ebbesen",
+"Niels Ebbesen"
+],
+"sector": "Other",
+"what": "Copenhagen VC backing early-stage tech startups across the Nordics."
+},
+{
+"id": 285,
+"kind": "round",
+"company": "NeoFleet Capital",
+"city": "Limassol",
+"country": "Cyprus",
+"founded": null,
+"amount_eur": 3500000,
+"amount_text": "€3.5 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"Mark Loughran"
+],
+"sector": "Fintech",
+"what": "Finances professional taxi fleets across emerging markets through an investment platform."
+},
+{
+"id": 286,
+"kind": "round",
+"company": "IMMIX",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 3120000,
+"amount_text": "€3.12 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Crane Venture Partners",
+"BTSE",
+"Portfolio Ventures"
+],
+"sector": "Fintech",
+"what": "AI-native trading firm helping payment companies exchange stablecoins across currencies."
+},
+{
+"id": 287,
+"kind": "round",
+"company": "TODAY",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 2800000,
+"amount_text": "€2.8 million",
+"stage": "Seed",
+"lead_investors": [
+"High-Tech Gründerfonds (HTGF)",
+"InsurTech Gateway"
+],
+"investors": [
+"High-Tech Gründerfonds (HTGF)",
+"InsurTech Gateway",
+"SeedX",
+"Lucid Capital",
+"Herbert Rogenhofer",
+"Pierre Dubosq"
+],
+"sector": "Fintech",
+"what": "AI sales operating system for financial and insurance advisors."
+},
+{
+"id": 288,
+"kind": "round",
+"company": "Finches",
+"city": null,
+"country": "Germany",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"High-Tech Gründerfonds (HTGF)",
+"Vanagon Ventures"
+],
+"investors": [
+"High-Tech Gründerfonds (HTGF)",
+"Vanagon Ventures",
+"Bayern Kapital",
+"UnternehmerTUM Funding for Innovators"
+],
+"sector": "Agrifood",
+"what": "AI early warnings for agricultural procurement."
+},
+{
+"id": 289,
+"kind": "round",
+"company": "Rivercell",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 22000000,
+"amount_text": "€22 million",
+"stage": "Seed",
+"lead_investors": [
+"HV"
+],
+"investors": [
+"HV",
+"HCVC",
+"Alven",
+"Bpifrance Digital Venture"
+],
+"sector": "Biotech & pharma",
+"what": "Biotech and AI company building cell-response data infrastructure for drug discovery."
+},
+{
+"id": 290,
+"kind": "round",
+"company": "VoltR",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 22000000,
+"amount_text": "€22 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"SPI 2 Fund",
+"Decathlon PULSE"
+],
+"sector": "Energy & climate",
+"what": "Eco-designed lithium battery manufacturer scaling remanufacturing in Europe."
+},
+{
+"id": 291,
+"kind": "round",
+"company": "MintNeuro",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4400000,
+"amount_text": "€4.4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Odyssey Ventures"
+],
+"investors": [
+"Odyssey Ventures",
+"33East",
+"JSK Investments",
+"Alumni Ventures",
+"Empirical Ventures",
+"Jumpspace Ventures"
+],
+"sector": "Quantum & semiconductors",
+"what": "Builds specialised chips for neural devices from implants to wearables."
+},
+{
+"id": 292,
+"kind": "round",
+"company": "Netsec",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 8930000,
+"amount_text": "more than €8.93 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Partech"
+],
+"investors": [
+"Partech",
+"Primo Capital",
+"View Different",
+"Riccardo Zacconi",
+"Kima Ventures",
+"Ithaca Investments",
+"Vento",
+"Vito Lomele",
+"Everywhere Ventures"
+],
+"sector": "Cybersecurity",
+"what": "European provider of cybersecurity and managed IT services."
+},
+{
+"id": 293,
+"kind": "round",
+"company": "Konsileo",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 5900000,
+"amount_text": "€5.9 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Committed Capital"
+],
+"investors": [
+"Committed Capital",
+"ACF Investors"
+],
+"sector": "Fintech",
+"what": "Chartered insurance broker expanding its team and integrating AI."
+},
+{
+"id": 294,
+"kind": "round",
+"company": "Cori Clinical",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 3800000,
+"amount_text": "€3.8 million",
+"stage": "Seed",
+"lead_investors": [
+"Breega"
+],
+"investors": [
+"Breega",
+"Enzo",
+"Heartfelt",
+"Together Ventures",
+"Bynd"
+],
+"sector": "Health & medtech",
+"what": "Intelligence layer accelerating clinical trials and reducing delays."
+},
+{
+"id": 295,
+"kind": "fund",
+"company": "Fuel Ventures",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 11000000,
+"amount_text": "€11 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"British Business Bank"
+],
+"sector": "Other",
+"what": "Multi-stage UK VC receiving British Business Bank investment for its funds."
+},
+{
+"id": 296,
+"kind": "round",
+"company": "Edonia",
+"city": null,
+"country": "France",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "€15 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"SWEN Blue Ocean 2",
+"Asterion Ventures",
+"EIT Food",
+"Bpifrance"
+],
+"investors": [
+"SWEN Blue Ocean 2",
+"Asterion Ventures",
+"EIT Food",
+"Bpifrance"
+],
+"sector": "Agrifood",
+"what": "B2B supplier of microalgae-based protein ingredients for meat alternatives."
+},
+{
+"id": 297,
+"kind": "fund",
+"company": "NVM Ventures",
+"city": null,
+"country": "Italy",
+"founded": null,
+"amount_eur": 23600000,
+"amount_text": "€23.6 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Defence & security",
+"what": "Italian fund launching to back pre-Seed and Seed dual-use companies."
+},
+{
+"id": 298,
+"kind": "round",
+"company": "Spiko",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 80030000,
+"amount_text": "€80.03 million",
+"stage": "Series B",
+"lead_investors": [
+"New Enterprise Associates (NEA)"
+],
+"investors": [
+"New Enterprise Associates (NEA)",
+"Index Ventures",
+"Speedinvest",
+"White Star Capital",
+"Bpifrance",
+"Flourish Ventures",
+"Shapers",
+"Blockwall",
+"Frst",
+"EQNX",
+"Mirana Ventures",
+"Wintermute Ventures",
+"Axel Weber"
+],
+"sector": "Fintech",
+"what": "Tokenised cash fund platform helping businesses and individuals put idle cash to work."
+},
+{
+"id": 299,
+"kind": "round",
+"company": "Procuros",
+"city": "Hamburg",
+"country": "Germany",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Series A",
+"lead_investors": [
+"XAnge"
+],
+"investors": [
+"XAnge",
+"W23",
+"Point Nine",
+"Creandum",
+"b2venture"
+],
+"sector": "B2B software",
+"what": "Supply chain connectivity platform for autonomous B2B trade."
+},
+{
+"id": 300,
+"kind": "round",
+"company": "Hadrian",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 35680000,
+"amount_text": "€35.68 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Forgepoint Capital International",
+"SmartFin"
+],
+"investors": [
+"Forgepoint Capital International",
+"SmartFin",
+"HV Capital",
+"Motive Partners",
+"Picus Capital",
+"Oetker Ventures"
+],
+"sector": "Cybersecurity",
+"what": "Agentic AI offensive security platform."
+},
+{
+"id": 301,
+"kind": "round",
+"company": "WhiteLab Genomics",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 23200000,
+"amount_text": "€23.2 million",
+"stage": "Series B",
+"lead_investors": [
+"AVP"
+],
+"investors": [
+"AVP",
+"Yaday Health",
+"Blast Club",
+"Omnes Capital",
+"Debiopharm Innovation Fund"
+],
+"sector": "Biotech & pharma",
+"what": "Uses AI to design building blocks of genomic medicines."
+},
+{
+"id": 302,
+"kind": "round",
+"company": "Rodinia Generation",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 4000000,
+"amount_text": "€4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Vitamin°C"
+],
+"investors": [
+"Vitamin°C",
+"Climentum Capital",
+"EIFO"
+],
+"sector": "Industrial & materials",
+"what": "Clothing production technology developer building a first commercial-scale facility."
+},
+{
+"id": 303,
+"kind": "round",
+"company": "Namespace",
+"city": "Zurich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 37000000,
+"amount_text": "€37 million",
+"stage": "Series B",
+"lead_investors": [
+"Scale Venture Partners"
+],
+"investors": [
+"Scale Venture Partners",
+"20VC",
+"NEA",
+"Essence",
+"Burst Capital",
+"Olivier Pomel"
+],
+"sector": "B2B software",
+"what": "Developer platform for fast coding, build and test environments on Mac, Windows and Linux."
+},
+{
+"id": 304,
+"kind": "round",
+"company": "RobCo",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Sequoia",
+"Lightspeed",
+"Greenfield",
+"Kindred",
+"Lingotto",
+"Promus Ventures",
+"Cherry Ventures",
+"European Tech Collective"
+],
+"sector": "Robotics & hardware",
+"what": "Munich robotics startup focused on industrial automation."
+},
+{
+"id": 305,
+"kind": "round",
+"company": "Fleuret AI",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 4000000,
+"amount_text": "€4 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"RAISE Ventures"
+],
+"investors": [
+"RAISE Ventures",
+"Auriga Cyber Ventures",
+"Wind Capital",
+"Better Angle",
+"Jules Veyrat",
+"Alexandre Andreini",
+"Eric Fourrier",
+"Georges Lotigier",
+"Olivier Pantaleo",
+"Jean-François Aliotti"
+],
+"sector": "Cybersecurity",
+"what": "Automates penetration testing with agentic AI agents."
+},
+{
+"id": 306,
+"kind": "round",
+"company": "Pandektes",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 13500000,
+"amount_text": "€13.5 million",
+"stage": "Series A",
+"lead_investors": [
+"Alstin Capital"
+],
+"investors": [
+"Alstin Capital",
+"PROfounders",
+"Scale Capital"
+],
+"sector": "Legal & govtech",
+"what": "LegalTech building data infrastructure for AI-powered legal research."
+},
+{
+"id": 308,
+"kind": "round",
+"company": "Breye Therapeutics",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 67500000,
+"amount_text": "€67.5 million",
+"stage": "Series A",
+"lead_investors": [
+"Mission BioCapital",
+"Novo Holdings"
+],
+"investors": [
+"Mission BioCapital",
+"Novo Holdings",
+"Sound Bioventures",
+"Ljungström family office",
+"Innovestor Life Science",
+"EIFO",
+"Catalyze Capital",
+"Modi Ventures",
+"Pappas Capital"
+],
+"sector": "Biotech & pharma",
+"what": "Clinical-stage biopharma developing oral therapies for early retinal disease treatment."
+},
+{
+"id": 309,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Article on WIPO 2026 innovation index ranking European economies at the top."
+},
+{
+"id": 310,
+"kind": "round",
+"company": "Kuro",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"UVC Partners"
+],
+"investors": [
+"UVC Partners",
+"Foundamental",
+"Realyze Ventures",
+"helloworld"
+],
+"sector": "Proptech & construction",
+"what": "ConTech startup building AI software to help general contractors."
+},
+{
+"id": 311,
+"kind": "round",
+"company": "Omnio",
+"city": "Umeå",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Biotech & pharma",
+"what": "Plasminogen-based therapy for hard-to-heal chronic wounds."
+},
+{
+"id": 312,
+"kind": "round",
+"company": "Good Tape",
+"city": "Copenhagen",
+"country": "Denmark",
+"founded": null,
+"amount_eur": 600000,
+"amount_text": "€600k",
+"stage": "Undisclosed",
+"lead_investors": [
+"Nordic Makers"
+],
+"investors": [
+"Nordic Makers"
+],
+"sector": "AI & data",
+"what": "AI transcription company that became independent from Zetland."
+},
+{
+"id": 313,
+"kind": "round",
+"company": "Revnu",
+"city": "Manchester",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2600000,
+"amount_text": "€2.6 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"NPIF II – PXN Equity Finance"
+],
+"investors": [
+"NPIF II – PXN Equity Finance",
+"Y Combinator"
+],
+"sector": "B2B software",
+"what": "AI platform helping businesses find customers and build sales pipelines."
+},
+{
+"id": 314,
+"kind": "round",
+"company": "Metaview",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 53100000,
+"amount_text": "€53.1 million",
+"stage": "Series C",
+"lead_investors": [
+"Insight Partners"
+],
+"investors": [
+"Insight Partners",
+"GV",
+"Intrepid Growth Partners",
+"Seedcamp",
+"Vertex Ventures US",
+"Plural",
+"Garuda Ventures"
+],
+"sector": "Edtech & HR",
+"what": "Agentic recruiting platform automating sourcing, interviewing and hiring workflows."
+},
+{
+"id": 315,
+"kind": "fund",
+"company": "LAUNCHub Ventures",
+"city": "Sofia",
+"country": "Bulgaria",
+"founded": null,
+"amount_eur": 65000000,
+"amount_text": "€65 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "Sofia-based venture capital firm closing its third fund."
+},
+{
+"id": 316,
+"kind": "round",
+"company": "Foundational",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 9600000,
+"amount_text": "€9.6 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"Inflection",
+"BACKED",
+"Final Frontier",
+"Adjacent",
+"Type One Ventures"
+],
+"sector": "Space",
+"what": "SpaceTech startup providing infrastructure to track satellites and orbital debris."
+},
+{
+"id": 317,
+"kind": "fund",
+"company": "DIG Ventures",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 106000000,
+"amount_text": "€106 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Horsley Bridge",
+"Sofina",
+"Granite"
+],
+"sector": "AI & data",
+"what": "London VC backing enterprise and cloud infrastructure companies for AI."
+},
+{
+"id": 318,
+"kind": "round",
+"company": "Everphone",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "€15 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Commerzbank",
+"KfW"
+],
+"sector": "B2B software",
+"what": "Device-as-a-Service provider leasing workplace devices to corporate customers."
+},
+{
+"id": 319,
+"kind": "round",
+"company": "Inbolt",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 11000000,
+"amount_text": "€11 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Shift4Good"
+],
+"investors": [
+"Shift4Good",
+"Bridges Climate Transition Partners",
+"BNP Paribas Développement",
+"Ora Global"
+],
+"sector": "Robotics & hardware",
+"what": "Robot intelligence giving industrial robots real-time vision and adaptation."
+},
+{
+"id": 320,
+"kind": "other",
+"company": "Onomondo",
+"city": null,
+"country": "Denmark",
+"founded": null,
+"amount_eur": 100000000,
+"amount_text": "€100 million+",
+"stage": "Undisclosed",
+"lead_investors": [
+"Aspirity Partners"
+],
+"investors": [
+"Aspirity Partners",
+"EIFO"
+],
+"sector": "B2B software",
+"what": "Danish IoT infrastructure and connectivity company, majority stake acquired."
+},
+{
+"id": 321,
+"kind": "round",
+"company": "Voi",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 150000000,
+"amount_text": "€150 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Danske Bank",
+"Swedbank",
+"DNB Sweden"
+],
+"sector": "Mobility & logistics",
+"what": "E-scooter and e-bike sharing company in Stockholm."
+},
+{
+"id": 322,
+"kind": "round",
+"company": "Blue Health Intelligence",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 3400000,
+"amount_text": "€3.4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Knop Investments"
+],
+"investors": [
+"Knop Investments",
+"Jeroen Tas",
+"Anna Nooshin"
+],
+"sector": "Health & medtech",
+"what": "Amsterdam preventive healthcare startup expanding across Europe."
+},
+{
+"id": 323,
+"kind": "round",
+"company": "KHOY",
+"city": "Helsinki",
+"country": "Finland",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Growth",
+"lead_investors": [
+"Virta Equity"
+],
+"investors": [
+"Virta Equity",
+"Innovestor"
+],
+"sector": "Consumer & commerce",
+"what": "Direct-to-consumer design company selling vacuum-packed sofa beds."
+},
+{
+"id": 324,
+"kind": "round",
+"company": "Reverion",
+"city": "Eresing",
+"country": "Germany",
+"founded": null,
+"amount_eur": 154200000,
+"amount_text": "€154.2 million",
+"stage": "Series B",
+"lead_investors": [
+"Kembara"
+],
+"investors": [
+"Kembara",
+"Allianz",
+"KfW Capital",
+"Aurum Impact",
+"Carbon Equity",
+"Extantia",
+"Energy Impact Partners",
+"UVC Partners",
+"European Innovation Council Fund (EIC Fund)",
+"alfa8",
+"Possible Ventures"
+],
+"sector": "Energy & climate",
+"what": "Reversible fuel cell power plants for decentralised, carbon-negative energy supply."
+},
+{
+"id": 325,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "British Business Bank report on UK venture fund returns versus US and Europe."
+},
+{
+"id": 326,
+"kind": "round",
+"company": "Rayon",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Series A",
+"lead_investors": [
+"Partech"
+],
+"investors": [
+"Partech",
+"Northzone",
+"Foundamental",
+"Seedcamp",
+"Norman Foster",
+"David Basulto",
+"Joe Thomas"
+],
+"sector": "B2B software",
+"what": "Browser-based drawing software for interior designers."
+},
+{
+"id": 327,
+"kind": "round",
+"company": "ANote Music",
+"city": null,
+"country": "Luxembourg",
+"founded": null,
+"amount_eur": 2000000,
+"amount_text": "€2 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Seventure Partners",
+"ScaleFund"
+],
+"investors": [
+"Seventure Partners",
+"ScaleFund"
+],
+"sector": "Fintech",
+"what": "Marketplace for buying, selling and earning music royalties."
+},
+{
+"id": 328,
+"kind": "round",
+"company": "Marble",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 6500000,
+"amount_text": "€6.5 million",
+"stage": "Series A",
+"lead_investors": [
+"Smartfin"
+],
+"investors": [
+"Smartfin",
+"ADNEXUS",
+"Passion",
+"42Capital",
+"Hexa",
+"TSIC"
+],
+"sector": "Fintech",
+"what": "Open-source platform automating fraud detection and AML compliance workflows."
+},
+{
+"id": 329,
+"kind": "round",
+"company": "DOD Solution",
+"city": null,
+"country": "Estonia",
+"founded": null,
+"amount_eur": 1800000,
+"amount_text": "€1.8 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"Angel One Fund",
+"Better Angle",
+"Defence Builder Fund",
+"Network VC",
+"Newfund",
+"UAID Fund",
+"WildField Ventures",
+"4C-Next Holding AG",
+"Draganfly"
+],
+"sector": "Defence & security",
+"what": "Onboard autonomy software for unmanned systems in defence."
+},
+{
+"id": 330,
+"kind": "round",
+"company": "Klang",
+"city": "Helsingborg",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 1320000,
+"amount_text": "€1.32 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Johan Lenander",
+"Emil Sjödin",
+"Daniel Gadd"
+],
+"investors": [
+"Johan Lenander",
+"Emil Sjödin",
+"Daniel Gadd"
+],
+"sector": "AI & data",
+"what": "AI transcribing, summarising and analysing interviews, meetings and dialogues."
+},
+{
+"id": 331,
+"kind": "fund",
+"company": "Eureka! Venture",
+"city": "Milan",
+"country": "Italy",
+"founded": null,
+"amount_eur": 20000000,
+"amount_text": "€20 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Lazio Innova"
+],
+"sector": "Other",
+"what": "Milan VC launching €20M Deep Tech Lazio fund for early-stage startups."
+},
+{
+"id": 332,
+"kind": "fund",
+"company": "Sofinnova Partners",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 82000000,
+"amount_text": "€82 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Paris life sciences investor closing its MD Start IV fund for MedTech startups."
+},
+{
+"id": 333,
+"kind": "round",
+"company": "Reactive Technologies",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 19000000,
+"amount_text": "€19 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"European Investment Bank"
+],
+"sector": "Energy & climate",
+"what": "Power-grid technology platform providing real-time grid stability measurements."
+},
+{
+"id": 334,
+"kind": "round",
+"company": "bilt.me",
+"city": "Tallinn",
+"country": "Estonia",
+"founded": null,
+"amount_eur": 614900,
+"amount_text": "€614.9k",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Superhero Capital"
+],
+"investors": [
+"Superhero Capital",
+"Markus Villig",
+"Martin Sokk"
+],
+"sector": "AI & data",
+"what": "AI-native mobile app builder for creating mobile apps."
+},
+{
+"id": 335,
+"kind": "round",
+"company": "Duqu",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1500000,
+"amount_text": "€1.5 million",
+"stage": "Pre-Seed",
+"lead_investors": [],
+"investors": [
+"Curiosity VC",
+"No Such Ventures"
+],
+"sector": "Fintech",
+"what": "Gives businesses immediate access to money tied up in unpaid invoices."
+},
+{
+"id": 336,
+"kind": "round",
+"company": "Clastix",
+"city": "Naples",
+"country": "Italy",
+"founded": null,
+"amount_eur": 2900000,
+"amount_text": "€2.9 million",
+"stage": "Seed",
+"lead_investors": [
+"CDP Venture Capital Sgr"
+],
+"investors": [
+"CDP Venture Capital Sgr",
+"Mistral",
+"Vertis SGR"
+],
+"sector": "B2B software",
+"what": "Infrastructure software helping enterprises run Kubernetes efficiently at scale."
+},
+{
+"id": 337,
+"kind": "round",
+"company": "50skills",
+"city": "Reykjavík",
+"country": "Iceland",
+"founded": null,
+"amount_eur": 5300000,
+"amount_text": "€5.3 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Frumtak Ventures",
+"Swiss Post Ventures",
+"Avant",
+"DRD Investments"
+],
+"investors": [
+"Frumtak Ventures",
+"Swiss Post Ventures",
+"Avant",
+"DRD Investments"
+],
+"sector": "Edtech & HR",
+"what": "Operating system for people workflows with AI agents for HR teams."
+},
+{
+"id": 338,
+"kind": "round",
+"company": "Metycle",
+"city": "Cologne",
+"country": "Germany",
+"founded": null,
+"amount_eur": 131700000,
+"amount_text": "€131.7 million",
+"stage": "Debt",
+"lead_investors": [],
+"investors": [
+"Rivonia Road Capital"
+],
+"sector": "Industrial & materials",
+"what": "Supplier of secondary copper and aluminium."
+},
+{
+"id": 339,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "EU and EIB launch voluntary pact to channel institutional capital into scale-ups."
+},
+{
+"id": 340,
+"kind": "round",
+"company": "Spiich",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Seed",
+"lead_investors": [
+"Ugly Duckling Ventures"
+],
+"investors": [
+"Ugly Duckling Ventures",
+"Alliance VC",
+"Cherry Ventures",
+"Ampli Ventures"
+],
+"sector": "B2B software",
+"what": "AI sales agent handling admin work so sales teams focus on customers."
+},
+{
+"id": 341,
+"kind": "other",
+"company": null,
+"city": null,
+"country": null,
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "AI & data",
+"what": "Joint SPRIND and NADI €40M challenge to fast-track European AI chip design."
+},
+{
+"id": 342,
+"kind": "round",
+"company": "mika",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 6000000,
+"amount_text": "€6 million",
+"stage": "Seed",
+"lead_investors": [
+"Smedvig Ventures"
+],
+"investors": [
+"Smedvig Ventures",
+"Wecken & Cie. (Care4 AG)",
+"Dennis Bemmann",
+"Michael Brehm",
+"Johannes Ditterich",
+"Martina Pfeifer",
+"Keen Venture Partners",
+"Dutch Founders Fund"
+],
+"sector": "Fintech",
+"what": "AI-native alternative to traditional tax firms for small German GmbHs."
+},
+{
+"id": 343,
+"kind": "round",
+"company": "Lightspring",
+"city": "Besançon",
+"country": "France",
+"founded": null,
+"amount_eur": 3100000,
+"amount_text": "€3.1 million",
+"stage": "Seed",
+"lead_investors": [
+"Atlantic",
+"OVNI Capital"
+],
+"investors": [
+"Atlantic",
+"OVNI Capital",
+"Concept Ventures",
+"Ixcore",
+"Plug and Play Ventures"
+],
+"sector": "Quantum & semiconductors",
+"what": "Designs and manufactures optical interfaces for photonic integrated circuits."
+},
+{
+"id": 344,
+"kind": "round",
+"company": "Primo",
+"city": "Paris",
+"country": "France",
+"founded": null,
+"amount_eur": 6900000,
+"amount_text": "€6.9 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Headline",
+"Global Founders Capital"
+],
+"investors": [
+"Headline",
+"Global Founders Capital",
+"Arthur Waller",
+"Romain Niccoli"
+],
+"sector": "B2B software",
+"what": "AI platform unifying device management, SaaS, identity and IT support."
+},
+{
+"id": 345,
+"kind": "round",
+"company": "Spott",
+"city": "Leuven",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 18300000,
+"amount_text": "€18.3 million",
+"stage": "Series A",
+"lead_investors": [
+"Balderton Capital"
+],
+"investors": [
+"Balderton Capital",
+"Base10 Partners",
+"Y Combinator",
+"Fortino"
+],
+"sector": "Edtech & HR",
+"what": "AI-native applicant tracking and CRM platform for recruitment agencies."
+},
+{
+"id": 346,
+"kind": "fund",
+"company": "Project Ventures",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 5800000,
+"amount_text": "€5.8 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "AI & data",
+"what": "Imperial College-rooted VC launching debut fund for DeepTech and AI startups."
+},
+{
+"id": 347,
+"kind": "fund",
+"company": "NewSchool VC",
+"city": null,
+"country": "Belgium",
+"founded": null,
+"amount_eur": 10000000,
+"amount_text": "€10 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"The Millers Office",
+"Willem Delbaere",
+"Roeland Delrue",
+"Jean-Louis Van Houwe",
+"Luc Coopman",
+"Christophe Morbee"
+],
+"sector": "Other",
+"what": "Belgian VC fund backing B2B pre-Seed technology startups."
+},
+{
+"id": 348,
+"kind": "round",
+"company": "Novadip Biosciences",
+"city": null,
+"country": "Belgium",
+"founded": null,
+"amount_eur": 10400000,
+"amount_text": "€10.4 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"New Science Ventures"
+],
+"investors": [
+"New Science Ventures",
+"Fund+",
+"Wallonie Entreprendre",
+"VIVES Fund",
+"ORSA Tech",
+"Sambrinvest",
+"Noshaq",
+"Invest.BW"
+],
+"sector": "Biotech & pharma",
+"what": "Late-stage clinical biotech specialising in regenerative medicine."
+},
+{
+"id": 349,
+"kind": "round",
+"company": "Metris Energy",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4350000,
+"amount_text": "€4.35 million",
+"stage": "Seed",
+"lead_investors": [
+"PT1 Ventures",
+"Octopus Ventures",
+"AENU",
+"Blackfinch Ventures"
+],
+"investors": [
+"PT1 Ventures",
+"Octopus Ventures",
+"AENU",
+"Blackfinch Ventures",
+"Plug and Play",
+"Love Ventures"
+],
+"sector": "Energy & climate",
+"what": "AI-native platform for managing energy assets at scale."
+},
+{
+"id": 350,
+"kind": "round",
+"company": "Unit1 Studio",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 23300000,
+"amount_text": "€23.3 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Balderton Capital"
+],
+"investors": [
+"Balderton Capital",
+"Mercuri",
+"Gilston Music",
+"Paul McGuinness"
+],
+"sector": "Consumer & commerce",
+"what": "End-to-end avatar concert producer scaling beyond single-venue shows."
+},
+{
+"id": 352,
+"kind": "round",
+"company": "Penelope Health",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 87000000,
+"amount_text": "€87 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Thoreau",
+"Bertelsmann Healthcare Investments (BHI)",
+"Twine Ventures",
+"Seedcamp"
+],
+"sector": "Health & medtech",
+"what": "Real-time provider and payer policy intelligence platform."
+},
+{
+"id": 353,
+"kind": "round",
+"company": "Big Picture Bio",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 2550000,
+"amount_text": "€2.55 million",
+"stage": "Pre-Seed",
+"lead_investors": [
+"Kadmos Capital",
+"Exceptional Ventures"
+],
+"investors": [
+"Kadmos Capital",
+"Exceptional Ventures",
+"Gloucester Ventures",
+"John White"
+],
+"sector": "Biotech & pharma",
+"what": "AI-designed combination therapies for cancer and other complex diseases."
+},
+{
+"id": 354,
+"kind": "round",
+"company": "Arcos",
+"city": "Munich",
+"country": "Germany",
+"founded": null,
+"amount_eur": 5500000,
+"amount_text": "€5.5 million",
+"stage": "Seed",
+"lead_investors": [
+"High-Tech Gründerfonds (HTGF)"
+],
+"investors": [
+"High-Tech Gründerfonds (HTGF)",
+"Bayern Kapital",
+"Pact",
+"Haufe",
+"Robin Capital"
+],
+"sector": "Defence & security",
+"what": "Builds and operates civil security infrastructure across Europe."
+},
+{
+"id": 355,
+"kind": "round",
+"company": "Phosphoenix",
+"city": "Amsterdam",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1300000,
+"amount_text": "€1.3 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"TTT Medtech Fund",
+"FIRST Fund",
+"Innovatiefonds Noord-Holland",
+"ROM InWest"
+],
+"sector": "Health & medtech",
+"what": "Neuroprosthetic system developed for people with profound blindness."
+},
+{
+"id": 356,
+"kind": "round",
+"company": "TUSK IC",
+"city": "Antwerp",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "€15 million",
+"stage": "Series A",
+"lead_investors": [
+"Matterwave Ventures",
+"FORWARD.one",
+"Flanders Future Tech Fund"
+],
+"investors": [
+"Matterwave Ventures",
+"FORWARD.one",
+"Flanders Future Tech Fund",
+"Schaubroeck family"
+],
+"sector": "Quantum & semiconductors",
+"what": "Fabless semiconductor company making Ka-band satellite chips."
+},
+{
+"id": 357,
+"kind": "round",
+"company": "Ryft",
+"city": "Manchester",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 23000000,
+"amount_text": "€23 million",
+"stage": "Series B",
+"lead_investors": [
+"Gresham House Ventures"
+],
+"investors": [
+"Gresham House Ventures",
+"Pembroke VCT",
+"Ingenii Capital"
+],
+"sector": "Fintech",
+"what": "Manchester payments company expanding across Europe with sovereign infrastructure."
+},
+{
+"id": 358,
+"kind": "round",
+"company": "MicroLub",
+"city": "Leeds",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 8700000,
+"amount_text": "€8.7 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Northern Gritstone"
+],
+"investors": [
+"Northern Gritstone",
+"NPIF II – PXN Equity Finance"
+],
+"sector": "Agrifood",
+"what": "Protein-based biolubricants replacing fats and oils in food products."
+},
+{
+"id": 359,
+"kind": "round",
+"company": "syte",
+"city": "Münster",
+"country": "Germany",
+"founded": null,
+"amount_eur": 9000000,
+"amount_text": "€9 million",
+"stage": "Series A",
+"lead_investors": [
+"amberra"
+],
+"investors": [
+"amberra",
+"NRW.BANK",
+"Schwarz Group-linked companies",
+"High-Tech Gründerfonds (HTGF)",
+"vent.io",
+"Vantage Value"
+],
+"sector": "Proptech & construction",
+"what": "Platform for land and real estate analytics."
+},
+{
+"id": 360,
+"kind": "round",
+"company": "Treble",
+"city": "Reykjavík",
+"country": "Iceland",
+"founded": null,
+"amount_eur": 15000000,
+"amount_text": "nearly €15 million",
+"stage": "Series A",
+"lead_investors": [
+"Paladin Capital Group"
+],
+"investors": [
+"Paladin Capital Group",
+"KOMPAS VC",
+"Frumtak Ventures",
+"European Innovation Council (EIC) Fund"
+],
+"sector": "AI & data",
+"what": "Sound simulation and synthetic acoustic data company for physical AI."
+},
+{
+"id": 361,
+"kind": "round",
+"company": "Health Force",
+"city": "Barcelona",
+"country": "Spain",
+"founded": null,
+"amount_eur": 4200000,
+"amount_text": "€4.2 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Builds enterprise-grade AI agents for hospital operations."
+},
+{
+"id": 362,
+"kind": "round",
+"company": "Expanse",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 4500000,
+"amount_text": "€4.5 million",
+"stage": "Seed",
+"lead_investors": [
+"Crane Venture Partners"
+],
+"investors": [
+"Crane Venture Partners",
+"PXN Ventures",
+"AIP Seed"
+],
+"sector": "AI & data",
+"what": "AI infrastructure company with a predictive AI platform."
+},
+{
+"id": 363,
+"kind": "round",
+"company": "Integral",
+"city": "Berlin",
+"country": "Germany",
+"founded": null,
+"amount_eur": 18000000,
+"amount_text": "€18 million",
+"stage": "Series A",
+"lead_investors": [
+"Mosaic Ventures",
+"Reid Hoffman"
+],
+"investors": [
+"Mosaic Ventures",
+"Reid Hoffman",
+"Cherry Ventures",
+"General Catalyst",
+"Puzzle Ventures"
+],
+"sector": "Fintech",
+"what": "AI-powered accounting, tax and payroll services for SMEs."
+},
+{
+"id": 364,
+"kind": "round",
+"company": "Hackuity",
+"city": "Lyon",
+"country": "France",
+"founded": null,
+"amount_eur": 16000000,
+"amount_text": "€16 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Forgepoint Capital International"
+],
+"investors": [
+"Forgepoint Capital International",
+"Bright Pixel",
+"Bpifrance",
+"Seventure Partners"
+],
+"sector": "Cybersecurity",
+"what": "AI-powered Vulnerability Operations Center for automated cyber remediation."
+},
+{
+"id": 365,
+"kind": "round",
+"company": "iGii",
+"city": "Stirling",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 26490000,
+"amount_text": "€26.49 million",
+"stage": "Series B",
+"lead_investors": [
+"Scottish National Investment Bank"
+],
+"investors": [
+"Scottish National Investment Bank",
+"PXN Ventures",
+"Archangels"
+],
+"sector": "Industrial & materials",
+"what": "Advanced materials company commercialising proprietary carbon nanomaterial Gii."
+},
+{
+"id": 366,
+"kind": "round",
+"company": "Veridion",
+"city": "Bucharest",
+"country": "Romania",
+"founded": null,
+"amount_eur": 17500000,
+"amount_text": "€17.5 million",
+"stage": "Series A",
+"lead_investors": [
+"Hoxton Ventures"
+],
+"investors": [
+"Hoxton Ventures",
+"Underline Ventures",
+"OTB Ventures",
+"Gapminder",
+"Day One Capital",
+"Launchub"
+],
+"sector": "AI & data",
+"what": "Real-time AI-powered digital map of the world's businesses."
+},
+{
+"id": 367,
+"kind": "fund",
+"company": "Brighteye Ventures",
+"city": "Luxembourg",
+"country": "Luxembourg",
+"founded": null,
+"amount_eur": 62400000,
+"amount_text": "€62.4 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Lumina Foundation",
+"Zanichelli",
+"PI Impact",
+"European Investment Fund (EIF)",
+"Jacobs Foundation"
+],
+"sector": "Edtech & HR",
+"what": "Luxembourg VC backing European companies rethinking how people learn and work."
+},
+{
+"id": 368,
+"kind": "round",
+"company": "Isometric",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 43000000,
+"amount_text": "€43 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [],
+"sector": "Energy & climate",
+"what": "London certifier for the industrial economy, expanding beyond carbon removal."
+},
+{
+"id": 369,
+"kind": "fund",
+"company": "Crane Venture Partners",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 419000000,
+"amount_text": "€419 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Other",
+"what": "London VC raising four vehicles to expand across Europe, APAC and US."
+},
+{
+"id": 370,
+"kind": "round",
+"company": "Jack & Jill",
+"city": "London",
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 34680000,
+"amount_text": "€34.68 million",
+"stage": "Series A",
+"lead_investors": [
+"Air Street Capital"
+],
+"investors": [
+"Air Street Capital",
+"Madrona",
+"Antler",
+"Creandum",
+"Ada Ventures",
+"Entrepreneurs First",
+"Expedite Capital",
+"Repeat.vc",
+"Dig Ventures",
+"Firedrop",
+"Episode 1",
+"Playfair"
+],
+"sector": "Edtech & HR",
+"what": "Puts an AI agent on each side of hiring for jobseekers and employers."
+},
+{
+"id": 371,
+"kind": "round",
+"company": "Exein",
+"city": "Rome",
+"country": "Italy",
+"founded": null,
+"amount_eur": 234000000,
+"amount_text": "€234 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Cybersecurity",
+"what": "Physical AI cybersecurity company protecting robots, drones and autonomous vehicles."
+},
+{
+"id": 372,
+"kind": "round",
+"company": "Magnitude Biosciences",
+"city": null,
+"country": "United Kingdom",
+"founded": null,
+"amount_eur": 1500000,
+"amount_text": "€1.5 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Northstar Ventures"
+],
+"investors": [
+"Northstar Ventures",
+"Maven"
+],
+"sector": "Biotech & pharma",
+"what": "CRO commercialising VivoScan, an in vivo high-throughput drug discovery platform."
+},
+{
+"id": 373,
+"kind": "round",
+"company": "EnforceShield",
+"city": "Vilnius",
+"country": "Lithuania",
+"founded": null,
+"amount_eur": 1700000,
+"amount_text": "€1.7 million",
+"stage": "Seed",
+"lead_investors": [
+"Vendep Capital"
+],
+"investors": [
+"Vendep Capital",
+"FIRSTPICK VC"
+],
+"sector": "Legal & govtech",
+"what": "Autonomous IP enforcement platform protecting businesses from IP violations."
+},
+{
+"id": 374,
+"kind": "round",
+"company": "Zero",
+"city": "Helsinki",
+"country": "Finland",
+"founded": null,
+"amount_eur": 8930000,
+"amount_text": "€8.93 million",
+"stage": "Seed",
+"lead_investors": [
+"Primary Venture Partners"
+],
+"investors": [
+"Primary Venture Partners",
+"Inception Fund",
+"Defiant",
+"Greens"
+],
+"sector": "B2B software",
+"what": "GTM operating system for the AI era."
+},
+{
+"id": 375,
+"kind": "round",
+"company": "EUCLYD",
+"city": "Eindhoven",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 200000000,
+"amount_text": "more than €200 million",
+"stage": "Series A",
+"lead_investors": [
+"Samsung",
+"Somerset Capital Partners",
+"Scaleup Europe Fund",
+"Innovation Industries"
+],
+"investors": [
+"Samsung",
+"Somerset Capital Partners",
+"Scaleup Europe Fund",
+"Innovation Industries",
+"EIFO",
+"imec.xpand",
+"Brabant Development Agency (BOM)",
+"Quadri"
+],
+"sector": "Quantum & semiconductors",
+"what": "Semiconductor systems startup building ultra-efficient infrastructure for AI foundation models."
+},
+{
+"id": 376,
+"kind": "round",
+"company": "Freya Industries",
+"city": null,
+"country": "Sweden",
+"founded": null,
+"amount_eur": 533000,
+"amount_text": "€533k",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"Foundry Ventures",
+"Longswan Ventures",
+"Propel Capital",
+"Saminvest",
+"Schyssta Änglar",
+"Sting"
+],
+"sector": "Defence & security",
+"what": "Affordable intelligent sensors for drone detection in security and defence."
+},
+{
+"id": 377,
+"kind": "round",
+"company": "Greencovery",
+"city": "Wageningen",
+"country": "Netherlands",
+"founded": null,
+"amount_eur": 1000000,
+"amount_text": "€1 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [
+"ROM InWest",
+"Brightlands Venture Partners"
+],
+"sector": "Agrifood",
+"what": "Upcycles valuable compounds from food side streams with cocoa upcycling technology."
+},
+{
+"id": 378,
+"kind": "round",
+"company": "Ferm Labs",
+"city": "Zug",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": 3000000,
+"amount_text": "€3 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"CDP Venture Capital"
+],
+"investors": [
+"CDP Venture Capital",
+"Fund F",
+"Redstone",
+"Loacker"
+],
+"sector": "Agrifood",
+"what": "Bioprocessing platform producing high-yield clean-label ingredients."
+},
+{
+"id": 379,
+"kind": "round",
+"company": "Chift",
+"city": "Brussels",
+"country": "Belgium",
+"founded": null,
+"amount_eur": 10500000,
+"amount_text": "€10.5 million",
+"stage": "Series A",
+"lead_investors": [
+"BlackFin Capital Partners"
+],
+"investors": [
+"BlackFin Capital Partners",
+"Entourage",
+"Shapers",
+"Seeder Fund",
+"Wallonie Entreprendre"
+],
+"sector": "B2B software",
+"what": "Financial connectivity layer connecting software vendors to users' financial tools."
+},
+{
+"id": 380,
+"kind": "round",
+"company": "Aeon",
+"city": "Zurich",
+"country": "Switzerland",
+"founded": null,
+"amount_eur": null,
+"amount_text": null,
+"stage": "Seed",
+"lead_investors": [],
+"investors": [],
+"sector": "Health & medtech",
+"what": "Zurich preventive healthcare company offering AI-powered whole-body health check-ups."
+},
+{
+"id": 381,
+"kind": "round",
+"company": "Tandem Health",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": null,
+"amount_eur": 86490000,
+"amount_text": "€86.49 million",
+"stage": "Series B",
+"lead_investors": [
+"Scaleup Europe Fund"
+],
+"investors": [
+"Scaleup Europe Fund",
+"Kinnevik",
+"Northzone",
+"Amino Collective",
+"Visionaries"
+],
+"sector": "Health & medtech",
+"what": "Builds a complete AI medical assistant for European clinics."
+}
+]
