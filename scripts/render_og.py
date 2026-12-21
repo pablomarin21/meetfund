@@ -16,7 +16,9 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 FONTS = DOCS / 'vendor' / 'fonts'
-ADDRESS = 'pablomarin21.github.io/raised'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteurl import site  # noqa: E402
+ADDRESS = site().split('//', 1)[1].rstrip('/')
 # the line under the name: what Raised is, in the page's language (first part stronger); keep in step with OG_ALT in build.py
 LINE = {
     'en': ('Startups meet investors,', 'on top of funding rounds from around the world, each with its source.'),

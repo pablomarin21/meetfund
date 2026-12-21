@@ -22,6 +22,24 @@ EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (S
 - The "startups raising now" listings live behind a small API (`supabase/functions/raised-startups`).
 - It updates every day: see `ROUTINE.md`.
 
+## A domain of its own
+
+One setting: `DOMAIN` in `build.py` (for example `DOMAIN = 'raised.vc'`, without https or a slash). The build then writes every
+canonical, hreflang, sitemap, robots, Open Graph and data address with it, the pages' own links, and `docs/CNAME` for GitHub
+Pages; `scripts/indexnow.py`, `scripts/render_og.py` and `scripts/live_flow.py` read the same setting (`scripts/siteurl.py`).
+`python3 -I scripts/test_domain.py` builds a copy with a test domain and checks that nothing still names the old address.
+Done by hand, once:
+
+1. DNS at the registrar: for the bare domain, four `A` records to GitHub Pages (185.199.108.153, 185.199.109.153,
+   185.199.110.153, 185.199.111.153); for a subdomain (`www.`), a `CNAME` to `pablomarin21.github.io`.
+2. GitHub, repository settings, Pages: the custom domain, then "Enforce HTTPS" once the certificate is issued.
+   The old address keeps working: GitHub sends it to the new one.
+3. Supabase, the API's secrets: `RAISED_SITE=https://<domain>/` (links in emails, and the origin allowed to write), and while
+   the change settles `RAISED_ORIGINS=https://pablomarin21.github.io`.
+4. Google Sign-In (if on): the new origin in the OAuth client's authorised JavaScript origins. The email sender's domain
+   (Resend) can be the same domain.
+5. Search Console and Bing Webmaster: add the new property and send the sitemap; IndexNow follows by itself.
+
 Figures are as reported by the press and are not independently verified. Listings in "Raising now" are written by founders and are not checked: do your own diligence.
 
 The 3D globe uses [globe.gl](https://github.com/vasturiano/globe.gl) (MIT). The map data comes from [world-atlas](https://github.com/topojson/world-atlas) (ISC, Natural Earth).

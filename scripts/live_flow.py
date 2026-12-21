@@ -20,9 +20,11 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 PROD = '--prod' in sys.argv
 if PROD and os.environ.get('RAISED_PROD_TEST') != '1':
     sys.exit('refused: writing to the real directory needs both --prod and RAISED_PROD_TEST=1')
-B = (args[0] if args else ('https://pablomarin21.github.io/raised/' if PROD else 'http://127.0.0.1:8772/')) + 'es/'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteurl import site  # noqa: E402
+B = (args[0] if args else (site() if PROD else 'http://127.0.0.1:8772/')) + 'es/'
 API = PROD_API if PROD else STAGE_API
-ORIGIN = 'https://pablomarin21.github.io' if PROD else 'http://127.0.0.1:8772'
+ORIGIN = (lambda u: u.scheme + '://' + u.netloc)(urllib.parse.urlsplit(site())) if PROD else 'http://127.0.0.1:8772'
 IMAIL, SMAIL = 'zz-inversor@example.com', 'zz-startup@example.com'
 ICAL, ILI = 'https://calendly.com/zz-inversor-prueba/20min', 'https://www.linkedin.com/in/zz-inversor-prueba'
 UA = {'User-Agent': 'site-check'}

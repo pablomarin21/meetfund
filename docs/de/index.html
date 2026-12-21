@@ -862,7 +862,7 @@ const consentA=()=>LEGAL?` <span class="cl"><a href="privacy.html" target="_blan
 const BASE=new URL(HTML.dataset.root||'./',location.href).href;
 const PATHLANG=HTML.dataset.pathLang||'';
 const API='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups';
-const SITE='https://pablomarin21.github.io/raised/';
+const SITE='https://pablomarin21.github.io/raised/'; /* build.py: SITE */
 const PREVIEW=!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const liveLink=()=>PREVIEW?` <a href="${SITE}${LANG==='en'?'':LANG+'/'}" target="_blank" rel="noopener">${esc(t('prev.live'))}</a>`:'';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

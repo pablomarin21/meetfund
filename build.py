@@ -18,7 +18,12 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D, OUT, SRC = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'docs'), os.path.join(ROOT, 'src')
-SITE = 'https://pablomarin21.github.io/raised/'
+# The site's address. Empty DOMAIN: the GitHub Pages address. With a domain of its own (DOMAIN = 'raised.vc': no https, no
+# slash), every canonical, hreflang, sitemap, robots and Open Graph address, the data links and the pages' own links follow, and
+# docs/CNAME tells GitHub Pages. The DNS, the Pages setting and the API's RAISED_SITE are changed by hand: README, 'A domain of its own'.
+DOMAIN = ''
+PAGES = 'https://pablomarin21.github.io/raised/'
+SITE = f'https://{DOMAIN.strip().strip("/")}/' if DOMAIN.strip() else PAGES
 LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt']
 sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
 from amounts import amounts  # noqa: E402
@@ -643,7 +648,7 @@ for lg in LANGS:
     url = SITE + ('' if lg == 'en' else lg + '/')
     page = (tpl.replace('%LANG%', lg).replace('%PATHLANG%', '' if lg == 'en' else lg).replace('%ROOT%', '' if lg == 'en' else '../')
             .replace('%TITLE%', esc(TITLE[lg])).replace('%DESC%', esc(DESC[lg])).replace('%ALT%', alt)
-            .replace('%URL%', url).replace('%LEGAL%', LEGAL_LINKS).replace('%LEGALON%', '1' if LEGAL_ON else '')
+            .replace('%URL%', url).replace('%SITE%', SITE).replace('%LEGAL%', LEGAL_LINKS).replace('%LEGALON%', '1' if LEGAL_ON else '')
             .replace('%SEO%', seo_head(lg, url) + (f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">' if GSC_TOKEN else '')).replace('%NOSCRIPT%', noscript(lg)))
     assert '%' + 'SEO%' not in page and '%' + 'NOSCRIPT%' not in page
     if I18N is not None:  # the translated strings in the static page, for crawlers and readers without JavaScript
@@ -663,6 +668,12 @@ open(os.path.join(OUT, 'i18n.js'), 'w').write(i18n.replace('/*WORLD*/[]', json.d
 shutil.copy(os.path.join(SRC, 'globe.js'), os.path.join(OUT, 'globe.js'))
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+# GitHub Pages serves a domain of its own when docs/CNAME names it; without one the file must not be there
+_cname = os.path.join(OUT, 'CNAME')
+if SITE != PAGES:
+    open(_cname, 'w').write(SITE.split('/')[2] + '\n')
+elif os.path.exists(_cname):
+    os.remove(_cname)
 # IndexNow (Bing, Yandex, Seznam, Naver): the key file that proves the site is ours; scripts/indexnow.py tells them what changed
 INDEXNOW = 'bb477106f1d4fb565d56d2e7d81ab90e'
 open(os.path.join(OUT, INDEXNOW + '.txt'), 'w').write(INDEXNOW)

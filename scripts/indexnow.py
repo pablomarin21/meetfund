@@ -6,10 +6,12 @@ Google does not read IndexNow: it finds the site through the sitemap in Search C
   python3 -I scripts/indexnow.py --check    # only check that the key file is live
 """
 import json, os, re, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteurl import site  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'build.py')).read()
-SITE = re.search(r"^SITE = '([^']+)'", src, re.M).group(1)
+SITE = site()
 KEY = re.search(r"^INDEXNOW = '([0-9a-f]+)'", src, re.M).group(1)
 LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt']
 UA = {'User-Agent': 'site-check'}
