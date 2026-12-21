@@ -1,0 +1,891 @@
+{
+ "aidenai.com": {
+  "ci": "Hyderabad",
+  "how": "address",
+  "url": "https://aidenai.com/",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "aikido.dev": {
+  "ci": "Ghent",
+  "how": "schema.org",
+  "url": "https://www.aikido.dev/",
+  "co": "Belgium",
+  "at": "2026-12-21"
+ },
+ "ainwater.com": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "akua.la": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "alectolegal.com": {
+  "ci": "London",
+  "how": "schema.org",
+  "url": "https://alectolegal.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "alice.com.br": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://alice.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "allugg.com.br": {
+  "ci": "São Paulo",
+  "how": "schema.org",
+  "url": "https://allugg.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "amfi.finance": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "anotemusic.com": {
+  "ci": "Luxembourg",
+  "how": "schema.org",
+  "url": "https://www.anotemusic.com/",
+  "co": "Luxembourg",
+  "at": "2026-12-21"
+ },
+ "armadin.com": {
+  "none": "no address",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "askelhealthcare.com": {
+  "ci": "Tampere",
+  "how": "address",
+  "url": "https://www.askelhealthcare.com/contact-us",
+  "co": "Finland",
+  "at": "2026-12-21"
+ },
+ "atomcomputing.com": {
+  "none": "unreachable",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "avenia.io": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "banca.me": {
+  "none": "robots",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "batera.ai": {
+  "none": "robots",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "bloquo.com": {
+  "ci": "Rio de Janeiro",
+  "how": "address",
+  "url": "https://bloquo.com/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "bold.co": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "breye.com": {
+  "ci": "Hørsholm",
+  "how": "address",
+  "url": "https://breye.com/",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "bytexl.com": {
+  "none": "unreachable",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "c1do1.ai": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "candela.com": {
+  "none": "no address",
+  "co": "Sweden",
+  "at": "2026-12-21"
+ },
+ "candi.solar": {
+  "none": "unclear: Candi Solar, Copyrights Reserved, Durban, Series",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
+ "castelion.com": {
+  "none": "no address",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "celes.ai": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "cellbox-solutions.com": {
+  "ci": "Hamburg",
+  "how": "address",
+  "url": "https://cellbox-solutions.com/imprint-privacy-policy",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "cellegantenergy.com": {
+  "ci": "Gandhinagar",
+  "how": "address",
+  "url": "https://cellegantenergy.com/",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "cesiumastro.com": {
+  "ci": "Austin",
+  "how": "schema.org",
+  "url": "https://www.cesiumastro.com/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "chowdeck.com": {
+  "none": "no address",
+  "co": "Nigeria",
+  "at": "2026-12-21"
+ },
+ "citizensofsoil.com": {
+  "ci": "London",
+  "how": "schema.org",
+  "url": "https://www.citizensofsoil.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "clara.com": {
+  "none": "robots",
+  "co": "Mexico",
+  "at": "2026-12-21"
+ },
+ "cocos.capital": {
+  "none": "unreachable",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "conlio.com": {
+  "ci": "Berlin",
+  "how": "address",
+  "url": "https://www.conlio.com/imprint",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "coprod.co": {
+  "none": "unclear: Bern, Controller, Prilly",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
+ "crusoe.ai": {
+  "ci": "Denver",
+  "how": "schema.org",
+  "url": "https://www.crusoe.ai/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "dapta.ai": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "dodsolution.com": {
+  "none": "no address",
+  "co": "Estonia",
+  "at": "2026-12-21"
+ },
+ "dropgenie.com": {
+  "ci": "Montreal",
+  "how": "address",
+  "url": "https://www.dropgenie.com/",
+  "co": "Canada",
+  "at": "2026-12-21"
+ },
+ "edonia.com": {
+  "ci": "Bordeaux",
+  "how": "schema.org",
+  "url": "https://www.edonia.com/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "elysianaircraft.com": {
+  "none": "no address",
+  "co": "Netherlands",
+  "at": "2026-12-21"
+ },
+ "emiliavision.com": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "equitylink.com.mx": {
+  "none": "no address",
+  "co": "Mexico",
+  "at": "2026-12-21"
+ },
+ "estatemin.com": {
+  "none": "no address",
+  "co": "Ireland",
+  "at": "2026-12-21"
+ },
+ "etched.com": {
+  "none": "robots",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "explorenova.com.br": {
+  "ci": "São Paulo",
+  "how": "schema.org",
+  "url": "https://explorenova.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "finches.ai": {
+  "none": "no address",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "finmaq.com.co": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "fonder.la": {
+  "none": "no address",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "freyaindustries.com": {
+  "none": "no address",
+  "co": "Sweden",
+  "at": "2026-12-21"
+ },
+ "gaidly.com": {
+  "none": "robots",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "galgo.com": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "giraffe.bio": {
+  "ci": "Buenos Aires",
+  "how": "schema.org",
+  "url": "https://giraffe.bio/en",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "grana.ai": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "grantoseguros.com": {
+  "ci": "Uberaba",
+  "how": "address",
+  "url": "https://grantoseguros.com/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "harvey.ai": {
+  "none": "robots",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "healthleap.ai": {
+  "none": "no address",
+  "co": "South Africa",
+  "at": "2026-12-21"
+ },
+ "hellobill.com": {
+  "none": "no address",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "higgsfield.ai": {
+  "ci": "San Francisco",
+  "how": "address",
+  "url": "https://higgsfield.ai/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "hiverge.ai": {
+  "ci": "Cambridge",
+  "how": "address",
+  "url": "https://hiverge.ai/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "hylight.aero": {
+  "none": "no address",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "hypersonica.com": {
+  "none": "unclear: Feldkirchen, Gelsenkirchen",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "imersa.com.br": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://imersa.com.br/privacidade-app",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "indocs.ai": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "intuitivo.pt": {
+  "none": "unclear: Porto",
+  "co": "Portugal",
+  "at": "2026-12-21"
+ },
+ "isomorphiclabs.com": {
+  "none": "no address",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "jumpad.ai": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "justoken.com": {
+  "none": "no address",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "khal.ai": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "konsileo.com": {
+  "none": "unreachable",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "kunstig.aero": {
+  "none": "no address",
+  "co": "Uruguay",
+  "at": "2026-12-21"
+ },
+ "latentworlds.ai": {
+  "ci": "Delft",
+  "how": "address",
+  "url": "https://latentworlds.ai/policies/website-terms-and-legal-notice/",
+  "co": "Netherlands",
+  "at": "2026-12-21"
+ },
+ "lemlist.com": {
+  "none": "robots",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "lemon.me": {
+  "none": "unclear: Lanzamiento, VISA Lemon Card",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "loadsfoods.com": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "lovey.com": {
+  "ci": "Birmingham",
+  "how": "schema.org",
+  "url": "https://www.lovey.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "machindustries.com": {
+  "ci": "Huntington Beach",
+  "how": "schema.org",
+  "url": "https://machindustries.com/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "magicvision.ai": {
+  "none": "unreachable",
+  "co": "Italy",
+  "at": "2026-12-21"
+ },
+ "magnitudebiosciences.com": {
+  "ci": "Sedgefield",
+  "how": "address",
+  "url": "https://magnitudebiosciences.com/contact/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "manastuspace.com": {
+  "ci": "Thane",
+  "how": "address",
+  "url": "https://manastuspace.com/privacy-policy",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "mavria.com": {
+  "none": "no address",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "memora.dk": {
+  "none": "no address",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "mercadolivre.com.br": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "microbiotica.com": {
+  "ci": "Cambridge",
+  "how": "address",
+  "url": "https://microbiotica.com/contact-us/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "minemindai.com": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "mistral.ai": {
+  "ci": "Paris",
+  "how": "schema.org",
+  "url": "https://mistral.ai/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "mochatrade.com": {
+  "ci": "Mumbai",
+  "how": "address",
+  "url": "https://mochatrade.com/privacy",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "monzo.com": {
+  "ci": "London",
+  "how": "schema.org",
+  "url": "https://monzo.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "motai.app": {
+  "ci": "Bucaramanga",
+  "how": "schema.org",
+  "url": "https://motai.app/contacto",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "mottu.com.br": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://mottu.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "narvo.ae": {
+  "ci": "Abu Dhabi",
+  "how": "schema.org",
+  "url": "https://narvo.ae/",
+  "co": "United Arab Emirates",
+  "at": "2026-12-21"
+ },
+ "nbs.finance": {
+  "none": "robots",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "neonomics.io": {
+  "none": "unclear: Nationalities, Oslo",
+  "co": "Norway",
+  "at": "2026-12-21"
+ },
+ "netsec.it": {
+  "ci": "Paris",
+  "how": "address",
+  "url": "https://www.netsec.it/privacy-policy",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "nexu.mx": {
+  "none": "unreachable",
+  "co": "Mexico",
+  "at": "2026-12-21"
+ },
+ "ng.cash": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "ninjahubs.cl": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "nocla.bio": {
+  "none": "no address",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "noeri.ai": {
+  "ci": "Palo Alto",
+  "how": "address",
+  "url": "https://noeri.ai/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "nomadglobal.com": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://www.nomadglobal.com/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "novadip.com": {
+  "ci": "Mont-Saint-Guibert",
+  "how": "address",
+  "url": "https://novadip.com/contact/",
+  "co": "Belgium",
+  "at": "2026-12-21"
+ },
+ "nuvia.ai": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "nyonconnect.com": {
+  "none": "unreachable",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "oddness.ai": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-21"
+ },
+ "omass.com": {
+  "none": "no address",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "ondeplan.com": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "onodrim.com": {
+  "none": "no address",
+  "co": "Netherlands",
+  "at": "2026-12-21"
+ },
+ "orakl-oncology.com": {
+  "ci": "Lyon",
+  "how": "address",
+  "url": "https://www.orakl-oncology.com/legals",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "ozav.io": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "pagaleve.com.br": {
+  "none": "unclear: São Paulo",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "paperfoam.com": {
+  "ci": "Barneveld",
+  "how": "schema.org",
+  "url": "https://www.paperfoam.com/",
+  "co": "Netherlands",
+  "at": "2026-12-21"
+ },
+ "pathrobotics.ai": {
+  "none": "unreachable",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "pixelsystems.com": {
+  "ci": "Stockholm",
+  "how": "schema.org",
+  "url": "https://pixelsystems.com/",
+  "co": "Sweden",
+  "at": "2026-12-21"
+ },
+ "pl.autofixer.com": {
+  "ci": "Łuków",
+  "how": "schema.org",
+  "url": "https://pl.autofixer.com/",
+  "co": "Poland",
+  "at": "2026-12-21"
+ },
+ "planky.com": {
+  "ci": "London",
+  "how": "address",
+  "url": "https://planky.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "positron.ai": {
+  "none": "robots",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "pragma.do": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "priothera.com": {
+  "ci": "Saint-Louis",
+  "how": "address",
+  "url": "https://www.priothera.com/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "qilimanjaro.tech": {
+  "ci": "Barcelona",
+  "how": "address",
+  "url": "https://qilimanjaro.tech/",
+  "co": "Spain",
+  "at": "2026-12-21"
+ },
+ "qitech.com.br": {
+  "ci": "São Paulo",
+  "how": "schema.org",
+  "url": "https://qitech.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "quipu.co": {
+  "none": "unreachable",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "qwikbuild.com": {
+  "none": "no address",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "raaho.ai": {
+  "ci": "Gurugram",
+  "how": "schema.org",
+  "url": "https://raaho.in/",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "refresh.tech": {
+  "ci": "Mosman",
+  "how": "schema.org",
+  "url": "https://refresh.tech/",
+  "co": "Australia",
+  "at": "2026-12-21"
+ },
+ "rivan.com": {
+  "ci": "London",
+  "how": "address",
+  "url": "https://rivan.com/",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "rodiniageneration.io": {
+  "ci": "Copenhagen",
+  "how": "address",
+  "url": "https://www.rodiniageneration.io/contact",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "roleo.com": {
+  "ci": "Tallinn",
+  "how": "address",
+  "url": "https://roleo.com/privacy-policy",
+  "co": "Estonia",
+  "at": "2026-12-21"
+ },
+ "sablefell.com": {
+  "none": "no address",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "samplix.com": {
+  "none": "unclear: Birkerød, Samplix",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "scanntech.com.br": {
+  "none": "no address",
+  "co": "Uruguay",
+  "at": "2026-12-21"
+ },
+ "simpleclub.com": {
+  "ci": "Berlin",
+  "how": "address",
+  "url": "https://simpleclub.com/datenschutz",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "skyfly.aero": {
+  "none": "unclear: Banbury, Thorpe Mandeville",
+  "co": "United Kingdom",
+  "at": "2026-12-21"
+ },
+ "skyspy.ai": {
+  "none": "no address",
+  "co": "Estonia",
+  "at": "2026-12-21"
+ },
+ "smile2impress.com": {
+  "none": "unreachable",
+  "co": "Spain",
+  "at": "2026-12-21"
+ },
+ "solar-materials.com": {
+  "ci": "Berlin",
+  "how": "address",
+  "url": "https://solar-materials.com/datenschutzerklaerung/",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "spctr.tech": {
+  "none": "no address",
+  "co": "Netherlands",
+  "at": "2026-12-21"
+ },
+ "stay.com.br": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://stay.com.br/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "strollme.com": {
+  "none": "unreachable",
+  "co": "Germany",
+  "at": "2026-12-21"
+ },
+ "sumary.com": {
+  "none": "no address",
+  "co": "Denmark",
+  "at": "2026-12-21"
+ },
+ "suridata.com.br": {
+  "ci": "São Paulo",
+  "how": "schema.org",
+  "url": "https://www.suridata.com.br:443/",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "takenos.com": {
+  "none": "no address",
+  "co": "Argentina",
+  "at": "2026-12-21"
+ },
+ "theseus.bot": {
+  "ci": "Zürich",
+  "how": "schema.org",
+  "url": "https://theseus.bot/",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
+ "trame-labs.com": {
+  "ci": "Boulogne-Billancourt",
+  "how": "schema.org",
+  "url": "https://trame-labs.com/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "trii.co": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "tumbleweed.com": {
+  "ci": "Vienna",
+  "how": "address",
+  "url": "https://tumbleweed.com/imprint",
+  "co": "Austria",
+  "at": "2026-12-21"
+ },
+ "valka.ai": {
+  "none": "no address",
+  "co": "Czechia",
+  "at": "2026-12-21"
+ },
+ "vesta.com": {
+  "ci": "San Francisco",
+  "how": "schema.org",
+  "url": "https://www.vesta.com/",
+  "co": "United States",
+  "at": "2026-12-21"
+ },
+ "viatik.com": {
+  "none": "robots",
+  "co": "Uruguay",
+  "at": "2026-12-21"
+ },
+ "vidyakul.com": {
+  "none": "no address",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "volare.fi": {
+  "none": "no address",
+  "co": "Finland",
+  "at": "2026-12-21"
+ },
+ "voltr.tech": {
+  "none": "no address",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "vuun.ai": {
+  "none": "no address",
+  "co": "Colombia",
+  "at": "2026-12-21"
+ },
+ "zippyapp.ai": {
+  "none": "unclear: São Paulo",
+  "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "zomint.com": {
+  "ci": "Chandigarh",
+  "how": "schema.org",
+  "url": "https://www.zomint.com/zomint-contact",
+  "co": "India",
+  "at": "2026-12-21"
+ },
+ "zorit.com": {
+  "ci": "Delhi",
+  "how": "address",
+  "url": "https://zorit.com/",
+  "co": "India",
+  "at": "2026-12-21"
+ }
+}

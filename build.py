@@ -5,6 +5,7 @@ Inputs (all committed):
   data/extracted.json  the rounds read from each article (company, amount, currency, stage, investors...), see pipeline/EXTRACT.md
   data/what_i18n.json  the one-line company description in es, fr, de, it, pt
   data/geo_cities.json coordinates of each (city, country)
+  data/hq.json        where a company is based, read from its own website (pipeline/hq.py), for rounds whose report gives no city
   data/fx.json         ECB euro reference rates, to convert amounts
   data/investor_kinds.json  which investor names are business angels or angel networks (pipeline/investor_kinds.py)
   data/aliases.json    spellings of one investor, counted as one, and look-alike names of different firms (pipeline/aliases.py)
@@ -426,19 +427,6 @@ for r in out:
 with open(os.path.join(ROOT, 'data', 'duplicados.md'), 'w') as f:
     f.write(aliases.report(nrounds, ncountry, canon, SAME, DIFFERENT))
 
-# coordinates for the globe (new cities are looked up, at most --geo a run)
-from geocode import fill  # noqa: E402
-pairs = sorted({(r['ci'], r['co']) for r in out if r['ci'] and r['co']})
-try:
-    geo = fill(pairs, int(sys.argv[sys.argv.index('--geo') + 1]) if '--geo' in sys.argv else 40)
-except Exception as ex:  # never block the build on the geocoder
-    print('geocoder skipped:', ex)
-    geo = json.load(open(os.path.join(D, 'geo_cities.json')))
-
-nogeo = sorted(k for k in {f'{a}|{b}' for a, b in pairs} if not geo.get(k))
-if nogeo:
-    print(f'{len(nogeo)} cities without coordinates yet (looked up on later builds, or add them to data/geo_cities.json as [lat, lng])')
-
 wi = json.load(open(os.path.join(D, 'what_i18n.json')))
 wkeys = {}
 for r in out:
@@ -476,6 +464,42 @@ for r in out:
             r['lg'] = 1
 il = {n: v['dom'] for n, v in _idom.items() if isinstance(v, dict) and _has(v.get('dom'))}
 print('with site', sum(1 for r in out if r.get('dm')), 'with logo', sum(1 for r in out if r.get('lg')), 'investor logos', len(il))
+# a city the report does not give: the one every other round of the same company gives (same country, same website when both
+# have one), else where the company's own website says it is based (data/hq.json, read by pipeline/hq.py). Either way the round
+# says so ('cf': 'co' or 'web'), and the page marks the city as inferred.
+_hq = _json('hq.json')
+_cities = collections.defaultdict(set)
+for r in out:
+    if r['ci'] and r['co']:
+        _cities[(slug(r['c']), r['co'])].add((r['ci'], r.get('dm') or ''))
+_inf = collections.Counter()
+for r in out:
+    if r['ci']:
+        continue
+    got = {c for c, d in _cities.get((slug(r['c']), r['co']), ()) if not (d and r.get('dm') and d != r['dm'])} if r['co'] else set()
+    if len(got) == 1:
+        r['ci'], r['cf'] = got.pop(), 'co'
+        _inf['another round of the company'] += 1
+        continue
+    h = _hq.get(r.get('dm') or '') or {}
+    if h.get('ci') and (h.get('co') == r['co'] or not r['co']):
+        r['ci'], r['co'], r['cf'] = CITY_SAME.get(h['ci'], h['ci']), r['co'] or h.get('co'), 'web'
+        _inf["the company's website"] += 1
+print('cities inferred:', dict(_inf), '| still without a city:', sum(1 for r in out if not r['ci']), 'of', len(out))
+
+# coordinates for the globe (new cities are looked up, at most --geo a run)
+from geocode import fill  # noqa: E402
+pairs = sorted({(r['ci'], r['co']) for r in out if r['ci'] and r['co']})
+try:
+    geo = fill(pairs, int(sys.argv[sys.argv.index('--geo') + 1]) if '--geo' in sys.argv else 40)
+except Exception as ex:  # never block the build on the geocoder
+    print('geocoder skipped:', ex)
+    geo = json.load(open(os.path.join(D, 'geo_cities.json')))
+
+nogeo = sorted(k for k in {f'{a}|{b}' for a, b in pairs} if not geo.get(k))
+if nogeo:
+    print(f'{len(nogeo)} cities without coordinates yet (looked up on later builds, or add them to data/geo_cities.json as [lat, lng])')
+
 # business angels: who is one person (ia) or a network of angels (in), as pipeline/investor_kinds.py classified the names
 try:
     _kinds = json.load(open(os.path.join(ROOT, 'data', 'investor_kinds.json')))

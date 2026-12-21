@@ -79,6 +79,10 @@
 41.3826,
 2.1771
 ],
+"Barneveld|Netherlands": [
+52.1715,
+5.6454
+],
 "Basel|Switzerland": [
 47.5581,
 7.5878
@@ -119,6 +123,10 @@
 47.238,
 6.0244
 ],
+"Birmingham|United Kingdom": [
+52.4949,
+-1.8518
+],
 "Birmingham|United States": [
 33.5207,
 -86.8024
@@ -131,6 +139,10 @@
 41.7003,
 -88.0718
 ],
+"Bordeaux|France": [
+44.8412,
+-0.58
+],
 "Boston|United States": [
 42.3588,
 -71.0578
@@ -138,6 +150,10 @@
 "Boulder|United States": [
 40.015,
 -105.2705
+],
+"Boulogne-Billancourt|France": [
+48.8357,
+2.2402
 ],
 "Bowral|Australia": [
 -34.4817,
@@ -166,6 +182,10 @@
 "Brussels|Belgium": [
 50.8467,
 4.3525
+],
+"Bucaramanga|Colombia": [
+7.1275,
+-73.1191
 ],
 "Bucharest|Romania": [
 44.4361,
@@ -198,6 +218,10 @@
 "Canberra|Australia": [
 -35.2976,
 149.1013
+],
+"Chandigarh|India": [
+30.7334,
+76.7797
 ],
 "Chandler|United States": [
 33.288,
@@ -347,6 +371,10 @@
 46.8056,
 7.1613
 ],
+"Gandhinagar|India": [
+23.2233,
+72.6492
+],
 "Garching|Germany": [
 48.2514,
 11.651
@@ -403,9 +431,17 @@
 29.7589,
 -95.3677
 ],
+"Huntington Beach|United States": [
+33.6783,
+-118.0
+],
 "Hyderabad|India": [
 17.3606,
 78.4741
+],
+"Hørsholm|Denmark": [
+55.8833,
+12.5
 ],
 "Incline Village|United States": [
 39.2501,
@@ -491,6 +527,10 @@
 50.6741,
 4.6138
 ],
+"Luxembourg|Luxembourg": [
+49.6113,
+6.1298
+],
 "Lyon|France": [
 45.7578,
 4.832
@@ -551,6 +591,10 @@
 44.9773,
 -93.2655
 ],
+"Mont-Saint-Guibert|Belgium": [
+50.6366,
+4.6127
+],
 "Montreal|Canada": [
 45.5032,
 -73.5698
@@ -558,6 +602,10 @@
 "Montréal|Canada": [
 45.5032,
 -73.5698
+],
+"Mosman|Australia": [
+-33.8278,
+151.2443
 ],
 "Mountain View|India": [
 18.7962,
@@ -699,6 +747,10 @@
 64.146,
 -21.9422
 ],
+"Rio de Janeiro|Brazil": [
+-22.911,
+-43.2094
+],
 "Rome|Italy": [
 41.8933,
 12.4829
@@ -710,6 +762,10 @@
 "Rülzheim|Germany": [
 49.154,
 8.2912
+],
+"Saint-Louis|France": [
+48.7161,
+7.1884
 ],
 "Salt Lake City|United States": [
 40.7596,
@@ -767,6 +823,10 @@
 47.6038,
 -122.3301
 ],
+"Sedgefield|United Kingdom": [
+54.6532,
+-1.4497
+],
 "Sherbrooke|Canada": [
 45.4033,
 -71.889
@@ -815,6 +875,14 @@
 59.4372,
 24.7573
 ],
+"Tampere|Finland": [
+61.4978,
+23.7616
+],
+"Thane|India": [
+19.1943,
+72.9702
+],
 "Toronto|Canada": [
 43.6535,
 -79.3839
@@ -834,6 +902,10 @@
 "Turin|Italy": [
 45.0678,
 7.6825
+],
+"Uberaba|Brazil": [
+-19.7508,
+-47.9367
 ],
 "Umeå|Sweden": [
 63.8257,
@@ -914,5 +986,9 @@
 "Zürich|Switzerland": [
 47.3744,
 8.541
+],
+"Łuków|Poland": [
+51.9301,
+22.3791
 ]
 }

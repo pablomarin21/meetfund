@@ -27,7 +27,10 @@ python3 -I build.py --geo 200 | tail -5 || { echo "build failed"; exit 1; }
 # business angels: only the investor names not classified yet are asked about (pipeline/investor_kinds.py); rebuild if any were
 kout=$(python3 -I pipeline/investor_kinds.py 2>&1); echo "$kout" | tail -3
 kn=$(echo "$kout" | tail -1 | sed -n 's/^new \([0-9][0-9]*\)$/\1/p')
-if [ -n "$kn" ] && [ "$kn" != 0 ]; then python3 -I build.py --geo 0 | tail -3 || { echo "build failed"; exit 1; }; fi
+# where a company is based, read from its own website, for new rounds whose article gives no city (pipeline/hq.py); rebuild if any
+hout=$(python3 -I pipeline/hq.py 40 2>&1); echo "$hout" | tail -2
+hn=$(echo "$hout" | tail -1 | sed -n 's/^new \([0-9][0-9]*\)$/\1/p')
+if { [ -n "$kn" ] && [ "$kn" != 0 ]; } || { [ -n "$hn" ] && [ "$hn" != 0 ]; }; then python3 -I build.py --geo 40 | tail -3 || { echo "build failed"; exit 1; }; fi
 git add data docs
 if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
 git -c core.hooksPath=/dev/null commit -q -m "Daily update ($(date +%Y-%m-%d)): $(python3 -I -c "import json;print(len(json.load(open('docs/rounds.json'))['rounds']))") rounds, $(python3 -I pipeline/batch.py count) articles still queued"

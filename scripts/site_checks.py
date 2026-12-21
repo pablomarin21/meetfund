@@ -827,6 +827,21 @@ with sync_playwright() as p:
             na = ev(pg, NOALT); chk('images in a round sheet: alt or beside the name', not na, na[:3])
         chk('accessibility %s: no page errors' % scheme, not pg.errs, pg.errs[:3]); ctx.close()
 
+    # a city the article did not give, taken from another round of the company or from its website, is marked as inferred
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/')
+    for cf, said in [('web', 'deducida de la web de la empresa'), ('co', 'deducida de otra de sus rondas')]:
+        x = next((r for r in rq if r.get('cf') == cf and r.get('ci')), None)
+        if x:
+            hash_(pg, 'r-%d' % x['i'], 1.0)
+            chk('an inferred city (%s) says so in its sheet' % cf, dlg(pg) and said in txt(pg, '#dlg-c .kv'), [x['c'], txt(pg, '#dlg-c .kv')[:160]])
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    y = next(r for r in rq if r.get('ci') and not r.get('cf'))
+    hash_(pg, 'r-%d' % y['i'], 1.0)
+    chk('a city the article gave is not marked', dlg(pg) and count(pg, '#dlg-c .kv .inf') == 0, txt(pg, '#dlg-c .kv')[:120])
+    pg.keyboard.press('Escape'); hash_(pg, 'method', 0.8)
+    chk('the method page explains where cities come from', 'deducida' in txt(pg, '[data-v="method"]'), txt(pg, '[data-v="method"]')[-200:])
+    chk('inferred cities: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
+
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
