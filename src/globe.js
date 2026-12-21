@@ -41,7 +41,8 @@ window.RaisedGlobe = (() => {
     const byId = new Map(), byName = new Map();
     feats.forEach(f => { byId.set(String(f.id), f); byName.set(f.properties.name, f); });
     const small = () => el.clientWidth < 560;
-    const sharp = Math.min(el.clientWidth, el.clientHeight) * (window.devicePixelRatio || 1) > 760;
+    // a phone gets the 2k Earth (0.45 MB less over its connection): at that size the 4k one is barely sharper
+    const sharp = !small() && Math.min(el.clientWidth, el.clientHeight) * (window.devicePixelRatio || 1) > 760;
     const tex = o.base + 'vendor/';
     el.textContent = '';
     const g = new Globe(el, { animateIn: !o.reduced, rendererConfig: { antialias: true, alpha: true } })

@@ -23,6 +23,10 @@ EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (S
   website: `pipeline/hq.py` reads its home page and the imprint, legal, privacy or contact page linked from it (robots.txt
   respected), looks for schema.org address data or a postal address of the round's country, and keeps only the city, the page
   and the date in `data/hq.json`. Such rounds carry `"cf": "co"` or `"cf": "web"`, and their page says the city is inferred.
+- The home's first screen (the totals, the last seven days, the ticker and the top places) comes from `docs/home.json`, a few KB
+  that `build.py` writes with the same figures the page works out from the whole base; it paints while `docs/rounds.json`
+  (about 200 KB over the wire) is still on its way. The page asks for both from its head, and the texts of every language
+  (`i18n.js`) no longer hold the first paint. A phone gets the 2k Earth texture; the globe loads when it comes into view.
 - The "startups raising now" listings live behind a small API (`supabase/functions/raised-startups`).
 - It updates every day: see `ROUTINE.md`.
 

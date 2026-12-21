@@ -19,7 +19,9 @@
 %SEO%
 <link rel="preload" href="%ROOT%vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='%ROOT%vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
+<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data; low, as the choice waits for the data anyway */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='%ROOT%vendor/horizon.webp';l.setAttribute('fetchpriority','low');document.head.appendChild(l)}}catch(e){}</script>
+<script>/* the data starts with the page, not after the scripts: the home asks first for its light file (home.json: the first screen, a few KB), then the whole base; any other address asks for the whole base at once */try{(function(){var b=document.documentElement.getAttribute('data-root')||'',P=window.PF={},h=/^(#home|#globe|#ask)?$/.test(location.hash);if(h){P.h=fetch(b+'home.json').then(function(r){if(!r.ok)throw r.status;return r.json()});P.h.catch(function(){})}P.r=fetch(b+'rounds.json',h?{priority:'low'}:{});P.r.catch(function(){})})()}catch(e){}</script>
+<link rel="preload" href="%ROOT%i18n.js" as="script">
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
 /* Fraunces italic latin-ext */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -611,7 +613,6 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.lwall button{transition:none}.mock{transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="%ROOT%i18n.js"></script>
 </head>
 <body>
 %NOSCRIPT%
@@ -833,6 +834,8 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
  <div class="gate-foot"><button class="linkbtn" type="button" data-gate="look" data-t="gate.look"></button></div>
 </div></dialog>
 
+<!-- the texts of every language: here, not in the head, so the page above paints without waiting for them -->
+<script src="%ROOT%i18n.js"></script>
 <script>
 {
 const I=window.I18N;
@@ -896,7 +899,8 @@ let D,R=[],F=[],INV=[],CO=[],invMap=new Map(),W={},GEO={},ANM=null;
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
 async function load(){
- const res=await fetch(BASE+'rounds.json');const rd=res.body?.getReader();
+ const p=window.PF&&PF.r;if(p)PF.r=null; // asked for in the head, with the page
+ const res=await(p||fetch(BASE+'rounds.json'));const rd=res.body?.getReader();
  if(!rd)return res.json();
  let got=0,ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#prog').textContent=Math.round(got/1024)+' KB'}
  const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}
@@ -942,16 +946,20 @@ async function setLang(l){
 }
 
 /* ---------- overview ---------- */
+/* the first screen: from the whole base (home) or, while it is still on its way, from home.json (lite): the same figures */
+function heroH(u,n,a,nc,wn,wa,big,tk){
+ $('#live').textContent=t('hero.live',{u:fdy(u)});
+ $('#week').innerHTML=`<span>${esc(t('week'))}</span><b>${esc(nr(wn))} · ${eur(wa)}</b>${big?`<span>${esc(t('largest'))} <a href="#r-${big.i}">${esc(big.c)}</a> ${eur(big.a)}, ${esc(stl(big.s))}</span>`:''}`;
+ const hs=$('#hstats');if(hs.dataset.l!==LANG){hs.innerHTML=[['hr','fig.rounds'],['hc','hs.cap'],['hk','fig.ctry']].map(([k,l])=>`<div><dt>${esc(t(l))}</dt><dd id="${k}"></dd></div>`).join('');hs.dataset.l=LANG}
+ cu('hr',n,ni);cu('hc',a,eur);cu('hk',nc,ni);
+ const h=tk.map(r=>`<span>${r.lg?avR(r,'sm'):''}${esc(r.c)}<em>${eur(r.a)}</em></span>`).join('');$('#tick').innerHTML=h+h;
+}
+function lite(h){if(D||!h||!h.u||!$('[data-v="home"].on'))return;heroH(h.u,h.n,h.a,h.k,h.wn,h.wa,h.wb,h.t);GA={co:h.gc,ci:h.gi,recent:[]};rank()}
 function home(){
  const L=pd(D.updated);const ago=n=>{const d=new Date(L);d.setDate(d.getDate()-n);return isoD(d)};
  const rr=R.filter(r=>r.k==='round');const cos=new Set(rr.map(r=>r.co).filter(Boolean));
  const wk=rr.filter(r=>r.d>ago(7));const big=wk.slice().sort((a,b)=>(b.a||0)-(a.a||0))[0];
- $('#live').textContent=t('hero.live',{u:fdy(D.updated)});
- $('#week').innerHTML=`<span>${esc(t('week'))}</span><b>${esc(nr(wk.length))} · ${eur(sum(wk.map(r=>r.a)))}</b>${big?`<span>${esc(t('largest'))} <a href="#r-${big.i}">${esc(big.c)}</a> ${eur(big.a)}, ${esc(stl(big.s))}</span>`:''}`;
- $('#hstats').innerHTML=[['hr','fig.rounds'],['hc','hs.cap'],['hk','fig.ctry']].map(([k,l])=>`<div><dt>${esc(t(l))}</dt><dd id="${k}"></dd></div>`).join('');
- cu('hr',rr.length,ni);cu('hc',sum(rr.map(r=>r.a)),eur);cu('hk',cos.size,ni);
- const tk=rr.filter(r=>r.a).slice(0,40).map(r=>`<span>${r.lg?avR(r,'sm'):''}${esc(r.c)}<em>${eur(r.a)}</em></span>`).join('');
- $('#tick').innerHTML=tk+tk;
+ heroH(D.updated,rr.length,sum(rr.map(r=>r.a)),cos.size,wk.length,sum(wk.map(r=>r.a)),big,rr.filter(r=>r.a).slice(0,40));
  globeData();
  const nsrc=Object.keys(D.sources||{}).length;
  $('#figs').innerHTML=[['fi','fig.inv'],['fo','fig.co'],['fy','fig.ci'],['fs','fig.src']].map(([k,l])=>`<div class="fig"><strong id="${k}"></strong><span>${esc(t(l))}</span></div>`).join('');
@@ -998,14 +1006,17 @@ function drawTm(rows){
 }
 
 /* ---------- small motion helpers ---------- */
-const ANIM=!RM&&'IntersectionObserver'in window;if(ANIM)HTML.classList.add('anim');
+const ANIM=!RM&&'IntersectionObserver'in window;
+// the page paints before this script runs: what the reader already sees stays as it is, only what is further down rises into view
+if(ANIM){for(const e of $$('.rv')){const r=e.getBoundingClientRect();if(r.height&&r.bottom>0&&r.top<innerHeight)e.classList.add('in')}HTML.classList.add('anim')}
 const ni=x=>num(Math.round(x));
 const CUD={};
-function runCu(el){const[v,fmt,key]=el._cu;CUD[key]=1;const t0=performance.now();const step=now=>{if(!el.isConnected)return;const p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=fmt(p<1?v*e:v);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function runCu(el){CUD[el._cu[2]]=1;el._run=1;const t0=performance.now();const step=now=>{if(!el.isConnected)return;const[v,fmt]=el._cu,p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=fmt(p<1?v*e:v);if(p<1)requestAnimationFrame(step);else el._run=0};requestAnimationFrame(step)}
 const IO=ANIM?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;IO.unobserve(el);if(el._cu)runCu(el);else el.classList.add('in')}),{threshold:.12}):null;
 $$('[data-io]').forEach(el=>IO?IO.observe(el):el.classList.add('in'));
 /* a figure that counts up the first time it is seen */
-function cu(id,v,fmt){const el=$('#'+id);if(!el)return;if(!IO||CUD[id]){el.textContent=fmt(v);return}el.textContent=fmt(0);el._cu=[v,fmt,id];IO.observe(el)}
+function cu(id,v,fmt){const el=$('#'+id);if(!el)return;if(el._cu){el._cu=[v,fmt,id];if(!el._run)el.textContent=fmt(CUD[id]?v:0);return} // the same figure again: the count-up goes on to it
+ if(!IO||CUD[id]){el.textContent=fmt(v);return}el.textContent=fmt(0);el._cu=[v,fmt,id];IO.observe(el)}
 const loadJS=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
 if(ANIM&&matchMedia('(hover:hover)').matches)$$('.fc').forEach(c=>{
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--mx',Math.round(x*100)+'%');c.style.setProperty('--my',Math.round(y*100)+'%')});
@@ -2099,6 +2110,7 @@ function renderAll(){
  navBadge();if($('#gate').open)$('#gate-doors').innerHTML=pickH();
 }
 applyStatic();
+if(window.PF&&PF.h)PF.h.then(lite).catch(()=>{}); // the first screen from the light file, if it comes before the whole base
 if(/^(#home|#globe|#ask)?$/.test(location.hash)){show('home');if(MS.role)loadJS(BASE+'globe.js').then(()=>window.RaisedGlobe.preload&&window.RaisedGlobe.preload(BASE,PREVIEW)).catch(()=>{})} // a first visit opens on the choice: the globe's 0.5 MB waits until it closes
 Promise.all([load(),loadW(),fetch(BASE+'geo.json').then(r=>r.json()).catch(()=>({}))]).then(([d,,g])=>{
  D=d;GEO=g;prep();

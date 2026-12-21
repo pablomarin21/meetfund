@@ -1,7 +1,7 @@
 """Site checks: the first choice (investor or startup), onboarding in steps, matching rules, contact requests,
 every language and view, sizes and themes. The directory API is mocked, so nothing reaches production.
 
-  python3 -m http.server 8772 --bind 127.0.0.1 --directory docs    # in another shell
+  python3 scripts/serve.py                                          # in another shell: docs/ on 8772, as GitHub Pages serves it
   python3 scripts/site_checks.py                                    # local build
   python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
 
@@ -841,6 +841,44 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); hash_(pg, 'method', 0.8)
     chk('the method page explains where cities come from', 'deducida' in txt(pg, '[data-v="method"]'), txt(pg, '[data-v="method"]')[-200:])
     chk('inferred cities: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
+
+    # weight: the home paints its first screen from home.json (a few KB) while the whole base (rounds.json) is still on its way,
+    # then the same figures again from the whole base; the texts in every language no longer hold the first paint
+    hj_raw = _ur.urlopen(_ur.Request(BASE + 'home.json', headers={'User-Agent': 'site-check'}), timeout=40).read(); hj = json.loads(hj_raw)
+    chk('home.json is light: under 12 KB', len(hj_raw) < 12000 and len(hj['t']) == 40 and hj['n'] == len(rq), [len(hj_raw), hj['n'], len(rq)])
+    es_html = _ur.urlopen(_ur.Request(BASE + 'es/', headers={'User-Agent': 'site-check'}), timeout=40).read().decode()
+    head = es_html[:es_html.index('</head>')]
+    chk('the head asks for the data at once and does not wait for i18n.js', "'home.json'" in head and 'rounds.json' in head and '<script src="../i18n.js"' not in head
+        and 'rel="preload" href="../i18n.js"' in head and es_html.index('<script src="../i18n.js"') > es_html.index('<main>'))
+    FIRST = ("() => [!!document.querySelector('#boot'), ...['#hr', '#hc', '#hk'].map(s => (document.querySelector(s) || {}).textContent || ''), "
+             "document.querySelector('#week').innerText, document.querySelector('#tick').children.length, "
+             "[...document.querySelectorAll('#grank li')].map(l => l.innerText.replace(/\\s+/g, ' ')).join(' | '), document.querySelector('#live').textContent]")
+    for w, h in [(390, 844), (1280, 860)]:
+        mock = Mock(); ctx, pg = page(b, mock, w=w, h=h, role='look'); held = []
+        pg.route('**/rounds.json', lambda r: held.append(r))  # the whole base waits until we let it go
+        pg.goto(BASE + 'es/', wait_until='domcontentloaded')
+        until(pg, "() => document.querySelector('#week').textContent.length > 10", ms=30000); pg.wait_for_timeout(1800)  # the count-ups end
+        a = ev(pg, FIRST)
+        chk('%d px: the first screen paints from home.json while rounds.json is still coming' % w,
+            a[0] and len(held) == 1 and a[5] == 2 * len(hj['t']) and a[6].count(' | ') == 7 and all(a[1:4]), a[:5])
+        for r in held:
+            r.continue_()
+        pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000); pg.wait_for_timeout(900)
+        z = ev(pg, FIRST)
+        chk('%d px: the whole base shows the same first screen' % w, a[1:] == z[1:], [x for x in zip(a[1:], z[1:]) if x[0] != x[1]][:3])
+        chk('%d px: light first screen, no page errors' % w, not pg.errs, pg.errs[:3])
+        if w < 500:  # a phone gets the 2k Earth
+            until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000); pg.wait_for_timeout(1500)
+            tex = [u.rsplit('/', 1)[-1] for u in pg.reqs if '/vendor/earth-' in u and 'k.jpg' in u]
+            chk('a phone gets the 2k Earth, not the 4k', tex and all(u == 'earth-2k.jpg' for u in tex), tex)
+        ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#r-%d' % rq[0]['i'])
+    chk('a link to a round skips home.json and opens the round',
+        dlg(pg) and not any(u.endswith('/home.json') for u in pg.reqs) and sum(u.endswith('/rounds.json') for u in pg.reqs) == 1,
+        [u.rsplit('/', 1)[-1] for u in pg.reqs if u.endswith('.json')])
+    pg.keyboard.press('Escape'); hash_(pg, 'home', 0.8)
+    chk('then the home from the whole base, no second download', len(txt(pg, '#week')) > 10 and sum(u.endswith('/rounds.json') for u in pg.reqs) == 1, txt(pg, '#week')[:80])
+    chk('weight checks: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
 
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',

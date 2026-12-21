@@ -11,7 +11,7 @@ Inputs (all committed):
   data/aliases.json    spellings of one investor, counted as one, and look-alike names of different firms (pipeline/aliases.py)
 Checks every extracted amount against the amounts in the article, converts it to euros, cleans investor names, merges spellings,
 merges the same round reported by several sources, attaches the sources, and writes docs/rounds.json, docs/w/<lang>.json,
-docs/geo.json and one page per language, and data/duplicados.md: the investor names that may still be one firm, for a person.
+docs/geo.json, docs/home.json (the home's first screen, light) and one page per language, and data/duplicados.md: the investor names that may still be one firm, for a person.
 Run: python3 -I build.py [--geo N]   (N = most new cities to look up, default 40)
 """
 import json, re, collections, unicodedata, os, sys, datetime, shutil, html
@@ -516,6 +516,36 @@ os.makedirs(os.path.join(OUT, 'w'), exist_ok=True)
 json.dump(res, open(os.path.join(OUT, 'rounds.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 keys = {f'{a}|{b}' for a, b in pairs}
 json.dump({k: v for k, v in geo.items() if v and k in keys}, open(os.path.join(OUT, 'geo.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# docs/home.json: the home's first screen in a few KB, painted while rounds.json (~200 KB over the wire) is still on its way.
+# The figures are the ones home() in src/index.html works out from the whole base, in its order; scripts/site_checks.py checks they agree.
+_R = sorted((r for r in out if r['k'] in ('round', 'grant')), key=lambda r: (r['d'], r['a'] or 0), reverse=True)
+_rr = [r for r in _R if r['k'] == 'round']
+_s7 = (datetime.date.fromisoformat(res['updated']) - datetime.timedelta(days=7)).isoformat()
+_wk = [r for r in _rr if r['d'] > _s7]
+_big = max(_wk, key=lambda r: r['a'] or 0) if _wk else None
+_gco, _gci = {}, {}
+for r in _rr:  # the globe's places, as globeData() counts them: a city only where geo.json places it
+    _a = r['a'] or 0
+    for _k, _m, _o in ((r['co'], _gco, {'name': r['co']}), (f"{r['ci']}|{r['co']}" if r['ci'] and r['co'] and geo.get(f"{r['ci']}|{r['co']}") else None, _gci, {'name': r['ci'], 'co': r['co']})):
+        if _k:
+            o = _m.setdefault(_k, dict(_o, n=0, a=0, top=0, tc=''))
+            o['n'] += 1; o['a'] += _a
+            if _a > o['top']:
+                o['top'], o['tc'] = _a, r['c']
+
+
+def _tops(m):  # the top 8 by capital and by rounds: enough for the ranking in either order
+    v = list(m.values())
+    keep = {id(x) for x in sorted(v, key=lambda x: (-x['a'], -x['n']))[:8] + sorted(v, key=lambda x: (-x['n'], -x['a']))[:8]}
+    return [x for x in v if id(x) in keep]
+
+
+json.dump(dict(u=res['updated'], n=len(_rr), a=sum(r['a'] or 0 for r in _rr), k=len({r['co'] for r in _rr if r['co']}),
+               wn=len(_wk), wa=sum(r['a'] or 0 for r in _wk), wb=_big and {x: _big[x] for x in ('i', 'c', 'a', 's')},
+               t=[{x: r[x] for x in ('i', 'c', 'a', 'lg', 'dm') if r.get(x) is not None} for r in _rr if r['a']][:40],
+               gi=_tops(_gci), gc=_tops(_gco)),
+          open(os.path.join(OUT, 'home.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 for lg in LANGS[1:]:
     json.dump({i: wi[k][lg] for i, k in wkeys.items() if k in wi and wi[k].get(lg)}, open(os.path.join(OUT, 'w', lg + '.json'), 'w'),
               ensure_ascii=False, separators=(',', ':'))
