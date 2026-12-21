@@ -18,6 +18,15 @@ def post(body):
     except Exception as e: return str(e)
 s0, i0 = directory(); print('before: startups', len(s0), 'investors', len(i0))
 res = []; ok = lambda n, c, x='': (res.append((n, bool(c))), print(('  ok   ' if c else '  FAIL ') + n, '' if c else str(x)[:300]))
+notes = []
+def posting(pg, op, act):
+    """Do act() and note what the directory says about the email notice of that operation."""
+    try:
+        with pg.expect_response(lambda r: r.url.startswith(API) and r.request.method == 'POST' and json.loads(r.request.post_data or '{}').get('op') == op, timeout=40000) as ri:
+            act()
+        notes.append((op, ri.value.json().get('notice')))
+    except Exception as e:
+        notes.append((op, 'no answer: ' + str(e)[:80]))
 inv = st = None; errs = []
 def visitor(b):
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page()
@@ -45,7 +54,7 @@ with sync_playwright() as p:
         pi.fill('#iv-name', 'ZZ Prueba interna'); pi.fill('#iv-firm', 'ZZ Fondo de prueba'); pi.select_option('#iv-type', 'Angel'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
         for v in ['Fintech', 'Seed', 'EU']: pi.click('#iform .tg[data-val="%s"]' % v)
         pi.fill('#iv-tmin', '250000'); pi.fill('#iv-tmax', '2000000'); pi.fill('#iv-thesis', 'Prueba interna del formulario; se borra enseguida.'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
-        pi.fill('#iv-email', IMAIL); pi.check('#iform input[name=consent]'); pi.wait_for_timeout(4300); pi.click('#iform button[type=submit]')
+        pi.fill('#iv-email', IMAIL); pi.check('#iform input[name=consent]'); pi.wait_for_timeout(4300); posting(pi, 'create', lambda: pi.click('#iform button[type=submit]'))
         inv = plink(pi, 'iedit'); ok('investor: profile published through the three steps', inv, T(pi, '#fmsg'))
         s1, i1 = directory(); mine = next((x for x in i1 if inv and x['id'] == inv[0]), None)
         ok('investor: in the public directory with its criteria', mine and mine['sectors'] == ['Fintech'] and mine['stages'] == ['Seed'] and mine['regions'] == ['EU'] and mine['tmin'] == 250000 and mine['tmax'] == 2000000, mine)
@@ -62,7 +71,7 @@ with sync_playwright() as p:
                 elif nme in vals: ps.fill(sel, vals[nme])
                 elif req: ps.fill(sel, '2' if typ == 'number' else 'ZZ prueba')
             if step < 2: ps.click('#sform [data-next]'); ps.wait_for_timeout(300)
-        ps.wait_for_timeout(4300); ps.click('#sform button[type=submit]')
+        ps.wait_for_timeout(4300); posting(ps, 'create', lambda: ps.click('#sform button[type=submit]'))
         st = plink(ps, 'edit'); ok('startup: published through the three steps', st, T(ps, '#fmsg'))
         if st and inv:
             ps.click('#dlg-c a[href="#match-st"]')
@@ -72,7 +81,7 @@ with sync_playwright() as p:
             html = ps.evaluate("() => document.documentElement.outerHTML")
             ok('startup: no investor contact before asking', IMAIL not in html and IMAIL[::-1] not in html)
             ps.click('#mres .msec:not([id]) [data-req="%s"]' % inv[0]); ps.wait_for_selector('#rq-msg')
-            ps.fill('#rq-msg', 'Prueba interna: se borra enseguida.'); ps.click('#rform button[type=submit]')
+            ps.fill('#rq-msg', 'Prueba interna: se borra enseguida.'); posting(ps, 'send', lambda: ps.click('#rform button[type=submit]'))
             ok('startup: request sent, shown as waiting', until(ps, "() => /pendiente/.test((document.querySelector('#rq-sent') || {}).innerText || '')") and N(ps, '[data-req="%s"]' % inv[0]) == 0, T(ps, '#fmsg') or T(ps, '#rq-sent'))
             html = ps.evaluate("() => document.documentElement.outerHTML")
             ok('startup: still no contact while waiting', IMAIL not in html and IMAIL[::-1] not in html)
@@ -82,11 +91,19 @@ with sync_playwright() as p:
             pi.click('#nav-go')
             ok('investor: inbox shows the startup and its note', until(pi, "() => document.querySelectorAll('#rq-inbox .rq [data-dec]').length == 2") and 'ZZ Prueba interna' in T(pi, '#rq-inbox') and 'se borra enseguida' in T(pi, '#rq-inbox'), T(pi, '#rq-inbox')[:300])
             ok('investor: the startup is also listed as a fit', until(pi, "() => /ZZ Prueba interna/.test((document.querySelector('#mres .msec:not([id])') || {}).innerText || '')"))
-            pi.click('#rq-inbox [data-dec="accept"]')
+            posting(pi, 'decide', lambda: pi.click('#rq-inbox [data-dec="accept"]'))
             ok('investor: accepted, nothing left to decide', until(pi, "() => document.querySelectorAll('#rq-inbox [data-dec]').length == 0 && document.querySelectorAll('#rq-inbox .rq').length == 1 && !document.querySelector('#nav-go .nb')"), T(pi, '#rq-inbox')[:300])
             # ---- the startup comes back: has the contact
             ps.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")  # coming back to the tab: the page updates itself
             ok('startup: accepted, and now it has the investor contact', until(ps, "() => /Aceptada/.test((document.querySelector('#rq-sent') || {}).innerText || '')") and ps.evaluate("() => (document.querySelector('#rq-sent [data-mail]') || {dataset: {}}).dataset.mail || ''")[::-1] == IMAIL, T(ps, '#rq-sent')[:300])
+            # ---- another device: the link an email notice carries opens the profile there, with nothing stored beforehand
+            pd = visitor(b); boot(pd, '#in-i-%s.%s' % inv)
+            ok('another device: the email link opens the investor inbox', until(pd, "() => document.querySelectorAll('#rq-inbox .rq').length == 1") and pd.evaluate("() => location.hash") == '#match-inv'
+               and not pd.evaluate("() => document.querySelector('#gate').open"), pd.evaluate("() => location.hash"))
+            pe = visitor(b); boot(pe, '#in-s-%s.%s' % st)
+            ok('another device: the email link opens the founder requests, already accepted', until(pe, "() => /Aceptada/.test((document.querySelector('#rq-sent') || {}).innerText || '')") and pe.evaluate("() => location.hash") == '#match-st', pe.evaluate("() => location.hash"))
+            ok('notices: the directory answers for each one (sent, or skipped while no sender is set)', len(notes) == 4 and all(n in ('sent', 'skipped') for _, n in notes), notes)
+            print('  notices:', notes)
         # ---- both leave
         if st:
             ps.evaluate("h => { location.hash = h }", 'edit-%s.%s' % st); ps.wait_for_selector('#fdel'); ps.click('#fdel'); ps.wait_for_timeout(2500)

@@ -41,7 +41,7 @@ class Mock:
     """The directory API, in memory, with the same rules as the real function."""
     def __init__(self):
         self.S = startups0(); self.I = investors0(); self.Q = []; self.tok = {'sfin': 'tokS', 'ia': 'tokA', 'ib': 'tokB'}
-        self.posts = []; self.n = 0; self.down = False; self.fail = None
+        self.posts = []; self.n = 0; self.down = False; self.fail = None; self.mail = False
     def fits(self, v, s):
         reg = REG.get(s.get('country') or '', '')
         return ((not v['sectors'] or s['sector'] in v['sectors']) and (not v['stages'] or s['stage'] in v['stages'])
@@ -51,12 +51,15 @@ class Mock:
         if self.down: return route.abort()
         def out(code, o): return route.fulfill(status=code, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(o))
         if rq.method == 'GET':
-            return out(200, {'updated': NOW, 'startups': self.S, 'investors': [{k: x for k, x in v.items() if k not in PRIV} for v in self.I]})
+            return out(200, {'updated': NOW, 'mail': self.mail, 'startups': self.S, 'investors': [{k: x for k, x in v.items() if k not in PRIV} for v in self.I]})
         if rq.method == 'OPTIONS':
             return route.fulfill(status=204, headers={'access-control-allow-origin': '*', 'access-control-allow-headers': '*'})
         b = json.loads(rq.post_data or '{}'); self.posts.append(b); op = b.get('op')
         find = lambda lst, i: next((x for x in lst if x['id'] == i), None)
         mine = lambda i: self.tok.get(i) is not None and self.tok.get(i) == b.get('token')
+        if b.get('kind') == 'mail':  # the link at the foot of an email notice
+            good = op == 'off' and b.get('who') in ('i', 's') and re.match(r'^[a-f0-9]{32}$', b.get('sig') or '')
+            return out(200, {'ok': True}) if good else out(404, {'error': 'not_found'})
         if b.get('kind') == 'request':
             if op == 'send':
                 s = find(self.S, b.get('startup')); v = find(self.I, b.get('investor'))
@@ -124,7 +127,7 @@ def go(pg, path):
     pg.wait_for_timeout(500)
 def hash_(pg, h, wait=0.5):
     pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(int(wait * 1000))
-RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for|flow|mock|home|ft)\.[a-z0-9.]+$', re.I)
+RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for|flow|mock|home|ft|in|mail)\.[a-z0-9.]+$', re.I)
 def rawkeys(pg):
     got = pg.evaluate("""() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) { const s = w.currentNode.nodeValue.trim(); if (s && s.length < 40 && !/\\s/.test(s)) o.push(s) } return o }""")
@@ -534,7 +537,21 @@ with sync_playwright() as p:
     # lazy images: keep the wall in view until every one has arrived (a busy machine can take a while)
     until(pg, "() => { document.querySelector('#lwall').scrollIntoView(); const i = [...document.querySelectorAll('#lwall img')]; return i.length && i.every(x => x.complete && x.naturalWidth) }", ms=45000)
     loaded = ev(pg, "() => [...document.querySelectorAll('#lwall img')].filter(i => i.complete && i.naturalWidth >= 32).length")
-    chk('logo wall: real logos, all loaded', n >= 12 and loaded == n, '%s of %s' % (loaded, n))
+    # the files themselves, asked one by one: the wall takes the latest companies that have a logo
+    import urllib.request as _ur
+    rj = json.loads(_ur.urlopen(_ur.Request(BASE + 'rounds.json', headers={'User-Agent': 'site-check'}), timeout=40).read())
+    doms = []
+    for r in sorted((r for r in rj['rounds'] if r.get('lg') and r.get('dm')), key=lambda r: r['d'], reverse=True):
+        if r['dm'] not in doms: doms.append(r['dm'])
+    def served(d):
+        try:
+            x = _ur.urlopen(_ur.Request(BASE + 'logos/' + d + '.webp', headers={'User-Agent': 'site-check'}), timeout=30); body = x.read()
+            return x.status == 200 and body[:4] == b'RIFF' and body[8:12] == b'WEBP'
+        except Exception: return False
+    lost = [d for d in doms[:60] + list(rj.get('il', {}).values()) if not served(d)]
+    chk('logos: the files of the latest 60 companies and of every investor are served', len(doms) >= 60 and not lost, lost[:5])
+    # on screen: an image the network dropped falls back to initials, so allow two on a busy machine
+    chk('logo wall: real logos on screen', n >= 12 and loaded >= n - 2, '%s of %s' % (loaded, n))
     chk('logo wall: one logo per company', ev(pg, "() => { const t = [...document.querySelectorAll('#lwall button')].map(b => b.title); return new Set(t).size == t.length }"))
     name = ev(pg, "() => document.querySelector('#lwall button').title")
     pg.click('#lwall button'); pg.wait_for_timeout(700)
@@ -576,6 +593,34 @@ with sync_playwright() as p:
     chk('phone: logo wall fits, two dozen at most', 12 <= ev(pg, "() => [...document.querySelectorAll('#lwall button')].filter(b => b.offsetWidth).length") <= 24 and overflow(pg) == 0)
     chk('phone: example cards stay inside their door', ev(pg, "() => [...document.querySelectorAll('main .door')].every(d => { const m = d.querySelector('.mock').getBoundingClientRect(), r = d.getBoundingClientRect(); return m.left >= r.left - 1 && m.right <= r.right + 1 })"))
     chk('K phone: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # ---- L. links from the email notices
+    print('L. links from email notices')
+    mock = Mock(); mock.Q.append({'id': 'rq9', 'investor': 'ia', 'startup': 'sfin', 'message': 'Hola, encajamos.', 'status': 'pending', 'created': NOW, 'decided': None})
+    ctx, pg = page(b, mock, 1280, 860, 'light', role=None); go(pg, 'es/#in-i-ia.tokA')
+    chk('email link: an investor lands on the inbox, signed in, without the first-screen question', until(pg, "() => document.querySelectorAll('#rq-inbox .rq').length == 1", ms=20000) and not gate(pg) and role(pg) == 'inv')
+    chk('email link: the key leaves the address bar and stays on the device', ev(pg, "() => location.hash") == '#match-inv' and ev(pg, "() => JSON.parse(localStorage.getItem('raised-imine') || '{}').ia") == 'tokA')
+    chk('L investor: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); mock.Q.append({'id': 'rq9', 'investor': 'ia', 'startup': 'sfin', 'message': 'Hola, encajamos.', 'status': 'accepted', 'created': NOW, 'decided': NOW})
+    ctx, pg = page(b, mock, 390, 844, 'dark', role=None); go(pg, 'es/#in-s-sfin.tokS')
+    chk('email link: a founder lands on their requests and sees the contact', until(pg, "() => document.querySelectorAll('#rq-sent .rq').length == 1", ms=20000) and not gate(pg) and role(pg) == 'st'
+        and count(pg, '#rq-sent .rq a[href]') >= 1 and ev(pg, "() => location.hash") == '#match-st' and overflow(pg) == 0)
+    chk('L founder: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, 1280, 860, 'light', role='look'); go(pg, 'es/#in-i-ia.wrongwrongwrongwrongwrong')
+    until(pg, "() => location.hash == '#match-inv'", ms=15000); pg.wait_for_timeout(900)
+    chk('email link: a wrong key gives nothing', ev(pg, "() => localStorage.getItem('raised-imine')") in (None, '{}') and count(pg, '#rq-inbox .rq') == 0)
+    go(pg, 'es/#nomail-i-ia.' + 'a' * 32); pg.wait_for_timeout(900)
+    chk('email link: stopping the notices tells the directory and lands on the home page',
+        any(x.get('kind') == 'mail' and x.get('op') == 'off' and x.get('who') == 'i' and x.get('id') == 'ia' for x in mock.posts) and ev(pg, "() => location.hash") == '#home')
+    chk('L links: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    for on in (False, True):
+        mock = Mock(); mock.mail = on; ctx, pg = page(b, mock, 1280, 860, 'light', role='look'); go(pg, 'es/#ilist')
+        until(pg, "() => !!document.querySelector('#iform .mailh')", ms=20000); pg.wait_for_timeout(500)
+        a = ev(pg, "() => { const e = document.querySelector('#iform .mailh'); return !!e && !e.hidden && e.textContent.length > 20 }")
+        pg.keyboard.press('Escape'); hash_(pg, 'list', 0.8); until(pg, "() => !!document.querySelector('#sform .mailh')", ms=20000); pg.wait_for_timeout(300)
+        c = ev(pg, "() => { const e = document.querySelector('#sform .mailh'); return !!e && !e.hidden && e.textContent.length > 20 }")
+        chk('forms promise an email only when notices are on (%s)' % ('on' if on else 'off'), a == on and c == on, [a, c])
+        chk('L hints %s: no raw keys, no page errors' % on, not rawkeys(pg) and not pg.errs, [rawkeys(pg)[:3], pg.errs[:3]]); ctx.close()
     b.close()
 
 print('\n%d checks, %d passed, %d failed' % (ok + bad, ok, bad))

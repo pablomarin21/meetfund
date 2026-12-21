@@ -1216,12 +1216,12 @@ function fundsView(){
 }
 
 /* ---------- startups raising now ---------- */
-let SL=null,IL=[],SLerr=false;
+let SL=null,IL=[],SLerr=false,MAILON=false;
 const mine=()=>{try{return JSON.parse(store.get('raised-mine')||'{}')}catch(e){return{}}};
 function setMine(id,tok){const m=mine();if(tok)m[id]=tok;else delete m[id];store.set('raised-mine',JSON.stringify(m))}
 async function loadSL(force){
  if(SL&&!force)return SL;
- try{const r=await fetch(API,{cache:force?'no-store':'default'});if(!r.ok)throw 0;const j=await r.json();SL=j.startups||[];IL=j.investors||[];SLerr=false}catch(e){SLerr=true;SL=SL||[]}
+ try{const r=await fetch(API,{cache:force?'no-store':'default'});if(!r.ok)throw 0;const j=await r.json();MAILON=!!j.mail;$$('.mailh').forEach(e=>e.hidden=!MAILON);SL=j.startups||[];IL=j.investors||[];SLerr=false}catch(e){SLerr=true;SL=SL||[]}
  return SL;
 }
 async function api(body){
@@ -1281,7 +1281,7 @@ function formHTML(s,edit){
  s=s||{};formOpened=Date.now();
  let n=0;
  const f=FF.map(([k,l,ty,req,max,w])=>{
-  if(k==='sec')return`${n++?'</section>':''}<section class="stp"><h3>${esc(t(l))}</h3>`;
+  if(k==='sec')return`${n++?'</section>':''}<section class="stp"><h3>${esc(t(l))}</h3>${l==='fm.sec3'?`<p class="mut mailh" style="grid-column:1/-1;font-size:14px;margin-top:-6px"${MAILON?'':' hidden'}>${esc(t('mail.hint.s'))}</p>`:''}`;
   const id='fm-'+k,v=s[k]??'',lab=`<label for="${id}">${esc(t(l))}${req?' <i>*</i>':''}</label>`;
   const ph=k==='traction'?t('fm.tractionph'):k==='calendar'?'https://calendly.com/…':ty==='url'?'https://':'';
   let inp;
@@ -1361,6 +1361,13 @@ const MS={role:(r=>r==='inv'||r==='st'||r==='look'?r:'')(store.get('raised-role'
  pt:jget('raised-pitch',{sector:'',stage:'',country:'',target:0})};
 ['sectors','stages','regions'].forEach(k=>{if(!Array.isArray(MS.th[k]))MS.th[k]=[]});
 function setRole(r){MS.role=r;store.set('raised-role',r);navBadge()}
+// a link from an email notice carries the key to one profile; this device keeps it from now on
+async function signIn(who,id,tok){
+ history.replaceState(null,'',who==='i'?'#match-inv':'#match-st'); // the key does not stay in the address bar
+ try{await api(who==='i'?{kind:'investor',op:'get',id,token:tok}:{op:'get',id,token:tok});(who==='i'?setIMine:setMine)(id,tok);toast(t('in.ok'))}
+ catch(e){toast(t('in.bad'))}
+ await loadSL(true);route();
+}
 const saveTh=()=>store.set('raised-thesis',JSON.stringify(MS.th)),savePt=()=>store.set('raised-pitch',JSON.stringify(MS.pt));
 const ownSt=()=>{const m=mine();return(SL||[]).find(s=>m[s.id])},ownIv=()=>{const m=imine();return IL.find(v=>m[v.id])};
 const thOf=v=>({sectors:v.sectors||[],stages:v.stages||[],regions:v.regions||[],tmin:Number(v.tmin)||0});
@@ -1451,7 +1458,7 @@ function pick(r){
  history.replaceState(null,'','#'+(r==='inv'?'ilist':'list'));r==='inv'?openIvForm():openForm();
 }
 function gateMaybe(){
- if(MS.role||/^#(r|i|s|iv|edit|iedit)-|^#i?list$|^#match-/.test(location.hash))return;
+ if(MS.role||/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash))return;
  const g=$('#gate');$('#gate-doors').innerHTML=pickH();if(!g.open)g.showModal();
 }
 function critH(){
@@ -1593,7 +1600,7 @@ function ivFormHTML(v,edit){
   <div class="fld" data-k="type"><label for="iv-type">${esc(t('if.type'))} <i>*</i></label><select id="iv-type" name="type" required><option value="">${esc(t('fm.select'))}</option>${ITY.map(x=>`<option value="${esc(x)}"${x===v.type?' selected':''}>${esc(tyl(x))}</option>`).join('')}</select></div>
   <div class="fld" data-k="country"><label for="iv-country">${esc(t('chip.co'))}</label><select id="iv-country" name="country">${selOpts('country',v.country)}</select></div>${inp('website','url',{ph:'https://',w:1})}</section>
   <section class="stp"><h3>${esc(t('mv.crit.i'))}</h3>${grp('sectors',SECS(),sl,t('mv.anyh'))}${grp('stages',ST6,stl)}${grp('regions',I.REGIONS,g=>t('reg.'+g))}${inp('tmin','num')}${inp('tmax','num')}${inp('thesis','area',{max:300,w:1})}</section>
-  <section class="stp"><h3>${esc(t('if.sec3'))}</h3><p class="mut" style="grid-column:1/-1;font-size:14px;margin-top:-6px">${esc(t('if.contacth'))}</p>${inp('calendar','url',{ph:'https://calendly.com/…',w:1})}${inp('linkedin','url',{ph:'https://'})}${inp('email','email',{max:120})}
+  <section class="stp"><h3>${esc(t('if.sec3'))}</h3><p class="mut" style="grid-column:1/-1;font-size:14px;margin-top:-6px">${esc(t('if.contacth'))} <span class="mailh"${MAILON?'':' hidden'}>${esc(t('mail.hint.i'))}</span></p>${inp('calendar','url',{ph:'https://calendly.com/…',w:1})}${inp('linkedin','url',{ph:'https://'})}${inp('email','email',{max:120})}
   ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('if.consent'))}</span></label>`}</section>
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
@@ -1721,6 +1728,8 @@ function route(){
  if(m=h.match(/^#iv-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIv(m[1]);return}
  if(m=h.match(/^#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIvEdit(m[1],m[2]);return}
  if(h==='#ilist'){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIvForm();return}
+ if(m=h.match(/^#in-([is])-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){signIn(m[1],m[2],m[3]);return}
+ if(m=h.match(/^#nomail-([is])-([a-z0-9]+)\.([a-f0-9]{32})$/)){history.replaceState(null,'','#home');api({kind:'mail',op:'off',who:m[1],id:m[2],sig:m[3]}).then(()=>toast(t('mail.off')),()=>toast(t('in.bad')));route();return}
  prevHash=h;if(dlg.open)dlg.close();
  if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();window.scrollTo(0,0);return}
  if(h==='#ask'||h==='#globe'){show('home');const a=$$('nav .links a').find(a=>a.getAttribute('href')===h);if(a)a.setAttribute('aria-current','page');requestAnimationFrame(()=>{$(h).scrollIntoView();drawTm(tmRows());skyFit()});if(h==='#globe')mountGlobe();return}
