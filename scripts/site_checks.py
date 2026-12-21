@@ -714,6 +714,61 @@ with sync_playwright() as p:
     chk('not found in English too', until(pg, "() => document.querySelector('#dlg').open && document.querySelector('#dlg-h').textContent == 'We couldn’t find this'"), txt(pg, '#dlg-h'))
     ctx.close()
 
+    # the question box knows the names in the data: who invested in a company and what an investor invested in, in six languages;
+    # a name on its own; a name that is not here; the questions it already understood still read the same
+    import urllib.request as _ur, unicodedata as _ud
+    def pslug(x):  # the page's slug()
+        x = _ud.normalize('NFD', str(x).lower()); x = ''.join(ch for ch in x if not _ud.combining(ch))
+        return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', x))
+    rq = [r for r in json.loads(_ur.urlopen(_ur.Request(BASE + 'rounds.json', headers={'User-Agent': 'site-check'}), timeout=40).read())['rounds'] if r.get('k') == 'round']
+    byc = collections.Counter(pslug(r['c']) for r in rq)
+    comp = 'Ramp' if byc.get('ramp') else max(rq, key=lambda r: (byc[pslug(r['c'])], len(r.get('v') or [])))['c']
+    cinv = collections.Counter(n for r in rq if pslug(r['c']) == pslug(comp) for n in set((r.get('l') or []) + (r.get('v') or [])))
+    byi = collections.Counter(n for r in rq for n in set(r.get('v') or []))
+    inv = byi.most_common(1)[0][0]
+    def ask(pg, q):
+        pg.fill('#askq', q); pg.press('#askq', 'Enter'); pg.wait_for_timeout(250)
+        return ev(pg, """() => ({chips: [...document.querySelectorAll('#parsed .chip')].map(c => [c.querySelector('small').textContent, c.lastChild.textContent]),
+          parsed: document.querySelector('#parsed').innerText, who: (document.querySelector('#answer .who') || {}).innerText || '',
+          rows: [...document.querySelectorAll('#answer .row .nm')].map(x => x.textContent), n: ([...document.querySelectorAll('#parsed > span:not(.chip)')].pop() || {textContent: ''}).textContent.replace(/\\D/g, '')})""")
+    WHO = {'': 'Who invested in %s?', 'es': '¿Quién ha invertido en %s?', 'fr': 'Qui a investi dans %s ?', 'de': 'Wer hat in %s investiert?', 'it': 'Chi ha investito in %s?', 'pt': 'Quem investiu na %s?'}
+    WHAT = {'': 'What has %s invested in?', 'es': '¿En qué ha invertido %s?', 'fr': 'Dans quoi a investi %s ?', 'de': 'Worin hat %s investiert?', 'it': 'In cosa ha investito %s?', 'pt': 'Em que investiu %s?'}
+    CHIPC = {'': 'Company', 'es': 'Empresa', 'fr': 'Entreprise', 'de': 'Unternehmen', 'it': 'Azienda', 'pt': 'Empresa'}
+    for lg in WHO:
+        mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, lg + ('/' if lg else '') + '#ask')
+        a = ask(pg, WHO[lg] % comp)
+        chk('question box %s: who invested in %s' % (lg or 'en', comp), [c[0] for c in a['chips']] == [CHIPC[lg]] and pslug(a['chips'][0][1]) == pslug(comp) and a['n'] == str(byc[pslug(comp)]) and a['rows'] and all(pslug(x) == pslug(comp) for x in a['rows'])
+            and cinv.most_common(1)[0][0] in a['who'], a)
+        a = ask(pg, WHAT[lg] % inv)
+        chk('question box %s: what %s invested in' % (lg or 'en', inv), len(a['chips']) == 1 and a['chips'][0][1] == inv and a['n'] == str(byi[inv]), a)
+        chk('question box %s: no page errors' % (lg or 'en'), not pg.errs, pg.errs[:3]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#ask')
+    a = ask(pg, comp)
+    one = next((r['c'] for r in rq if byc[pslug(r['c'])] == 1 and r['c'].isalpha() and len(r['c']) > 5), None)
+    if one:
+        a1 = ask(pg, '¿Quién ha invertido en %s?' % one)
+        chk('question box: one round is said in the singular', [c[0] for c in a1['chips']] == ['Empresa'] and ev(pg, "() => [...document.querySelectorAll('#parsed > span:not(.chip)')].pop().textContent").strip() == '1 ronda', [one, a1])
+    chk('question box: a company name on its own', [c[0] for c in a['chips']] == ['Empresa'] and pslug(a['chips'][0][1]) == pslug(comp) and a['who'].startswith('Quién ha invertido en '), a)
+    a = ask(pg, '¿quién ha invertido en Zzqxv?')
+    chk('question box: a company that is not here says so, and lists nothing', 'Ninguna empresa llamada «zzqxv»' in a['parsed'] and not a['rows'] and not a['chips'], a)
+    a = ask(pg, '¿En qué ha invertido Zzqxv Partners?')
+    chk('question box: an investor that is not here says so', 'Ningún inversor llamado «zzqxv partners»' in a['parsed'] and not a['rows'], a)
+    a = ask(pg, '¿Quién ha invertido en fintech en Londres?')
+    fl = sum(1 for r in rq if r.get('se') == 'Fintech' and r.get('ci') == 'London')
+    chk('question box: who invested in a sector and a city reads both, and lists the investors of those rounds', [c[0] for c in a['chips']] == ['Sector', 'País', 'Ciudad'] and a['n'] == str(fl)
+        and (a['who'].startswith('Inversores de estas rondas') if fl else not a['who']), a)
+    a = ask(pg, 'Rondas lideradas por Balderton Capital')
+    chk('question box: rounds led by an investor read as before', len(a['chips']) == 1 and 'Balderton Capital' in a['chips'][0][1] and not a['who'], a)
+    a = ask(pg, 'Rondas seed en fintech')
+    chk('question box: a stage and a sector read as before, no name', sorted(c[0] for c in a['chips']) == sorted(['Fase', 'Sector']) and not a['who'], a)
+    ex = ev(pg, "() => [...document.querySelectorAll('#ex button')].map(b => b.textContent)")
+    chk('question box: the examples ask who invested in a company and what an investor invested in', len(ex) == 8 and ex[6].startswith('¿Quién ha invertido en ') and ex[7].startswith('¿En qué ha invertido '), ex)
+    pg.click('#ex button:nth-child(7)'); pg.wait_for_timeout(300)
+    chk('question box: the who example answers with its investors', count(pg, '#parsed .chip') == 1 and len(txt(pg, '#answer .who')) > 20, txt(pg, '#parsed'))
+    pg.click('#askopen'); pg.wait_for_timeout(500)
+    chk('question box: opening the answer shows those rounds in Rounds', ev(pg, "() => location.hash") == '#rounds' and ev(pg, "() => document.querySelector('#f-q').value") != '', ev(pg, "() => [location.hash, document.querySelector('#f-q').value]"))
+    chk('question box: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
+
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}

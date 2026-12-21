@@ -158,6 +158,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .rank b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
 .rank small{display:block;color:var(--n-mut);font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank strong{font-size:14px;white-space:nowrap}
+#answer .who{margin:14px 0 0;font-size:16px;line-height:1.55}#answer .who a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .rank small.g1{color:var(--clay);font-weight:600;white-space:normal}
 .glnote{margin:10px 15px 2px;font-size:13px;color:var(--n-mut);display:flex;gap:8px;align-items:center}
 .glnote::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--clay);flex:none}
@@ -884,7 +885,7 @@ const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 const nrm=s=>' '+String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[’'`´«»“”"¿?¡!.,;:()]/g,' ').replace(/\s+/g,' ').trim()+' ';
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const STAGES=['Pre-seed','Seed','Series A','Series B','Series C','Series D+','Growth','Debt','Grant','Undisclosed'];
-let D,R=[],F=[],INV=[],CO=[],invMap=new Map(),W={},GEO={};
+let D,R=[],F=[],INV=[],CO=[],invMap=new Map(),W={},GEO={},ANM=null;
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
 async function load(){
@@ -898,6 +899,7 @@ async function loadW(){if(LANG==='en'){W={};return}try{W=await(await fetch(BASE+
 const wd=r=>(W[r.i])||r.w||'';
 
 function prep(){
+ ANM=null;
  R=D.rounds.filter(r=>r.k==='round'||r.k==='grant').sort((a,b)=>b.d.localeCompare(a.d)||(b.a||0)-(a.a||0));
  F=D.rounds.filter(r=>r.k==='fund').sort((a,b)=>b.d.localeCompare(a.d));
  R.forEach(r=>{r.v=r.v||[];r.l=r.l||[]});
@@ -959,7 +961,8 @@ function home(){
  const ti=INV.slice(0,10);
  $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span>${kdH(i)}</span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#fhome').innerHTML=F.slice(0,6).map(fcard).join('');
- $('#ex').innerHTML=I.EX[LANG].map(e=>`<button type="button">${esc(e)}</button>`).join('');
+ const exd=[];{const d=pd(D.updated);d.setDate(d.getDate()-30);const since=isoD(d),big=R.filter(r=>r.k==='round'&&r.d>since&&r.a&&r.v.length).sort((a,b)=>b.a-a.a)[0];if(big)exd.push(t('ask.exwho',{c:big.c}));if(INV[0])exd.push(t('ask.exwhat',{i:INV[0].n}))}
+ $('#ex').innerHTML=[...I.EX[LANG],...exd].map(e=>`<button type="button">${esc(e)}</button>`).join('');
  runAsk(I.EX[LANG][0]);
  $('#how1').textContent=t('how.1h',{n:nsrc});
  $('#srcs').innerHTML=Object.entries(D.sources||{}).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<span>${esc(n)}<em>${num(c)}</em></span>`).join('');
@@ -1170,8 +1173,50 @@ function countryPats(){
  return CPAT;
 }
 const REGW=[['\\b(latin ?america|latam|latinoamerica|america latina|amerique latine|lateinamerika|sudamerica|south america)','LA'],['\\b(north america|norteamerica|norte america|amerique du nord|nordamerika|nord ?america|america do norte)','NA'],['\\b(middle east|oriente medio|moyen orient|nahen osten|naher osten|medio oriente|mena)\\b','ME'],['\\b(africa|afrique|afrika|african|africain|africano)','AF'],['\\b(asia|asie|asien|asian|asiatic|asiat)','AS'],['\\b(oceania|oceanie|ozeanien)','OC'],['\\b(europ)','EU']];
+/* who invested in X / what did Y invest in, in six languages (text already without accents or capitals) */
+const WHOW=new RegExp('\\b(who (has |have |did )?(invested|invests|invest|backed|backs|funded|funds)|investors (in|of|behind)|backers of|quien(es)? (ha |han |habia |habian )?(invertido|invirtio|invirtieron|financiado|financio|financiaron|respalda|respaldan|respaldo|apoya|apoyan)|inversores de|inversionistas de|qui (a |ont )?(investi|finance|soutenu|soutient|soutiennent)|investisseurs (de|d|dans)|wer (hat|haben) in|wer (investierte|finanzierte|unterstutzt)|investoren (von|bei|hinter)|geldgeber (von|der|des)|chi (ha |hanno )?(investito|finanziato|sostenuto|sostiene)|investitori (di|in|del|della|dello)|quem (investiu|financiou|apoia|apoiou|investe)|investidores (de|da|do))\\b');
+const WHATW=new RegExp('\\b(what (has|have|did|does) .+ (invest|invested|back|backed|fund|funded)|where (has|did) .+ invest|portfolio of|investments of|(en|in) que (ha |han )?(invertido|invirtio|invierte)|donde (ha )?invertido|inversiones de|cartera de|portafolio de|dans quoi|ou a investi|ou investit|investissements de|portefeuille de|worin|in was (hat|investiert)|investitionen von|beteiligungen von|portfolio von|in cosa ha investito|dove ha investito|investimenti di|portafoglio di|em que (investiu|tem investido|investe)|onde investiu|investimentos d[aeo]s?|portfolio d[aeo]s?)\\b');
+/* the words of such questions: what is left once they are gone is the name asked about */
+const QW=new Set(('who whom what which where how has have had did does do is are was were the a an as of in into on at to for by with and invested invests invest investing backed backs funded investors investor backers portfolio investments companies company startups startup '
+ +'quien quienes que cual cuales donde ha han habia habian invertido invirtio invirtieron invierte invierten financiado financio financiaron respalda respaldan respaldo apoya apoyan en de del la el los las al y por con inversores inversor inversionistas inversiones cartera portafolio empresa empresas '
+ +'qui quoi ou quel quelle quels quelles ont investi investit investissent finance soutenu soutient soutiennent dans d des du le les l et investisseurs investisseur investissements portefeuille entreprise entreprises start-up start-ups '
+ +'wer was worin wo hat haben im von bei hinter der die das den dem investiert investierte investieren finanziert finanzierte unterstutzt investoren geldgeber investitionen beteiligungen unternehmen firmen und '
+ +'chi cosa che dove hanno investito investe finanziato sostenuto sostiene di della dello dei degli nel nella e investitori investitore investimenti portafoglio azienda aziende '
+ +'quem investiu investem tem financiou apoia apoiou em na no nas nos da do das dos o os investidores investidor investimentos').split(' '));
+/* words of the data that are also some company's or investor's name: never read as one when they come up in a longer question */
+const NAMESTOP=new Set(['seed','pre seed','serie','series','round','rounds','ronda','rondas','fund','funds','fondo','fondos','fonds','capital','ventures','venture','invest','startup','startups','fintech','health','energy','climate','software','europe','europa','africa','asia','india','china','brazil','france','spain','italy','germany','london','paris','berlin','madrid','total','last','week','month','today','raised','growth','impact','angel','angels','labs','tech','data','cloud','mobility','food','space','defence','defense','bio','ai','ia','ki','saas','crypto','biotech','medtech','healthtech','insurtech','proptech','edtech','legal','hardware','robotics','green','solar','gaming','media','security','cyber']);
+function askNames(){
+ if(ANM)return ANM;
+ ANM=[];
+ for(const o of CO)ANM.push({k:nrm(o.n).trim(),t:'c',v:o.n,c:o.r.length});
+ for(const o of INV)ANM.push({k:nrm(o.n).trim(),t:'i',v:o.n,c:o.c});
+ ANM=ANM.filter(x=>x.k.length>=2);
+ for(const x of ANM)x.q=x.k.split(' ').every(w=>QW.has(w));
+ ANM.sort((a,b)=>b.k.length-a.k.length||b.c-a.c);
+ return ANM;
+}
+/* the company or investor a question names: {v, t, s: the question without it} or {rest: the words left, for 'not found'}.
+   kind 'c' or 'i' says which to look for first; '' is a question with nothing else in it (a name on its own) */
+function askName(s,kind){
+ const N=askNames(),w=s.trim().split(' '),rest=w.filter(x=>!QW.has(x)).join(' ');
+ const out=x=>({v:x.v,t:x.t,s:s.includes(' '+x.k+' ')?s.replace(' '+x.k+' ',' '):' '+w.filter(y=>QW.has(y)).join(' ')+' '});
+ const best=ok=>{let b=null;for(const x of N)if(ok(x)&&(!b||x.c>b.c))b=x;return b};
+ if(!kind){
+  const all=s.trim();let x=best(x=>x.k===all);
+  if(!x)x=N.find(x=>!x.q&&!NAMESTOP.has(x.k)&&x.k.length>=(x.t==='c'?4:5)&&s.includes(' '+x.k+' '));
+  if(!x&&rest.length>=4)x=best(x=>x.k.startsWith(rest+' '));
+  return x?out(x):{rest};
+ }
+ const ks=kind==='c'?['c','i']:['i','c'];
+ for(const k of ks){const x=N.find(x=>x.t===k&&!x.q&&(!NAMESTOP.has(x.k)||x.k===rest)&&s.includes(' '+x.k+' '));if(x)return out(x)}
+ /* the first words of a name: 'sequoia' is Sequoia Capital, the one with most rounds */
+ if(rest.length>=3)for(const k of ks){const x=best(x=>x.t===k&&x.k.startsWith(rest+' '));if(x)return out(x)}
+ return {rest};
+}
 function parse(q){
- const s=nrm(q),f={};
+ let s=nrm(q),nf='';const f={};
+ f.who=WHOW.test(s);f.what=!f.who&&WHATW.test(s);
+ if(f.who||f.what){const x=askName(s,f.who?'c':'i');if(x.v){f[x.t==='c'?'c':'inv']=x.v;s=x.s}else nf=x.rest}
  for(const[re,v]of STW)if(new RegExp(re).test(s)){f.s=v;break}
  const s2=s.replace(/\b(series?|serie)[ -][a-h]\b/g,' ');
  for(const[re,v]of SEC)if(new RegExp(re).test(s2)){f.se=v;break}
@@ -1184,26 +1229,38 @@ function parse(q){
  let m=s.match(new RegExp(MINW+'\\s*(?:€|eur|euros?)?\\s*([\\d.,]+)\\s*'+UNIT+'?'));if(m)f.min=val(m[1],m[2]);
  m=s.match(new RegExp(MAXW+'\\s*(?:€|eur|euros?)?\\s*([\\d.,]+)\\s*'+UNIT+'?'));if(m)f.max=val(m[1],m[2]);
  m=s.match(/\b(?:led by|co-led by|backed by|with|from|by|lideradas? por|liderados? por|lideradas? pel[ao]|liderados? pel[ao]|encabezad[ao]s? por|con|de la mano de|menee?s? par|dirigee?s? par|avec|par|angefuhrt von|gefuhrt von|mit|von|guidat[aoie] da|com|pel[ao])\s+(.+?)(?=\s+(?:in|en|dans|im|nel|nella|no|na|em|since|desde|seit|dal|depuis)\s|\s*$)/);
- if(m){const n=slug(m[1]);const hit=n.length>2&&(INV.find(i=>i.s===n)||INV.find(i=>i.s.startsWith(n)&&n.length>3)||INV.find(i=>i.s.includes(n)&&n.length>4));if(hit){f.inv=hit.n;f.led=/\b(led by|co-led|lidera|encabeza|mene|dirige|angefuhrt|gefuhrt|guidat)/.test(s)}}
+ if(m&&!f.inv){const n=slug(m[1]);const hit=n.length>2&&(INV.find(i=>i.s===n)||INV.find(i=>i.s.startsWith(n)&&n.length>3)||INV.find(i=>i.s.includes(n)&&n.length>4));if(hit){f.inv=hit.n;f.led=/\b(led by|co-led|lidera|encabeza|mene|dirige|angefuhrt|gefuhrt|guidat)/.test(s)}}
  m=s.match(/\b(?:last|past|ultimos|derniers|letzten|ultimi)\s+(\d+)\s*(?:days|dias|jours|tagen?|giorni)/)||s.match(/\b(\d+)\s*(?:derniers jours|last days|ultimi giorni|ultimos dias)/);
  if(m)f.days=+m[1];else if(/\b(last|this|past) week|\b(ultima|esta) semana|\b(derniere|cette) semaine|\b(letzte|diese)[nr]? woche|\b(ultima|questa) settimana/.test(s))f.days=7;else if(/\b(last|this|past) month|\b(ultimo|este) mes\b|\b(dernier|ce) mois|\b(letzte|diese)[nmr]? monat|\b(ultimo|questo) mese/.test(s))f.days=30;
  f.how=/\b(how much|total|sum|cuanto|combien|wie ?viel|quanto)/.test(s);
+ if(!['s','se','ci','co','re','min','max','days','inv','c'].some(k=>f[k])){
+  /* nothing else understood: a name asked about that is not in the data says so; a name on its own is read as one */
+  if(nf)f.nf=t(f.who?'ask.nfc':'ask.nfi',{x:nf});
+  else if(!f.who&&!f.what){const x=askName(s,'');if(x.v)f[x.t==='c'?'c':'inv']=x.v}
+ }
  return f;
 }
 function apply(f,rows=R.filter(r=>r.k==='round')){
+ const cs=f.c?slug(f.c):'';
  let since='',wke='';if(f.days){const d=pd(D.updated);d.setDate(d.getDate()-f.days);since=isoD(d)}if(f.wk){const d=pd(f.wk);d.setDate(d.getDate()+7);wke=isoD(d)}
- return rows.filter(r=>(!f.s||r.s===f.s)&&(!f.se||r.se===f.se)&&(!f.re||I.REG[r.co]===f.re)&&(!f.co||r.co===f.co)&&(!f.ci||r.ci===f.ci)&&(!f.min||(r.a||0)>=f.min)&&(!f.max||(r.a!=null&&r.a<=f.max))&&(!f.inv||(f.led?r.l:r.v).includes(f.inv))&&(!since||r.d>since)&&(!f.wk||(r.d>=f.wk&&r.d<wke))&&(!f.q||r._q.includes(f.q)));
+ return rows.filter(r=>(!f.s||r.s===f.s)&&(!f.se||r.se===f.se)&&(!f.re||I.REG[r.co]===f.re)&&(!f.co||r.co===f.co)&&(!f.ci||r.ci===f.ci)&&(!cs||slug(r.c)===cs)&&(!f.min||(r.a||0)>=f.min)&&(!f.max||(r.a!=null&&r.a<=f.max))&&(!f.inv||(f.led?r.l:r.v).includes(f.inv))&&(!since||r.d>since)&&(!f.wk||(r.d>=f.wk&&r.d<wke))&&(!f.q||r._q.includes(f.q)));
 }
 function chips(f){
- const L=[['s','chip.s'],['se','chip.se'],['re','chip.re'],['co','chip.co'],['ci','chip.ci'],['min','chip.min'],['max','chip.max'],['inv','chip.inv'],['days','chip.days']];
+ const L=[['c','chip.c'],['s','chip.s'],['se','chip.se'],['re','chip.re'],['co','chip.co'],['ci','chip.ci'],['min','chip.min'],['max','chip.max'],['inv','chip.inv'],['days','chip.days']];
  return L.filter(([k])=>f[k]).map(([k,l])=>`<span class="chip"><small>${esc(t(l))}</small>${k==='min'||k==='max'?eur(f[k]):k==='days'?esc(t('lastdays',{n:f[k]})):k==='inv'?esc((f.led?t('ledby')+' ':'')+f[k]):esc(label(k,f[k]))}</span>`).join('');
 }
 let lastAsk={};
+function whoH(f,rows){
+ const m=new Map();for(const r of rows)for(const n of new Set([...r.l,...r.v]))m.set(n,(m.get(n)||0)+1);
+ const n=[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ return`<p class="who"><b>${esc(f.c?t('ask.who',{c:f.c}):t('ask.whon'))}</b> ${n.length?n.slice(0,12).map(x=>invMap.has(slug(x))?`<a href="#i-${esc(slug(x))}">${esc(x)}</a>`:esc(x)).join(', ')+(n.length>12?' '+esc(t('ask.more',{n:num(n.length-12)})):''):esc(t('ask.noinv'))}</p>`;
+}
 function runAsk(q){
- $('#askq').value=q;const f=parse(q);lastAsk=f;const rows=apply(f);
+ $('#askq').value=q;const f=parse(q);lastAsk=f;const rows=f.nf?[]:apply(f);
  const c=chips(f);
- $('#parsed').innerHTML=c?c+`<span style="font-size:15px">${esc(t('ask.n',{n:num(rows.length)}))}</span>`:`<span style="font-size:15px">${esc(t('ask.none'))}</span>`;
- $('#answer').innerHTML=(f.how||rows.length>3?`<div class="big">${eur(sum(rows.map(r=>r.a)))} <span style="font-size:.55em;font-weight:600;color:#545b57">${esc(t('ask.across',{n:num(rows.length),m:eur(med(rows.map(r=>r.a)))}))}</span></div>`:'')
+ $('#parsed').innerHTML=c?c+`<span style="font-size:15px">${esc(t(rows.length===1?'ask.n1':'ask.n',{n:num(rows.length)}))}</span>`:`<span style="font-size:15px">${esc(f.nf||t('ask.none'))}</span>`;
+ $('#answer').innerHTML=(!f.nf&&(f.how||f.c||rows.length>3)?`<div class="big">${eur(sum(rows.map(r=>r.a)))} <span style="font-size:.55em;font-weight:600;color:#545b57">${esc(t('ask.across',{n:num(rows.length),m:eur(med(rows.map(r=>r.a)))}))}</span></div>`:'')
+  +((f.who||f.c)&&rows.length?whoH(f,rows):'')
   +`<div class="list" style="margin-top:12px">${rows.slice(0,5).map(rowH).join('')||`<p class="mut" style="padding:14px 0">${esc(t('ask.nothing'))}</p>`}</div>`
   +(rows.length?`<div class="more"><button class="btn sm" type="button" id="askopen">${esc(t('ask.open',{n:num(rows.length)}))}</button></div>`:'');
 }
@@ -1997,7 +2054,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#tour-next')){tourGo(1);return}
  if(e.target.closest('#tour-play')){tourPlay(!TR.play);return}
  const ex=e.target.closest('#ex button');if(ex){runAsk(ex.textContent);return}
- if(e.target.closest('#askopen')){const f=lastAsk;resetF({s:f.s||'',se:f.se||'',re:f.re||'',co:f.co||'',min:f.min?String(f.min):'',max:f.max?String(f.max):'',inv:f.inv||'',led:!!f.led,ci:f.ci||'',days:f.days||0});location.hash='rounds';return}
+ if(e.target.closest('#askopen')){const f=lastAsk;resetF({q:f.c||'',s:f.s||'',se:f.se||'',re:f.re||'',co:f.co||'',min:f.min?String(f.min):'',max:f.max?String(f.max):'',inv:f.inv||'',led:!!f.led,ci:f.ci||'',days:f.days||0});location.hash='rounds';return}
  const oi=e.target.closest('[data-openinv]');if(oi){const iv=invMap.get(oi.dataset.openinv);resetF({inv:iv.n});dlg.close();location.hash='rounds';return}
  const so=e.target.closest('[data-sort]');if(so){iSort=so.dataset.sort;invView();return}
  const ik=e.target.closest('[data-ik]');if(ik){iKind=ik.dataset.ik;iN=50;invView();return}
