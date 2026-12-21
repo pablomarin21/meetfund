@@ -128,7 +128,8 @@ ENGINE = os.environ.get('ENGINE', 'chromium')   # ENGINE=webkit (Safari) or fire
 def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None):
     """role: what the visitor already chose (None = first visit, so the gate shows). store: extra localStorage."""
     mob = w < 500
-    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, has_touch=mob, **({} if ENGINE == 'firefox' else {'is_mobile': mob}))
+    # an English browser in every engine (WebKit would take this Mac's Spanish, and the root page follows the browser's language)
+    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, has_touch=mob, locale='en-US', **({} if ENGINE == 'firefox' else {'is_mobile': mob}))
     ctx.route(API + '*', mock.handle); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
     seed = dict(store or {})
     if role: seed['raised-role'] = role
