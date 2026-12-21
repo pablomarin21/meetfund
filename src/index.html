@@ -847,6 +847,8 @@ const LI=()=>I.LANGS.indexOf(LANG),LOC=()=>I.LOCALE[LANG];
 const t=(k,v)=>{const e=I.T[k];let s=e?(e[LI()]??e[0]):k;if(v)s=s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');return s};
 const sl=se=>LANG==='en'||!I.SE[se]?se:I.SE[se][LI()-1];
 const stl=s=>LANG==='en'||!I.ST[s]?s:I.ST[s][LI()-1];
+/* a city in the page's language (I.CIN), else as the data writes it */
+const ciN=c=>{const e=c&&I.CIN[c];return e&&e[LI()]||c};
 let DN=null;const cn=c=>{if(!c)return c;const k=I.ISO[c];if(!k||LANG==='en')return c;try{return(DN||(DN=new Intl.DisplayNames([LOC()],{type:'region'}))).of(k[0])||c}catch(e){return c}};
 let NF={},DF={};
 const eur=a=>{if(a==null)return t('undisclosed');if(a>=1e9&&(LANG==='es'||LANG==='pt')){const k='b'+LANG;const f=NF[k]||(NF[k]=LANG==='es'?new Intl.NumberFormat(LOC(),{maximumFractionDigits:0,useGrouping:'always'}):new Intl.NumberFormat(LOC(),{maximumFractionDigits:a>=1e10?0:2}));return LANG==='es'?f.format(a/1e6)+'\u00a0M€':f.format(a/1e9)+'\u00a0mil M€'}const d=a>=1e10?0:a>=1e9?2:a>=1e8?0:a>=1e6?1:0;const f=NF[d]||(NF[d]=new Intl.NumberFormat(LOC(),{style:'currency',currency:'EUR',notation:'compact',minimumFractionDigits:0,maximumFractionDigits:d}));return f.format(a)};
@@ -907,7 +909,7 @@ function prep(){
  const cm=new Map();for(const r of R){const s=slug(r.c);if(!cm.has(s))cm.set(s,{n:r.c,s,r:[]});cm.get(s).r.push(r)}
  CO=[...cm.values()].map(o=>({...o,tot:sum(o.r.map(r=>r.a)),last:o.r[0]}));
 }
-function reindex(){R.forEach(r=>{r._q=nrm([r.c,r.ci,r.co,cn(r.co),r.se,sl(r.se),r.s,stl(r.s),...r.v].join(' '))})}
+function reindex(){R.forEach(r=>{r._q=nrm([r.c,r.ci,ciN(r.ci),r.co,cn(r.co),r.se,sl(r.se),r.s,stl(r.s),...r.v].join(' '))})}
 function top(arr,n){const c={};arr.forEach(x=>{if(x)c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0])}
 
 /* ---------- language ---------- */
@@ -965,7 +967,7 @@ function home(){
  startupsHome();
 }
 function fcard(f){return`<button class="fcard" type="button" data-r="${+f.i}">${f.lg?avR(f):''}<span>${fdy(f.d)}${f.co?' · '+esc(cn(f.co)):''}</span><strong>${eur(f.a)}</strong><b>${esc(f.c)}</b><span>${esc(wd(f))}</span></button>`}
-function label(key,k){return key==='re'?t('reg.'+k):key==='co'?cn(k):key==='se'?sl(k):key==='s'?stl(k):k}
+function label(key,k){return key==='re'?t('reg.'+k):key==='co'?cn(k):key==='ci'?ciN(k):key==='se'?sl(k):key==='s'?stl(k):k}
 function bars(sel,rr,key,n){
  const g={};rr.forEach(r=>{const k=r[key]||'';g[k]=g[k]||{a:0,c:0};g[k].a+=r.a||0;g[k].c++});
  let e=Object.entries(g).filter(x=>x[0]).sort((a,b)=>b[1].a-a[1].a);if(key==='s')e=e.filter(x=>x[0]!=='Undisclosed'||x[1].a>0);
@@ -1014,14 +1016,14 @@ function globeData(){
  rank();
  if(GS.g)GS.g.relabel(gLabel);
 }
-function gLabel(kind,x){return`<div class="gtip"><b>${esc(kind==='co'?cn(x.name):x.name+', '+cn(x.co))}</b>${esc(nr(x.n))} · <span>${eur(x.a)}</span></div>`}
+function gLabel(kind,x){return`<div class="gtip"><b>${esc(kind==='co'?cn(x.name):ciN(x.name)+', '+cn(x.co))}</b>${esc(nr(x.n))} · <span>${eur(x.a)}</span></div>`}
 /* in the capital ranking, a place where one round is more than half the capital says so: DeepSeek is all of Hangzhou's */
 const one=x=>GS.metric==='a'&&x.a>0&&x.top>x.a/2;
 function rank(){
  const arr=(GS.mode==='co'?GA.co:GA.ci).slice().sort((a,b)=>GS.metric==='a'?b.a-a.a||b.n-a.n:b.n-a.n||b.a-a.a).slice(0,8);
  const mx=arr[0]?(GS.metric==='a'?arr[0].a:arr[0].n):1;
  $('#rk-h').textContent=t(GS.mode==='co'?'g.countries':'g.cities')+' · '+t(GS.metric==='a'?'g.capital':'g.rounds');
- $('#grank').innerHTML=arr.map((x,i)=>`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(GS.mode==='co'?x.name:x.name+'|'+x.co)}"><em>${String(i+1).padStart(2,'0')}</em><span><b>${esc(GS.mode==='co'?cn(x.name):x.name)}</b><small>${esc(GS.mode==='co'?nr(x.n):nr(x.n)+' · '+cn(x.co))}</small>${one(x)?`<small class="g1">${esc(t('g.one',{p:Math.round(x.top/x.a*100),c:x.tc}))}</small>`:''}</span><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`).join('');
+ $('#grank').innerHTML=arr.map((x,i)=>`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(GS.mode==='co'?x.name:x.name+'|'+x.co)}"><em>${String(i+1).padStart(2,'0')}</em><span><b>${esc(GS.mode==='co'?cn(x.name):ciN(x.name))}</b><small>${esc(GS.mode==='co'?nr(x.n):nr(x.n)+' · '+cn(x.co))}</small>${one(x)?`<small class="g1">${esc(t('g.one',{p:Math.round(x.top/x.a*100),c:x.tc}))}</small>`:''}</span><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`).join('');
 }
 function resetF(x){Object.assign(FS,{q:'',s:'',se:'',re:'',co:'',min:'',max:'',inv:'',led:false,ci:'',days:0,wk:''},x||{});syncF();fN=60}
 function pickGeo(kind,v){
@@ -1051,7 +1053,7 @@ function tourShow(i,ms){
  const c=$('#tour-card');c.dataset.r=r.i;
  $('#tour-c').textContent=r.c;$('#tour-a').textContent=eur(r.a);$('#tour-av').innerHTML=avR(r);
  $('#tour-m').textContent=[stl(r.s),sl(r.se)].filter(Boolean).join(' · ');
- $('#tour-w').textContent=[r.ci,cn(r.co)].filter(Boolean).join(', ')+' · '+fd(r.d);
+ $('#tour-w').textContent=[ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')+' · '+fd(r.d);
  c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
  tourBar();
  if(GS.g)GS.g.fly({lat:g[0],lng:g[1],id:r.i,html:`<span><b>${esc(r.c)}</b>${eur(r.a)}</span>`,aria:r.c+', '+eur(r.a)},ms);
@@ -1174,7 +1176,7 @@ function parse(q){
  const s2=s.replace(/\b(series?|serie)[ -][a-h]\b/g,' ');
  for(const[re,v]of SEC)if(new RegExp(re).test(s2)){f.se=v;break}
  const cis=[...new Set(R.map(r=>r.ci).filter(Boolean))];
- for(const c of cis){const al=[nrm(c).trim(),...(I.CITY[c]||[])];if(c.length>3&&al.some(a=>s.includes(' '+a+' '))){f.ci=c;break}}
+ for(const c of cis){const al=[nrm(c).trim(),...(I.CITY[c]||[]),...(I.CIN[c]||[]).map(x=>nrm(x).trim())];if(c.length>3&&al.some(a=>s.includes(' '+a+' '))){f.ci=c;break}}
  for(const{c,re}of countryPats())if(re.test(s)){f.co=c;break}
  if(!f.co&&!f.ci)for(const[re,g]of REGW)if(new RegExp(re).test(s)){f.re=g;break}
  if(f.ci&&!f.co)f.co=(R.find(r=>r.ci===f.ci)||{}).co;
@@ -1205,7 +1207,7 @@ function runAsk(q){
   +`<div class="list" style="margin-top:12px">${rows.slice(0,5).map(rowH).join('')||`<p class="mut" style="padding:14px 0">${esc(t('ask.nothing'))}</p>`}</div>`
   +(rows.length?`<div class="more"><button class="btn sm" type="button" id="askopen">${esc(t('ask.open',{n:num(rows.length)}))}</button></div>`:'');
 }
-function rowH(r,cls){return`<button class="row" type="button" data-r="${+r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
+function rowH(r,cls){return`<button class="row" type="button" data-r="${+r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
 
 /* ---------- rounds view ---------- */
 const FS={q:'',s:'',se:'',re:'',co:'',min:'',max:'',sort:'new',inv:'',led:false,ci:'',days:0,wk:''};let fN=60;
@@ -1231,7 +1233,7 @@ let curRows=[];
 function roundsView(){
  const f={s:FS.s,se:FS.se,re:FS.re,co:FS.co,ci:FS.ci,min:+FS.min||0,max:+FS.max||0,inv:FS.inv,led:FS.led,days:FS.days,wk:FS.wk,q:nrm(FS.q).trim()};
  let rows=apply(f,R);if(FS.sort==='big')rows=rows.slice().sort((a,b)=>(b.a||0)-(a.a||0));
- const extra=[['inv',FS.inv&&t(FS.led?'tag.led':'tag.with',{i:FS.inv})],['ci',FS.ci&&t('tag.city',{c:FS.ci})],['days',FS.days&&t('tag.days',{n:FS.days})],['max',FS.max&&t('chip.max')+' '+eur(+FS.max)],['wk',FS.wk&&t('tag.wk',{d:fd(FS.wk)})]].filter(x=>x[1]);
+ const extra=[['inv',FS.inv&&t(FS.led?'tag.led':'tag.with',{i:FS.inv})],['ci',FS.ci&&t('tag.city',{c:ciN(FS.ci)})],['days',FS.days&&t('tag.days',{n:FS.days})],['max',FS.max&&t('chip.max')+' '+eur(+FS.max)],['wk',FS.wk&&t('tag.wk',{d:fd(FS.wk)})]].filter(x=>x[1]);
  $('#f-tags').innerHTML=extra.map(([k,l])=>`<button type="button" data-k="${k}">${esc(l)}</button>`).join('');
  const am=rows.filter(r=>r.k==='round');
  const ng=rows.length-am.length;
@@ -1259,7 +1261,7 @@ let cN=60;
 function coView(){
  const q=nrm($('#c-q').value).trim(),se=$('#c-se').value,co=$('#c-co').value;
  const rows=CO.filter(c=>(!q||nrm(c.n).includes(q))&&(!se||c.last.se===se)&&(!co||c.last.co===co)).sort((a,b)=>b.last.d.localeCompare(a.last.d));
- $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
+ $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
  $('#c-more').hidden=rows.length<=cN;
 }
 function fundsView(){
@@ -1882,7 +1884,7 @@ function openRound(id){
  const ich=(n,ld)=>`<button type="button"${ld?' class="ld"':''} data-i="${esc(slug(n))}">${(D.il||{})[n]?avI(n,'sm'):''}${esc(n)}</button>`;
  $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${okDom(r.dm)?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener noreferrer">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
-  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([r.ci,cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f?+r.f:esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
+  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f?+r.f:esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
   ${r.v.length?`<div><div class="lbl">${esc(t(r.l.length?'d.ledthen':'d.took'))}</div><div class="inv">${r.l.map(n=>ich(n,1)).join('')}${others.map(n=>ich(n)).join('')}</div></div>`:''}
   ${prev&&prev.r.length>1?`<div><div class="lbl">${esc(t('d.other'))}</div><div class="list">${prev.r.filter(x=>x.i!==r.i).map(x=>rowH(x)).join('')}</div></div>`:''}
   <div><div class="lbl">${esc(t('d.sources'))} · ${src.length}</div><div class="src">${src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer"><small>${esc(s.n)}</small><span>${esc(s.t)}</span></a>`).join('')}</div>${r.t?`<p class="mut" style="font-size:14px;margin-top:10px" lang="en">${esc(t('d.reported'))}: “${esc(r.t)}”</p>`:''}</div>

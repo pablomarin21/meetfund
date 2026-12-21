@@ -80,6 +80,16 @@ def clean_inv(n):
     return n.strip(' .,;')
 
 LOCAL_DOLLAR = ('AUD', 'CAD', 'NZD', 'SGD', 'HKD', 'MXN')
+# one city, one English name in the data (the page shows it in each language: CIN in src/i18n.js); the globe and the rankings count it once
+CITY_SAME = {'Montréal': 'Montreal', 'Québec City': 'Quebec City', 'Québec': 'Quebec City', 'Zürich': 'Zurich', 'Washington DC': 'Washington',
+             'Washington, DC': 'Washington', 'Washington D.C.': 'Washington', 'Washington, D.C.': 'Washington', 'New York City': 'New York',
+             'NYC': 'New York', 'Bangalore': 'Bengaluru', 'Gurgaon': 'Gurugram', 'Bombay': 'Mumbai', 'New Delhi': 'Delhi',
+             'Frankfurt am Main': 'Frankfurt', 'München': 'Munich', 'Köln': 'Cologne', 'Wien': 'Vienna', 'Lisboa': 'Lisbon', 'Milano': 'Milan',
+             'Roma': 'Rome', 'Torino': 'Turin', 'Firenze': 'Florence', 'Napoli': 'Naples', 'Padova': 'Padua', 'Bruxelles': 'Brussels',
+             'Brussel': 'Brussels', 'Antwerpen': 'Antwerp', 'Gent': 'Ghent', 'Genève': 'Geneva', 'Kraków': 'Krakow', 'Warszawa': 'Warsaw',
+             'Praha': 'Prague', 'København': 'Copenhagen', 'Göteborg': 'Gothenburg', 'Den Haag': 'The Hague', 'Sevilla': 'Seville',
+             'Ciudad de México': 'Mexico City', 'CDMX': 'Mexico City', 'Bogota': 'Bogotá', 'Medellin': 'Medellín', 'Sao Paulo': 'São Paulo',
+             'Reykjavik': 'Reykjavík'}
 
 
 def rid(i, n):
@@ -231,6 +241,7 @@ for e in ext:
     ci = (e.get('city') or '').strip() or None
     if ci and (ci.lower() in ('uk', 'europe', 'usa', 'us') or (co and ci.lower() == co.lower())):
         ci = None
+    ci = CITY_SAME.get(ci, ci)
     se = e.get('sector') if e.get('sector') in SECTORS else 'Other'
     inv, seen = [], set()
     for x in (e.get('investors') or []) + (e.get('lead_investors') or []):

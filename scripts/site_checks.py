@@ -238,6 +238,10 @@ with sync_playwright() as p:
         chk(n + ' door counts', '3' in txt(pg, '#dn-i') and '2' in txt(pg, '#dn-s'), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
         chk(n + ' globe canvas', until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000))
         chk(n + ' hero figures', count(pg, '#hstats dd') == 3)
+        # cities in the page's language (src/i18n.js CIN): every name in the ranking, and New York by name
+        names = ev(pg, "() => [...document.querySelectorAll('#grank button')].map(b => { const c = b.dataset.gv.split('|')[0], e = window.I18N.CIN[c], li = window.I18N.LANGS.indexOf(document.documentElement.lang.slice(0, 2)); return [b.querySelector('b').textContent, e ? e[li] : c] })")
+        want = {'es/': 'Nueva York', 'pt/': 'Nova Iorque'}.get(L, 'New York')
+        chk(n + ' cities named in this language', bool(names) and all(a == w for a, w in names) and want in [a for a, _ in names], names[:4])
         chk(n + ' home overflow', overflow(pg) == 0, overflow(pg))
         for v in ['match', 'rounds', 'raising', 'investors', 'companies', 'funds', 'method']:
             hash_(pg, v, 0.45)
