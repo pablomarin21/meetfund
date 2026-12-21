@@ -175,6 +175,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .rank b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
 .rank small{display:block;color:var(--n-mut);font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank strong{font-size:14px;white-space:nowrap}
+.rank small.g1{color:var(--clay);font-weight:600;white-space:normal}
 .glnote{margin:10px 15px 2px;font-size:13px;color:var(--n-mut);display:flex;gap:8px;align-items:center}
 .glnote::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--clay);flex:none}
 .hcap{max-width:1480px;margin:0 auto;padding:0 max(4vw,16px) 16px;font-size:14px;color:var(--n-mut)}
@@ -1022,20 +1023,22 @@ function globeData(){
  const rr=R.filter(r=>r.k==='round');const co=new Map(),ci=new Map();
  const L=pd(D.updated);L.setDate(L.getDate()-7);const s7=isoD(L);const recent=[];
  for(const r of rr){
-  if(r.co){const o=co.get(r.co)||{name:r.co,iso:(I.ISO[r.co]||[])[1],n:0,a:0};o.n++;o.a+=r.a||0;co.set(r.co,o)}
+  if(r.co){const o=co.get(r.co)||{name:r.co,iso:(I.ISO[r.co]||[])[1],n:0,a:0,top:0,tc:''};o.n++;o.a+=r.a||0;if((r.a||0)>o.top){o.top=r.a;o.tc=r.c}co.set(r.co,o)}
   const g=r.ci&&r.co&&GEO[r.ci+'|'+r.co];
-  if(g){const k=r.ci+'|'+r.co;const o=ci.get(k)||{name:r.ci,co:r.co,lat:g[0],lng:g[1],n:0,a:0};o.n++;o.a+=r.a||0;ci.set(k,o);if(r.d>s7)recent.push({lat:g[0],lng:g[1]})}
+  if(g){const k=r.ci+'|'+r.co;const o=ci.get(k)||{name:r.ci,co:r.co,lat:g[0],lng:g[1],n:0,a:0,top:0,tc:''};o.n++;o.a+=r.a||0;if((r.a||0)>o.top){o.top=r.a;o.tc=r.c}ci.set(k,o);if(r.d>s7)recent.push({lat:g[0],lng:g[1]})}
  }
  GA={co:[...co.values()],ci:[...ci.values()],recent};
  rank();
  if(GS.g)GS.g.relabel(gLabel);
 }
 function gLabel(kind,x){return`<div class="gtip"><b>${esc(kind==='co'?cn(x.name):x.name+', '+cn(x.co))}</b>${esc(nr(x.n))} · <span>${eur(x.a)}</span></div>`}
+/* in the capital ranking, a place where one round is more than half the capital says so: DeepSeek is all of Hangzhou's */
+const one=x=>GS.metric==='a'&&x.a>0&&x.top>x.a/2;
 function rank(){
  const arr=(GS.mode==='co'?GA.co:GA.ci).slice().sort((a,b)=>GS.metric==='a'?b.a-a.a||b.n-a.n:b.n-a.n||b.a-a.a).slice(0,8);
  const mx=arr[0]?(GS.metric==='a'?arr[0].a:arr[0].n):1;
  $('#rk-h').textContent=t(GS.mode==='co'?'g.countries':'g.cities')+' · '+t(GS.metric==='a'?'g.capital':'g.rounds');
- $('#grank').innerHTML=arr.map((x,i)=>`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(GS.mode==='co'?x.name:x.name+'|'+x.co)}"><em>${String(i+1).padStart(2,'0')}</em><span><b>${esc(GS.mode==='co'?cn(x.name):x.name)}</b><small>${esc(GS.mode==='co'?nr(x.n):nr(x.n)+' · '+cn(x.co))}</small></span><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`).join('');
+ $('#grank').innerHTML=arr.map((x,i)=>`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(GS.mode==='co'?x.name:x.name+'|'+x.co)}"><em>${String(i+1).padStart(2,'0')}</em><span><b>${esc(GS.mode==='co'?cn(x.name):x.name)}</b><small>${esc(GS.mode==='co'?nr(x.n):nr(x.n)+' · '+cn(x.co))}</small>${one(x)?`<small class="g1">${esc(t('g.one',{p:Math.round(x.top/x.a*100),c:x.tc}))}</small>`:''}</span><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`).join('');
 }
 function resetF(x){Object.assign(FS,{q:'',s:'',se:'',re:'',co:'',min:'',max:'',inv:'',led:false,ci:'',days:0,wk:''},x||{});syncF();fN=60}
 function pickGeo(kind,v){

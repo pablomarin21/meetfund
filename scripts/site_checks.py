@@ -6,7 +6,7 @@ every language and view, sizes and themes. The directory API is mocked, so nothi
   python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
 
 Needs Playwright with Chromium (ENGINE=webkit or ENGINE=firefox for the others). Wait with pg.wait_for_timeout, never time.sleep: sleeping blocks the mocked API."""
-import sys, json, re, os
+import sys, json, re, os, collections
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8772/'
@@ -568,6 +568,15 @@ with sync_playwright() as p:
     # the files themselves, asked one by one: the wall takes the latest companies that have a logo
     import urllib.request as _ur
     rj = json.loads(_ur.urlopen(_ur.Request(BASE + 'rounds.json', headers={'User-Agent': 'site-check'}), timeout=40).read())
+    # capital ranking (cities, the default): a place where one round is more than half its capital is marked with that round, only there
+    tot, top = collections.defaultdict(float), collections.defaultdict(lambda: (0, ''))
+    for r in rj['rounds']:
+        if r.get('k') == 'round' and r.get('ci') and r.get('co'):
+            k = r['ci'] + '|' + r['co']; tot[k] += r.get('a') or 0
+            if (r.get('a') or 0) > top[k][0]: top[k] = (r.get('a') or 0, r['c'])
+    got = ev(pg, "() => [...document.querySelectorAll('#grank button')].map(b => [b.dataset.gv, (b.querySelector('small.g1') || {}).textContent || ''])")
+    wrong = [(k, g) for k, g in got if bool(g) != (top[k][0] > tot[k] / 2) or (g and top[k][1] not in g)]
+    chk('capital ranking: a city where one round is over half its capital names that round, and only there', len(got) == 8 and not wrong, [got[:2], wrong[:3]])
     doms = []
     for r in sorted((r for r in rj['rounds'] if r.get('lg') and r.get('dm')), key=lambda r: r['d'], reverse=True):
         if r['dm'] not in doms: doms.append(r['dm'])

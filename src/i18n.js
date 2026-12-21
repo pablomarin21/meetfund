@@ -91,6 +91,7 @@ const T = {
  'g.cities': ['Cities', 'Ciudades', 'Villes', 'Städte', 'Città', 'Cidades'],
  'g.capital': ['Capital', 'Capital', 'Capital', 'Kapital', 'Capitale', 'Capital'],
  'g.rounds': ['Rounds', 'Rondas', 'Levées', 'Runden', 'Round', 'Rondas'],
+ 'g.one': ['{p}% from one round: {c}', '{p} % en una sola ronda: {c}', '{p} % en une seule levée : {c}', '{p} % aus einer einzigen Runde: {c}', '{p}% da un solo round: {c}', '{p}% numa só ronda: {c}'],
  'g.loading': ['Loading the globe…', 'Cargando el globo…', 'Chargement du globe…', 'Globus wird geladen…', 'Caricamento del globo…', 'A carregar o globo…'],
  'g.nowebgl': ['This browser cannot draw the 3D globe; the ranking still works.', 'Este navegador no puede dibujar el globo 3D; la clasificación sigue funcionando.', 'Ce navigateur ne peut pas afficher le globe 3D ; le classement fonctionne toujours.', 'Dieser Browser kann den 3D-Globus nicht darstellen; die Rangliste funktioniert trotzdem.', 'Questo browser non può disegnare il globo 3D; la classifica funziona comunque.', 'Este navegador não consegue desenhar o globo 3D; a classificação continua a funcionar.'],
  'g.pulse': ['Pulses mark rounds of the last 7 days.', 'Los pulsos marcan las rondas de los últimos 7 días.', 'Les pulsations marquent les levées des 7 derniers jours.', 'Pulsierende Markierungen zeigen Runden der letzten 7 Tage.', 'Gli impulsi indicano i round degli ultimi 7 giorni.', 'Os pulsos marcam as rondas dos últimos 7 dias.'],
