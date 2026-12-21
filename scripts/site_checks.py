@@ -5,8 +5,8 @@ every language and view, sizes and themes. The directory API is mocked, so nothi
   python3 scripts/site_checks.py                                    # local build
   python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
 
-Needs Playwright with Chromium. Wait with pg.wait_for_timeout, never time.sleep: sleeping blocks the mocked API."""
-import sys, json, re
+Needs Playwright with Chromium (ENGINE=webkit or ENGINE=firefox for the others). Wait with pg.wait_for_timeout, never time.sleep: sleeping blocks the mocked API."""
+import sys, json, re, os
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8772/'
@@ -124,10 +124,11 @@ class Mock:
         return out(400, {'error': 'invalid'})
 
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+ENGINE = os.environ.get('ENGINE', 'chromium')   # ENGINE=webkit (Safari) or firefox runs the same checks there
 def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None):
     """role: what the visitor already chose (None = first visit, so the gate shows). store: extra localStorage."""
     mob = w < 500
-    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, is_mobile=mob, has_touch=mob)
+    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, has_touch=mob, **({} if ENGINE == 'firefox' else {'is_mobile': mob}))
     ctx.route(API + '*', mock.handle); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
     seed = dict(store or {})
     if role: seed['raised-role'] = role
@@ -176,7 +177,7 @@ sub = lambda pg, form: (pg.click(form + ' button[type=submit]'), pg.wait_for_tim
 errk = lambda pg, form: ev(pg, "f => [...document.querySelectorAll(f + ' .fld.err')].map(x => x.dataset.k)", form)
 
 with sync_playwright() as p:
-    b = p.chromium.launch(headless=True, args=ARGS)
+    b = getattr(p, ENGINE).launch(headless=True, args=ARGS if ENGINE == 'chromium' else [])
 
     # ---- A. the first choice
     print('A. the first choice')
@@ -539,7 +540,7 @@ with sync_playwright() as p:
     # ---- K. visuals and logos
     print('K. visuals and logos')
     FETCH = """async v => { const m = getComputedStyle(document.documentElement).getPropertyValue(v).match(/url\\(["']?(.*?)["']?\\)/); if (!m) return 'no var';
-      const r = await fetch(m[1]); const b = await r.blob(); return r.ok && b.size > 5000 && /image/.test(b.type) ? 'ok' : r.status + ' ' + b.size }"""
+      const r = await fetch(m[1].replace(/\\\\(.)/g, '$1')); const b = await r.blob(); return r.ok && b.size > 5000 && /image/.test(b.type) ? 'ok' : r.status + ' ' + b.size }"""
     mock = Mock(); ctx, pg = page(b, mock, 1440, 900, 'light', role=None); go(pg, 'es/')
     chk('first screen: photo behind the question, white heading', gate(pg) and 'horizon.webp' in ev(pg, "() => getComputedStyle(document.querySelector('.gate-ph')).backgroundImage")
         and ev(pg, "() => getComputedStyle(document.querySelector('#gate-h')).color") == 'rgb(255, 255, 255)')
@@ -577,7 +578,7 @@ with sync_playwright() as p:
     chk('closing band: night Earth loads', ev(pg, FETCH, '--night') == 'ok', ev(pg, FETCH, '--night'))
     chk('footer credits the imagery', 'NASA' in txt(pg, 'footer .ft-c'))
     maps = ev(pg, """async () => { const o = []; for (const s of document.querySelectorAll('section.view[data-v]')) { const m = s.style.getPropertyValue('--map').match(/url\\(["']?(.*?)["']?\\)/);
-      const r = m ? await fetch(m[1]) : null; o.push(s.dataset.v + ':' + (r && r.ok ? 'ok' : 'missing')) } return o }""")
+      const r = m ? await fetch(m[1].replace(/\\\\(.)/g, '$1')) : null; o.push(s.dataset.v + ':' + (r && r.ok ? 'ok' : 'missing')) } return o }""")
     chk('every inner view has its own map photo', len(maps) >= 6 and all(m.endswith(':ok') for m in maps), maps)
     hash_(pg, 'rounds', 0.8)
     chk('rounds: the header shows its map', 'map-rounds.webp' in ev(pg, "() => getComputedStyle(document.querySelector('section.view[data-v=rounds] .vh'), '::before').backgroundImage"))

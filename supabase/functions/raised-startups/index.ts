@@ -233,6 +233,10 @@ const ORIGINS = new Set([new URL(SITE).origin, ...(Deno.env.get('RAISED_ORIGINS'
 const MAIL = { from: Deno.env.get('MAIL_FROM') || '', resend: Deno.env.get('RESEND_API_KEY') || '', brevo: Deno.env.get('BREVO_API_KEY') || '',
   hook: Deno.env.get('MAIL_HOOK_URL') || '', hookKey: Deno.env.get('MAIL_HOOK_KEY') || '' };
 const mailOn = () => !!(((MAIL.resend || MAIL.brevo) && MAIL.from) || MAIL.hook);
+// the key the hook checks: MAIL_HOOK_KEY, or one worked out from the server's secret, which the hook takes from its first notice and holds to
+const hookKey = () => MAIL.hookKey || hmac('mail-hook|1').toString('hex').slice(0, 48);
+// addresses that can never receive mail (RFC 2606 and 6761): the checks use them, and nothing is sent there
+const RESERVED = /(^|\.)(example\.(com|net|org)|[^.]+\.(test|example|invalid|localhost)|localhost)$/;
 const hesc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const msig = (who, id) => hmac('nomail|' + who + '|' + id).toString('hex').slice(0, 32);
 const page = (lang, hash) => SITE + (lang === 'en' || !LANGS.includes(lang) ? '' : lang + '/') + hash;
@@ -302,8 +306,12 @@ async function deliver(m, key) { // -> [status, info]; never throws
       return [r.ok ? 'sent' : 'failed', 'brevo ' + r.status];
     }
     if (MAIL.hook) {
-      const r = await fetch(MAIL.hook, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: MAIL.hookKey, name: 'Raised', to: m.to, subject: m.subject, html: m.html, text: m.text }) });
-      return [r.ok ? 'sent' : 'failed', 'hook ' + r.status];
+      // the hook may answer {ok, error} (scripts/mail-hook.gs, a Google Apps Script that sends through Gmail: its answer comes after a redirect)
+      const r = await fetch(MAIL.hook, { method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: hookKey(), name: 'Raised', to: m.to, subject: m.subject, html: m.html, text: m.text }) });
+      let j = null; try { j = JSON.parse(await r.text()); } catch (_) { /* a hook that answers plain text */ }
+      const sent = r.ok && (!j || typeof j !== 'object' || j.ok !== false);
+      return [sent ? 'sent' : 'failed', 'hook ' + r.status + (j && j.error ? ' ' + String(j.error).slice(0, 60) : '')];
     }
     return ['skipped', 'no sender configured'];
   } catch (e) { return ['failed', String((e && e.message) || e).slice(0, 120)]; }
@@ -317,6 +325,7 @@ async function notify(kind, ref, rcpt, to, lang, m, skip) {
     let st, info;
     if (skip) [st, info] = ['skipped', skip];
     else if (!to) [st, info] = ['skipped', 'no address'];
+    else if (RESERVED.test(to.split('@')[1] || '')) [st, info] = ['skipped', 'reserved domain'];
     else {
       const [{ n, w }] = await sql`select count(*)::int as n, (count(*) filter (where kind in ('welcome', 'confirm')))::int as w
         from raised.outbox where ah = ${ah} and status = 'sent' and created > now() - interval '1 day'`;

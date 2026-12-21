@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="%LANG%" data-path-lang="%PATHLANG%" data-root="%ROOT%">
+<html lang="%LANG%" data-path-lang="%PATHLANG%" data-root="%ROOT%" data-legal="%LEGALON%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,6 +19,7 @@
 %SEO%
 <link rel="preload" href="%ROOT%vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='%ROOT%vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
 /* Fraunces italic latin-ext */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -182,7 +183,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .door.di{background:var(--tint-s)}.door.di:hover{border-color:var(--sea)}
 .door.ds{background:var(--tint-c)}.door.ds:hover{border-color:var(--clay)}
 .door .k{font:600 12.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.door.di .k{color:var(--sea)}.door.ds .k{color:var(--clay)}
+.door.di .k{color:var(--sea)}.door.ds .k{color:light-dark(#a03f25,#ec8f72)}/* 5.3:1 on the startup door's tint*/
 .door h3{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-weight:560;font-size:clamp(24px,2.5vw,33px);line-height:1.1;letter-spacing:-.018em;max-width:16em}
 .door p{color:var(--mut);font-size:17px;max-width:32em;flex:1}
 .crit{display:flex;gap:6px;flex-wrap:wrap}
@@ -799,7 +800,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
  <div><a class="mark" href="#home"><i></i>Raised</a><p data-t="ft.tag"></p><p id="upd"></p><p class="ft-c" data-t="ft.img"></p></div>
  <div><div class="colh" data-t="nav.match"></div><a href="#match-inv" data-gate="inv" data-t="cta.inv"></a><a href="#match-st" data-gate="st" data-t="cta.st"></a><a href="#raising" data-t="st.h"></a><a href="#list" data-t="st.cta"></a></div>
  <div><div class="colh" data-t="ft.db"></div><a href="#rounds" data-t="nav.rounds"></a><a href="#investors" data-t="nav.investors"></a><a href="#companies" data-t="nav.companies"></a><a href="#funds" data-t="nav.funds"></a></div>
- <div><div class="colh" data-t="ft.proj"></div><a href="#method" data-t="nav.method"></a><a href="#ask" data-t="cta.ask"></a><a href="#globe" data-t="nav.globe"></a><div id="flangs"></div></div>
+ <div><div class="colh" data-t="ft.proj"></div><a href="#method" data-t="nav.method"></a><a href="#ask" data-t="cta.ask"></a><a href="#globe" data-t="nav.globe"></a>%LEGAL%<div id="flangs"></div></div>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-h"><div id="dlg-c"></div></dialog>
@@ -817,6 +818,8 @@ const I=window.I18N;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HTML=document.documentElement;
+const LEGAL=HTML.dataset.legal==='1';   // the privacy policy and legal notice are published (build.py, data/legal.json)
+const privA=()=>LEGAL?` <a href="privacy.html" target="_blank" rel="noopener">${esc(t('ft.privp'))}</a>`:'';
 const BASE=new URL(HTML.dataset.root||'./',location.href).href;
 const PATHLANG=HTML.dataset.pathLang||'';
 const API='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups';
@@ -1345,7 +1348,7 @@ function formHTML(s,edit){
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   ${fnavH('fm.submit',edit,'fm.delete')}${edit?keysH():gFormH()}
-  <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('fm.privacy'))}</p>
+  <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('fm.privacy'))}${privA()}</p>
  </form></div>`;
 }
 function formVals(){const fm=$('#sform');const o={};FF.forEach(([k])=>{if(k!=='sec'){const e=fm.elements[k];if(e)o[k]=e.value.trim()}});o.hp=fm.elements.hp.value;o.lang=LANG;return o}
@@ -1672,7 +1675,7 @@ function ivFormHTML(v,edit){
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   ${fnavH('if.submit',edit,'if.delete')}${edit?keysH():gFormH()}
-  <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('if.privacy'))}</p>
+  <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('if.privacy'))}${privA()}</p>
  </form></div>`;
 }
 function ivVals(){const fm=$('#iform'),o={};['name','firm','type','country','tmin','tmax','thesis','calendar','linkedin','email','website'].forEach(k=>{o[k]=fm.elements[k].value.trim()});['sectors','stages','regions'].forEach(g=>{o[g]=cgVals(fm,g)});o.hp=fm.elements.hp.value;o.lang=LANG;return o}
@@ -1924,7 +1927,7 @@ function renderAll(){
  navBadge();if($('#gate').open)$('#gate-doors').innerHTML=pickH();
 }
 applyStatic();
-if(/^(#home|#globe|#ask)?$/.test(location.hash)){show('home');loadJS(BASE+'globe.js').then(()=>window.RaisedGlobe.preload&&window.RaisedGlobe.preload(BASE,PREVIEW)).catch(()=>{})}
+if(/^(#home|#globe|#ask)?$/.test(location.hash)){show('home');if(MS.role)loadJS(BASE+'globe.js').then(()=>window.RaisedGlobe.preload&&window.RaisedGlobe.preload(BASE,PREVIEW)).catch(()=>{})} // a first visit opens on the choice: the globe's 0.5 MB waits until it closes
 Promise.all([load(),loadW(),fetch(BASE+'geo.json').then(r=>r.json()).catch(()=>({}))]).then(([d,,g])=>{
  D=d;GEO=g;prep();
  initFilters();renderAll();$('#boot').remove();route();gateMaybe();if(TR.vis)mountGlobe();

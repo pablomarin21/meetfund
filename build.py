@@ -534,6 +534,10 @@ NOSCRIPT = {
 esc = lambda s: html.escape(s, quote=True)
 
 
+# Google Search Console: the content of the meta tag it gives for the URL-prefix property of SITE (empty: no tag)
+GSC_TOKEN = ''
+
+
 def seo_head(lg, url):
     """og and twitter cards, and one JSON-LD script (WebSite and Dataset), for the page of language lg"""
     tags = [f'<meta property="og:site_name" content="Raised">', f'<meta property="og:locale" content="{LOCALE[lg]}">']
@@ -570,6 +574,13 @@ def noscript(lg):
 
 
 tpl = open(os.path.join(SRC, 'index.html')).read()
+from cssfallback import ld_fallback  # noqa: E402  (colours for browsers without light-dark(): iOS before 17.5)
+try:
+    tpl, css_warn = ld_fallback(tpl)
+except Exception as ex:  # never block the build on it
+    css_warn = [f'css fallback skipped: {ex}']
+for w in css_warn:
+    print('warning:', w)
 for ph in ('%SEO%', '%NOSCRIPT%'):
     if ph not in tpl:
         print(f'warning: src/index.html has no {ph} placeholder; that part of the page is left out')
@@ -580,12 +591,24 @@ try:
     I18N, pre_warn = read_i18n(open(os.path.join(SRC, 'i18n.js')).read())
 except Exception as ex:  # never block the build on the prerender
     I18N, pre_warn = None, [f'prerender skipped: {ex}']
+from legal import build_legal, build_404  # noqa: E402
+try:  # the privacy policy and legal notice: on only once data/legal.json names the owner
+    LEGAL_ON = build_legal(OUT, LANGS, SITE, os.path.join(ROOT, 'data', 'legal.json'), os.path.join(ROOT, 'legal'))
+except Exception as ex:
+    LEGAL_ON = False
+    print('warning: legal pages skipped:', ex)
+LEGAL_LINKS = '<a href="privacy.html" data-t="ft.priv"></a><a href="legal.html" data-t="ft.legal"></a>' if LEGAL_ON else ''
+print('legal pages', 'on' if LEGAL_ON else 'off (data/legal.json has no owner yet)')
+try:
+    build_404(OUT, LANGS, SITE)
+except Exception as ex:
+    print('warning: 404 page skipped:', ex)
 for lg in LANGS:
     url = SITE + ('' if lg == 'en' else lg + '/')
     page = (tpl.replace('%LANG%', lg).replace('%PATHLANG%', '' if lg == 'en' else lg).replace('%ROOT%', '' if lg == 'en' else '../')
             .replace('%TITLE%', esc(TITLE[lg])).replace('%DESC%', esc(DESC[lg])).replace('%ALT%', alt)
-            .replace('%URL%', url)
-            .replace('%SEO%', seo_head(lg, url)).replace('%NOSCRIPT%', noscript(lg)))
+            .replace('%URL%', url).replace('%LEGAL%', LEGAL_LINKS).replace('%LEGALON%', '1' if LEGAL_ON else '')
+            .replace('%SEO%', seo_head(lg, url) + (f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">' if GSC_TOKEN else '')).replace('%NOSCRIPT%', noscript(lg)))
     assert '%' + 'SEO%' not in page and '%' + 'NOSCRIPT%' not in page
     if I18N is not None:  # the translated strings in the static page, for crawlers and readers without JavaScript
         try:
@@ -604,6 +627,9 @@ open(os.path.join(OUT, 'i18n.js'), 'w').write(i18n.replace('/*WORLD*/[]', json.d
 shutil.copy(os.path.join(SRC, 'globe.js'), os.path.join(OUT, 'globe.js'))
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+# IndexNow (Bing, Yandex, Seznam, Naver): the key file that proves the site is ours; scripts/indexnow.py tells them what changed
+INDEXNOW = 'bb477106f1d4fb565d56d2e7d81ab90e'
+open(os.path.join(OUT, INDEXNOW + '.txt'), 'w').write(INDEXNOW)
 today = datetime.date.today().isoformat()
 hl = ''.join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{SITE}{"" if lg == "en" else lg + "/"}"/>' for lg in LANGS) + \
      f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'

@@ -25,5 +25,5 @@ python3 -I build.py --geo 200 | tail -5 || { echo "build failed"; exit 1; }
 git add data docs
 if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
 git -c core.hooksPath=/dev/null commit -q -m "Daily update ($(date +%Y-%m-%d)): $(python3 -I -c "import json;print(len(json.load(open('docs/rounds.json'))['rounds']))") rounds, $(python3 -I pipeline/batch.py count) articles still queued"
-[ "$PUSH" = 1 ] && { git push -q origin main && echo "pushed $(git rev-parse --short HEAD)"; }
+[ "$PUSH" = 1 ] && { git push -q origin main && echo "pushed $(git rev-parse --short HEAD)" && sleep 120 && python3 -I scripts/indexnow.py; }
 exit 0
