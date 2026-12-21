@@ -6,12 +6,14 @@
 //      with kind: 'request': send | mine | inbox | decide. A startup asks an investor for contact; the investor accepts or declines.
 //      An investor's contact details are never in the public listing: a startup receives them only once its request is accepted.
 //      with kind: 'mail', op: 'off': the link at the foot of an email notice, which stops them for that profile.
+//      with kind: 'google', op: 'in': sign in with a Google account. Answers with the profiles tied to it, each with a key for this device.
+//      It is on only when GOOGLE_CLIENT_ID is set in the function's secrets; the public list then carries it as gid, for the page's button.
 // Email notices (a new request, an accepted request, the private link on publishing) go out only when a sender is configured
 // in the function's secrets (RESEND_API_KEY or BREVO_API_KEY with MAIL_FROM, or MAIL_HOOK_URL); each one is logged in raised.outbox.
 // Bodies are text/plain JSON so browsers make a simple request (no preflight).
 // Data lives in its own schema, raised, which the project's public API does not expose; only this function reads or writes it.
 import postgres from 'npm:postgres@3.4.5';
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL'), { prepare: false, max: 2, idle_timeout: 20, connect_timeout: 10 });
@@ -145,7 +147,54 @@ const PUBLIC = ['id', 'name', 'website', 'pitch', 'about', 'sector', 'country', 
   'founder', 'role', 'email', 'calendar', 'linkedin', 'lang', 'created', 'updated'];
 const pub = (d, keys = PUBLIC) => Object.fromEntries(keys.map(k => [k, d[k] ?? null]));
 
-const owner = (r, token) => r && typeof token === 'string' && token.length > 20 && (same(sha(token), r.th) || (r.sess || []).some(h => same(sha(token), h)));
+// A profile has two keys. The first is the private link its owner got on publishing; only its hash is stored.
+// The second is worked out from a secret of the server: it goes in the links of the email notices and to a device that signs in with Google,
+// so it is the same every time and none of them stops working when another one is issued.
+// What signs them is never the database address: these values leave the server, and a weak password would make it guessable from them.
+const KSEC = Deno.env.get('RAISED_KEY_SECRET') || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || randomBytes(32).toString('hex');
+const hmac = s => createHmac('sha256', KSEC).update(s).digest();
+const dkey = (who, id) => hmac('key|' + who + '|' + id).toString('base64url');
+const owner = (r, token) => !!r && typeof token === 'string' && token.length > 20
+  && (same(sha(token), r.th) || ((r.who === 'i' || r.who === 's') && same(token, dkey(r.who, r.id))));
+
+// ---- sign in with Google
+const GID = (Deno.env.get('GOOGLE_CLIENT_ID') || '').trim();
+let GK = { at: 0, keys: {} };
+// Google's public keys. They rotate, so an unknown key id asks for them again, at most once a minute.
+async function gkeys(fresh) {
+  if (Object.keys(GK.keys).length && Date.now() - GK.at < (fresh ? 60e3 : 6 * 3600e3)) return GK.keys;
+  const r = await fetch('https://www.googleapis.com/oauth2/v3/certs', { signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error('google certs ' + r.status);
+  const keys = {};
+  for (const k of (await r.json()).keys || []) if (k && k.kty === 'RSA' && k.kid && k.n && k.e) keys[k.kid] = k;
+  if (!Object.keys(keys).length) throw new Error('google certs empty');
+  GK = { at: Date.now(), keys };
+  return keys;
+}
+// Checks an ID token the way Google's guide asks: its signature, who it is for, who issued it and that it has not expired.
+// Answers the account, or null when the token does not hold.
+async function gverify(cred, aud, keysOf, now = Date.now()) {
+  const p = typeof cred === 'string' && cred.length < 5000 ? cred.split('.') : [];
+  if (p.length !== 3 || !aud) return null;
+  let h, c;
+  try { h = JSON.parse(Buffer.from(p[0], 'base64url').toString('utf8')); c = JSON.parse(Buffer.from(p[1], 'base64url').toString('utf8')); } catch { return null; }
+  if (!h || h.alg !== 'RS256' || typeof h.kid !== 'string' || !c || typeof c !== 'object') return null;
+  const jwk = (await keysOf(false))[h.kid] || (await keysOf(true))[h.kid];
+  if (!jwk) return null;
+  let ok = false;
+  try {
+    const key = await crypto.subtle.importKey('jwk', { kty: 'RSA', n: jwk.n, e: jwk.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, Buffer.from(p[2], 'base64url'), Buffer.from(p[0] + '.' + p[1]));
+  } catch { ok = false; }
+  if (!ok) return null;
+  if (c.aud !== aud || (c.iss !== 'accounts.google.com' && c.iss !== 'https://accounts.google.com')) return null;
+  if (!(Number(c.exp) * 1000 > now - 60e3)) return null; // a minute of slack between clocks
+  if (typeof c.sub !== 'string' || !/^[0-9]{1,64}$/.test(c.sub)) return null;
+  const email = typeof c.email === 'string' ? c.email.trim().toLowerCase().slice(0, 120) : '';
+  // Google answers for the address only for Gmail and for Workspace accounts; for any other, the account is known by its id alone
+  const sure = !!email && (email.endsWith('@gmail.com') || ((c.email_verified === true || c.email_verified === 'true') && !!c.hd));
+  return { sub: c.sub, email, sure, name: line(c.name, 80) };
+}
 
 // ---- email notices
 const SITE = (Deno.env.get('RAISED_SITE') || 'https://pablomarin21.github.io/raised/').replace(/\/*$/, '/');
@@ -153,7 +202,7 @@ const MAIL = { from: Deno.env.get('MAIL_FROM') || '', resend: Deno.env.get('RESE
   hook: Deno.env.get('MAIL_HOOK_URL') || '', hookKey: Deno.env.get('MAIL_HOOK_KEY') || '' };
 const mailOn = () => !!(((MAIL.resend || MAIL.brevo) && MAIL.from) || MAIL.hook);
 const hesc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const msig = (who, id) => sha(SALT + '|nomail|' + who + '|' + id).slice(0, 32);
+const msig = (who, id) => hmac('nomail|' + who + '|' + id).toString('hex').slice(0, 32);
 const page = (lang, hash) => SITE + (lang === 'en' || !LANGS.includes(lang) ? '' : lang + '/') + hash;
 const LI = Object.fromEntries(LANGS.map((l, i) => [l, i]));
 const MT = { // en, es, fr, de, it, pt
@@ -221,23 +270,16 @@ async function notify(kind, ref, rcpt, to, lang, m, optedOut) {
 }
 // a notice never breaks the operation that caused it
 const noticed = async f => { try { return await f(); } catch (e) { console.error('notice', e); return 'error'; } };
-// a link that signs its owner in from any device: a token of its own, kept beside the original (the last 8 stay valid)
-async function minted(who, id) {
-  const token = randomBytes(24).toString('base64url'), h = sha(token);
-  if (who === 'i') await sql`update raised.investors set sess = case when cardinality(sess) >= 8 then array_append(sess[2:8], ${h}) else array_append(sess, ${h}) end where id = ${id}`;
-  else await sql`update raised.listings set sess = case when cardinality(sess) >= 8 then array_append(sess[2:8], ${h}) else array_append(sess, ${h}) end where id = ${id}`;
-  return token;
-}
 const offUrl = (lang, who, id) => page(lang, '#nomail-' + who + '-' + id + '.' + msig(who, id));
 async function noticeRequest(reqId, v, s, msg) { // to the investor: a startup asks for contact
   const lang = v.data.lang || 'en', out = !!v.data.nomail;
-  const url = out ? '' : page(lang, '#in-i-' + v.id + '.' + await minted('i', v.id));
+  const url = out ? '' : page(lang, '#in-i-' + v.id + '.' + dkey('i', v.id));
   const meta = [s.data.stage, s.data.sector, s.data.country].filter(Boolean).join(' · ');
   return await notify('request', reqId, 'i:' + v.id, v.data.email, lang, compose(lang, 'req', { s: s.data.name, m: meta }, url, msg, offUrl(lang, 'i', v.id)), out);
 }
 async function noticeAccepted(reqId, v, s) { // to the founder: the investor said yes
   const lang = s.data.lang || 'en', out = !!s.data.nomail;
-  const url = out ? '' : page(lang, '#in-s-' + s.id + '.' + await minted('s', s.id));
+  const url = out ? '' : page(lang, '#in-s-' + s.id + '.' + dkey('s', s.id));
   const who = v.data.firm ? v.data.name + ' (' + v.data.firm + ')' : v.data.name;
   return await notify('accepted', reqId, 's:' + s.id, s.data.email, lang, compose(lang, 'acc', { i: who, s: s.data.name }, url, '', offUrl(lang, 's', s.id)), out);
 }
@@ -266,8 +308,13 @@ function init() {
       status text not null default 'pending', created timestamptz not null default now(), decided timestamptz)`;
     await sql`create unique index if not exists requests_pair on raised.requests (investor, startup)`;
     await sql`create index if not exists requests_startup on raised.requests (startup, created)`;
-    await sql`alter table raised.listings add column if not exists sess text[] not null default '{}'`;
-    await sql`alter table raised.investors add column if not exists sess text[] not null default '{}'`;
+    // gsub: the Google account a profile is tied to (its id at Google, never shown). sess held keys issued one by one; nothing uses it now.
+    await sql`alter table raised.listings drop column if exists sess`;
+    await sql`alter table raised.investors drop column if exists sess`;
+    await sql`alter table raised.listings add column if not exists gsub text`;
+    await sql`alter table raised.investors add column if not exists gsub text`;
+    await sql`create index if not exists listings_gsub on raised.listings (gsub) where gsub is not null`;
+    await sql`create index if not exists investors_gsub on raised.investors (gsub) where gsub is not null`;
     await sql`create table if not exists raised.outbox (
       id text primary key, kind text not null, ref text not null, rcpt text not null, lang text not null, subject text not null,
       status text not null, info text not null default '', created timestamptz not null default now())`;
@@ -290,7 +337,7 @@ Deno.serve(async req => {
     if (req.method === 'GET') {
       const rows = await sql`select id, data, created, updated from raised.listings where status = 'live' order by created desc limit 500`;
       const inv = await sql`select id, data, created, updated from raised.investors where status = 'live' order by created desc limit 500`;
-      return json(200, { updated: new Date().toISOString(), mail: mailOn(), startups: rows.map(r => row(r)), investors: inv.map(irow) }, { 'Cache-Control': 'public, max-age=30' });
+      return json(200, { updated: new Date().toISOString(), mail: mailOn(), gid: GID, startups: rows.map(r => row(r)), investors: inv.map(irow) }, { 'Cache-Control': 'public, max-age=30' });
     }
     if (req.method !== 'POST') throw new Fail('method', null, 405);
     const raw = await req.text();
@@ -299,10 +346,40 @@ Deno.serve(async req => {
     if (!b || typeof b !== 'object') throw new Fail('invalid');
     const ip = String(req.headers.get('x-forwarded-for') || req.headers.get('cf-connecting-ip') || '').split(',')[0].trim();
     const ih = sha(SALT + ip).slice(0, 16);
-    const one = async id => (await sql`select * from raised.listings where id = ${String(id || '')}`)[0];
+    // each row says which kind it is, so its second key cannot be used on the other kind
+    const one = async id => { const [r] = await sql`select * from raised.listings where id = ${String(id || '')}`; if (r) r.who = 's'; return r; };
     const newId = () => randomBytes(9).toString('base64url').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8).toLowerCase();
+    const ione = async id => { const [r] = await sql`select * from raised.investors where id = ${String(id || '')}`; if (r) r.who = 'i'; return r; };
+    // the Google account behind a new profile, when the form came with a sign-in that still holds; without one the profile is simply not tied
+    const gsubOf = async cred => { if (!GID || !cred) return null; try { return ((await gverify(cred, GID, gkeys)) || {}).sub || null; } catch (e) { console.error('google', e); return null; } };
 
-    const ione = async id => (await sql`select * from raised.investors where id = ${String(id || '')}`)[0];
+    if (b.kind === 'google') { // sign in with Google: the profiles tied to the account, each with the key that lets this device manage it
+      if (b.op !== 'in') throw new Fail('invalid', 'op');
+      if (!GID) throw new Fail('google_off', null, 503);
+      const g = await gverify(b.credential, GID, gkeys);
+      if (!g) throw new Fail('google', null, 401);
+      // profiles this device already manages get tied to the account, unless another account holds them
+      const tied = [];
+      for (const o of (Array.isArray(b.own) ? b.own.slice(0, 4) : [])) {
+        const who = o && (o.who === 'i' || o.who === 's') ? o.who : null;
+        const r = who ? (who === 'i' ? await ione(o.id) : await one(o.id)) : null;
+        if (!r || !owner(r, o.token)) continue;
+        if (!r.gsub) {
+          if (who === 'i') await sql`update raised.investors set gsub = ${g.sub} where id = ${r.id} and gsub is null`;
+          else await sql`update raised.listings set gsub = ${g.sub} where id = ${r.id} and gsub is null`;
+        }
+        tied.push({ who, id: r.id, linked: !r.gsub || r.gsub === g.sub });
+      }
+      // and so do profiles that give this address as theirs, when Google answers for it (Gmail and Workspace accounts)
+      if (g.sure) {
+        await sql`update raised.investors set gsub = ${g.sub} where gsub is null and data->>'email' = ${g.email}`;
+        await sql`update raised.listings set gsub = ${g.sub} where gsub is null and data->>'email' = ${g.email}`;
+      }
+      const iv = await sql`select id, data from raised.investors where gsub = ${g.sub} order by created desc limit 3`;
+      const st = await sql`select id, data from raised.listings where gsub = ${g.sub} order by created desc limit 3`;
+      return json(200, { ok: true, email: g.email, name: g.name, tied,
+        profiles: [...iv.map(r => ({ who: 'i', id: r.id, name: r.data.name, token: dkey('i', r.id) })), ...st.map(r => ({ who: 's', id: r.id, name: r.data.name, token: dkey('s', r.id) }))] });
+    }
 
     if (b.kind === 'mail') { // the link at the foot of every notice
       if (b.op !== 'off') throw new Fail('invalid', 'op');
@@ -369,6 +446,7 @@ Deno.serve(async req => {
         if (!(Number(b.el) >= 4000)) throw new Fail('slow');
         if (b.consent !== true) throw new Fail('invalid', 'consent');
         const d = cleanInv(b);
+        const gsub = await gsubOf(b.credential);
         const token = randomBytes(24).toString('base64url');
         const id = newId();
         await sql.begin(async tx => {
@@ -377,9 +455,9 @@ Deno.serve(async req => {
           if (h >= MAX_PER_HOUR) throw new Fail('rate', null, 429);
           const [{ n }] = await tx`select count(*)::int as n from raised.investors where ih = ${ih} and created > now() - interval '1 day'`;
           if (n >= MAX_PER_IP_DAY) throw new Fail('rate', null, 429);
-          await tx`insert into raised.investors (id, data, th, ih) values (${id}, ${tx.json(d)}, ${sha(token)}, ${ih})`;
+          await tx`insert into raised.investors (id, data, th, ih, gsub) values (${id}, ${tx.json(d)}, ${sha(token)}, ${ih}, ${gsub})`;
         });
-        return json(201, { ok: true, id, token, notice: await noticed(() => noticeWelcome('i', id, d, token)) });
+        return json(201, { ok: true, id, token, google: !!gsub, notice: await noticed(() => noticeWelcome('i', id, d, token)) });
       }
       if (b.op === 'report') {
         const r = await ione(b.id);
@@ -392,7 +470,7 @@ Deno.serve(async req => {
         const d = b.op === 'update' ? cleanInv(b) : null;
         const r = await ione(b.id);
         if (!r || !owner(r, b.token)) throw new Fail('not_found', null, 404);
-        if (b.op === 'get') return json(200, { ok: true, investor: { ...ifull(r), status: r.status } });
+        if (b.op === 'get') return json(200, { ok: true, investor: { ...ifull(r), status: r.status }, google: !!r.gsub });
         if (b.op === 'delete') { await sql`delete from raised.requests where investor = ${r.id}`; await sql`delete from raised.outbox where rcpt = ${'i:' + r.id}`; await sql`delete from raised.investors where id = ${r.id}`; return json(200, { ok: true }); }
         if (r.data.nomail) d.nomail = true;
         const [u] = await sql`update raised.investors set data = ${sql.json(d)}, updated = now() where id = ${r.id} returning id, data, created, updated`;
@@ -406,6 +484,7 @@ Deno.serve(async req => {
       if (!(Number(b.el) >= 4000)) throw new Fail('slow');
       if (b.consent !== true) throw new Fail('invalid', 'consent');
       const d = clean(b);
+      const gsub = await gsubOf(b.credential);
       const token = randomBytes(24).toString('base64url');
       const id = newId();
       await sql.begin(async tx => {
@@ -416,14 +495,14 @@ Deno.serve(async req => {
         if (n >= MAX_PER_IP_DAY) throw new Fail('rate', null, 429);
         const dup = await tx`select 1 from raised.listings where host = ${host(d.website)}`;
         if (dup.length) throw new Fail('duplicate', 'website', 409);
-        await tx`insert into raised.listings (id, data, th, ih, host) values (${id}, ${tx.json(d)}, ${sha(token)}, ${ih}, ${host(d.website)})`;
+        await tx`insert into raised.listings (id, data, th, ih, host, gsub) values (${id}, ${tx.json(d)}, ${sha(token)}, ${ih}, ${host(d.website)}, ${gsub})`;
       });
-      return json(201, { ok: true, id, token, notice: await noticed(() => noticeWelcome('s', id, d, token)) });
+      return json(201, { ok: true, id, token, google: !!gsub, notice: await noticed(() => noticeWelcome('s', id, d, token)) });
     }
     if (b.op === 'get') {
       const r = await one(b.id);
       if (!r || !owner(r, b.token)) throw new Fail('not_found', null, 404);
-      return json(200, { ok: true, listing: { ...row(r), status: r.status } });
+      return json(200, { ok: true, listing: { ...row(r), status: r.status }, google: !!r.gsub });
     }
     if (b.op === 'update') {
       const d = clean(b);
