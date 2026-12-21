@@ -97,6 +97,10 @@ nav .wrap{display:flex;align-items:center;gap:6px;min-height:62px;padding-inline
 .mark i{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bfe0ee,#3f86a8 46%,#17465d);box-shadow:inset -3px -4px 7px rgba(8,30,42,.45);display:inline-block}
 .mark i::after{content:"";position:absolute;right:1px;top:2px;width:8px;height:8px;border-radius:50%;background:#d9603f;box-shadow:0 0 0 2px var(--bg)}
 nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+/* more sections than fit: the fade on that side, and an arrow that scrolls them (pointer help; keyboard users tab through the links) */
+nav .lw{position:relative;display:flex;flex:1;min-width:0}
+nav .nar{display:none;position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 19px/1 var(--sans);align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;z-index:2}
+nav .nar.l{left:0}nav .nar.r{right:0}nav .lw.mr .nar.r,nav .lw.ml .nar.l{display:flex}
 nav .links::-webkit-scrollbar{display:none}
 nav .links.mr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
 nav .links.ml{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent)}
@@ -556,6 +560,8 @@ footer .colh{color:#a9b9bf}
 button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer}
 .mgrid.pick{grid-template-columns:minmax(0,1fr)}.mgrid.pick .mcrit{display:none}
 .mgrid.own .mjump{display:none}
+/* phones: the sections get a row of their own, the whole width, under the name and the language */
+@media(max-width:600px){nav .wrap{flex-wrap:wrap;min-height:0;padding-block:6px 2px;row-gap:0}nav .mark{margin-right:auto}nav .lw{order:3;flex:1 0 100%}html{scroll-padding-top:118px}#mres{scroll-margin-top:118px}}
 @media(max-width:480px){nav .go.has~.lang{display:none}} /* room for the menu; languages stay in the footer */
 @media(max-width:900px){.mgrid.own .mcrit{order:2}}
 /* forms in steps */
@@ -627,9 +633,9 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
 <noscript><div style="max-width:760px;margin:0 auto;padding:24px 20px"><h2>Raised · Onde startups e investidores se encontram</h2><p>Investidores e startups encontram-se por setor, fase, região e ticket, a partir de uma base de dados de rondas de startups de todo o mundo, cada uma ligada ao artigo que a noticiou.</p><p>O diretório e os seus filtros precisam de JavaScript. Sem JavaScript, as rondas estão disponíveis como dados: <a href="https://pablomarin21.github.io/raised/rounds.json">rounds.json</a></p></div></noscript>
 <nav><div class="wrap">
  <a class="mark" href="#home"><i></i>Raised</a>
- <div class="links">
+ <div class="lw"><button class="nar l" type="button" tabindex="-1" aria-hidden="true" data-nar="-1">‹</button><div class="links">
   <a href="#home" data-t="nav.home">Início</a><a href="#match" class="hot" data-t="nav.match">Conectar</a><a href="#rounds" data-t="nav.rounds">Rondas</a><a href="#investors" data-t="nav.investors">Investidores</a><a href="#companies" data-t="nav.companies">Empresas</a><a href="#funds" data-t="nav.funds">Novos fundos</a><a href="#method" data-t="nav.method">Método</a>
- </div>
+ </div><button class="nar r" type="button" tabindex="-1" aria-hidden="true" data-nar="1">›</button></div>
  <a class="btn em sm go" id="nav-go" href="#list"></a>
  <select class="lang" id="lang" data-ta="lang" aria-label="Idioma"></select>
 </div></nav>
@@ -2020,7 +2026,7 @@ dlg.addEventListener('close',()=>{if(/^#(r|i|s|edit|iv|iedit)-|^#i?list$/.test(l
 let prevHash='#home';
 const VIEWS=['home','match','rounds','raising','investors','companies','funds','method'];
 const NL=$('nav .links');
-function navFade(){const r=NL.scrollWidth-NL.clientWidth-NL.scrollLeft;NL.classList.toggle('mr',r>4);NL.classList.toggle('ml',NL.scrollLeft>4)}
+function navFade(){const r=NL.scrollWidth-NL.clientWidth-NL.scrollLeft,w=NL.parentNode;for(const x of[NL,w]){x.classList.toggle('mr',r>4);x.classList.toggle('ml',NL.scrollLeft>4)}}
 function navSee(a){if(a){const r=a.getBoundingClientRect(),p=NL.getBoundingClientRect();if(r.left<p.left+30||r.right>p.right-30)NL.scrollLeft+=r.left-p.left-(p.width-r.width)/2}navFade()}
 NL.addEventListener('scroll',navFade,{passive:true});addEventListener('resize',navFade);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navFade);
 function show(v){$$('[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));$$('nav .links a').forEach(a=>a.removeAttribute('aria-current'));const a=document.querySelector(`nav .links a[href="#${v==='raising'?'match':v}"]`);if(a)a.setAttribute('aria-current','page');navSee(a)}
@@ -2049,6 +2055,7 @@ function route(){
  window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
+ const na=e.target.closest('[data-nar]');if(na){NL.scrollBy({left:+na.dataset.nar*NL.clientWidth*.7,behavior:RM?'auto':'smooth'});return}
  const gt=e.target.closest('[data-gate]');if(gt){e.preventDefault();pick(gt.dataset.gate);return}
  const rq=e.target.closest('[data-req]');if(rq){openReq(rq.dataset.req);return}
  const dc=e.target.closest('[data-dec]');if(dc){decide(dc);return}

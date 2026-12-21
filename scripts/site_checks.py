@@ -769,6 +769,24 @@ with sync_playwright() as p:
     chk('question box: opening the answer shows those rounds in Rounds', ev(pg, "() => location.hash") == '#rounds' and ev(pg, "() => document.querySelector('#f-q').value") != '', ev(pg, "() => [location.hash, document.querySelector('#f-q').value]"))
     chk('question box: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
 
+    # phones: the section pills that do not fit say so, with an arrow on the faded side that scrolls them
+    NAVST = "() => { const l = document.querySelector('nav .links'), v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' }; return [Math.round(l.scrollLeft), l.scrollWidth > l.clientWidth + 4, v('nav .nar.r'), v('nav .nar.l')] }"
+    for lg in ['es/', 'de/']:
+        mock = Mock(); ctx, pg = page(b, mock, w=390, h=844, role='look'); go(pg, lg)
+        a = ev(pg, NAVST)
+        chk('phone nav %s: more sections than fit, and an arrow says so (on the right only, at the start)' % lg, a[1] and a[2] and not a[3], a)
+        pg.click('nav .nar.r'); pg.wait_for_timeout(800)
+        a2 = ev(pg, NAVST)
+        chk('phone nav %s: the arrow scrolls the sections, and the left one appears' % lg, a2[0] > a[0] + 60 and a2[3], a2)
+        pg.click('nav .nar.l'); pg.wait_for_timeout(800)
+        chk('phone nav %s: and back' % lg, ev(pg, NAVST)[0] < a2[0], ev(pg, NAVST))
+        chk('phone nav %s: the arrows stay out of the tab order and of screen readers (the links are reachable as they were)' % lg,
+            ev(pg, "() => [...document.querySelectorAll('nav .nar')].every(b => b.tabIndex === -1 && b.getAttribute('aria-hidden') === 'true') && document.querySelectorAll('nav .links a').length >= 7"))
+        chk('phone nav %s: no sideways scroll, no page errors' % lg, overflow(pg) <= 0 and not pg.errs, [overflow(pg), pg.errs[:3]]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, w=1440, h=900, role='look'); go(pg, 'es/')
+    chk('wide screen nav: arrows only when the sections do not fit', ev(pg, "() => { const l = document.querySelector('nav .links'), hid = [...document.querySelectorAll('nav .nar')].every(b => getComputedStyle(b).display === 'none'); return l.scrollWidth <= l.clientWidth + 4 ? hid : !hid }"))
+    ctx.close()
+
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
