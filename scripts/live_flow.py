@@ -1,12 +1,14 @@
-"""One real create, match and delete on the public site, against the real directory API.
-Publishes an investor profile and a startup labelled "ZZ Prueba interna", checks each side finds the other,
-deletes both and confirms the directory is left as it was. The API allows 3 listings a day per connection.
+"""One real pass on the public site, against the real directory API, as two visitors in two browsers:
+an investor and a startup, both labelled "ZZ Prueba interna". Each one goes through the first choice and its
+onboarding; the startup asks the investor for contact, the investor accepts, the startup receives the contact.
+Then both are deleted and the directory must be left as it was. The API allows 3 listings a day per connection.
 
-  python3 scripts/live_flow.py"""
-import json, re, urllib.request
+  python3 scripts/live_flow.py [base]"""
+import json, re, sys, urllib.request
 from playwright.sync_api import sync_playwright
-B = 'https://pablomarin21.github.io/raised/es/'
+B = (sys.argv[1] if len(sys.argv) > 1 else 'https://pablomarin21.github.io/raised/') + 'es/'
 API = 'https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups'
+IMAIL, SMAIL = 'zz-inversor@example.com', 'zz-startup@example.com'
 def directory():
     rq = urllib.request.Request(API, headers={'User-Agent': 'site-check'})
     j = json.loads(urllib.request.urlopen(rq, timeout=30).read()); return j.get('startups', []), j.get('investors', [])
@@ -16,57 +18,82 @@ def post(body):
     except Exception as e: return str(e)
 s0, i0 = directory(); print('before: startups', len(s0), 'investors', len(i0))
 res = []; ok = lambda n, c, x='': (res.append((n, bool(c))), print(('  ok   ' if c else '  FAIL ') + n, '' if c else str(x)[:300]))
-inv = st = None
+inv = st = None; errs = []
+def visitor(b):
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page()
+    pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('dialog', lambda d: d.accept())
+    return pg
+def boot(pg, h=''):
+    pg.goto(B + h, wait_until='domcontentloaded'); pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000)
+T = lambda pg, s: pg.evaluate("s => (document.querySelector(s) || {}).innerText || ''", s)
+N = lambda pg, s: pg.evaluate("s => document.querySelectorAll(s).length", s)
+def until(pg, js, arg=None, ms=20000):
+    try: pg.wait_for_function(js, arg=arg, timeout=ms); return True
+    except Exception: return False
+def plink(pg, kind):
+    until(pg, "() => document.querySelector('#plink')")
+    m = re.search(r'#%s-([a-z0-9]+)\.([A-Za-z0-9_-]+)$' % kind, pg.evaluate("() => (document.querySelector('#plink') || {}).value || ''"))
+    return (m.group(1), m.group(2)) if m else None
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page(); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('dialog', lambda d: d.accept())
-    T = lambda s: pg.evaluate("s => (document.querySelector(s) || {}).innerText || ''", s)
+    pi, ps = visitor(b), visitor(b)
     try:
-        pg.goto(B + '#match-inv', wait_until='domcontentloaded'); pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000); pg.wait_for_selector('#mcrit .tg')
-        for v in ['Fintech', 'Seed', 'EU']: pg.click('#mcrit .tg[data-val="%s"]' % v)
-        pg.select_option('#m-tmin', '250000'); pg.click('#mcrit a[href="#ilist"]'); pg.wait_for_selector('#iform')
-        pg.fill('#iv-name', 'ZZ Prueba interna'); pg.fill('#iv-firm', 'ZZ Fondo de prueba'); pg.select_option('#iv-type', 'Angel'); pg.fill('#iv-tmax', '2000000')
-        pg.fill('#iv-thesis', 'Prueba interna del formulario; se borra enseguida.'); pg.fill('#iv-email', 'zz-prueba@example.com')
-        pg.check('#iform input[name=consent]'); pg.wait_for_timeout(4300); pg.click('#iform button[type=submit]')
-        try: pg.wait_for_selector('#plink', timeout=20000)
-        except Exception: pass
-        link = pg.evaluate("() => (document.querySelector('#plink') || {}).value || ''"); m = re.search(r'#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$', link)
-        ok('investor profile published from the form', bool(m), T('#fmsg'))
-        if m: inv = (m.group(1), m.group(2))
-        s1, i1 = directory()
-        mine = next((x for x in i1 if inv and x['id'] == inv[0]), None)
-        ok('investor is in the public directory with its criteria', mine and mine['sectors'] == ['Fintech'] and mine['stages'] == ['Seed'] and mine['regions'] == ['EU'] and mine['tmin'] == 250000 and mine['tmax'] == 2000000, mine)
-        # the startup
-        pg.evaluate("() => { location.hash = 'list' }"); pg.wait_for_selector('#dlg-c form [name=name]')
-        vals = {'name': 'ZZ Prueba interna', 'pitch': 'Prueba interna del formulario; se borra enseguida.', 'founder': 'ZZ Persona de prueba', 'role': 'CEO', 'city': 'Madrid', 'target': '1500000', 'calendar': 'https://calendly.com/zz-prueba-interna/30min', 'website': 'https://example.com', 'email': 'zz-prueba@example.com', 'about': 'Texto de prueba interna del formulario; se borra enseguida.', 'team': '3', 'founded': '2025'}
-        for nme, tag, typ, req in pg.evaluate("() => [...document.querySelectorAll('#dlg-c form [name]')].map(e => [e.name, e.tagName, e.type, e.required])"):
-            sel = '#dlg-c form [name="%s"]' % nme
-            if nme == 'hp': continue
-            if tag == 'SELECT': pg.select_option(sel, {'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain'}.get(nme) or pg.evaluate("s => document.querySelector(s).options[1].value", sel))
-            elif typ == 'checkbox': pg.check(sel)
-            elif nme in vals: pg.fill(sel, vals[nme])
-            elif req: pg.fill(sel, '2' if typ == 'number' else 'ZZ prueba')
-        pg.wait_for_timeout(4300); pg.click('#dlg-c form button[type=submit]')
-        try: pg.wait_for_selector('#plink', timeout=20000)
-        except Exception: pass
-        link = pg.evaluate("() => (document.querySelector('#plink') || {}).value || ''"); m = re.search(r'#edit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$', link)
-        ok('startup published from the form', bool(m), T('#fmsg'))
-        if m:
-            st = (m.group(1), m.group(2))
-            pg.click('#dlg-c a[href="#match-st"]'); pg.wait_for_selector('#mres .msec'); pg.wait_for_timeout(800)
-            first = T('#mres .msec')
-            ok('founder side: the test investor is listed as a fit', 'ZZ Prueba interna' in first and 'ZZ Fondo de prueba' in first, first[:300])
-            ok('founder side: reasons shown (sector, stage, region, ticket)', pg.evaluate("() => document.querySelectorAll('#mres .msec:first-of-type .icard .chip.y').length") == 4, pg.evaluate("() => [...document.querySelectorAll('#mres .msec:first-of-type .icard .chip.y')].map(x => x.textContent)"))
-            pg.click('[data-role="inv"]'); pg.wait_for_timeout(900)
-            first = T('#mres .msec')
-            ok('investor side: the test startup is listed as a fit', 'ZZ Prueba interna' in first and '1,5' in first, first[:300])
-            ok('investor side: reasons shown', pg.evaluate("() => document.querySelectorAll('#mres .msec:first-of-type .scard .chip.y').length") == 4)
-            pg.select_option('#m-tmin', '2500000'); pg.wait_for_timeout(500)
-            ok('investor side: raising the minimum ticket above the round removes it', 'ZZ Prueba interna' not in pg.evaluate("() => [...document.querySelectorAll('#mres .msec:first-of-type .scard .sc-h b')].map(x => x.textContent).join('|')"))
-            pg.evaluate("h => { location.hash = h }", 'edit-%s.%s' % st); pg.wait_for_selector('#fdel'); pg.click('#fdel'); pg.wait_for_timeout(2500)
+        # ---- the investor: first choice, three steps, published
+        boot(pi)
+        ok('investor: the first thing is the choice', pi.evaluate("() => document.querySelector('#gate').open") and N(pi, '#gate-doors .door') == 2)
+        pi.click('#gate-doors .door[data-gate="inv"]'); pi.wait_for_selector('#iform')
+        pi.fill('#iv-name', 'ZZ Prueba interna'); pi.fill('#iv-firm', 'ZZ Fondo de prueba'); pi.select_option('#iv-type', 'Angel'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
+        for v in ['Fintech', 'Seed', 'EU']: pi.click('#iform .tg[data-val="%s"]' % v)
+        pi.fill('#iv-tmin', '250000'); pi.fill('#iv-tmax', '2000000'); pi.fill('#iv-thesis', 'Prueba interna del formulario; se borra enseguida.'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
+        pi.fill('#iv-email', IMAIL); pi.check('#iform input[name=consent]'); pi.wait_for_timeout(4300); pi.click('#iform button[type=submit]')
+        inv = plink(pi, 'iedit'); ok('investor: profile published through the three steps', inv, T(pi, '#fmsg'))
+        s1, i1 = directory(); mine = next((x for x in i1 if inv and x['id'] == inv[0]), None)
+        ok('investor: in the public directory with its criteria', mine and mine['sectors'] == ['Fintech'] and mine['stages'] == ['Seed'] and mine['regions'] == ['EU'] and mine['tmin'] == 250000 and mine['tmax'] == 2000000, mine)
+        ok('investor: the public directory carries no contact details', mine and not any(k in mine for k in ('email', 'calendar', 'linkedin')) and IMAIL not in json.dumps(i1), list((mine or {}).keys()))
+        # ---- the startup: first choice, three steps, published
+        boot(ps)
+        ps.click('#gate-doors .door[data-gate="st"]'); ps.wait_for_selector('#sform')
+        vals = {'name': 'ZZ Prueba interna', 'pitch': 'Prueba interna del formulario; se borra enseguida.', 'founder': 'ZZ Persona de prueba', 'role': 'CEO', 'city': 'Madrid', 'target': '1500000', 'calendar': 'https://calendly.com/zz-prueba-interna/30min', 'website': 'https://example.com', 'email': SMAIL, 'about': 'Texto de prueba interna del formulario; se borra enseguida.', 'team': '3', 'founded': '2025'}
+        for step in range(3):
+            for nme, tag, typ, req in ps.evaluate("() => [...document.querySelectorAll('#sform .stp:not([hidden]) [name]')].map(e => [e.name, e.tagName, e.type, e.required])"):
+                sel = '#sform [name="%s"]' % nme
+                if tag == 'SELECT': ps.select_option(sel, {'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain'}.get(nme) or ps.evaluate("s => document.querySelector(s).options[1].value", sel))
+                elif typ == 'checkbox': ps.check(sel)
+                elif nme in vals: ps.fill(sel, vals[nme])
+                elif req: ps.fill(sel, '2' if typ == 'number' else 'ZZ prueba')
+            if step < 2: ps.click('#sform [data-next]'); ps.wait_for_timeout(300)
+        ps.wait_for_timeout(4300); ps.click('#sform button[type=submit]')
+        st = plink(ps, 'edit'); ok('startup: published through the three steps', st, T(ps, '#fmsg'))
+        if st and inv:
+            ps.click('#dlg-c a[href="#match-st"]')
+            fit = "() => { const e = document.querySelector('#mres .msec:not([id])'); return e ? e.innerText : '' }"
+            until(ps, "() => /ZZ Fondo de prueba/.test((document.querySelector('#mres .msec:not([id])') || {}).innerText || '')")
+            ok('startup: the test investor is listed as a fit, four reasons', 'ZZ Fondo de prueba' in ps.evaluate(fit) and ps.evaluate("i => document.querySelectorAll('#mres .msec:not([id]) .icard:has([data-req=\"' + i + '\"]) .chip.y').length", inv[0]) == 4, ps.evaluate(fit)[:300])
+            html = ps.evaluate("() => document.documentElement.outerHTML")
+            ok('startup: no investor contact before asking', IMAIL not in html and IMAIL[::-1] not in html)
+            ps.click('#mres .msec:not([id]) [data-req="%s"]' % inv[0]); ps.wait_for_selector('#rq-msg')
+            ps.fill('#rq-msg', 'Prueba interna: se borra enseguida.'); ps.click('#rform button[type=submit]')
+            ok('startup: request sent, shown as waiting', until(ps, "() => /pendiente/.test((document.querySelector('#rq-sent') || {}).innerText || '')") and N(ps, '[data-req="%s"]' % inv[0]) == 0, T(ps, '#fmsg') or T(ps, '#rq-sent'))
+            html = ps.evaluate("() => document.documentElement.outerHTML")
+            ok('startup: still no contact while waiting', IMAIL not in html and IMAIL[::-1] not in html)
+            # ---- the investor comes back: sees it, accepts
+            boot(pi)
+            ok('investor: the waiting request shows on the top button', until(pi, "() => (document.querySelector('#nav-go .nb') || {}).textContent == '1'"), T(pi, '#nav-go'))
+            pi.click('#nav-go')
+            ok('investor: inbox shows the startup and its note', until(pi, "() => document.querySelectorAll('#rq-inbox .rq [data-dec]').length == 2") and 'ZZ Prueba interna' in T(pi, '#rq-inbox') and 'se borra enseguida' in T(pi, '#rq-inbox'), T(pi, '#rq-inbox')[:300])
+            ok('investor: the startup is also listed as a fit', until(pi, "() => /ZZ Prueba interna/.test((document.querySelector('#mres .msec:not([id])') || {}).innerText || '')"))
+            pi.click('#rq-inbox [data-dec="accept"]')
+            ok('investor: accepted, nothing left to decide', until(pi, "() => document.querySelectorAll('#rq-inbox [data-dec]').length == 0 && document.querySelectorAll('#rq-inbox .rq').length == 1 && !document.querySelector('#nav-go .nb')"), T(pi, '#rq-inbox')[:300])
+            # ---- the startup comes back: has the contact
+            ps.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")  # coming back to the tab: the page updates itself
+            ok('startup: accepted, and now it has the investor contact', until(ps, "() => /Aceptada/.test((document.querySelector('#rq-sent') || {}).innerText || '')") and ps.evaluate("() => (document.querySelector('#rq-sent [data-mail]') || {dataset: {}}).dataset.mail || ''")[::-1] == IMAIL, T(ps, '#rq-sent')[:300])
+        # ---- both leave
+        if st:
+            ps.evaluate("h => { location.hash = h }", 'edit-%s.%s' % st); ps.wait_for_selector('#fdel'); ps.click('#fdel'); ps.wait_for_timeout(2500)
         if inv:
-            pg.evaluate("h => { location.hash = h }", 'iedit-%s.%s' % inv); pg.wait_for_selector('#fdel'); pg.click('#fdel'); pg.wait_for_timeout(2500)
+            pi.evaluate("h => { location.hash = h }", 'iedit-%s.%s' % inv); pi.wait_for_selector('#fdel'); pi.click('#fdel'); pi.wait_for_timeout(2500)
+            boot(pi, '#match-inv')
+            ok('investor: after deleting, no profile and no requests left', until(pi, "() => document.querySelectorAll('#rq-need').length == 1") and N(pi, '#rq-inbox') == 0)
     except Exception as e:
         ok('flow ran to the end', False, e)
     ok('no page errors', not errs, errs[:3]); b.close()

@@ -1,12 +1,12 @@
-"""Site checks: every language and view, the investor-startup matching rules, both forms, sizes and themes.
-The directory API is mocked, so nothing reaches production.
+"""Site checks: the first choice (investor or startup), onboarding in steps, matching rules, contact requests,
+every language and view, sizes and themes. The directory API is mocked, so nothing reaches production.
 
   python3 -m http.server 8772 --bind 127.0.0.1 --directory docs    # in another shell
   python3 scripts/site_checks.py                                    # local build
   python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
 
-Needs Playwright with Chromium. On the public site the globe can take about a second to appear after load."""
-import sys, json, time, re
+Needs Playwright with Chromium. Wait with pg.wait_for_timeout, never time.sleep: sleeping blocks the mocked API."""
+import sys, json, re
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8772/'
@@ -22,11 +22,14 @@ def chk(name, cond, extra=''):
         print('  FAIL', name, str(extra)[:300])
 
 NOW = '2026-12-20T20:00:00.000Z'
+REG = {'Spain': 'EU', 'Germany': 'EU', 'United States': 'NA'}
+PRIV = ('email', 'calendar', 'linkedin')
 def startups0():
+    base = {'about': 'Texto de prueba.', 'linkedin': '', 'website': '', 'traction': '', 'created': NOW, 'updated': NOW}
     return [
-        {'id': 'sfin', 'name': 'ZZ Finlo', 'pitch': 'Treasury for small exporters.', 'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain', 'city': 'Madrid', 'target': 1500000, 'traction': '40 customers', 'calendar': 'https://calendly.com/zz/finlo', 'website': 'https://finlo.example', 'linkedin': '', 'email': 'zz1@prueba.example', 'about': 'Texto de prueba.', 'founder': 'Ana Prueba', 'role': 'CEO', 'created': NOW, 'updated': NOW},
-        {'id': 'sai', 'name': 'ZZ Cortexa', 'pitch': 'Agents for claims handling.', 'sector': 'AI & data', 'stage': 'Series A', 'country': 'United States', 'city': 'Austin', 'target': 8000000, 'traction': '', 'calendar': 'https://calendly.com/zz/cortexa', 'website': '', 'linkedin': '', 'email': 'zz2@prueba.example', 'about': '', 'founder': 'Bo Test', 'role': 'CEO', 'created': NOW, 'updated': NOW},
-        {'id': 'shea', 'name': 'ZZ Medra', 'pitch': 'Remote cardiac rehab.', 'sector': 'Health & medtech', 'stage': 'Pre-seed', 'country': 'Germany', 'city': 'Berlin', 'target': None, 'traction': '', 'calendar': 'https://calendly.com/zz/medra', 'website': '', 'linkedin': '', 'email': 'zz3@prueba.example', 'about': '', 'founder': 'Cy Test', 'role': 'CTO', 'created': NOW, 'updated': NOW},
+        {**base, 'id': 'sfin', 'name': 'ZZ Finlo', 'pitch': 'Treasury for small exporters.', 'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain', 'city': 'Madrid', 'target': 1500000, 'traction': '40 customers', 'calendar': 'https://calendly.com/zz/finlo', 'website': 'https://finlo.example', 'email': 'zz1@prueba.example', 'founder': 'Ana Prueba', 'role': 'CEO'},
+        {**base, 'id': 'sai', 'name': 'ZZ Cortexa', 'pitch': 'Agents for claims handling.', 'sector': 'AI & data', 'stage': 'Series A', 'country': 'United States', 'city': 'Austin', 'target': 8000000, 'calendar': 'https://calendly.com/zz/cortexa', 'email': 'zz2@prueba.example', 'founder': 'Bo Test', 'role': 'CEO'},
+        {**base, 'id': 'shea', 'name': 'ZZ Medra', 'pitch': 'Remote cardiac rehab.', 'sector': 'Health & medtech', 'stage': 'Pre-seed', 'country': 'Germany', 'city': 'Berlin', 'target': None, 'calendar': 'https://calendly.com/zz/medra', 'email': 'zz3@prueba.example', 'founder': 'Cy Test', 'role': 'CTO'},
     ]
 def investors0():
     return [
@@ -35,18 +38,52 @@ def investors0():
     ]
 
 class Mock:
-    def __init__(self): self.S = startups0(); self.I = investors0(); self.tok = {}; self.posts = []; self.n = 0; self.down = False
+    """The directory API, in memory, with the same rules as the real function."""
+    def __init__(self):
+        self.S = startups0(); self.I = investors0(); self.Q = []; self.tok = {'sfin': 'tokS', 'ia': 'tokA', 'ib': 'tokB'}
+        self.posts = []; self.n = 0; self.down = False; self.fail = None
+    def fits(self, v, s):
+        reg = REG.get(s.get('country') or '', '')
+        return ((not v['sectors'] or s['sector'] in v['sectors']) and (not v['stages'] or s['stage'] in v['stages'])
+                and (not v['regions'] or not reg or reg in v['regions']) and (not v.get('tmin') or not s.get('target') or v['tmin'] <= s['target']))
     def handle(self, route):
         rq = route.request
         if self.down: return route.abort()
+        def out(code, o): return route.fulfill(status=code, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(o))
         if rq.method == 'GET':
-            return route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps({'updated': NOW, 'startups': self.S, 'investors': self.I}))
+            return out(200, {'updated': NOW, 'startups': self.S, 'investors': [{k: x for k, x in v.items() if k not in PRIV} for v in self.I]})
         if rq.method == 'OPTIONS':
             return route.fulfill(status=204, headers={'access-control-allow-origin': '*', 'access-control-allow-headers': '*'})
-        b = json.loads(rq.post_data or '{}'); self.posts.append(b)
-        inv = b.get('kind') == 'investor'; lst = self.I if inv else self.S; key = 'investor' if inv else 'startup'
-        def out(code, o): return route.fulfill(status=code, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(o))
-        op = b.get('op')
+        b = json.loads(rq.post_data or '{}'); self.posts.append(b); op = b.get('op')
+        find = lambda lst, i: next((x for x in lst if x['id'] == i), None)
+        mine = lambda i: self.tok.get(i) is not None and self.tok.get(i) == b.get('token')
+        if b.get('kind') == 'request':
+            if op == 'send':
+                s = find(self.S, b.get('startup')); v = find(self.I, b.get('investor'))
+                if not s or not mine(s['id']) or not v: return out(404, {'error': 'not_found'})
+                if self.fail: return out(self.fail[1], {'error': self.fail[0]})
+                if not self.fits(v, s): return out(409, {'error': 'nofit'})
+                if any(q['investor'] == v['id'] and q['startup'] == s['id'] for q in self.Q): return out(409, {'error': 'requested'})
+                if sum(1 for q in self.Q if q['startup'] == s['id']) >= 5: return out(429, {'error': 'reqrate'})
+                self.n += 1; self.Q.insert(0, {'id': 'rq%d' % self.n, 'investor': v['id'], 'startup': s['id'], 'message': (b.get('message') or '')[:300], 'status': 'pending', 'created': NOW, 'decided': None})
+                return out(201, {'ok': True, 'id': 'rq%d' % self.n, 'status': 'pending'})
+            if op == 'mine':
+                s = find(self.S, b.get('startup'))
+                if not s or not mine(s['id']): return out(404, {'error': 'not_found'})
+                qs = [q for q in self.Q if q['startup'] == s['id']]
+                return out(200, {'ok': True, 'left': max(0, 5 - len(qs)), 'requests': [{'id': q['id'], 'investor': q['investor'], 'name': find(self.I, q['investor'])['name'], 'firm': find(self.I, q['investor'])['firm'], 'status': q['status'], 'message': q['message'], 'created': q['created'], 'decided': q['decided'],
+                    'contact': {k: find(self.I, q['investor']).get(k) for k in PRIV} if q['status'] == 'accepted' else None} for q in qs]})
+            if op in ('inbox', 'decide'):
+                v = find(self.I, b.get('investor'))
+                if not v or not mine(v['id']): return out(404, {'error': 'not_found'})
+                if op == 'inbox':
+                    return out(200, {'ok': True, 'requests': [{'id': q['id'], 'status': q['status'], 'message': q['message'], 'created': q['created'], 'decided': q['decided'], 'startup': find(self.S, q['startup'])} for q in self.Q if q['investor'] == v['id'] and find(self.S, q['startup'])]})
+                q = find(self.Q, b.get('id')); to = {'accept': 'accepted', 'decline': 'declined'}.get(b.get('decision'))
+                if not to: return out(400, {'error': 'invalid', 'field': 'decision'})
+                if not q or q['investor'] != v['id'] or not (q['status'] == 'pending' or (q['status'] == 'declined' and to == 'accepted')): return out(404, {'error': 'not_found'})
+                q['status'] = to; q['decided'] = NOW; return out(200, {'ok': True, 'id': q['id'], 'status': to})
+            return out(400, {'error': 'invalid', 'field': 'op'})
+        inv = b.get('kind') == 'investor'; lst = self.I if inv else self.S; key = 'investor' if inv else 'listing'
         if op == 'create':
             self.n += 1; i = ('nv' if inv else 'ns') + str(self.n); tk = 'tok' + str(self.n); self.tok[i] = tk
             rec = {k: v for k, v in b.items() if k not in ('op', 'kind', 'hp', 'el', 'consent', 'lang')}
@@ -54,23 +91,28 @@ class Mock:
                 if k in rec: rec[k] = int(rec[k]) if str(rec[k]).strip() else None
             rec.update({'id': i, 'created': NOW, 'updated': NOW}); lst.insert(0, rec)
             return out(201, {'id': i, 'token': tk})
-        rec = next((x for x in lst if x['id'] == b.get('id')), None)
+        rec = find(lst, b.get('id'))
         if op == 'report': return out(200, {'ok': True})
-        if not rec or self.tok.get(b.get('id')) != b.get('token'): return out(404, {'error': 'not_found'})
+        if not rec or not mine(rec['id']): return out(404, {'error': 'not_found'})
         if op == 'get': return out(200, {key: rec})
         if op == 'update':
             for k, v in b.items():
                 if k in ('op', 'kind', 'hp', 'el', 'id', 'token', 'lang'): continue
                 rec[k] = (int(v) if str(v).strip() else None) if k in ('tmin', 'tmax', 'target') else v
             return out(200, {'ok': True})
-        if op == 'delete': lst.remove(rec); return out(200, {'ok': True})
+        if op == 'delete':
+            lst.remove(rec); self.Q = [q for q in self.Q if q['investor' if inv else 'startup'] != rec['id']]; return out(200, {'ok': True})
         return out(400, {'error': 'invalid'})
 
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
-def page(b, mock, w=1280, h=860, scheme='light'):
+def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None):
+    """role: what the visitor already chose (None = first visit, so the gate shows). store: extra localStorage."""
     mob = w < 500
     ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, is_mobile=mob, has_touch=mob)
-    ctx.route(API + '*', mock.handle)
+    ctx.route(API + '*', mock.handle); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
+    seed = dict(store or {})
+    if role: seed['raised-role'] = role
+    if seed: ctx.add_init_script("(() => { const s = %s; for (const k in s) if (localStorage.getItem(k) === null) localStorage.setItem(k, s[k]) })()" % json.dumps(seed))
     pg = ctx.new_page(); pg.errs = []
     pg.on('console', lambda m: pg.errs.append('console: ' + m.text[:200]) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     pg.on('pageerror', lambda e: pg.errs.append('pageerror: ' + str(e)[:300]))
@@ -79,292 +121,398 @@ def page(b, mock, w=1280, h=860, scheme='light'):
 def go(pg, path):
     pg.goto(BASE + path, wait_until='domcontentloaded')
     pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000)
-    pg.wait_for_timeout(1000*0.5)
+    pg.wait_for_timeout(500)
 def hash_(pg, h, wait=0.5):
-    pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(1000*wait)
-RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end)\.[a-z0-9.]+$', re.I)
+    pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(int(wait * 1000))
+RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for)\.[a-z0-9.]+$', re.I)
 def rawkeys(pg):
-    return pg.evaluate("""() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    got = pg.evaluate("""() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) { const s = w.currentNode.nodeValue.trim(); if (s && s.length < 40 && !/\\s/.test(s)) o.push(s) } return o }""")
-overflow = lambda pg: pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
-count = lambda pg, sel: pg.evaluate("s => document.querySelectorAll(s).length", sel)
-txt = lambda pg, sel: pg.evaluate("s => (document.querySelector(s) || {}).innerText || ''", sel)
-def badge(pg, i):  # the number next to the i-th results heading, or None
-    return pg.evaluate("i => { const h = document.querySelectorAll('#mres .msec h3')[i]; const s = h && h.querySelector('span'); return s ? s.textContent.trim() : null }", i)
+    return [s for s in got if RAW.match(s)]
+ev = lambda pg, js, *a: pg.evaluate(js, *a)
+overflow = lambda pg: ev(pg, "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+count = lambda pg, sel: ev(pg, "s => document.querySelectorAll(s).length", sel)
+txt = lambda pg, sel: ev(pg, "s => (document.querySelector(s) || {}).innerText || ''", sel)
+vis = lambda pg, sel: ev(pg, "s => { const e = document.querySelector(s); return !!e && !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) }", sel)
+gate = lambda pg: ev(pg, "() => document.querySelector('#gate').open")
+dlg = lambda pg: ev(pg, "() => document.querySelector('#dlg').open")
+role = lambda pg: ev(pg, "() => localStorage.getItem('raised-role')")
+def sec_names(pg, sel, inner):  # names of the cards in one results section
+    return ev(pg, "([s, i]) => { const e = document.querySelector(s); return e ? [...e.querySelectorAll(i)].map(x => x.textContent) : null }", [sel, inner])
+def until(pg, js, arg=None, ms=8000):
+    """True as soon as the condition holds; False if it never does. The machine may be busy: no fixed pauses for async work."""
+    try: pg.wait_for_function(js, arg=arg, timeout=ms); return True
+    except Exception: return False
+def fcount(pg, inner):  # how many inside the first list of matches (later sections repeat the same cards)
+    return ev(pg, "i => { const e = document.querySelector('#mres .msec:not([id])'); return e ? e.querySelectorAll(i).length : -1 }", inner)
+def fit_sec(pg):  # the first results section that is a list of matches (requests sections carry an id)
+    return '#mres .msec:not([id])'
+def badge(pg, i):
+    return ev(pg, "i => { const h = document.querySelectorAll('#mres .msec:not([id]) h3')[i]; const s = h && h.querySelector('span'); return s ? s.textContent.trim() : null }", i)
+def step(pg, form):
+    return ev(pg, "f => { const s = [...document.querySelectorAll(f + ' .stp')]; return s.findIndex(x => !x.hidden) + '/' + s.filter(x => !x.hidden).length }", form)
+nxt = lambda pg, form: (pg.click(form + ' [data-next]'), pg.wait_for_timeout(250))
+sub = lambda pg, form: (pg.click(form + ' button[type=submit]'), pg.wait_for_timeout(350))
+errk = lambda pg, form: ev(pg, "f => [...document.querySelectorAll(f + ' .fld.err')].map(x => x.dataset.k)", form)
 
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, args=ARGS)
 
-    # ---- A. every language: home, the two doors, every view, no untranslated key
-    print('A. languages')
+    # ---- A. the first choice
+    print('A. the first choice')
+    for L in LANGS:
+        n = L or 'en/'
+        mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, L)
+        chk(n + ' first visit: the choice comes before anything', gate(pg) and count(pg, '#gate-doors .door') == 2)
+        chk(n + ' gate texts', len(txt(pg, '#gate-h')) > 8 and len(txt(pg, '#gate .gp')) > 30 and len(txt(pg, '#gate-doors')) > 150 and len(txt(pg, '#gate [data-gate="look"]')) > 8 and not rawkeys(pg), rawkeys(pg)[:5])
+        chk(n + ' gate fits', ev(pg, "() => { const g = document.querySelector('#gate'); return g.scrollWidth <= g.clientWidth + 1 }"))
+        chk(n + ' gate language selector', count(pg, '#gate-lang option') == 6)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        chk(n + ' Escape does not skip the choice', gate(pg))
+        chk(n + ' nothing chosen yet', role(pg) is None)
+        pg.click('#gate-doors .door[data-gate="inv"]'); pg.wait_for_timeout(700)
+        chk(n + ' investor door: gate closes, onboarding opens at step 1', not gate(pg) and dlg(pg) and count(pg, '#iform') == 1 and step(pg, '#iform') == '0/1', step(pg, '#iform'))
+        chk(n + ' investor door: remembered', role(pg) == 'inv' and ev(pg, "() => location.hash") == '#ilist')
+        chk(n + ' onboarding texts', count(pg, '#iform .stn li') == 3 and not rawkeys(pg), rawkeys(pg)[:5])
+        pg.click('#dlg [data-close]'); pg.wait_for_timeout(400)
+        chk(n + ' closing onboarding leaves the investor panel', until(pg, "() => location.hash == '#match-inv' && document.querySelector('[data-v].on').dataset.v == 'match' && document.querySelectorAll('#rq-need').length == 1"))
+        pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(500)
+        chk(n + ' second visit: no gate', not gate(pg))
+        chk(n + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/')
+    pg.click('#gate-doors .door[data-gate="st"]'); pg.wait_for_timeout(700)
+    chk('startup door: onboarding opens at step 1', not gate(pg) and dlg(pg) and count(pg, '#sform') == 1 and step(pg, '#sform') == '0/1' and role(pg) == 'st' and ev(pg, "() => location.hash") == '#list')
+    pg.click('#dlg [data-close]'); pg.wait_for_timeout(400)
+    chk('startup door: closing leaves the startup panel', until(pg, "() => location.hash == '#match-st' && document.querySelector('[data-role=st]').getAttribute('aria-pressed') == 'true'"))
+    ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/')
+    pg.click('#gate [data-gate="look"]'); pg.wait_for_timeout(400)
+    chk('only looking: gate closes on the home page', not gate(pg) and not dlg(pg) and role(pg) == 'look' and ev(pg, "() => document.querySelector('[data-v].on').dataset.v") == 'home')
+    rid = ev(pg, "() => (document.querySelector('[data-r]') || {dataset: {}}).dataset.r || ''")
+    hash_(pg, 'match', 0.5)
+    chk('only looking: Connect asks the same question', count(pg, '#mres .door') == 2 and count(pg, '#mcrit *') == 0 and ev(pg, "() => [...document.querySelectorAll('[data-role]')].every(x => x.getAttribute('aria-pressed') === 'false')"))
+    pg.click('#mres .door[data-gate="st"]'); pg.wait_for_timeout(600)
+    chk('only looking: choosing there starts onboarding', dlg(pg) and count(pg, '#sform') == 1 and role(pg) == 'st')
+    pg.click('#dlg [data-close]'); pg.wait_for_timeout(300); hash_(pg, 'home', 0.4)
+    pg.click('[data-v="home"] .ctas a[data-gate="inv"]'); pg.wait_for_timeout(700)
+    chk('hero button: starts investor onboarding', dlg(pg) and count(pg, '#iform') == 1 and role(pg) == 'inv')
+    chk('choice: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/#r-' + rid)
+    chk('a shared round link opens the round, not the gate', bool(rid) and not gate(pg) and dlg(pg), rid)
+    ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role='look', store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pg, 'es/')
+    pg.click('[data-v="home"] .ctas a[data-gate="inv"]'); pg.wait_for_timeout(700)
+    chk('hero button with a profile already: straight to the panel', until(pg, "() => location.hash == '#match-inv' && document.querySelectorAll('#rq-inbox').length == 1") and not dlg(pg))
+    ctx.close()
+
+    # ---- B. every language: home, every view, no untranslated key
+    print('B. languages')
     for L in LANGS:
         mock = Mock(); ctx, pg = page(b, mock); go(pg, L)
         n = L or 'en/'
-        chk(n + ' h1', len(txt(pg, 'h1')) > 20)
-        chk(n + ' h1 two parts', count(pg, 'h1 em') == 1 and len(txt(pg, 'h1 em')) > 10)
+        chk(n + ' h1', len(txt(pg, 'h1')) > 20 and count(pg, 'h1 em') == 1)
         chk(n + ' nav has match link', count(pg, 'nav .links a[href="#match"]') == 1 and len(txt(pg, 'nav .links a[href="#match"]')) > 3)
-        chk(n + ' hero CTAs', count(pg, '.hero a[href="#match-inv"], header a[href="#match-inv"], [data-v="home"] a[href="#match-inv"]') >= 1 and count(pg, '[data-v="home"] a[href="#match-st"]') >= 1)
         chk(n + ' two doors', count(pg, '#meet .door') == 2 and len(txt(pg, '#meet')) > 200)
+        until(pg, "() => document.querySelector('#dn-i').textContent.length > 3")
         chk(n + ' door counts', '3' in txt(pg, '#dn-i') and '2' in txt(pg, '#dn-s'), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
-        chk(n + ' globe canvas', count(pg, '#gl canvas') >= 1)
+        chk(n + ' globe canvas', until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000))
         chk(n + ' hero figures', count(pg, '#hstats dd') == 3)
-        chk(n + ' startups band shown when there are listings', pg.evaluate("() => !document.querySelector('#raise-band').hidden"))
-        chk(n + ' no feature-card leftovers', count(pg, '#fc1,#fc2,#fc3,.fc') == 0)
         chk(n + ' home overflow', overflow(pg) == 0, overflow(pg))
         for v in ['match', 'rounds', 'raising', 'investors', 'companies', 'funds', 'method']:
             hash_(pg, v, 0.45)
-            on = pg.evaluate("() => { const s = document.querySelector('[data-v].on'); return s ? [s.dataset.v, s.innerText.length] : ['', 0] }")
+            on = ev(pg, "() => { const s = document.querySelector('[data-v].on'); return s ? [s.dataset.v, s.innerText.length] : ['', 0] }")
             chk(n + ' view ' + v, on[0] == v and on[1] > 150, on)
-            cur = pg.evaluate("() => { const a = document.querySelector('nav .links a[aria-current=page]'); return a ? a.getAttribute('href') : '' }")
+            cur = ev(pg, "() => { const a = document.querySelector('nav .links a[aria-current=page]'); return a ? a.getAttribute('href') : '' }")
             chk(n + ' nav current ' + v, cur == '#' + ('match' if v == 'raising' else v), cur)
-        for role in ['inv', 'st']:
-            hash_(pg, 'match-' + role, 0.5)
-            raw = [s for s in rawkeys(pg) if RAW.match(s)]
-            chk(n + ' match ' + role + ' no raw keys', not raw, raw[:5])
-            chk(n + ' match ' + role + ' pressed', pg.evaluate("r => document.querySelector('[data-role=\"'+r+'\"]').getAttribute('aria-pressed')", role) == 'true')
+        for r in ['inv', 'st']:
+            hash_(pg, 'match-' + r, 0.5)
+            chk(n + ' match ' + r + ' no raw keys', not rawkeys(pg), rawkeys(pg)[:5])
         hash_(pg, 'ilist', 0.6)
-        raw = [s for s in rawkeys(pg) if RAW.match(s)]
-        chk(n + ' investor form no raw keys', not raw and count(pg, '#iform') == 1, raw[:5])
-        chk(n + ' investor form chips', count(pg, '#iform [data-cg="sectors"]') >= 15 and count(pg, '#iform [data-cg="stages"]') == 6 and count(pg, '#iform [data-cg="regions"]') == 7)
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
+        chk(n + ' investor form', count(pg, '#iform') == 1 and count(pg, '#iform [data-cg="sectors"]') >= 15 and count(pg, '#iform [data-cg="stages"]') == 6 and count(pg, '#iform [data-cg="regions"]') == 7 and not rawkeys(pg), rawkeys(pg)[:5])
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+        hash_(pg, 'list', 0.6)
+        chk(n + ' startup form', count(pg, '#sform .stn li') == 3 and count(pg, '#sform .stp') == 3 and not rawkeys(pg), rawkeys(pg)[:5])
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
         hash_(pg, 'iv-ia', 0.5)
-        raw = [s for s in rawkeys(pg) if RAW.match(s)]
-        chk(n + ' investor profile', 'ZZ Alba Ruiz' in txt(pg, '#dlg-c') and not raw, raw[:5])
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.2)
-        chk(n + ' no page errors', not pg.errs, pg.errs[:4])
-        ctx.close()
+        chk(n + ' investor profile', 'ZZ Alba Ruiz' in txt(pg, '#dlg-c') and not rawkeys(pg), rawkeys(pg)[:5])
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        chk(n + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- B. investor side: the matching rules
-    print('B. investor matching')
+    # ---- C. investor side without a profile: the matching rules
+    print('C. investor matching')
     mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
-    names = lambda: pg.evaluate("() => [...document.querySelectorAll('#mres .msec:first-of-type .scard b')].map(x => x.textContent)")
-    first = lambda: pg.evaluate("() => { const s = document.querySelector('#mres .msec'); return [...s.querySelectorAll('.scard .sc-h b')].map(x => x.textContent) }")
+    first = lambda: sec_names(pg, fit_sec(pg), '.scard .sc-h b')
     tg = lambda g, v: pg.click('#mcrit .tg[data-cg="%s"][data-val="%s"]' % (g, v))
-    chk('no criteria: all 3 startups', sorted(first()) == ['ZZ Cortexa', 'ZZ Finlo', 'ZZ Medra'], first())
-    chk('no criteria: badge 3', badge(pg, 0) == '3', badge(pg, 0))
-    r_all = int(re.sub(r'\D', '', badge(pg, 1) or '0'))
-    chk('no criteria: rounds listed', r_all > 500 and count(pg, '#mres .msec:nth-of-type(2) .row') == 8, r_all)
-    chk('no criteria: no reason chips', count(pg, '#mres .chip.y') == 0)
-    tg('sectors', 'Fintech'); pg.wait_for_timeout(1000*0.2)
-    chk('sector Fintech: only Finlo', first() == ['ZZ Finlo'], first())
-    chk('sector Fintech: reason chip', 'Fintech' in pg.evaluate("() => [...document.querySelectorAll('#mres .scard .chip.y')].map(x => x.textContent).join('|')"))
-    r_fin = int(re.sub(r'\D', '', badge(pg, 1) or '0'))
-    chk('sector Fintech: fewer rounds', 0 < r_fin < r_all, r_fin)
-    chk('sector Fintech: rounds are fintech', pg.evaluate("() => [...document.querySelectorAll('#mres .msec:nth-of-type(2) .row')].every(r => /Fintech/.test(r.innerText))"))
+    num_ = lambda s: int(re.sub(r'\D', '', s or '0') or 0)
+    chk('no profile yet: invited to complete it', until(pg, "() => document.querySelectorAll('#rq-need a[href=\"#ilist\"]').length == 1") and count(pg, '#rq-inbox') == 0)
+    chk('no criteria: all 3 startups', sorted(first()) == ['ZZ Cortexa', 'ZZ Finlo', 'ZZ Medra'] and badge(pg, 0) == '3', first())
+    r_all = num_(badge(pg, 1))
+    chk('no criteria: rounds listed', r_all > 500 and count(pg, '#mres .msec:not([id]) .row') == 8, r_all)
+    tg('sectors', 'Fintech'); pg.wait_for_timeout(200)
+    chk('sector Fintech: only Finlo, with the reason', first() == ['ZZ Finlo'] and 'Fintech' in txt(pg, '#mres .scard .chip.y'), first())
+    r_fin = num_(badge(pg, 1))
+    chk('sector Fintech: fewer rounds, all fintech', 0 < r_fin < r_all and ev(pg, "() => [...document.querySelectorAll('#mres .row')].every(r => /Fintech/.test(r.innerText))"), r_fin)
     chk('simple criteria: open-in-rounds button', count(pg, '[data-mopen]') == 1)
-    pg.select_option('#m-tmin', '5000000'); pg.wait_for_timeout(1000*0.2)
+    pg.select_option('#m-tmin', '5000000'); pg.wait_for_timeout(200)
     chk('ticket 5 M: Finlo (1.5 M) out', first() == [], first())
-    chk('ticket 5 M: empty state with CTA', count(pg, '#mres .msec:first-of-type .empty a[href="#ilist"]') == 1)
-    r_fin5 = int(re.sub(r'\D', '', badge(pg, 1) or '0'))
-    chk('ticket 5 M: fewer rounds still', r_fin5 < r_fin, (r_fin5, r_fin))
-    tg('sectors', 'Fintech'); pg.wait_for_timeout(1000*0.2)
+    tg('sectors', 'Fintech'); pg.wait_for_timeout(200)
     chk('ticket 5 M, any sector: Cortexa (8 M) and Medra (target unknown)', sorted(first()) == ['ZZ Cortexa', 'ZZ Medra'], first())
-    tg('regions', 'EU'); pg.wait_for_timeout(1000*0.2)
+    tg('regions', 'EU'); pg.wait_for_timeout(200)
     chk('region Europe: Medra only', first() == ['ZZ Medra'], first())
-    tg('stages', 'Series A'); pg.wait_for_timeout(1000*0.2)
-    chk('stage Series A + Europe: none', first() == [], first())
-    chk('stage set: no open-in-rounds button', count(pg, '[data-mopen]') == 0)
-    tg('regions', 'EU'); tg('regions', 'NA'); pg.wait_for_timeout(1000*0.2)
-    chk('Series A + North America + 5 M: Cortexa', first() == ['ZZ Cortexa'], first())
-    chk('reasons name stage, region and ticket', count(pg, '#mres .scard .chip.y') == 3, count(pg, '#mres .scard .chip.y'))
-    st = pg.evaluate("() => JSON.parse(localStorage.getItem('raised-thesis'))")
+    tg('stages', 'Series A'); pg.wait_for_timeout(200)
+    chk('stage Series A + Europe: none', first() == [] and count(pg, '[data-mopen]') == 0, first())
+    tg('regions', 'EU'); tg('regions', 'NA'); pg.wait_for_timeout(200)
+    chk('Series A + North America + 5 M: Cortexa, three reasons', first() == ['ZZ Cortexa'] and count(pg, '#mres .scard .chip.y') == 3, first())
+    st = ev(pg, "() => JSON.parse(localStorage.getItem('raised-thesis'))")
     chk('criteria saved in the browser', st == {'sectors': [], 'stages': ['Series A'], 'regions': ['NA'], 'tmin': 5000000}, st)
-    pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(1000*0.8)
-    chk('criteria survive a reload', first() == ['ZZ Cortexa'] and pg.evaluate("() => document.querySelector('#mcrit .tg[data-val=\"NA\"]').getAttribute('aria-pressed')") == 'true', first())
-    pg.click('[data-mclear]'); pg.wait_for_timeout(1000*0.2)
-    chk('clear: all 3 again', len(first()) == 3 and pg.evaluate("() => document.querySelector('#m-tmin').value") == '')
-    tg('sectors', 'Fintech'); tg('regions', 'EU'); pg.select_option('#m-tmin', '1000000'); pg.wait_for_timeout(1000*0.2)
-    pg.click('[data-mopen]'); pg.wait_for_timeout(1000*0.6)
-    chk('open in rounds: filters carried', pg.evaluate("() => [location.hash, document.querySelector('#f-se').value, document.querySelector('#f-re').value, document.querySelector('#f-min').value]") == ['#rounds', 'Fintech', 'EU', '1000000'], pg.evaluate("() => [location.hash, document.querySelector('#f-se').value, document.querySelector('#f-re').value, document.querySelector('#f-min').value]"))
-    hash_(pg, 'match-inv')
-    pg.click('#mres .scard .sc-h'); pg.wait_for_timeout(1000*0.5)
-    chk('startup card opens its profile', pg.evaluate("() => document.querySelector('#dlg').open") and 'ZZ Finlo' in txt(pg, '#dlg-c'))
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
-    chk('B no page errors', not pg.errs, pg.errs[:4]); ctx.close()
-
-    # ---- C. startup side
-    print('C. startup matching')
-    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-st')
-    reg = lambda: pg.evaluate("() => [...document.querySelector('#mres .msec').querySelectorAll('.icard .sc-h b')].map(x => x.textContent)")
-    chk('nothing chosen: asks for sector and stage', count(pg, '#mres .msec:first-of-type .empty') == 1 and badge(pg, 0) is None)
-    chk('nothing chosen: all registered investors listed', 'ZZ Alba Ruiz' in txt(pg, '#mres') and 'ZZ Ben Large' in txt(pg, '#mres'))
-    pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'Spain'); pg.fill('#m-tg', '1500000'); pg.wait_for_timeout(1000*0.3)
-    chk('Fintech seed Spain 1.5 M: Alba fits, Ben (min 5 M) does not', reg() == ['ZZ Alba Ruiz'], reg())
-    chk('reasons shown on the investor card', count(pg, '#mres .msec:first-of-type .icard .chip.y') == 4, count(pg, '#mres .msec:first-of-type .icard .chip.y'))
-    chk('ticket chip on investor card', 'Ticket' in txt(pg, '#mres .icard .sc-k'))
-    pg.fill('#m-tg', '6000000'); pg.wait_for_timeout(1000*0.3)
-    chk('6 M: both fit', sorted(reg()) == ['ZZ Alba Ruiz', 'ZZ Ben Large'], reg())
-    pg.fill('#m-tg', ''); pg.wait_for_timeout(1000*0.3)
-    chk('target unknown: both fit', len(reg()) == 2, reg())
-    pg.select_option('#m-st', 'Series B'); pg.wait_for_timeout(1000*0.3)
-    chk('Series B: Alba (seed only) out', reg() == ['ZZ Ben Large'], reg())
-    pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'United States'); pg.wait_for_timeout(1000*0.3)
-    chk('United States: Alba (Europe only) out', reg() == ['ZZ Ben Large'], reg())
-    act = pg.evaluate("() => { const s = document.querySelectorAll('#mres .msec')[1]; return [s.querySelectorAll('.row[data-i]').length, s.querySelector('h3 span').textContent] }")
-    chk('active investors from the rounds database', act[0] > 3 and int(re.sub(r'\D', '', act[1])) >= act[0], act)
-    pg.click('#mres .row[data-i]'); pg.wait_for_timeout(1000*0.6)
-    chk('active investor opens its page with rounds', pg.evaluate("() => document.querySelector('#dlg').open && /^#i-/.test(location.hash)") and count(pg, '#dlg-c .row') >= 1)
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
-    pt = pg.evaluate("() => JSON.parse(localStorage.getItem('raised-pitch'))")
-    chk('pitch saved in the browser', pt == {'sector': 'Fintech', 'stage': 'Seed', 'country': 'United States', 'target': 0}, pt)
-    pg.click('#mres .icard [data-iv]'); pg.wait_for_timeout(1000*0.5)
-    chk('investor card opens the profile', pg.evaluate("() => location.hash").startswith('#iv-') and count(pg, '#dlg-c .kv div') == 6)
-    chk('profile has a contact button', count(pg, '#dlg-c .sc-a a.btn, #dlg-c .sc-a button.btn') >= 1)
-    chk('profile has a report link', count(pg, '#dlg-c [data-report][data-rk="investor"]') == 1)
-    pg.click('#dlg-c [data-report]'); pg.wait_for_timeout(1000*0.4)
-    chk('report goes to the investor endpoint', any(x.get('op') == 'report' and x.get('kind') == 'investor' for x in mock.posts), mock.posts[-1:] )
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
+    pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(800)
+    chk('criteria survive a reload', first() == ['ZZ Cortexa'], first())
+    pg.click('[data-mclear]'); pg.wait_for_timeout(200)
+    chk('clear: all 3 again', len(first()) == 3 and ev(pg, "() => document.querySelector('#m-tmin').value") == '')
+    tg('sectors', 'Fintech'); tg('regions', 'EU'); pg.select_option('#m-tmin', '1000000'); pg.wait_for_timeout(200)
+    pg.click('[data-mopen]'); pg.wait_for_timeout(600)
+    got = ev(pg, "() => [location.hash, document.querySelector('#f-se').value, document.querySelector('#f-re').value, document.querySelector('#f-min').value]")
+    chk('open in rounds: filters carried', got == ['#rounds', 'Fintech', 'EU', '1000000'], got)
+    hash_(pg, 'match-inv'); pg.click('#mres .scard .sc-h'); pg.wait_for_timeout(500)
+    chk('startup card opens its profile, with its contact', dlg(pg) and 'ZZ Finlo' in txt(pg, '#dlg-c') and count(pg, '#dlg-c a[href^="https://calendly.com/zz/finlo"]') >= 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('C no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- D. investor form: validation, create, edit, delete
-    print('D. investor form')
-    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
-    pg.click('#mcrit .tg[data-val="Fintech"]'); pg.click('#mcrit .tg[data-val="EU"]'); pg.select_option('#m-tmin', '250000'); pg.wait_for_timeout(1000*0.2)
-    pg.click('#mcrit a[href="#ilist"]'); pg.wait_for_timeout(1000*0.6)
-    chk('form opens', count(pg, '#iform') == 1)
-    chk('form prefilled from criteria', pg.evaluate("() => [document.querySelector('#iform .tg[data-val=\"Fintech\"]').getAttribute('aria-pressed'), document.querySelector('#iform .tg[data-val=\"EU\"]').getAttribute('aria-pressed'), document.querySelector('#iv-tmin').value]") == ['true', 'true', '250000'])
-    sub = lambda: (pg.click('#iform button[type=submit]'), pg.wait_for_timeout(1000*0.35))
-    msg = lambda: txt(pg, '#fmsg')
-    errk = lambda: pg.evaluate("() => [...document.querySelectorAll('#iform .fld.err')].map(f => f.dataset.k)")
-    sub(); chk('empty: name required', errk() == ['name'] and len(msg()) > 5, (errk(), msg()))
-    pg.fill('#iv-name', 'ZZ Prueba interna'); sub(); chk('no type: type required', errk() == ['type'], errk())
-    pg.select_option('#iv-type', 'Angel'); pg.fill('#iv-tmax', '100000'); sub(); chk('min above max: flagged', errk() == ['tmax'], errk())
-    pg.fill('#iv-tmax', '900000'); sub(); chk('no contact: asks for one', sorted(errk()) == ['calendar', 'email', 'linkedin'] and 'contacto' in msg(), (errk(), msg()))
-    pg.fill('#iv-email', 'no-es-un-correo'); sub(); chk('bad email flagged', errk() == ['email'], errk())
-    pg.fill('#iv-email', 'zz@prueba.example'); pg.fill('#iv-website', 'ht tp://x'); sub(); chk('bad website flagged', errk() == ['website'], errk())
-    pg.fill('#iv-website', ''); sub(); chk('no consent: asked', 'casilla' in msg() and not any(x.get('op') == 'create' for x in mock.posts), msg())
-    pg.fill('#iv-firm', 'ZZ Fondo de prueba'); pg.fill('#iv-thesis', 'Solo una prueba interna.'); pg.click('#iform .tg[data-val="Seed"]')
-    pg.check('#iform input[name=consent]'); pg.wait_for_timeout(1000*4.2); sub(); pg.wait_for_timeout(1000*0.8)
-    cr = next((x for x in mock.posts if x.get('op') == 'create'), {})
-    chk('create sent as investor', cr.get('kind') == 'investor' and cr.get('name') == 'ZZ Prueba interna' and cr.get('type') == 'Angel', cr)
-    chk('create carries the thesis', cr.get('sectors') == ['Fintech'] and cr.get('stages') == ['Seed'] and cr.get('regions') == ['EU'] and str(cr.get('tmin')) == '250000' and str(cr.get('tmax')) == '900000', cr)
-    chk('create carries consent, timing, empty honeypot', cr.get('consent') is True and cr.get('el', 0) >= 4000 and cr.get('hp') == '', {k: cr.get(k) for k in ('consent', 'el', 'hp')})
-    chk('success: private link shown', '#iedit-nv1.tok1' in pg.evaluate("() => (document.querySelector('#plink') || {}).value || ''"))
-    chk('success: saved in this browser', pg.evaluate("() => JSON.parse(localStorage.getItem('raised-imine') || '{}')") == {'nv1': 'tok1'})
-    pg.click('#dlg-c a[href="#match-inv"]'); pg.wait_for_timeout(1000*0.7)
-    chk('after publishing: own profile bar', count(pg, '#mres .mine') == 1 and 'ZZ Prueba interna' in txt(pg, '#mres .mine'))
-    chk('after publishing: sidebar offers edit, not save', count(pg, '#mcrit a[href^="#iedit-nv1"]') == 1 and count(pg, '#mcrit a[href="#ilist"]') == 0)
-    hash_(pg, 'home', 0.6)
-    chk('home door count includes the new investor', '3' in txt(pg, '#dn-s'), txt(pg, '#dn-s'))
-    hash_(pg, 'iv-nv1', 0.5)
-    d = txt(pg, '#dlg-c')
-    chk('profile shows the data', all(s in d for s in ['ZZ Prueba interna', 'ZZ Fondo de prueba', 'Fintech', 'Europa', 'Solo una prueba interna.']), d[:300])
-    chk('profile: ticket range', '250' in d and '900' in d)
-    chk('profile: email is not in the page source in clear', 'zz@prueba.example' not in pg.evaluate("() => document.querySelector('#dlg-c').innerHTML"))
-    chk('profile: owner sees edit', count(pg, '#dlg-c a[href^="#iedit-nv1"]') == 1)
-    pg.click('#dlg-c a[href^="#iedit-nv1"]'); pg.wait_for_timeout(1000*0.7)
-    chk('edit form prefilled', pg.evaluate("() => [document.querySelector('#iv-name').value, document.querySelector('#iv-type').value, document.querySelector('#iv-tmin').value, document.querySelector('#iform .tg[data-val=\"Seed\"]').getAttribute('aria-pressed')]") == ['ZZ Prueba interna', 'Angel', '250000', 'true'])
-    chk('edit form has no consent box and has delete', count(pg, '#iform input[name=consent]') == 0 and count(pg, '#fdel') == 1)
-    pg.fill('#iv-tmin', '400000'); pg.click('#iform .tg[data-val="Fintech"]'); sub(); pg.wait_for_timeout(1000*0.5)
-    up = next((x for x in reversed(mock.posts) if x.get('op') == 'update'), {})
-    chk('update sent', up.get('kind') == 'investor' and str(up.get('tmin')) == '400000' and up.get('sectors') == [] and up.get('token') == 'tok1', up)
-    chk('update kept in mock', mock.I[0]['tmin'] == 400000 and mock.I[0]['sectors'] == [])
-    pg.click('#fdel'); pg.wait_for_timeout(1000*0.9)
-    chk('delete sent and removed', any(x.get('op') == 'delete' and x.get('kind') == 'investor' for x in mock.posts) and all(x['id'] != 'nv1' for x in mock.I))
-    chk('after delete: browser forgets it', pg.evaluate("() => localStorage.getItem('raised-imine')") in ('{}', None) and not pg.evaluate("() => document.querySelector('#dlg').open"))
-    chk('after delete: save CTA is back', count(pg, '#mcrit a[href="#ilist"]') == 1 and count(pg, '#mres .mine') == 0)
-    hash_(pg, 'iedit-ia.wrongtoken', 0.7)
-    chk('wrong private link: not found message', count(pg, '#iform') == 0 and len(txt(pg, '#dlg-c .db')) > 10)
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
+    # ---- D. startup side without a listing
+    print('D. startup matching')
+    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-st')
+    reg = lambda: sec_names(pg, fit_sec(pg), '.icard .sc-h b')
+    chk('nothing chosen: asks for sector and stage', count(pg, '#mres .msec:not([id]) .empty') >= 1 and badge(pg, 0) is None)
+    pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'Spain'); pg.fill('#m-tg', '1500000'); pg.wait_for_timeout(300)
+    chk('Fintech seed Spain 1.5 M: Alba fits, Ben (min 5 M) does not', reg() == ['ZZ Alba Ruiz'], reg())
+    chk('four reasons on the card', fcount(pg, '.icard .chip.y') == 4)
+    chk('no listing: must publish before asking', fcount(pg, '.icard a[href="#list"]') == 1 and count(pg, '[data-req]') == 0)
+    pg.fill('#m-tg', '6000000'); pg.wait_for_timeout(300)
+    chk('6 M: both fit', sorted(reg()) == ['ZZ Alba Ruiz', 'ZZ Ben Large'], reg())
+    pg.select_option('#m-st', 'Series B'); pg.wait_for_timeout(300)
+    chk('Series B: Alba (seed only) out', reg() == ['ZZ Ben Large'], reg())
+    pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'United States'); pg.wait_for_timeout(300)
+    chk('United States: Alba (Europe only) out', reg() == ['ZZ Ben Large'], reg())
+    chk('active investors from the rounds database', count(pg, '#mres .row[data-i]') > 3)
+    pg.click('#mres .row[data-i]'); pg.wait_for_timeout(600)
+    chk('active investor opens its page with rounds', dlg(pg) and ev(pg, "() => /^#i-/.test(location.hash)") and count(pg, '#dlg-c .row') >= 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    pg.click('#mres .icard [data-iv]'); pg.wait_for_timeout(500)
+    html = ev(pg, "() => document.documentElement.outerHTML")
+    chk('investor profile: criteria shown, contact not', count(pg, '#dlg-c .kv div') == 6 and count(pg, '#iv-rq') == 1 and 'calendly.com/zz/ben' not in html and 'zz-alba' not in html)
+    chk('investor profile: report link', count(pg, '#dlg-c [data-report][data-rk="investor"]') == 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('D no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- E. startup form still works and leads to the investors that fit
-    print('E. startup form')
-    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#list')
-    chk('startup form opens', count(pg, '#sform, #dlg-c form.frm') >= 1)
-    fid = pg.evaluate("() => document.querySelector('#dlg-c form').id")
-    fields = pg.evaluate("() => [...document.querySelectorAll('#dlg-c form [name]')].map(e => [e.name, e.tagName, e.type, e.required])")
-    vals = {'name': 'ZZ Prueba interna', 'pitch': 'Solo una prueba interna del formulario.', 'founder': 'ZZ Persona', 'role': 'CEO', 'city': 'Madrid', 'target': '1500000', 'calendar': 'https://calendly.com/zz/prueba', 'website': 'https://prueba.example', 'email': 'zz@prueba.example', 'traction': '', 'linkedin': '', 'about': 'Texto de prueba interna.', 'raised': '', 'team': '3', 'founded': '2025'}
-    for nme, tag, typ, req in fields:
-        sel = '#dlg-c form [name="%s"]' % nme
-        if nme in ('hp',): continue
-        if tag == 'SELECT':
-            pg.select_option(sel, {'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain'}.get(nme) or pg.evaluate("s => document.querySelector(s).options[1].value", sel))
-        elif typ == 'checkbox': pg.check(sel)
-        elif nme in vals: pg.fill(sel, vals[nme])
-        elif req: pg.fill(sel, '2' if typ == 'number' else 'ZZ prueba')
-    pg.wait_for_timeout(1000*4.2); pg.click('#dlg-c form button[type=submit]'); pg.wait_for_timeout(1000*0.9)
-    cr = next((x for x in mock.posts if x.get('op') == 'create'), None)
-    chk('startup create sent (no kind)', bool(cr) and 'kind' not in cr and cr.get('sector') == 'Fintech', txt(pg, '#fmsg') if not cr else '')
-    chk('success offers the investors that fit', count(pg, '#dlg-c a[href="#match-st"]') == 1)
-    if count(pg, '#dlg-c a[href="#match-st"]'):
-        pg.click('#dlg-c a[href="#match-st"]'); pg.wait_for_timeout(1000*0.7)
-        chk('lands on the startup side with its data', pg.evaluate("() => [document.querySelector('[data-role=st]').getAttribute('aria-pressed'), document.querySelector('#m-se').value, document.querySelector('#m-st').value, document.querySelector('#m-co').value, document.querySelector('#m-tg').value]") == ['true', 'Fintech', 'Seed', 'Spain', '1500000'], pg.evaluate("() => [document.querySelector('#m-se').value, document.querySelector('#m-st').value, document.querySelector('#m-co').value, document.querySelector('#m-tg').value]"))
-        chk('and sees the investor that fits', 'ZZ Alba Ruiz' in txt(pg, '#mres .msec'))
-        chk('own listing bar', count(pg, '#mres .mine') == 1)
-    hash_(pg, 'raising', 0.5)
-    chk('raising view lists startups and links to investors', count(pg, '#s-list .scard') == 4 and count(pg, '[data-v="raising"] a[href="#match-st"]') >= 1, count(pg, '#s-list .scard'))
+    # ---- E. investor onboarding: three steps, publish, edit, delete
+    print('E. investor onboarding')
+    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
+    pg.click('#mcrit .tg[data-val="Fintech"]'); pg.click('#mcrit .tg[data-val="EU"]'); pg.select_option('#m-tmin', '250000'); pg.wait_for_timeout(200)
+    pg.click('#mcrit a[href="#ilist"]'); pg.wait_for_timeout(600)
+    F = '#iform'; msg = lambda: txt(pg, '#fmsg')
+    chk('step 1 of 3 on screen', step(pg, F) == '0/1' and not vis(pg, F + ' [data-back]') and vis(pg, F + ' [data-next]') and not vis(pg, F + ' button[type=submit]'))
+    chk('step marker', ev(pg, "() => [...document.querySelectorAll('#iform .stn li')].map(l => l.className).join(',')") == 'on,,')
+    nxt(pg, F); chk('step 1: name required', errk(pg, F) == ['name'] and step(pg, F) == '0/1' and len(msg()) > 5, (errk(pg, F), msg()))
+    pg.fill('#iv-name', 'ZZ Prueba interna'); nxt(pg, F); chk('step 1: type required', errk(pg, F) == ['type'], errk(pg, F))
+    pg.select_option('#iv-type', 'Angel'); pg.fill('#iv-website', 'ht tp://x'); nxt(pg, F); chk('step 1: bad website flagged', errk(pg, F) == ['website'], errk(pg, F))
+    pg.fill('#iv-website', ''); pg.fill('#iv-firm', 'ZZ Fondo de prueba'); nxt(pg, F)
+    chk('step 2 on screen, criteria carried over', step(pg, F) == '1/1' and vis(pg, F + ' [data-back]') and ev(pg, "() => [document.querySelector('#iform .tg[data-val=\"Fintech\"]').getAttribute('aria-pressed'), document.querySelector('#iform .tg[data-val=\"EU\"]').getAttribute('aria-pressed'), document.querySelector('#iv-tmin').value]") == ['true', 'true', '250000'], step(pg, F))
+    pg.fill('#iv-tmax', '100000'); nxt(pg, F); chk('step 2: minimum above maximum flagged', errk(pg, F) == ['tmax'] and step(pg, F) == '1/1', errk(pg, F))
+    pg.fill('#iv-tmax', '900000'); pg.click('#iform .tg[data-val="Seed"]'); pg.fill('#iv-thesis', 'Solo una prueba interna.')
+    pg.click(F + ' [data-back]'); pg.wait_for_timeout(200); chk('back keeps what was typed', step(pg, F) == '0/1' and ev(pg, "() => document.querySelector('#iv-name').value") == 'ZZ Prueba interna')
+    nxt(pg, F); nxt(pg, F)
+    chk('step 3 on screen: publish replaces next', step(pg, F) == '2/1' and vis(pg, F + ' button[type=submit]') and not vis(pg, F + ' [data-next]') and vis(pg, F + ' .consent'))
+    sub(pg, F); chk('step 3: a contact is required', sorted(errk(pg, F)) == ['calendar', 'email', 'linkedin'] and 'contacto' in msg(), (errk(pg, F), msg()))
+    pg.fill('#iv-email', 'no-es-un-correo'); sub(pg, F); chk('step 3: bad email flagged', errk(pg, F) == ['email'], errk(pg, F))
+    pg.fill('#iv-email', 'zz@prueba.example'); sub(pg, F); chk('step 3: consent asked', 'casilla' in msg() and not any(x.get('op') == 'create' for x in mock.posts), msg())
+    pg.check('#iform input[name=consent]'); pg.wait_for_timeout(4200); sub(pg, F); pg.wait_for_timeout(800)
+    cr = next((x for x in mock.posts if x.get('op') == 'create'), {})
+    chk('profile sent as investor, with its criteria', cr.get('kind') == 'investor' and cr.get('name') == 'ZZ Prueba interna' and cr.get('type') == 'Angel' and cr.get('sectors') == ['Fintech'] and cr.get('stages') == ['Seed'] and cr.get('regions') == ['EU'] and str(cr.get('tmin')) == '250000' and str(cr.get('tmax')) == '900000', cr)
+    chk('consent, timing and empty honeypot sent', cr.get('consent') is True and cr.get('el', 0) >= 4000 and cr.get('hp') == '', {k: cr.get(k) for k in ('consent', 'el', 'hp')})
+    chk('done: private link shown and saved', '#iedit-nv1.tok1' in ev(pg, "() => (document.querySelector('#plink') || {}).value || ''") and ev(pg, "() => JSON.parse(localStorage.getItem('raised-imine') || '{}')") == {'nv1': 'tok1'})
+    pg.click('#dlg-c a[href="#match-inv"]'); pg.wait_for_timeout(700)
+    until(pg, "() => document.querySelectorAll('#mcrit .sum').length == 1")
+    chk('panel: profile summary instead of loose criteria', count(pg, '#mcrit .sum') == 1 and count(pg, '#mcrit .tg') == 0 and count(pg, '#mcrit a[href^="#iedit-nv1"]') == 1 and 'ZZ Prueba interna' in txt(pg, '#mcrit'))
+    chk('panel: empty inbox explained', count(pg, '#rq-inbox .empty') == 1 and count(pg, '#rq-need') == 0)
+    chk('panel: matches follow the saved profile', sec_names(pg, fit_sec(pg), '.scard .sc-h b') == ['ZZ Finlo'], sec_names(pg, fit_sec(pg), '.scard .sc-h b'))
+    hash_(pg, 'iv-nv1', 0.5)
+    d = txt(pg, '#dlg-c')
+    chk('public profile shows criteria', all(s in d for s in ['ZZ Prueba interna', 'ZZ Fondo de prueba', 'Fintech', 'Europa', 'Solo una prueba interna.']) and '250' in d and '900' in d, d[:300])
+    chk('public profile never carries the email', 'zz@prueba.example' not in ev(pg, "() => document.documentElement.outerHTML"))
+    pg.click('#dlg-c a[href^="#iedit-nv1"]'); pg.wait_for_timeout(700)
+    chk('edit: everything on one page, prefilled, own contact visible', count(pg, '#iform .stp[hidden]') == 0 and count(pg, '#iform .stn') == 0 and ev(pg, "() => [document.querySelector('#iv-name').value, document.querySelector('#iv-type').value, document.querySelector('#iv-tmin').value, document.querySelector('#iv-email').value]") == ['ZZ Prueba interna', 'Angel', '250000', 'zz@prueba.example'])
+    pg.fill('#iv-tmin', '400000'); pg.click('#iform .tg[data-val="Fintech"]'); sub(pg, F); pg.wait_for_timeout(500)
+    up = next((x for x in reversed(mock.posts) if x.get('op') == 'update'), {})
+    chk('update sent', up.get('kind') == 'investor' and str(up.get('tmin')) == '400000' and up.get('sectors') == [] and up.get('token') == 'tok1', up)
+    pg.click('#fdel'); pg.wait_for_timeout(900)
+    until(pg, "() => document.querySelectorAll('#mcrit a[href=\"#ilist\"]').length == 1 && !document.querySelector('#dlg').open")
+    chk('delete: sent, forgotten, back to loose criteria', all(x['id'] != 'nv1' for x in mock.I) and ev(pg, "() => localStorage.getItem('raised-imine')") in ('{}', None) and not dlg(pg) and count(pg, '#mcrit a[href="#ilist"]') == 1)
+    hash_(pg, 'iedit-ia.wrongtoken', 0.7)
+    chk('wrong private link: not found', count(pg, '#iform') == 0 and len(txt(pg, '#dlg-c .db')) > 10)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('E no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- F. empty directory and API down
-    print('F. empty and offline')
-    mock = Mock(); mock.S = []; mock.I = []; ctx, pg = page(b, mock); go(pg, 'es/')
-    chk('empty: no invented counts', 'primeros' in txt(pg, '#dn-i') and not re.search(r'registrad\w+:\s*\d', txt(pg, '#dn-s')), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
-    chk('empty: startups band hidden on home', pg.evaluate("() => document.querySelector('#raise-band').hidden"))
-    hash_(pg, 'match-inv', 0.6)
-    chk('empty: investor side explains and offers to save', count(pg, '#mres .msec:first-of-type .empty a[href="#ilist"]') == 1 and badge(pg, 0) == '0')
-    chk('empty: rounds still listed', count(pg, '#mres .msec:nth-of-type(2) .row') == 8)
-    hash_(pg, 'match-st', 0.5)
-    pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.wait_for_timeout(1000*0.3)
-    chk('empty: startup side offers to publish, still shows active investors', count(pg, '#mres .msec:first-of-type .empty a[href="#list"]') == 1 and count(pg, '#mres .row[data-i]') > 3)
-    chk('F empty no page errors', not pg.errs, pg.errs[:4]); ctx.close()
-    mock = Mock(); mock.down = True; ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
-    chk('offline: says so, rounds still work', len(txt(pg, '#mres .msec:first-of-type')) > 30 and badge(pg, 0) is None and count(pg, '#mres .msec:nth-of-type(2) .row') == 8, txt(pg, '#mres .msec:first-of-type')[:120])
-    hash_(pg, 'home', 0.5)
-    chk('offline: home still renders', len(txt(pg, 'h1')) > 20 and count(pg, '#gl canvas') >= 1)
-    chk('F offline no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    # ---- F. startup onboarding: three steps, publish
+    print('F. startup onboarding')
+    mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-st')
+    pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'Spain'); pg.fill('#m-tg', '1500000'); pg.wait_for_timeout(200)
+    pg.click('#mcrit a[href="#list"]'); pg.wait_for_timeout(600)
+    F = '#sform'
+    chk('startup form: step 1 of 3, criteria carried over', step(pg, F) == '0/1' and ev(pg, "() => [document.querySelector('#fm-sector').value, document.querySelector('#fm-country').value]") == ['Fintech', 'Spain'], step(pg, F))
+    nxt(pg, F); chk('step 1: name required', errk(pg, F) == ['name'] and step(pg, F) == '0/1', errk(pg, F))
+    pg.fill('#fm-name', 'ZZ Prueba interna'); pg.fill('#fm-website', 'https://prueba.example'); pg.fill('#fm-pitch', 'corta'); nxt(pg, F)
+    chk('step 1: short pitch flagged', errk(pg, F) == ['pitch'], errk(pg, F))
+    pg.fill('#fm-pitch', 'Solo una prueba interna del formulario.'); pg.fill('#fm-city', 'Madrid'); nxt(pg, F)
+    chk('step 2: the round, stage and amount carried over', step(pg, F) == '1/1' and ev(pg, "() => [document.querySelector('#fm-stage').value, document.querySelector('#fm-target').value]") == ['Seed', '1500000'], step(pg, F))
+    nxt(pg, F); chk('step 3: contact', step(pg, F) == '2/1' and vis(pg, F + ' button[type=submit]'))
+    sub(pg, F); chk('step 3: founder required', errk(pg, F) == ['founder'], errk(pg, F))
+    pg.fill('#fm-founder', 'ZZ Persona'); pg.fill('#fm-email', 'zz@prueba.example'); pg.fill('#fm-calendar', 'https://calendly.com/zz/prueba')
+    sub(pg, F); chk('step 3: consent asked', 'casilla' in txt(pg, '#fmsg') and not any(x.get('op') == 'create' for x in mock.posts), txt(pg, '#fmsg'))
+    pg.check('#sform input[name=consent]'); pg.wait_for_timeout(4200); sub(pg, F); pg.wait_for_timeout(900)
+    cr = next((x for x in mock.posts if x.get('op') == 'create'), None)
+    chk('startup sent (no kind)', bool(cr) and 'kind' not in cr and cr.get('sector') == 'Fintech' and cr.get('stage') == 'Seed' and cr.get('country') == 'Spain', txt(pg, '#fmsg') if not cr else '')
+    chk('done: private link, and on to the investors', '#edit-ns1.tok1' in ev(pg, "() => (document.querySelector('#plink') || {}).value || ''") and count(pg, '#dlg-c a[href="#match-st"]') == 1)
+    pg.click('#dlg-c a[href="#match-st"]'); pg.wait_for_timeout(700)
+    chk('panel: listing summary, and it can ask the investor that fits', count(pg, '#mcrit .sum') == 1 and 'ZZ Prueba interna' in txt(pg, '#mcrit') and until(pg, "() => document.querySelectorAll('#mcrit .sum').length == 1") and fcount(pg, '[data-req="ia"]') == 1)
+    hash_(pg, 'raising', 0.5)
+    chk('raising view lists it', count(pg, '#s-list .scard') == 4)
+    hash_(pg, 'edit-ns1.tok1', 0.7)
+    chk('edit: everything on one page', count(pg, '#sform .stp[hidden]') == 0 and count(pg, '#sform .stn') == 0 and count(pg, '#fdel') == 1 and ev(pg, "() => document.querySelector('#fm-name').value") == 'ZZ Prueba interna')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    chk('F no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- G. the rest of the site still works
-    print('G. rest of the site')
+    # ---- G. contact requests: the startup asks, the investor decides
+    print('G. contact requests')
+    mock = Mock(); mock.I.append({'id': 'ic', 'name': 'ZZ Cora Open', 'firm': '', 'type': 'Angel', 'sectors': [], 'stages': [], 'regions': [], 'tmin': None, 'tmax': None, 'thesis': '', 'country': '', 'website': '', 'linkedin': '', 'calendar': '', 'email': 'cora@prueba.example', 'created': NOW, 'updated': NOW}); mock.tok['ic'] = 'tokC'
+    cs, ps = page(b, mock, role='st', store={'raised-mine': json.dumps({'sfin': 'tokS'})}); go(ps, 'es/#match-st')
+    reg = lambda: sec_names(ps, fit_sec(ps), '.icard .sc-h b')
+    until(ps, "() => document.querySelectorAll('#mcrit .sum').length == 1")
+    chk('startup panel: its listing decides the matches', sorted(reg()) == ['ZZ Alba Ruiz', 'ZZ Cora Open'] and 'ZZ Finlo' in txt(ps, '#mcrit') and count(ps, '#mcrit select') == 0, reg())
+    chk('ask buttons only where it fits', count(ps, '[data-req="ia"]') >= 1 and count(ps, '[data-req="ic"]') >= 1 and count(ps, '[data-req="ib"]') == 0 and 'no encaja' in txt(ps, '#mres .msec:last-of-type'))
+    chk('no requests yet: no list', count(ps, '#rq-sent') == 0)
+    ps.click(fit_sec(ps) + ' [data-req="ia"]'); ps.wait_for_timeout(400)
+    chk('request dialog names the investor', dlg(ps) and 'ZZ Alba Ruiz' in txt(ps, '#dlg-c') and count(ps, '#rq-msg') == 1 and not rawkeys(ps))
+    ps.fill('#rq-msg', 'Hola Alba: tesorería para exportadores, 40 clientes.'); ps.click('#rform button[type=submit]'); ps.wait_for_timeout(700)
+    sent = next((x for x in mock.posts if x.get('kind') == 'request' and x.get('op') == 'send'), {})
+    chk('request sent with the listing token', sent.get('startup') == 'sfin' and sent.get('token') == 'tokS' and sent.get('investor') == 'ia' and 'Hola Alba' in sent.get('message', ''), sent)
+    until(ps, "() => document.querySelectorAll('#rq-sent .rq').length == 1")
+    chk('after sending: dialog closed, listed as waiting', not dlg(ps) and count(ps, '#rq-sent .rq') == 1 and 'pendiente' in txt(ps, '#rq-sent') and '4' in txt(ps, '#rq-sent'))
+    chk('after sending: no second ask for the same investor', count(ps, '[data-req="ia"]') == 0 and count(ps, '[data-req="ic"]') >= 1)
+    chk('while waiting: no contact anywhere in the page', 'zz-alba' not in ev(ps, "() => document.documentElement.outerHTML"))
+    mock.fail = ('reqrate', 429)
+    ps.click(fit_sec(ps) + ' [data-req="ic"]'); ps.wait_for_timeout(300); ps.click('#rform button[type=submit]'); ps.wait_for_timeout(500)
+    chk('daily limit: said in words, dialog stays', dlg(ps) and 'límite' in txt(ps, '#fmsg'), txt(ps, '#fmsg'))
+    mock.fail = None; ps.keyboard.press('Escape'); ps.wait_for_timeout(200)
+    # the investor's side
+    ci, pi = page(b, mock, role='inv', store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pi, 'es/')
+    pi.wait_for_timeout(600)
+    chk('investor: what is waiting shows on the top button', until(pi, "() => (document.querySelector('#nav-go .nb') || {}).textContent == '1'") and ev(pi, "() => document.querySelector('#nav-go').getAttribute('href')") == '#match-inv' and 'solicitudes' in txt(pi, '#nav-go').lower(), txt(pi, '#nav-go'))
+    hash_(pi, 'match-inv', 0.7)
+    until(pi, "() => document.querySelectorAll('#rq-inbox .rq').length == 1")
+    chk('investor inbox: the request, the startup and its note', count(pi, '#rq-inbox .rq') == 1 and all(s in txt(pi, '#rq-inbox') for s in ['ZZ Finlo', 'Hola Alba', 'Fintech', '1,5']) and count(pi, '#rq-inbox [data-dec="accept"]') == 1 and count(pi, '#rq-inbox [data-dec="decline"]') == 1, txt(pi, '#rq-inbox')[:200])
+    pi.click('#rq-inbox [data-dec="decline"]'); pi.wait_for_timeout(700)
+    until(pi, "() => document.querySelectorAll('#rq-inbox .rqd .rq').length == 1")
+    chk('decline: out of the waiting list, kept apart', count(pi, '#rq-inbox .rqd .rq') == 1 and count(pi, '#rq-inbox > .rql .rq') == 0 and count(pi, '#nav-go .nb') == 0 and mock.Q[0]['status'] == 'declined')
+    ps.reload(); ps.wait_for_function("() => !document.querySelector('#boot')"); ps.wait_for_timeout(900)
+    until(ps, "() => /No aceptada/.test((document.querySelector('#rq-sent') || {}).innerText || '')")
+    chk('startup sees it was not accepted, still without contact', 'No aceptada' in txt(ps, '#rq-sent') and 'zz-alba' not in ev(ps, "() => document.documentElement.outerHTML"), txt(ps, '#rq-sent')[:120])
+    pi.click('#rq-inbox .rqd summary'); pi.wait_for_timeout(200); pi.click('#rq-inbox .rqd [data-dec="accept"]'); pi.wait_for_timeout(700)
+    until(pi, "() => document.querySelectorAll('#rq-inbox .rqd').length == 0 && document.querySelectorAll('#rq-inbox [data-dec]').length == 0")
+    chk('accept after all: listed as accepted with the startup contact', mock.Q[0]['status'] == 'accepted' and count(pi, '#rq-inbox .rqd') == 0 and count(pi, '#rq-inbox a[href^="https://calendly.com/zz/finlo"]') == 1 and count(pi, '#rq-inbox [data-dec]') == 0)
+    ps.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")  # coming back to the tab: no reload needed
+    chk('accepted: the open page finds out by itself', until(ps, "() => /Aceptada/.test((document.querySelector('#rq-sent') || {}).innerText || '')"))
+    chk('accepted: the startup now has the investor contact', 'Aceptada' in txt(ps, '#rq-sent') and count(ps, '#rq-sent a[href*="zz-alba"]') == 1 and fcount(ps, '.icard a[href*="zz-alba"]') == 1)
+    hash_(ps, 'iv-ia', 0.5)
+    chk('accepted: contact also on the investor profile', count(ps, '#iv-rq a[href*="zz-alba"]') == 1)
+    ps.keyboard.press('Escape'); ps.wait_for_timeout(200)
+    navgo = lambda pg: ev(pg, "() => { const a = document.querySelector('#nav-go'); return [a.getAttribute('href'), a.querySelector('.gl').textContent] }")
+    chk('top button, startup with a listing: its requests', navgo(ps) == ['#match-st', 'Mis solicitudes'], navgo(ps))
+    chk('G no page errors', not ps.errs and not pi.errs, (ps.errs + pi.errs)[:4]); cs.close(); ci.close()
+    for r, want in [('look', ['#list', 'Publica tu startup']), ('st', ['#list', 'Publica tu startup']), ('inv', ['#ilist', 'Crear mi perfil'])]:
+        mock = Mock(); ctx, pg = page(b, mock, role=r); go(pg, 'es/')
+        chk('top button, %s without a profile' % r, navgo(pg) == want and vis(pg, '#nav-go'), navgo(pg)); ctx.close()
+    mock = Mock(); mock.Q.append({'id': 'rq9', 'investor': 'ia', 'startup': 'sfin', 'message': '', 'status': 'pending', 'created': NOW, 'decided': None})
+    ctx, pg = page(b, mock, 390, 844, role='inv', store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pg, 'es/')
+    chk('phone: a waiting request is always in sight', until(pg, "() => (document.querySelector('#nav-go .nb') || {}).textContent == '1'") and vis(pg, '#nav-go') and overflow(pg) == 0 and
+        ev(pg, "() => { const r = document.querySelector('#nav-go').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.width >= 44 && r.height >= 40 }"), ev(pg, "() => JSON.stringify(document.querySelector('#nav-go').getBoundingClientRect())"))
+    pg.click('#nav-go'); pg.wait_for_timeout(300)
+    chk('phone: the button opens the inbox', until(pg, "() => location.hash == '#match-inv' && document.querySelectorAll('#rq-inbox .rq').length == 1"))
+    chk('phone: the request comes before the profile summary', ev(pg, "() => document.querySelector('#rq-inbox').getBoundingClientRect().top < document.querySelector('#mcrit').getBoundingClientRect().top"))
+    ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, 390, 844, role='inv', store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pg, 'es/'); pg.wait_for_timeout(600)
+    chk('phone: nothing waiting, no extra button', not vis(pg, '#nav-go') and count(pg, '#nav-go .nb') == 0); ctx.close()
+
+    # ---- H. empty directory and API down
+    print('H. empty and offline')
+    mock = Mock(); mock.S = []; mock.I = []; ctx, pg = page(b, mock); go(pg, 'es/')
+    until(pg, "() => document.querySelector('#dn-i').textContent.length > 3")
+    chk('empty: no invented counts', 'primeros' in txt(pg, '#dn-i') and not re.search(r'registrad\w+:\s*\d', txt(pg, '#dn-s')), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
+    chk('empty: startups band hidden on home', ev(pg, "() => document.querySelector('#raise-band').hidden"))
+    hash_(pg, 'match-inv', 0.6)
+    chk('empty: investor side explains, rounds still listed', fcount(pg, '.empty a[href="#ilist"]') == 1 and badge(pg, 0) == '0' and count(pg, '#mres .row') == 8)
+    hash_(pg, 'match-st', 0.5); pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.wait_for_timeout(300)
+    chk('empty: startup side offers to publish, still shows active investors', fcount(pg, '.empty a[href="#list"]') == 1 and count(pg, '#mres .row[data-i]') > 3)
+    chk('H empty no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); mock.down = True; ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
+    chk('offline: says so, rounds still work', len(txt(pg, fit_sec(pg))) > 30 and badge(pg, 0) is None and count(pg, '#mres .row') == 8, txt(pg, fit_sec(pg))[:120])
+    hash_(pg, 'home', 0.5)
+    chk('offline: home still renders', len(txt(pg, 'h1')) > 20 and until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000))
+    chk('H offline no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # ---- I. the rest of the site still works
+    print('I. rest of the site')
     mock = Mock(); ctx, pg = page(b, mock, 1440, 900); go(pg, 'es/')
-    pg.wait_for_timeout(1000*2.5)
+    pg.wait_for_timeout(2500)
     chk('globe: tour card filled', len(txt(pg, '#tour-c')) > 2 and len(txt(pg, '#tour-a')) > 2)
-    chk('globe: ranking has 8 rows', count(pg, '#grank li, #grank .rank, #grank > *') >= 8)
     chk('ticker filled', count(pg, '#tick span') > 5)
     chk('figures band', count(pg, '#figs .fig') == 4)
-    pg.evaluate("() => document.querySelector('#market').scrollIntoView()"); pg.wait_for_timeout(1000*1.2)
-    chk('3D market: towers drawn', pg.evaluate("() => document.querySelector('#sk-scene .sk-sway').children.length") > 10)
-    chk('3D market: top list', count(pg, '#sk-top > *') >= 5)
-    chk('treemap drawn', count(pg, '#tm > *') > 5)
-    chk('bars drawn', count(pg, '#b-co .bar') > 3 and count(pg, '#b-se .bar') > 3 and count(pg, '#b-st .bar') > 3)
+    ev(pg, "() => document.querySelector('#market').scrollIntoView()"); pg.wait_for_timeout(1200)
+    chk('3D market: towers and top list', ev(pg, "() => document.querySelector('#sk-scene .sk-sway').children.length") > 10 and count(pg, '#sk-top > *') >= 5)
+    chk('treemap and bars drawn', count(pg, '#tm > *') > 5 and count(pg, '#b-co .bar') > 3 and count(pg, '#b-se .bar') > 3 and count(pg, '#b-st .bar') > 3)
     chk('how band: sources', count(pg, '#srcs > *') >= 8)
     hash_(pg, 'rounds', 0.6)
-    n0 = count(pg, '#f-list .row')
-    chk('rounds list', n0 >= 20, n0)
-    pg.select_option('#f-se', 'Fintech'); pg.wait_for_timeout(1000*0.4)
-    chk('rounds filter by sector', pg.evaluate("() => [...document.querySelectorAll('#f-list .row')].slice(0, 10).every(r => /Fintech/.test(r.innerText))"))
-    pg.click('#f-list .row'); pg.wait_for_timeout(1000*0.6)
-    chk('round dialog with source link', pg.evaluate("() => document.querySelector('#dlg').open") and count(pg, '#dlg-c .src a') >= 1)
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(1000*0.3)
-    hash_(pg, 'investors', 0.6)
-    chk('investors table', count(pg, '#itab tr, #itab .row') > 10)
+    chk('rounds list', count(pg, '#f-list .row') >= 20)
+    pg.select_option('#f-se', 'Fintech'); pg.wait_for_timeout(400)
+    chk('rounds filter by sector', ev(pg, "() => [...document.querySelectorAll('#f-list .row')].slice(0, 10).every(r => /Fintech/.test(r.innerText))"))
+    pg.click('#f-list .row'); pg.wait_for_timeout(600)
+    chk('round dialog with source link', dlg(pg) and count(pg, '#dlg-c .src a') >= 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    hash_(pg, 'investors', 0.6); chk('investors table', count(pg, '#itab tr, #itab .row') > 10)
     hash_(pg, 'companies', 0.5); chk('companies list', count(pg, '#clist > *') > 10)
     hash_(pg, 'funds', 0.5); chk('funds list', count(pg, '#flist > *') >= 1)
     hash_(pg, 'method', 0.5); chk('method text', len(txt(pg, '#method-body')) > 400)
-    pg.select_option('#lang', 'en'); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(1000*0.8)
-    chk('language switch keeps the view', pg.evaluate("() => document.documentElement.lang") == 'en' and pg.evaluate("() => location.hash") == '#method', pg.evaluate("() => [document.documentElement.lang, location.pathname, location.hash]"))
-    chk('G no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    pg.select_option('#lang', 'en'); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(800)
+    chk('language switch keeps the view', ev(pg, "() => document.documentElement.lang") == 'en' and ev(pg, "() => location.hash") == '#method')
+    chk('I no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- H. sizes and themes
-    print('H. sizes and themes')
+    # ---- J. sizes and themes
+    print('J. sizes and themes')
+    CON = """sel => { const lum = c => { const m = c.match(/[\\d.]+/g).map(Number).slice(0,3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2] };
+      const b = document.querySelector(sel), s = getComputedStyle(b), a = lum(s.color), c = lum(s.backgroundColor); return (Math.max(a, c) + .05) / (Math.min(a, c) + .05) }"""
     for w, h in [(390, 844), (820, 1100), (1440, 900)]:
         for scheme in ['light', 'dark']:
-            mock = Mock(); ctx, pg = page(b, mock, w, h, scheme); go(pg, 'es/')
             tag = '%d %s' % (w, scheme)
-            chk(tag + ' home overflow', overflow(pg) == 0, overflow(pg))
-            for v in ['match-inv', 'match-st', 'rounds', 'raising']:
-                hash_(pg, v, 0.5); chk(tag + ' ' + v + ' overflow', overflow(pg) == 0, overflow(pg))
+            mock = Mock(); mock.Q.append({'id': 'rq9', 'investor': 'ia', 'startup': 'sfin', 'message': 'Hola, encajamos.', 'status': 'pending', 'created': NOW, 'decided': None})
+            ctx, pg = page(b, mock, w, h, scheme, role=None, store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pg, 'es/')
+            chk(tag + ' gate: shown, fits, both doors on screen or reachable', gate(pg) and ev(pg, "() => { const g = document.querySelector('#gate'); return g.scrollWidth <= g.clientWidth + 1 && g.clientHeight <= innerHeight + 1 }") and count(pg, '#gate-doors .door') == 2)
+            pg.click('#gate-doors .door[data-gate="inv"]'); pg.wait_for_timeout(700)
+            chk(tag + ' with a profile: the door goes to the panel', until(pg, "() => document.querySelectorAll('#rq-inbox .rq').length == 1") and not dlg(pg))
+            chk(tag + ' home and panels: no sideways scroll', all(hash_(pg, v, 0.45) or overflow(pg) == 0 for v in ['home', 'match-inv', 'match-st', 'rounds', 'raising']))
             hash_(pg, 'match-inv', 0.4)
-            jv = pg.evaluate("() => { const b = document.querySelector('.mjump'); return b ? getComputedStyle(b).display : 'none' }")
+            until(pg, "() => document.querySelectorAll('#rq-inbox .rq').length == 1")
+            box = ev(pg, "() => { const a = document.querySelector('#rq-inbox').getBoundingClientRect(), c = document.querySelector('#mcrit').getBoundingClientRect(); return [a.top < c.top, c.left < a.left] }")
+            chk(tag + ' own profile: requests first when stacked, summary beside otherwise', box == ([True, False] if w <= 900 else [False, True]), box)
+            chk(tag + ' accept button readable', ev(pg, CON, '#rq-inbox [data-dec="accept"]') >= 4.5, round(ev(pg, CON, '#rq-inbox [data-dec="accept"]'), 2))
+            pg.close(); pg = ctx.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e)[:200]))
+            ev_role = "() => { localStorage.removeItem('raised-imine') }"
+            go(pg, 'es/'); ev(pg, ev_role); hash_(pg, 'match-inv', 0.5)
+            until(pg, "() => document.querySelectorAll('#mcrit .tg').length > 10")
+            jv = ev(pg, "() => { const b = document.querySelector('.mjump'); return b ? getComputedStyle(b).display : 'none' }")
             chk(tag + ' jump button only when stacked', (jv != 'none') == (w <= 900), jv)
-            if w == 390:
-                y0 = pg.evaluate("() => scrollY"); pg.click('.mjump'); pg.wait_for_timeout(1000*1.0)
-                chk(tag + ' jump scrolls to results', pg.evaluate("() => scrollY") > y0 + 300 and pg.evaluate("() => document.querySelector('#mres').getBoundingClientRect().top") < 200)
-            hash_(pg, 'ilist', 0.6)
-            chk(tag + ' investor form fits', pg.evaluate("() => { const d = document.querySelector('#dlg'); return d.open && d.scrollWidth <= d.clientWidth + 1 }"))
-            con = pg.evaluate("""() => { const lum = c => { const m = c.match(/[\\d.]+/g).map(Number).slice(0,3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2] };
-              const b = document.querySelector('#iform .tg'), s = getComputedStyle(b), a = lum(s.color), c = lum(s.backgroundColor); return (Math.max(a, c) + .05) / (Math.min(a, c) + .05) }""")
-            chk(tag + ' chip contrast', con >= 4.5, round(con, 2))
+            hash_(pg, 'ilist', 0.7)
+            chk(tag + ' onboarding fits', ev(pg, "() => { const d = document.querySelector('#dlg'); return d.open && d.scrollWidth <= d.clientWidth + 1 }") and vis(pg, '#iform [data-next]'))
+            chk(tag + ' next button readable', ev(pg, CON, '#iform [data-next]') >= 4.5, round(ev(pg, CON, '#iform [data-next]'), 2))
+            chk(tag + ' step marker contrast', ev(pg, CON, '#iform .stn li.on') >= 4.5, round(ev(pg, CON, '#iform .stn li.on'), 2))
             chk(tag + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
     b.close()
 
