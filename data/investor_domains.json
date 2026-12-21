@@ -1,0 +1,268 @@
+{
+"Bain Capital Ventures": {
+"dom": "baincapitalventures.com",
+"title": "Bain Capital Ventures",
+"hits": [
+"venture",
+"capital",
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Headline": {
+"dom": "headline.com",
+"title": "Headline | Global Venture Capital Helping Founders Win, Bigger",
+"hits": [
+"venture",
+"capital",
+"invest"
+],
+"how": "guess",
+"ok": true
+},
+"Khosla Ventures": {
+"dom": "khoslaventures.com",
+"title": "Khosla Ventures",
+"hits": [
+"venture",
+"capital"
+],
+"how": "guess",
+"ok": true
+},
+"NVIDIA": {
+"dom": "nvidia.com",
+"title": "Líder mundial en computación de inteligencia artificial | NVIDIA",
+"hits": [
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Index Ventures": {
+"dom": "indexventures.com",
+"title": "Index Ventures",
+"hits": [
+"venture",
+"invest"
+],
+"how": "guess",
+"ok": true
+},
+"Accel": {
+"dom": "accel.com",
+"title": "Accel",
+"hits": [
+"venture",
+"capital",
+"invest"
+],
+"how": "guess",
+"ok": true
+},
+"8VC": {
+"dom": "8vc.com",
+"title": "8VC | A different kind of VC firm.",
+"hits": [
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Kleiner Perkins": {
+"dom": "kleinerperkins.com",
+"title": "Home | Kleiner Perkins",
+"hits": [
+"venture",
+"capital",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Amplify Partners": {
+"dom": "amplifypartners.com",
+"title": "Amplify Partners",
+"hits": [
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Sapphire Ventures": {
+"dom": "sapphireventures.com",
+"title": "Sapphire Ventures | Enterprise AI VC",
+"hits": [
+"venture",
+"invest",
+"fund",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Founders Fund": {
+"dom": "foundersfund.com",
+"title": "Founders Fund",
+"hits": [
+"venture",
+"capital",
+"invest",
+"fund"
+],
+"how": "guess",
+"ok": true
+},
+"Antler": {
+"dom": "antler.co",
+"title": "Antler | Where Founders Go Further, Faster",
+"hits": [
+"capital",
+"invest",
+"fund",
+"portfolio"
+],
+"how": "guess",
+"ok": true
+},
+"Y Combinator": {
+"dom": "ycombinator.com",
+"title": "Y Combinator",
+"hits": [
+"invest",
+"fund"
+],
+"how": "guess",
+"ok": true
+},
+"Coatue": {
+"dom": "coatue.com",
+"title": "Homepage | Coatue",
+"hits": [
+"venture",
+"capital",
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Redpoint": {
+"dom": "redpoint.com",
+"title": "",
+"hits": [
+"capital",
+"invest",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Seedcamp": {
+"dom": "seedcamp.com",
+"title": "Home - Seedcamp",
+"hits": [
+"invest"
+],
+"how": "guess",
+"ok": true
+},
+"General Catalyst": {
+"dom": "generalcatalyst.com",
+"title": "General Catalyst",
+"hits": [
+"capital",
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": true
+},
+"Lightspeed": {
+"dom": "lightspeed.energy",
+"title": "Lightspeed Energy | Building a Sustainable Future",
+"hits": [
+"invest",
+"partners"
+],
+"how": "guess",
+"ok": false
+},
+"FJ Labs": {
+"dom": "fjlabs.com",
+"title": "FJ Labs",
+"hits": [
+"venture",
+"invest",
+"portfolio"
+],
+"how": "guess",
+"ok": true
+},
+"Salesforce Ventures": {
+"dom": "salesforceventures.com",
+"title": "Salesforce Ventures | For The Most Enterprising Founders",
+"hits": [
+"venture"
+],
+"how": "guess",
+"ok": true
+},
+"Plug and Play": {
+"dom": "plugandplay.com",
+"title": "Enterprise Technology Consultancy | Plug and Play",
+"hits": [
+"invest",
+"fund",
+"portfolio",
+"partners"
+],
+"how": "guess",
+"ok": false
+},
+"Benchmark": {
+"dom": "benchmark.io",
+"title": "Home | Benchmark.IO",
+"hits": [
+"partners"
+],
+"how": "guess",
+"ok": false
+},
+"Blackbird": {
+"dom": "blackbirdhealth.com",
+"title": "Child &amp; Teen Mental Health | Blackbird Health",
+"hits": [
+"portfolio"
+],
+"how": "guess",
+"ok": false
+},
+"Lux Capital": {
+"dom": "lux-capital.io",
+"title": "Lux Capital — Partner of Ideas",
+"hits": [
+"venture",
+"capital",
+"invest",
+"fund",
+"partners"
+],
+"how": "guess",
+"ok": false
+}
+}

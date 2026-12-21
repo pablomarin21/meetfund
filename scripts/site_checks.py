@@ -124,7 +124,7 @@ def go(pg, path):
     pg.wait_for_timeout(500)
 def hash_(pg, h, wait=0.5):
     pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(int(wait * 1000))
-RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for)\.[a-z0-9.]+$', re.I)
+RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for|flow|mock|home|ft)\.[a-z0-9.]+$', re.I)
 def rawkeys(pg):
     got = pg.evaluate("""() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) { const s = w.currentNode.nodeValue.trim(); if (s && s.length < 40 && !/\\s/.test(s)) o.push(s) } return o }""")
@@ -515,6 +515,67 @@ with sync_playwright() as p:
             chk(tag + ' next button readable', ev(pg, CON, '#iform [data-next]') >= 4.5, round(ev(pg, CON, '#iform [data-next]'), 2))
             chk(tag + ' step marker contrast', ev(pg, CON, '#iform .stn li.on') >= 4.5, round(ev(pg, CON, '#iform .stn li.on'), 2))
             chk(tag + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # ---- K. visuals and logos
+    print('K. visuals and logos')
+    FETCH = """async v => { const m = getComputedStyle(document.documentElement).getPropertyValue(v).match(/url\\(["']?(.*?)["']?\\)/); if (!m) return 'no var';
+      const r = await fetch(m[1]); const b = await r.blob(); return r.ok && b.size > 5000 && /image/.test(b.type) ? 'ok' : r.status + ' ' + b.size }"""
+    mock = Mock(); ctx, pg = page(b, mock, 1440, 900, 'light', role=None); go(pg, 'es/')
+    chk('first screen: photo behind the question, white heading', gate(pg) and 'horizon.webp' in ev(pg, "() => getComputedStyle(document.querySelector('.gate-ph')).backgroundImage")
+        and ev(pg, "() => getComputedStyle(document.querySelector('#gate-h')).color") == 'rgb(255, 255, 255)')
+    chk('first screen photo loads', ev(pg, FETCH, '--horizon') == 'ok', ev(pg, FETCH, '--horizon'))
+    pg.click('#gate [data-gate="look"]'); pg.wait_for_timeout(700)
+    chk('doors: an example card in each, hidden from screen readers', count(pg, 'main .door .mock') == 2
+        and ev(pg, "() => [...document.querySelectorAll('main .door .mock')].every(m => m.offsetHeight > 60 && m.getAttribute('aria-hidden') == 'true')"))
+    chk('doors: three steps below', count(pg, 'ol.flow li') == 3 and ev(pg, "() => [...document.querySelectorAll('ol.flow li')].every(l => l.innerText.trim().length > 20)"))
+    until(pg, "() => document.querySelectorAll('#lwall button').length >= 12", ms=15000)
+    n = count(pg, '#lwall button')
+    ev(pg, "() => document.querySelector('#lwall').scrollIntoView()")
+    # lazy images: keep the wall in view until every one has arrived (a busy machine can take a while)
+    until(pg, "() => { document.querySelector('#lwall').scrollIntoView(); const i = [...document.querySelectorAll('#lwall img')]; return i.length && i.every(x => x.complete && x.naturalWidth) }", ms=45000)
+    loaded = ev(pg, "() => [...document.querySelectorAll('#lwall img')].filter(i => i.complete && i.naturalWidth >= 32).length")
+    chk('logo wall: real logos, all loaded', n >= 12 and loaded == n, '%s of %s' % (loaded, n))
+    chk('logo wall: one logo per company', ev(pg, "() => { const t = [...document.querySelectorAll('#lwall button')].map(b => b.title); return new Set(t).size == t.length }"))
+    name = ev(pg, "() => document.querySelector('#lwall button').title")
+    pg.click('#lwall button'); pg.wait_for_timeout(700)
+    chk('logo wall: a logo opens its round', dlg(pg) and name in txt(pg, '#dlg-c') and count(pg, '#dlg-c .av.xl img') == 1, name)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    chk('closing band: night Earth loads', ev(pg, FETCH, '--night') == 'ok', ev(pg, FETCH, '--night'))
+    chk('footer credits the imagery', 'NASA' in txt(pg, 'footer .ft-c'))
+    maps = ev(pg, """async () => { const o = []; for (const s of document.querySelectorAll('section.view[data-v]')) { const m = s.style.getPropertyValue('--map').match(/url\\(["']?(.*?)["']?\\)/);
+      const r = m ? await fetch(m[1]) : null; o.push(s.dataset.v + ':' + (r && r.ok ? 'ok' : 'missing')) } return o }""")
+    chk('every inner view has its own map photo', len(maps) >= 6 and all(m.endswith(':ok') for m in maps), maps)
+    hash_(pg, 'rounds', 0.8)
+    chk('rounds: the header shows its map', 'map-rounds.webp' in ev(pg, "() => getComputedStyle(document.querySelector('section.view[data-v=rounds] .vh'), '::before').backgroundImage"))
+    rows = ev(pg, "() => { const r = [...document.querySelectorAll('#f-list .row')].slice(0, 30); return [r.length, r.filter(x => x.querySelector('.av')).length, r.filter(x => x.querySelector('.sub.ds')).length, r.filter(x => x.querySelector('.av.lg img')).length] }")
+    chk('rounds: every row has an avatar, most a description, some a real logo', rows[0] >= 20 and rows[1] == rows[0] and rows[2] >= rows[0] * 0.8 and rows[3] >= 3, rows)
+    pg.wait_for_timeout(1500)
+    chk('rounds: no broken images', ev(pg, "() => [...document.images].filter(i => i.complete && !i.naturalWidth).length") == 0)
+    opened = ev(pg, "() => { const r = [...document.querySelectorAll('#f-list .row')].find(x => x.querySelector('.av.lg img')); if (!r) return false; r.click(); return true }"); pg.wait_for_timeout(700)
+    chk('round sheet: logo, site link and description', opened and dlg(pg) and count(pg, '#dlg-c .av.xl img') == 1 and count(pg, '#dlg-c a.dsite') == 1 and len(txt(pg, '#dlg-c')) > 120)
+    chk('round sheet: the site link is the company domain, opened apart', ev(pg, "() => { const a = document.querySelector('#dlg-c a.dsite'); return !!a && /^https:\\/\\/[a-z0-9.-]+\\.[a-z]{2,}$/.test(a.getAttribute('href')) && a.target == '_blank' && /noopener/.test(a.rel) }"))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    sim = 0
+    for k in range(8):
+        ev(pg, "k => document.querySelectorAll('#f-list .row')[k].click()", k); pg.wait_for_timeout(450)
+        sim = max(sim, count(pg, '#dlg-c .list .row'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+        if sim: break
+    chk('round sheet: similar rounds listed', sim >= 1, sim)
+    hash_(pg, 'investors', 0.8)
+    chk('investors: logos where the firm is known', count(pg, '#itab .av.lg img') >= 5, count(pg, '#itab .av.lg img'))
+    hash_(pg, 'companies', 0.8)
+    chk('companies: logos and what each one does', count(pg, '#clist .av.lg img') >= 3 and ev(pg, "() => [...document.querySelectorAll('#clist .row')].slice(0, 20).filter(r => r.innerText.length > 60).length") >= 15)
+    hash_(pg, 'funds', 0.8)
+    chk('funds: an avatar on every row', count(pg, '#flist .av') >= count(pg, '#flist > *') >= 1)
+    chk('K desktop: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, 390, 844, 'dark', role='look'); go(pg, 'es/#rounds'); pg.wait_for_timeout(700)
+    chk('phone: map strip above the title, no sideways scroll', ev(pg, "() => { const s = getComputedStyle(document.querySelector('section.view[data-v=rounds] .vh'), '::before'); return s.position == 'static' && parseFloat(s.height) > 60 }") and overflow(pg) == 0)
+    hash_(pg, 'home', 0.6); until(pg, "() => document.querySelectorAll('#lwall button').length >= 12", ms=15000)
+    ev(pg, "() => document.querySelector('#lwall').scrollIntoView()"); pg.wait_for_timeout(900)
+    chk('phone: logo wall fits, two dozen at most', 12 <= ev(pg, "() => [...document.querySelectorAll('#lwall button')].filter(b => b.offsetWidth).length") <= 24 and overflow(pg) == 0)
+    chk('phone: example cards stay inside their door', ev(pg, "() => [...document.querySelectorAll('main .door')].every(d => { const m = d.querySelector('.mock').getBoundingClientRect(), r = d.getBoundingClientRect(); return m.left >= r.left - 1 && m.right <= r.right + 1 })"))
+    chk('K phone: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
     b.close()
 
 print('\n%d checks, %d passed, %d failed' % (ok + bad, ok, bad))

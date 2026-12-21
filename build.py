@@ -258,6 +258,8 @@ def _json(name):
     except Exception:
         return {}
 _dom, _idom = _json('domains.json'), _json('investor_domains.json')
+_dom = {k: v for k, v in _dom.items() if isinstance(v, dict) and v.get('ok', v.get('how') != 'guess')}  # guesses need the review's yes
+_idom = {k: v for k, v in _idom.items() if isinstance(v, dict) and v.get('ok', False)}
 _has = lambda d: bool(d) and os.path.exists(os.path.join(OUT, 'logos', d + '.webp'))
 for r in out:
     d = next((urlparse(x['u']).netloc.lower() for x in r.get('x') or [] if x['n'] == 'Company website'), '') or (_dom.get(r['c']) or {}).get('dom', '')
