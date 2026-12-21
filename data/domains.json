@@ -1774,7 +1774,7 @@
 "warehouse"
 ],
 "how": "guess",
-"ok": true
+"ok": false
 },
 "IMIO": {
 "dom": "imio.co",
@@ -3509,5 +3509,854 @@
 "hits": [],
 "ok": true,
 "note": "site-check 21 Dec 2026: equitylink.com.mx is the factoring company; equitylink.mx, linked by one article, does not answer"
+},
+"Synhelion": {
+"dom": "synhelion.com",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"SkildMind": {
+"dom": "skildmind.com",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"Kylys Aesthetics": {
+"dom": "kylysaesthetics.com",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"Lightswing Solar": {
+"dom": "lightswingsolar.com",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"GAYA": {
+"dom": "gaya.earth",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"4Fondue": {
+"dom": "4fondue.ch",
+"how": "article-link",
+"title": "",
+"hits": [],
+"ok": true
+},
+"Wispr Flow": {
+"dom": "wisprflow.com",
+"title": "Wispr Flow | Voice to Text Dictation &amp; AI Notetaker",
+"hits": [
+"interface",
+"voice"
+],
+"how": "guess",
+"ok": true
+},
+"Firecrawl": {
+"dom": "firecrawl.dev",
+"title": "Firecrawl | Knowledge Infrastructure for AI Agents",
+"hits": [
+"infrastructure",
+"scrape",
+"search"
+],
+"how": "guess",
+"ok": true
+},
+"Walapay": {
+"dom": "walapay.io",
+"title": "Modern Money Movement Infrastructure - Walapay",
+"hits": [
+"account",
+"collections",
+"cross",
+"infrastructure",
+"issuance",
+"payments",
+"payouts"
+],
+"how": "guess",
+"ok": true
+},
+"CScale": {
+"dom": "cscale.ai",
+"title": "CScale — AI Interconnect you can take for granted",
+"hits": [
+"interconnect",
+"optical"
+],
+"how": "guess",
+"ok": true
+},
+"Apollo Atomics": {
+"dom": "apolloatomics.com",
+"title": "Apollo Atomics",
+"hits": [
+"nuclear",
+"power",
+"sustainable"
+],
+"how": "guess",
+"ok": false
+},
+"Efficient Computer": {
+"dom": "efficient.computer",
+"how": "checked",
+"title": "Energy-Efficient AI Chips for Edge Devices & Embedded Systems | Efficient Computer",
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: efficient.computer is the company's own site; efficientcomputer.xyz, guessed, is a copy of it that links only to itself"
+},
+"Valon": {
+"dom": "valon.ai",
+"title": "Take on the Impossible | Valon",
+"hits": [
+"agents",
+"mortgage",
+"servicing",
+"workflows"
+],
+"how": "guess",
+"ok": true
+},
+"Capitolis": {
+"dom": "capitolis.com",
+"title": "Capitolis - Homepage",
+"hits": [
+"banks",
+"capital",
+"markets",
+"reduce"
+],
+"how": "guess",
+"ok": true
+},
+"Vocca": {
+"dom": "vocca.com",
+"title": "Voice AI for Healthcare | Vocca, the AI Agent for Patient Calls",
+"hits": [
+"calls",
+"patient",
+"voice"
+],
+"how": "guess",
+"ok": true
+},
+"Bloom": {
+"dom": "bloomio.com",
+"title": "Bloomio | Invest in Startups | Startups Crowdfunding with Bloomio",
+"hits": [
+"companies",
+"connect",
+"manufacturers"
+],
+"how": "guess",
+"ok": false
+},
+"Pigment": {
+"dom": "getpigment.io",
+"title": "Agentic AI for enterprise business planning | Pigment",
+"hits": [
+"agents",
+"decision",
+"enterprise",
+"financial",
+"planning",
+"powered"
+],
+"how": "guess",
+"ok": false
+},
+"Vera Health": {
+"dom": "verahealth.ai",
+"title": "Vera Health - Evidence-Based Clinical Answers",
+"hits": [
+"answer",
+"evaluates",
+"evidence",
+"medical",
+"search"
+],
+"how": "guess",
+"ok": true
+},
+"CreateOne": {
+"dom": "createone.com",
+"title": "CreateOne | People Development — Academy, DISC &amp; Coaching",
+"hits": [
+"create",
+"produce"
+],
+"how": "guess",
+"ok": false
+},
+"Venttup": {
+"dom": "venttup.com",
+"title": "B2B Sustainable Manufacturing in India | Venttup",
+"hits": [
+"enterprise",
+"manufacturing",
+"operations"
+],
+"how": "guess",
+"ok": true
+},
+"ShareWillow": {
+"dom": "trysharewillow.com",
+"title": "ShareWillow | Performance pay for the trades",
+"hits": [
+"performance",
+"technicians"
+],
+"how": "guess",
+"ok": false
+},
+"Cognition": {
+"dom": "cognitionhq.com",
+"title": "Home - Cognition",
+"hits": [
+"agents",
+"engineering",
+"tasks"
+],
+"how": "guess",
+"ok": false
+},
+"SuperMe": {
+"dom": "superme.ai",
+"title": "SuperMe | Think it through with people who’ve been there",
+"hits": [
+"connecting",
+"executives",
+"founders",
+"knowledge",
+"network",
+"powered",
+"professional"
+],
+"how": "guess",
+"ok": false
+},
+"Remanence": {
+"dom": "remanencelabs.ai",
+"title": "Remanence — Turning agent execution into compounding intelligence",
+"hits": [
+"agent",
+"execution",
+"models",
+"specialized",
+"traces"
+],
+"how": "guess",
+"ok": false
+},
+"Boba Bhai": {
+"dom": "bobabhai.com",
+"title": "Boba Bhai — Korean Street Food in India",
+"hits": [
+"bubble",
+"quick"
+],
+"how": "guess",
+"ok": true
+},
+"Myriota": {
+"dom": "myriota.com",
+"title": "Satellite IoT Platform for Industrial Applications | Myriota",
+"hits": [
+"assets",
+"industrial",
+"monitoring",
+"remote",
+"satellite"
+],
+"how": "guess",
+"ok": true
+},
+"Supertake": {
+"dom": "supertake.com",
+"title": "Supertake",
+"hits": [
+"investment",
+"market",
+"portfolios"
+],
+"how": "guess",
+"ok": true
+},
+"P3 State": {
+"dom": "p3stateai.com",
+"title": "P3 State",
+"hits": [
+"efficiency",
+"training"
+],
+"how": "guess",
+"ok": false
+},
+"StepSecurity": {
+"dom": "stepsecurity.com",
+"title": "StepSecurity - Detect, Prevent, and Respond to Software Supply Chain Attacks",
+"hits": [
+"chain",
+"pipelines",
+"repositories",
+"security",
+"supply"
+],
+"how": "guess",
+"ok": true
+},
+"Valkryn": {
+"dom": "valkryn.co",
+"title": "Valkryn | Ground truth. All domains.",
+"hits": [
+"autonomous",
+"systems",
+"testing"
+],
+"how": "guess",
+"ok": true
+},
+"Tolergyx": {
+"dom": "tolergyx.com",
+"title": "Tolergyx, the first-in-class for peanut allergy",
+"hits": [
+"allergies",
+"immunomodulation",
+"immunotherapy",
+"peanut",
+"treatment"
+],
+"how": "guess",
+"ok": true
+},
+"Hercules": {
+"dom": "hercules.app",
+"title": "Hercules | The Best AI App Builder for Business",
+"hits": [
+"build",
+"custom",
+"plain"
+],
+"how": "guess",
+"ok": true
+},
+"Ascertain": {
+"dom": "ascertain.com",
+"title": "Ascertain - Automating healthcare",
+"hits": [
+"access",
+"authorizations",
+"automating",
+"healthcare",
+"patient",
+"prior",
+"referrals",
+"workflows"
+],
+"how": "guess",
+"ok": true
+},
+"ZaiNar": {
+"dom": "zainartech.com",
+"title": "ZaiNar | The Foundation Layer for Physical AI",
+"hits": [
+"applications",
+"enabling",
+"location",
+"physical",
+"sensing"
+],
+"how": "guess",
+"ok": false
+},
+"AgentPhone": {
+"dom": "agentphoneapp.com",
+"title": "AgentPhoneApp: real iPhones for AI agents, over MCP",
+"hits": [
+"agents",
+"phone",
+"voice"
+],
+"how": "guess",
+"ok": false
+},
+"NOX METALS": {
+"dom": "noxmetals.com",
+"title": "NOX METALS | Aluminum Plate Supplier | Instant Quotes",
+"hits": [
+"american",
+"metals",
+"powered",
+"supplier"
+],
+"how": "guess",
+"ok": true
+},
+"Ceres": {
+"dom": "cereslabs.ai",
+"title": "Ceres - Photonic processors for abundant intelligence",
+"hits": [
+"computing",
+"photonic",
+"processing"
+],
+"how": "guess",
+"ok": false
+},
+"Slip Robotics": {
+"dom": "sliprobotics.com",
+"title": "Slip Robotics | Load and unload any truck in 5 minutes",
+"hits": [
+"chain",
+"loading",
+"logistics",
+"robotics",
+"supply",
+"unloading"
+],
+"how": "guess",
+"ok": true
+},
+"Epana": {
+"dom": "epanabio.com",
+"title": "Epana | Restoring Immune Health",
+"hits": [
+"autoimmune",
+"precision"
+],
+"how": "guess",
+"ok": false
+},
+"ZoomLogi": {
+"dom": "zoomlogi.com",
+"title": "Zoomlogi | The AI Operating System for Critical Shipments",
+"hits": [
+"healthcare",
+"logistics",
+"shipment"
+],
+"how": "guess",
+"ok": true
+},
+"Freebuff": {
+"dom": "freebuff.com",
+"title": "Freebuff: One free AI for everything",
+"hits": [
+"agent",
+"assistant",
+"coding"
+],
+"how": "guess",
+"ok": true
+},
+"Halter": {
+"dom": "halter.co.nz",
+"title": "Halter® | Virtual Fencing for Cattle, Powered by Satellite",
+"hits": [
+"cattle",
+"collars",
+"powered",
+"virtual"
+],
+"how": "guess",
+"ok": true
+},
+"Plush Miles": {
+"dom": "plushmiles.com",
+"title": "Plush Miles - Premium Electric Vehicle Rides in India | EV Taxi Booking",
+"hits": [
+"airport",
+"electric",
+"hourly",
+"intercity",
+"premium",
+"rentals",
+"transfers",
+"travel"
+],
+"how": "guess",
+"ok": true
+},
+"Country Delight": {
+"dom": "countrydelight.in",
+"title": "Online Milk &amp; Grocery Delivery Early Morning by 7 AM, Everyday @ Country Delight",
+"hits": [
+"dairy",
+"delivering",
+"fresh",
+"fruits",
+"groceries",
+"protein",
+"vegetables"
+],
+"how": "guess",
+"ok": true
+},
+"Probus": {
+"dom": "probus.co",
+"title": "Probus Associates &amp; Consultants Pvt.Ltd.",
+"hits": [
+"agents",
+"insurance"
+],
+"how": "guess",
+"ok": false
+},
+"Doctolib": {
+"dom": "doctolib.com",
+"title": "Doctolib : Prenez rendez-vous en ligne chez un soignant",
+"hits": [
+"appointment",
+"booking",
+"medical",
+"patients"
+],
+"how": "guess",
+"ok": true
+},
+"Neion Bio": {
+"dom": "neionbio.com",
+"title": "Neion Bio",
+"hits": [
+"chicken",
+"engineered",
+"medicines"
+],
+"how": "guess",
+"ok": true
+},
+"ScaleDown": {
+"dom": "scaledown.ai",
+"title": "ScaleDown AI | Constrained Decoding Models",
+"hits": [
+"classification",
+"extraction",
+"models",
+"summarization"
+],
+"how": "guess",
+"ok": true
+},
+"GenWorks Health": {
+"dom": "genworkshealth.com",
+"title": "Healthcare Solutions | Best Medical device supplier - GenWorks Health",
+"hits": [
+"healthcare",
+"medical"
+],
+"how": "guess",
+"ok": true
+},
+"SpaceRelays": {
+"dom": "spacerelays.com",
+"title": "SpaceRelays | Satellite Communication",
+"hits": [
+"communication",
+"connectivity",
+"earth",
+"infrastructure",
+"optical",
+"orbit",
+"satellite"
+],
+"how": "guess",
+"ok": true
+},
+"Dynolt": {
+"dom": "dynolt.com",
+"title": "Dynolt",
+"hits": [
+"energy",
+"power"
+],
+"how": "guess",
+"ok": true
+},
+"Launchpoint": {
+"dom": "launchpoint.dev",
+"title": "Custom Software &amp; Managed Operations | Launchpoint",
+"hits": [
+"campaigns",
+"marketing"
+],
+"how": "guess",
+"ok": false
+},
+"SOLARA": {
+"dom": "solaraai.com",
+"title": "Solara AI: The AI Video Editor for Talking-Head Videos",
+"hits": [
+"kitchen",
+"online"
+],
+"how": "guess",
+"ok": false
+},
+"Clean Slate Clinic": {
+"dom": "cleanslateclinic.com",
+"title": "Alcohol Rehab &amp; Detox at Home | Clean Slate Clinic",
+"hits": [
+"alcohol",
+"dependence",
+"detox",
+"medical"
+],
+"how": "guess",
+"ok": true
+},
+"Axis": {
+"dom": "axisapp.com",
+"title": "axis | The easiest way to send, spend &amp; get paid",
+"hits": [
+"digital",
+"egypt",
+"payment",
+"wallet"
+],
+"how": "guess",
+"ok": false
+},
+"WealthQ": {
+"dom": "wealthq.ai",
+"title": "WealthQ · Get ahead with wealth intelligence",
+"hits": [
+"finance",
+"financial"
+],
+"how": "guess",
+"ok": false
+},
+"Prozo": {
+"dom": "prozo.com",
+"title": "Warehousing &amp; Shipping Services for D2C Brands | Prozo",
+"hits": [
+"brands",
+"chain",
+"logistics",
+"supply"
+],
+"how": "guess",
+"ok": true
+},
+"Plastic Labs": {
+"dom": "plasticlabs.ai",
+"title": "Plastic Labs",
+"hits": [
+"identity",
+"memory"
+],
+"how": "guess",
+"ok": false
+},
+"Meadowport": {
+"dom": "meadowport.ai",
+"title": "Meadowport | AI-native system integration",
+"hits": [
+"implementation",
+"market"
+],
+"how": "guess",
+"ok": true
+},
+"Airfield Bio": {
+"dom": "airfieldbio.com",
+"title": "Airfield Bio | Biologic Therapies for Respiratory Diseases | COPD",
+"hits": [
+"biologic",
+"immunology",
+"inflammation",
+"therapies",
+"working"
+],
+"how": "guess",
+"ok": true
+},
+"Margaux": {
+"dom": "margauxhq.com",
+"title": "Designer Flats and Comfortable Heels for Women | Margaux",
+"hits": [
+"brand",
+"comfortable",
+"footwear",
+"shoes",
+"women"
+],
+"how": "guess",
+"ok": true
+},
+"Sugar.fit": {
+"dom": "sugarfit.com",
+"title": "Sugarfit | Diabetes Care and Obesity Management",
+"hits": [
+"diabetes",
+"healthcare",
+"management",
+"metabolic",
+"obesity"
+],
+"how": "guess",
+"ok": true
+},
+"Teamworks": {
+"dom": "teamworks.com",
+"title": "The Operating System for Sports™ | Teamworks",
+"hits": [
+"collegiate",
+"professional",
+"sports"
+],
+"how": "guess",
+"ok": true
+},
+"SuperDial": {
+"dom": "superdial.com",
+"title": "SuperDial | Voice AI Agents for Healthcare RCM",
+"hits": [
+"automation",
+"cycle",
+"healthcare",
+"management",
+"revenue",
+"workflow"
+],
+"how": "guess",
+"ok": true
+},
+"Aurascape": {
+"dom": "aurascape.ai",
+"title": "Aurascape | The AI Security Company",
+"hits": [
+"enterprise",
+"security"
+],
+"how": "guess",
+"ok": true
+},
+"Chargze": {
+"dom": "chargze.com",
+"title": "EV Charging Network India | Chargze e-Roaming Platform",
+"hits": [
+"charging",
+"electric",
+"infrastructure",
+"vehicle"
+],
+"how": "guess",
+"ok": true
+},
+"FPR Energy": {
+"dom": "fprenergy.com.au",
+"title": "FPR Energy",
+"hits": [
+"concentrated",
+"csiro",
+"developing",
+"industrial",
+"solar",
+"thermal"
+],
+"how": "guess",
+"ok": false
+},
+"Monarch Quantum": {
+"dom": "monarchquantum.com",
+"title": "Quantum Light Engines™ at scale | Monarch Quantum - Monarch Quantum",
+"hits": [
+"computing",
+"engines",
+"integrated",
+"light",
+"photonics",
+"quantum",
+"sensing",
+"systems"
+],
+"how": "guess",
+"ok": true
+},
+"FaceSign": {
+"dom": "facesign.ai",
+"how": "checked",
+"title": "FaceSign — Prove there's a real human behind every action",
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: facesign.ai is the company's site; facesign.dev, guessed, links to it"
+},
+"Spectral Labs": {
+"dom": "spectrallabs.ai",
+"title": "Quartz: the CAD environment for engineering agents | Spectral Labs",
+"hits": [
+"design",
+"engineering",
+"foundation",
+"models"
+],
+"how": "guess",
+"ok": true
+},
+"AI Clearing": {
+"dom": "aiclearing.com",
+"title": "AI Clearing | AI Construction Progress Tracking Platform",
+"hits": [
+"construction",
+"powered"
+],
+"how": "guess",
+"ok": false
+},
+"Eagle Wireless": {
+"dom": "eaglewireless.com",
+"title": "Eagle Wireless | Global IoT &amp; Automotive Solutions",
+"hits": [
+"cellular",
+"leading",
+"module"
+],
+"how": "guess",
+"ok": false
+},
+"Westmag": {
+"dom": "westmag.com",
+"title": "Westmag",
+"hits": [
+"actuators",
+"american",
+"drone",
+"motors",
+"robot"
+],
+"how": "guess",
+"ok": true
+},
+"Kira": {
+"dom": "kiraai.ai",
+"title": "Kira AI — All-in-One AI Assistant &amp; Workspace",
+"hits": [
+"powered",
+"student",
+"support"
+],
+"how": "guess",
+"ok": false
+},
+"Bpifrance Amorçage Industriel 2": {
+"dom": "bpifrance.fr",
+"how": "checked",
+"title": "Bpifrance",
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: a Bpifrance fund; the article linked a press release on presse.bpifrance.fr, whose icon is WordPress's"
 }
 }
