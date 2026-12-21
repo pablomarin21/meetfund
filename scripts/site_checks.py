@@ -787,6 +787,46 @@ with sync_playwright() as p:
     chk('wide screen nav: arrows only when the sections do not fit', ev(pg, "() => { const l = document.querySelector('nav .links'), hid = [...document.querySelectorAll('nav .nar')].every(b => getComputedStyle(b).display === 'none'); return l.scrollWidth <= l.clientWidth + 4 ? hid : !hid }"))
     ctx.close()
 
+    # accessibility: an image either says what it shows or is decorative next to the name it illustrates (a logo beside the company);
+    # no text under 4.5:1 against its background (3:1 when large), in either theme, on the views and in a round's sheet
+    NOALT = """() => [...document.querySelectorAll('img')].filter(i => { if (!i.hasAttribute('alt')) return true; if (i.alt.trim()) return false;
+      const c = i.closest('button,a,tr,li,.row,.dh,.inm,[aria-label]') || i.parentElement.parentElement;
+      return ((c.getAttribute('aria-label') || '') + ' ' + (c.innerText || '')).replace(/\\s+/g, ' ').trim().length < 4 }).map(i => i.outerHTML.slice(0, 90))"""
+    LOWC = """root => {
+      const parse = c => { let m = c.match(/^rgba?\\(([^)]+)\\)/); if (m) { const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v[3] ?? 1] }
+        m = c.match(/^color\\(srgb ([^)]+)\\)/); if (m) { const v = m[1].split(/[ /]+/).filter(Boolean).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1] } return null };
+      const blend = (f, b) => [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);
+      const lum = c => { const [r, g, b] = c.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+      const page = parse(getComputedStyle(document.body).backgroundColor) || [255, 255, 255, 1];
+      const bgOf = e => { const st = []; while (e) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null; const c = parse(s.backgroundColor);
+        if (c && c[3] > 0) { st.push(c); if (c[3] >= 1) break } e = e.parentElement } let b = page; for (const c of st.reverse()) b = blend(c, b); return b };
+      const low = [];
+      for (const e of document.querySelector(root).querySelectorAll('*')) {
+        if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+        const s = getComputedStyle(e); if (s.visibility === 'hidden' || !e.offsetWidth || e.closest('.av,[aria-hidden=true],svg')) continue;
+        let op = 1, x = e; while (x) { op *= +getComputedStyle(x).opacity; x = x.parentElement } if (op < .5) continue;
+        const b = bgOf(e), f0 = parse(s.color); if (!b || !f0) continue;
+        const fg = blend([f0[0], f0[1], f0[2], f0[3] * op], b), L1 = lum(fg), L2 = lum(b), r = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+        const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
+        if (r < (big ? 3 : 4.5)) low.push((e.className || e.tagName) + ' ' + r.toFixed(2) + ': ' + e.textContent.trim().slice(0, 30)) }
+      return low }"""
+    for scheme in ['light', 'dark']:
+        mock = Mock(); ctx, pg = page(b, mock, scheme=scheme, role='look'); go(pg, 'es/')
+        pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')  # colours at rest, not mid-fade
+        for v in ['home', 'match', 'rounds', 'raising', 'investors', 'companies', 'funds', 'method']:
+            hash_(pg, v, 0.8)
+            for y in range(0, 15000, 900):
+                pg.evaluate("y => window.scrollTo(0, y)", y); pg.wait_for_timeout(60)
+            pg.wait_for_timeout(500)
+            if scheme == 'light':
+                na = ev(pg, NOALT); chk('images on %s: each says what it shows, or sits beside the name it illustrates' % v, not na, na[:3])
+            low = ev(pg, LOWC, 'body'); chk('contrast %s on %s: no text under AA' % (scheme, v), not low, low[:4])
+        hash_(pg, 'r-' + str(max(rq, key=lambda r: len(r.get('v') or []))['i']), 1.0)
+        low = ev(pg, LOWC, '#dlg'); chk('contrast %s in a round sheet: no text under AA' % scheme, dlg(pg) and not low, low[:4])
+        if scheme == 'light':
+            na = ev(pg, NOALT); chk('images in a round sheet: alt or beside the name', not na, na[:3])
+        chk('accessibility %s: no page errors' % scheme, not pg.errs, pg.errs[:3]); ctx.close()
+
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
