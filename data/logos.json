@@ -1567,10 +1567,6 @@
   "w": 48,
   "from": "google"
  },
- "equitylink.mx": {
-  "w": 128,
-  "from": "google"
- },
  "solar-materials.com": {
   "w": 128,
   "from": "google"
@@ -1589,10 +1585,6 @@
  },
  "8vc.com": {
   "w": 256,
-  "from": "apple-touch-icon"
- },
- "a5x.com.br": {
-  "w": 180,
   "from": "apple-touch-icon"
  },
  "calcore.ai": {
@@ -1614,10 +1606,6 @@
  "boomeranghr.com": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "benchmark.io": {
-  "w": 128,
-  "from": "google"
  },
  "chowdeck.com": {
   "w": 128,
@@ -1649,10 +1637,6 @@
  },
  "beaglelabs.ai": {
   "w": 72,
-  "from": "google"
- },
- "basepower.com": {
-  "w": 128,
   "from": "google"
  },
  "antler.co": {
@@ -1691,10 +1675,6 @@
   "w": 57,
   "from": "apple-touch-icon"
  },
- "footprint.dev": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "baseten.co": {
   "w": 128,
   "from": "google"
@@ -1710,10 +1690,6 @@
  "fractile.com": {
   "w": 192,
   "from": "icon"
- },
- "factory.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "etched.com": {
   "w": 276,
@@ -1750,10 +1726,6 @@
  "indexventures.com": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "gmicloud.ai": {
-  "w": 256,
-  "from": "icon"
  },
  "headline.com": {
   "w": 512,
@@ -1795,18 +1767,6 @@
   "w": 169,
   "from": "apple-touch-icon"
  },
- "getnumeral.io": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "getconfido.com": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
- "marianaminerals.com": {
-  "w": 720,
-  "from": "apple-touch-icon"
- },
  "kleinerperkins.com": {
   "w": 180,
   "from": "apple-touch-icon"
@@ -1815,17 +1775,9 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "mesaquantum.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "khoslaventures.com": {
   "w": 256,
   "from": "apple-touch-icon"
- },
- "lux-capital.io": {
-  "w": 128,
-  "from": "google"
  },
  "heliumhealth.com": {
   "w": 128,
@@ -1835,10 +1787,6 @@
   "w": 128,
   "from": "google"
  },
- "medowhealth.com": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
  "luzernrisk.com": {
   "w": 256,
   "from": "apple-touch-icon"
@@ -1847,29 +1795,13 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "micro1.ai": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
- "opendebt.ai": {
-  "w": 128,
-  "from": "google"
- },
  "ondeplan.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "plugandplay.com": {
   "w": 180,
   "from": "apple-touch-icon"
  },
  "quantumbrilliance.com": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "lightspeed.energy": {
-  "w": 128,
-  "from": "google"
  },
  "palomma.com": {
   "w": 128,
@@ -1879,17 +1811,9 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "nuancelabs.io": {
-  "w": 412,
-  "from": "apple-touch-icon"
- },
  "gaiuscapital.com": {
   "w": 128,
   "from": "google"
- },
- "nex.inc": {
-  "w": 256,
-  "from": "apple-touch-icon"
  },
  "nvidia.com": {
   "w": 48,
@@ -1902,10 +1826,6 @@
  "polyphron.com": {
   "w": 512,
   "from": "icon"
- },
- "snag.app": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "northwoodspace.io": {
   "w": 384,
@@ -1923,21 +1843,9 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "pavefinance.com": {
-  "w": 192,
-  "from": "icon"
- },
- "riverai.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "minemindai.com": {
   "w": 128,
   "from": "google"
- },
- "liquidcompute.co": {
-  "w": 256,
-  "from": "icon"
  },
  "tare.ai": {
   "w": 128,
@@ -1951,10 +1859,6 @@
   "w": 48,
   "from": "apple-touch-icon"
  },
- "outersignal.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "kinoxistherapeutics.com": {
   "w": 180,
   "from": "apple-touch-icon"
@@ -1966,10 +1870,6 @@
  "redpoint.com": {
   "w": 128,
   "from": "google"
- },
- "scoringfactory.ai": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "trendspek.com": {
   "w": 256,
@@ -1997,10 +1897,6 @@
  },
  "rogo.ai": {
   "w": 180,
-  "from": "apple-touch-icon"
- },
- "tinyhealth.com": {
-  "w": 256,
   "from": "apple-touch-icon"
  },
  "tryholo.ai": {
@@ -2047,15 +1943,7 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "antidotehealth.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "ampersand.ai": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "agentshop.com.br": {
   "w": 180,
   "from": "apple-touch-icon"
  },
@@ -2063,17 +1951,9 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "alta.tech": {
-  "w": 128,
-  "from": "google"
- },
  "brellium.com": {
   "w": 512,
   "from": "apple-touch-icon"
- },
- "broccoli.com": {
-  "w": 128,
-  "from": "google"
  },
  "bevado.com": {
   "w": 180,
@@ -2081,10 +1961,6 @@
  },
  "beyondreachlabs.com": {
   "w": 180,
-  "from": "apple-touch-icon"
- },
- "cesiumastro.com": {
-  "w": 256,
   "from": "apple-touch-icon"
  },
  "chartahealth.com": {
@@ -2099,10 +1975,6 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "biostackhealth.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "crusoe.ai": {
   "w": 256,
   "from": "apple-touch-icon"
@@ -2111,28 +1983,8 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "bedrockenergy.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "burgerindex.com": {
   "w": 180,
-  "from": "apple-touch-icon"
- },
- "carevision.com": {
-  "w": 128,
-  "from": "google"
- },
- "copperpilot.com": {
-  "w": 192,
-  "from": "apple-touch-icon"
- },
- "deepseek.inc": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "crediblex.ai": {
-  "w": 300,
   "from": "apple-touch-icon"
  },
  "delphina.ai": {
@@ -2147,10 +1999,6 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "covenant.com": {
-  "w": 128,
-  "from": "google"
- },
  "bytexl.com": {
   "w": 48,
   "from": "google"
@@ -2159,21 +2007,9 @@
   "w": 128,
   "from": "google"
  },
- "cognitivecredit.com": {
-  "w": 48,
-  "from": "favicon"
- },
- "emberlabs.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "edelbyte.io": {
   "w": 96,
   "from": "icon"
- },
- "eon.io": {
-  "w": 256,
-  "from": "apple-touch-icon"
  },
  "emvolon.com": {
   "w": 180,
@@ -2191,17 +2027,9 @@
   "w": 128,
   "from": "google"
  },
- "asaastech.com": {
-  "w": 128,
-  "from": "google"
- },
  "foundryrobotics.ai": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "discoveryloop.com": {
-  "w": 128,
-  "from": "google"
  },
  "cellegantenergy.com": {
   "w": 265,
@@ -2211,25 +2039,9 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "efyfinance.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "ghost.inc": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "fragment.dev": {
   "w": 48,
   "from": "google"
- },
- "erebortech.com": {
-  "w": 100,
-  "from": "google"
- },
- "generalcompute.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "fortastra.com": {
   "w": 180,
@@ -2247,14 +2059,6 @@
   "w": 100,
   "from": "favicon"
  },
- "generalinference.co": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "elevenhq.ai": {
-  "w": 152,
-  "from": "apple-touch-icon"
- },
  "cuttable.com": {
   "w": 64,
   "from": "google"
@@ -2262,10 +2066,6 @@
  "gallatin.ai": {
   "w": 128,
   "from": "google"
- },
- "forwarddeployed.app": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "gudea.ai": {
   "w": 180,
@@ -2276,14 +2076,6 @@
   "from": "apple-touch-icon"
  },
  "generalmedicine.co": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "gomedhaul.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "hilt.ai": {
   "w": 180,
   "from": "apple-touch-icon"
  },
@@ -2307,10 +2099,6 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "gogenesisai.com": {
-  "w": 128,
-  "from": "google"
- },
  "kalepa.com": {
   "w": 256,
   "from": "apple-touch-icon"
@@ -2327,10 +2115,6 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "goneofleet.com": {
-  "w": 128,
-  "from": "google"
- },
  "harvey.ai": {
   "w": 128,
   "from": "google"
@@ -2339,24 +2123,12 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "icehouseventures.co.nz": {
-  "w": 128,
-  "from": "google"
- },
  "labelbox.com": {
   "w": 128,
   "from": "google"
  },
- "lancedb.co": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
  "manastuspace.com": {
   "w": 256,
-  "from": "apple-touch-icon"
- },
- "joinduet.com": {
-  "w": 1120,
   "from": "apple-touch-icon"
  },
  "konkrd.com": {
@@ -2395,25 +2167,9 @@
   "w": 256,
   "from": "icon"
  },
- "imio.co": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "kevel.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "modernindustrials.com": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "clutchindustries.com.au": {
-  "w": 128,
-  "from": "google"
- },
- "kalshi.health": {
-  "w": 128,
-  "from": "google"
  },
  "noeri.ai": {
   "w": 180,
@@ -2447,10 +2203,6 @@
   "w": 192,
   "from": "icon"
  },
- "nidus.tech": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "nominal.io": {
   "w": 180,
   "from": "apple-touch-icon"
@@ -2459,37 +2211,17 @@
   "w": 128,
   "from": "google"
  },
- "loopsai.com": {
-  "w": 128,
-  "from": "google"
- },
  "narrative.co": {
   "w": 180,
   "from": "apple-touch-icon"
  },
- "oaklab.ai": {
-  "w": 128,
-  "from": "google"
- },
  "newdoc.com.au": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "mural.xyz": {
   "w": 180,
   "from": "apple-touch-icon"
  },
  "negosh.com": {
   "w": 128,
   "from": "google"
- },
- "opentrons.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "onthehousegroup.com": {
-  "w": 256,
-  "from": "apple-touch-icon"
  },
  "predicate.io": {
   "w": 180,
@@ -2519,14 +2251,6 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "paar-autonomy.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "quantxlabs.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "pathrobotics.ai": {
   "w": 512,
   "from": "icon"
@@ -2539,36 +2263,8 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "overwatchdata.ai": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "projectomega.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "plato.so": {
-  "w": 48,
-  "from": "google"
- },
- "puppygraph.com": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
  "rangeview.com": {
   "w": 180,
-  "from": "apple-touch-icon"
- },
- "released.so": {
-  "w": 64,
-  "from": "google"
- },
- "reflexivity.dev": {
-  "w": 128,
-  "from": "google"
- },
- "reflectorbital.com": {
-  "w": 256,
   "from": "apple-touch-icon"
  },
  "prismdata.com": {
@@ -2619,15 +2315,7 @@
   "w": 256,
   "from": "apple-touch-icon"
  },
- "peppermintrobotics.com": {
-  "w": 128,
-  "from": "google"
- },
  "qwikbuild.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "startherapeutics.com": {
   "w": 180,
   "from": "apple-touch-icon"
  },
@@ -2635,39 +2323,11 @@
   "w": 96,
   "from": "apple-touch-icon"
  },
- "serval.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "terrafirma.inc": {
   "w": 180,
   "from": "apple-touch-icon"
  },
- "shekelmobility.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "santeapp.com": {
-  "w": 128,
-  "from": "google"
- },
- "recklessbrewing.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "confidohealth.tech": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "scuba.app": {
-  "w": 128,
-  "from": "google"
- },
- "signalrank.ai": {
-  "w": 128,
-  "from": "google"
- },
- "stokespace.com": {
   "w": 180,
   "from": "apple-touch-icon"
  },
@@ -2678,10 +2338,6 @@
  "sunbound.ai": {
   "w": 256,
   "from": "apple-touch-icon"
- },
- "thestack.ai": {
-  "w": 128,
-  "from": "google"
  },
  "tutorintelligence.com": {
   "w": 256,
@@ -2699,10 +2355,6 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "traversal.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
  "ultra.tech": {
   "w": 64,
   "from": "google"
@@ -2715,10 +2367,6 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "tryharmonicsecurity.com": {
-  "w": 256,
-  "from": "apple-touch-icon"
- },
  "town.com": {
   "w": 96,
   "from": "google"
@@ -2728,10 +2376,6 @@
   "from": "apple-touch-icon"
  },
  "suki.ai": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "tryiris.com": {
   "w": 180,
   "from": "apple-touch-icon"
  },
@@ -2747,14 +2391,6 @@
   "w": 124,
   "from": "google"
  },
- "whitematter.health": {
-  "w": 180,
-  "from": "apple-touch-icon"
- },
- "unsiloedaihq.com": {
-  "w": 128,
-  "from": "google"
- },
  "vesta.com": {
   "w": 256,
   "from": "apple-touch-icon"
@@ -2762,10 +2398,6 @@
  "urgentiq.com": {
   "w": 128,
   "from": "google"
- },
- "getcomputedesk.com": {
-  "w": 180,
-  "from": "apple-touch-icon"
  },
  "trmeric.com": {
   "w": 128,
@@ -2775,17 +2407,9 @@
   "w": 180,
   "from": "apple-touch-icon"
  },
- "wabiai.ai": {
-  "w": 96,
-  "from": "favicon"
- },
  "zenflow.com": {
   "w": 180,
   "from": "apple-touch-icon"
- },
- "watchtowerlabs.ai": {
-  "w": 192,
-  "from": "icon"
  },
  "torus.co": {
   "w": 48,
@@ -2811,19 +2435,15 @@
   "w": 128,
   "from": "google"
  },
- "vudoo.com.au": {
-  "w": 180,
+ "sencure.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "lancedb.com": {
+  "w": 256,
   "from": "apple-touch-icon"
  },
- "typeoneenergy.com": {
-  "w": 128,
-  "from": "google"
- },
- "whop.app": {
-  "w": 128,
-  "from": "google"
- },
- "sencure.com": {
+ "q-ctrl.com": {
   "w": 128,
   "from": "google"
  }

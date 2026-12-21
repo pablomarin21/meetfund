@@ -14,11 +14,27 @@
 <meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f161b" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="Raised: where startups and investors meet, on top of a database of startup funding rounds from around the world. Investors set their criteria (sectors, stages, regions, minimum ticket) and see the startups that fit; founders publish their round and see which investors fit, both registered ones and the funds that have backed similar companies. Behind it, every round with its sources: who raised, how much, at what stage and from which investors, filters, questions in a plain sentence in six languages, the most active investors and new venture funds. The landing opens on a realistic Earth globe with clouds that tours the latest rounds city by city, and a 3D model of the market. Natural look: warm paper, ocean blue and terracotta, serif headlines.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f5b78'/%3E%3Ccircle cx='11' cy='11' r='7' fill='%233f86a8' opacity='.55'/%3E%3Ccircle cx='21.5' cy='11' r='4.5' fill='%23d9603f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="%ROOT%favicon.svg">
+<link rel="apple-touch-icon" href="%ROOT%apple-touch-icon.png">
+%SEO%
+<link rel="preload" href="%ROOT%vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
+/* Fraunces italic latin-ext */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Fraunces italic latin */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Fraunces normal latin-ext */ @font-face {font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Fraunces normal latin */ @font-face {font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url(%ROOT%vendor/fonts/fraunces-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Schibsted Grotesk normal latin-ext */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Schibsted Grotesk normal latin */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Schibsted Grotesk normal latin-ext */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Schibsted Grotesk normal latin */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Schibsted Grotesk normal latin-ext */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Schibsted Grotesk normal latin */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Schibsted Grotesk normal latin-ext */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Schibsted Grotesk normal latin */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Schibsted Grotesk normal latin-ext */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Schibsted Grotesk normal latin */ @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(%ROOT%vendor/fonts/schibsted-grotesk-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f2e9,#0f161b);--card:light-dark(#fffdf9,#172128);--soft:light-dark(#eee7d8,#131c22);--line:light-dark(#dcd3c0,#2a3944);
 --ink:light-dark(#1b2930,#ece7dc);--mut:light-dark(#586870,#9dabb0);
@@ -82,7 +98,7 @@ nav .go{flex:none;gap:8px}nav .go .gi{display:none}
 .btn.glass:hover{border-color:var(--n-ink,var(--ink))}
 .btn.sm{min-height:40px;padding:0 14px;font-size:15px;border-radius:10px}
 .btn[disabled]{opacity:.55;cursor:progress}
-.linkbtn{background:none;border:0;padding:6px 0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:36px}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:40px}
 .tlink{font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--sea)}
 /* hero */
 .hero{background:radial-gradient(46% 52% at 60% 46%,light-dark(rgba(255,255,255,.85),rgba(72,128,160,.2)),transparent 72%),linear-gradient(180deg,var(--sky1),var(--bg) 86%)}
@@ -97,7 +113,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .hstats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px clamp(12px,1.5vw,24px);margin:4px 0 0}
 .hstats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-left:1px solid var(--n-line);padding-left:clamp(14px,1.6vw,22px)}
 .hstats div:first-child{border:0;padding-left:0}
-.hstats dt{max-width:9.5em;font:600 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--n-mut);margin-top:8px}
+.hstats dt{max-width:9.5em;font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--n-mut);margin-top:8px}
 .hstats dd{margin:0;font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:clamp(23px,2.1vw,31px);white-space:nowrap;font-weight:560;letter-spacing:-.02em;line-height:1;color:var(--n-ink)}
 .week{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--n-mut)}
 .week b{background:var(--sand);color:var(--ink);padding:2px 9px;border-radius:6px}
@@ -110,13 +126,13 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 @keyframes breathe{to{opacity:.72}}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg div{display:flex;background:var(--glass,var(--card));border:1px solid var(--n-line,var(--line));border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.seg button{border:0;background:none;color:var(--n-mut,var(--mut));border-radius:999px;padding:7px 14px;min-height:38px;font-weight:600;font-size:14px;white-space:nowrap}
+.seg button{border:0;background:none;color:var(--n-mut,var(--mut));border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--n-ink,var(--ink));color:var(--bg)}
 .deep .seg button[aria-pressed=true]{background:var(--cream);color:var(--deep)}
 .seg.big button{padding:10px 20px;min-height:46px;font-size:16px}
 .stage .seg{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;justify-content:center;width:max-content;max-width:100%}
 .hud{background:var(--glass);border:1px solid var(--n-line);border-radius:16px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow);color:var(--n-ink)}
-.hudh{display:flex;justify-content:space-between;gap:10px;font:600 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--n-mut);padding:13px 15px 8px}
+.hudh{display:flex;justify-content:space-between;gap:10px;font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--n-mut);padding:13px 15px 8px}
 .live{position:absolute;left:0;bottom:6px;width:min(300px,92%);z-index:3;overflow:hidden}
 .tcard{display:grid;gap:3px;width:100%;text-align:left;background:none;border:0;padding:2px 15px 12px;color:var(--n-ink)}
 .tcard b{font-size:19px;line-height:1.15;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -149,6 +165,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .gtip span{color:var(--clay);font-weight:700}
 .float-tooltip-kap{background:none!important;padding:0!important;border-radius:0!important}
 .gmk{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #d9603f;padding:0;cursor:pointer;animation:pingp 1.8s infinite}
+.gmk::after{content:"";position:absolute;inset:-14px;border-radius:50%}
 .gmk::after{content:"";position:absolute;inset:-14px}
 @keyframes pingp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}80%,100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
 .gmk span{position:absolute;left:22px;top:50%;transform:translateY(-50%);max-width:min(250px,58vw);overflow:hidden;text-overflow:ellipsis;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 11px;white-space:nowrap;color:var(--clay);font:700 13px/1.25 var(--sans);text-align:left;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
@@ -267,7 +284,7 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .av.lg{background:#fff;color:transparent;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent)}
 .av .lgi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;background:#fff;border-radius:inherit}
 .av.xl{width:72px;height:72px;border-radius:18px;font-size:25px}
-.av.sm{width:26px;height:26px;border-radius:7px;font-size:10.5px}
+.av.sm{width:26px;height:26px;border-radius:7px;font-size:12px}
 .av.led{outline:2px solid var(--clay);outline-offset:2px}
 .answer .av{background:color-mix(in srgb,var(--h,#888) 15%,#fffdf8);color:color-mix(in srgb,var(--h,#1b2930) 68%,#1b2930);box-shadow:inset 0 0 0 1px #dcd3c0}
 .answer .av.lg{background:#fff;color:transparent}
@@ -294,12 +311,12 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .sum div strong{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:clamp(28px,3.2vw,38px);font-weight:560;display:block;line-height:1.05;letter-spacing:-.02em}
 .sum div span{font-size:14px;color:var(--mut)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
-.tags button{background:var(--sand);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;min-height:34px}
+.tags button{background:var(--sand);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;min-height:40px}
 .tags button::after{content:" ×";opacity:.6}
 /* tables */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th button{background:none;border:0;color:inherit;font-weight:600;padding:6px 0;min-height:36px}
+th button{background:none;border:0;color:inherit;font-weight:600;padding:6px 0;min-height:40px}
 th button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right}
@@ -369,6 +386,12 @@ td .nm{font-weight:700}
 .done{display:grid;gap:14px}
 .done .big{font-size:26px;font-weight:700}
 .plink{display:flex;gap:8px;flex-wrap:wrap}
+/* the edge of a field someone types in: 3:1 against what is behind it, in both themes */
+.lang,.filters input,.filters select,.mcrit select,.mcrit input,.fld input,.fld select,.fld textarea,.plink input,.gate-top select{border-color:light-dark(#8a8473,#6f8089)}
+.srt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dv{display:inline-flex;vertical-align:-2px;margin-left:6px;color:var(--sea)}
+.gsi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.gsi[hidden]{display:none}.gbox{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mut)}
+.kx{grid-column:1/-1;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}.kx p{margin:0;font-size:14px}.kx div{display:flex;flex-wrap:wrap;gap:4px 18px}
 .plink input{flex:1 1 260px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft);font-size:14px}
 /* views */
 [data-v]{display:none}[data-v].on{display:block}
@@ -450,7 +473,7 @@ footer .colh{color:#a9b9bf}
  .hero .l>:nth-child(2){animation-delay:.06s}.hero .l>:nth-child(3){animation-delay:.12s}.hero .l>:nth-child(4){animation-delay:.18s}.hero .l>:nth-child(5){animation-delay:.24s}.hero .l>:nth-child(6){animation-delay:.3s}
  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 }
-@media (prefers-reduced-motion:reduce){.tick div,.dot,.gmk,.glmsg::before{animation:none}.sk-b{transition:none}.btn,.door,.scard,.fcard{transition:none}}
+@media (prefers-reduced-motion:reduce){.tick div,.dot,.gmk,.glmsg::before,.tcard.sw>*,.tbar i.run{animation:none}.sk-b{transition:none}.btn,.door,.scard,.fcard{transition:none}}
 @media(max-width:1180px){
  .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  .rankp{grid-column:1/-1}
@@ -571,6 +594,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
 <script src="%ROOT%i18n.js"></script>
 </head>
 <body>
+%NOSCRIPT%
 <nav><div class="wrap">
  <a class="mark" href="#home"><i></i>Raised</a>
  <div class="links">
@@ -602,7 +626,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
      <div class="hudh"><span data-t="hud.latest"></span><span id="tour-n"></span></div>
      <button class="tcard" type="button" id="tour-card"><span id="tour-av"></span><b id="tour-c"></b><strong id="tour-a"></strong><span id="tour-m"></span><span id="tour-w"></span></button>
      <div class="tbar"><i id="tour-bar"></i></div>
-     <div class="tctl"><button type="button" id="tour-prev" data-ta="hud.prev">‹</button><button type="button" id="tour-play"></button><button type="button" id="tour-next" data-ta="hud.next">›</button><span data-t="hud.open"></span></div>
+     <div class="tctl"><button type="button" id="tour-prev" data-ta="hud.prev">‹</button><button type="button" id="tour-play" data-ta="hud.play"></button><button type="button" id="tour-next" data-ta="hud.next">›</button><span data-t="hud.open"></span></div>
     </div>
    </div>
    <aside class="hud rankp" data-ta="g.h">
@@ -780,9 +804,10 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
 
 <dialog id="dlg" aria-labelledby="dlg-h"><div id="dlg-c"></div></dialog>
 <dialog id="gate" aria-labelledby="gate-h"><div class="gate-in">
- <div class="gate-top"><span class="mark"><i></i>Raised</span><select id="gate-lang" aria-label="Language"></select></div>
+ <div class="gate-top"><span class="mark"><i></i>Raised</span><select id="gate-lang" data-ta="lang" aria-label="Language"></select></div>
  <div class="gate-ph"><small class="ph-c">NASA · ISS</small><h2 id="gate-h" data-t="gate.h" tabindex="-1" autofocus></h2><p class="gp" data-t="gate.p"></p></div>
  <div id="gate-doors"></div>
+ <p class="gsi" hidden><span data-t="gs.have"></span><button class="linkbtn" type="button" data-gsi data-t="gs.in"></button></p>
  <div class="gate-foot"><button class="linkbtn" type="button" data-gate="look" data-t="gate.look"></button></div>
 </div></dialog>
 
@@ -817,18 +842,19 @@ const ini=n=>{const w=String(n).replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s
 // a face for every company: its real logo when we hold the file, else a monogram tinted from its name
 const HUES=['#1f5b78','#b84a2e','#8a6d1f','#3f7358','#7a4a6b','#4d6076'];
 const hueOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return HUES[h%HUES.length]};
-const FAV='https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=https://';
+// a domain from the data goes into a path or a link only when it is a plain host name
+const okDom=d=>typeof d==='string'&&d.length<100&&/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(d);
 function av(n,o){o=o||{};
- const src=o.dom&&o.lg?BASE+'logos/'+o.dom+'.webp':o.dom&&o.ext?FAV+encodeURIComponent(o.dom):'';
- return`<span class="av${o.cls?' '+o.cls:''}${src?' lg':''}" style="--h:${hueOf(n)}">${esc(ini(n))}${src?`<img class="lgi" src="${esc(src)}" alt="" loading="lazy" decoding="async"${o.ext?' data-ext':''}>`:''}</span>`;
+ const src=o.src||(okDom(o.dom)&&o.lg?BASE+'logos/'+o.dom+'.webp':'');
+ return`<span class="av${o.cls?' '+o.cls:''}${src?' lg':''}" style="--h:${hueOf(n)}">${esc(ini(n))}${src?`<img class="lgi" src="${esc(src)}" alt="" loading="lazy" decoding="async">`:''}</span>`;
 }
 const avR=(r,cls)=>av(r.c,{dom:r.dm,lg:r.lg,cls:typeof cls==='string'?cls:''}); // rounds and funds
-const avS=(s,cls)=>av(s.name,{dom:host(s.website||''),ext:1,cls});               // startups people publish: from their own site
+// startups people publish: the icon the directory fetched once from their own site, served by the directory (never by a third party)
+const avS=(s,cls)=>av(s.name,{src:s.lg&&/^[a-z0-9]{1,40}$/.test(s.id||'')?API+'?logo='+s.id:'',cls});
 const avI=(n,cls)=>av(n,{dom:(D.il||{})[n],lg:1,cls});                           // investors in the rounds
-// a logo that does not load, or a favicon service answering with its tiny default, gives way to the monogram
+// a logo that does not load gives way to the monogram
 const noLogo=i=>{if(i.parentNode){i.parentNode.classList.remove('lg');i.remove()}};
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('lgi'))noLogo(i)},true);
-document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('lgi')&&i.hasAttribute('data-ext')&&i.naturalWidth<32)noLogo(i)},true);
 HTML.style.setProperty('--horizon',`url(${BASE}vendor/horizon.webp)`);
 for(const v of $$('section.view[data-v]'))v.style.setProperty('--map',`url(${BASE}vendor/map-${v.dataset.v}.webp)`); // loaded only when its view is shown // the first screen: sunrise over the Earth from the space station (NASA, public domain)
 addEventListener('load',()=>HTML.style.setProperty('--night',`url(${BASE}vendor/night.webp)`)); // the photo of the closing band waits for everything else
@@ -902,7 +928,7 @@ function home(){
  cu('fi',INV.length,ni);cu('fo',CO.length,ni);cu('fy',GA.ci.length,ni);cu('fs',nsrc,ni);
  $('#since').textContent=t('since',{s:fdy(D.since),u:fdy(D.updated),m:eur(med(rr.map(r=>r.a)))});
  const lwS=new Set(),lw=rr.filter(r=>r.lg&&!lwS.has(r.dm)&&lwS.add(r.dm)).slice(0,36); // a wall of real logos: only companies whose file we hold
- $('#lwall').innerHTML=lw.length>=12?lw.map(r=>`<button type="button" data-r="${r.i}" title="${esc(r.c)}" aria-label="${esc(r.c)}">${avR(r)}</button>`).join(''):'';
+ $('#lwall').innerHTML=lw.length>=12?lw.map(r=>`<button type="button" data-r="${+r.i}" title="${esc(r.c)}" aria-label="${esc(r.c)}">${avR(r)}</button>`).join(''):'';
  $('#lcap').textContent=lw.length>=12?t('home.logos',{n:num(CO.length)}):'';
  bars('#b-co',rr,'co',8);bars('#b-se',rr,'se',8);bars('#b-st',rr,'s',8);
  sky();
@@ -910,7 +936,7 @@ function home(){
  $('#tmcap').textContent=t('tm.cap',{n:num(m30.length),a:eur(sum(m30.map(r=>r.a)))});
  drawTm(m30);
  const ti=INV.slice(0,10);
- $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#fhome').innerHTML=F.slice(0,6).map(fcard).join('');
  $('#ex').innerHTML=I.EX[LANG].map(e=>`<button type="button">${esc(e)}</button>`).join('');
  runAsk(I.EX[LANG][0]);
@@ -919,7 +945,7 @@ function home(){
  tourData();tourShow(TR.i,0);tourPlay(TR.play);
  startupsHome();
 }
-function fcard(f){return`<button class="fcard" type="button" data-r="${f.i}">${f.lg?avR(f):''}<span>${fdy(f.d)}${f.co?' · '+esc(cn(f.co)):''}</span><strong>${eur(f.a)}</strong><b>${esc(f.c)}</b><span>${esc(wd(f))}</span></button>`}
+function fcard(f){return`<button class="fcard" type="button" data-r="${+f.i}">${f.lg?avR(f):''}<span>${fdy(f.d)}${f.co?' · '+esc(cn(f.co)):''}</span><strong>${eur(f.a)}</strong><b>${esc(f.c)}</b><span>${esc(wd(f))}</span></button>`}
 function label(key,k){return key==='re'?t('reg.'+k):key==='co'?cn(k):key==='se'?sl(k):key==='s'?stl(k):k}
 function bars(sel,rr,key,n){
  const g={};rr.forEach(r=>{const k=r[key]||'';g[k]=g[k]||{a:0,c:0};g[k].a+=r.a||0;g[k].c++});
@@ -937,7 +963,7 @@ function drawTm(rows){
  const lay=()=>{const q=sum(row.map(o=>o.v));if(w>=h){const cw=q/h;let yy=y;row.forEach(o=>{const rh=o.v/cw;out.push({...o,x,y:yy,w:cw,h:rh});yy+=rh});x+=cw;w-=cw}else{const rh=q/w;let xx=x;row.forEach(o=>{const rw=o.v/rh;out.push({...o,x:xx,y,w:rw,h:rh});xx+=rw});y+=rh;h-=rh}row=[]};
  while(rest.length){const s=Math.min(w,h),q=rest[0];if(!row.length||worst(row.concat(q),s)<=worst(row,s)){row.push(q);rest.shift()}else lay()}
  if(row.length)lay();
- el.innerHTML=out.map(o=>{const c=o.w<54||o.h<40?'xs':(o.w<96||o.h<62?'s':'');const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}">${!c&&o.r.lg&&o.h>96?avR(o.r,'sm'):''}<b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
+ el.innerHTML=out.map(o=>{const c=o.w<54||o.h<40?'xs':(o.w<96||o.h<62?'s':'');const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${+o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}">${!c&&o.r.lg&&o.h>96?avR(o.r,'sm'):''}<b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
 }
 
 /* ---------- small motion helpers ---------- */
@@ -1158,7 +1184,7 @@ function runAsk(q){
   +`<div class="list" style="margin-top:12px">${rows.slice(0,5).map(rowH).join('')||`<p class="mut" style="padding:14px 0">${esc(t('ask.nothing'))}</p>`}</div>`
   +(rows.length?`<div class="more"><button class="btn sm" type="button" id="askopen">${esc(t('ask.open',{n:num(rows.length)}))}</button></div>`:'');
 }
-function rowH(r,cls){return`<button class="row" type="button" data-r="${r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
+function rowH(r,cls){return`<button class="row" type="button" data-r="${+r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
 
 /* ---------- rounds view ---------- */
 const FS={q:'',s:'',se:'',re:'',co:'',min:'',max:'',sort:'new',inv:'',led:false,ci:'',days:0,wk:''};let fN=60;
@@ -1201,41 +1227,63 @@ function invView(){
  if(se)rows=rows.map(i=>{const r=i.r.filter(x=>x.se===se);return{...i,c:r.length,ld:r.filter(x=>x.l.includes(i.n)).length,md:med(r.map(x=>x.a))}});
  rows=rows.slice().sort((a,b)=>iSort==='md'?(b.md||0)-(a.md||0):iSort==='ld'?b.ld-a.ld||b.c-a.c:b.c-a.c||b.ld-a.ld);
  const H=[['','th.inv'],['c','th.rounds'],['ld','th.led'],['md','th.typ'],['','th.sectors'],['','th.countries'],['','th.latest']];
- $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#i-more').hidden=rows.length<=iN;
 }
 let cN=60;
 function coView(){
  const q=nrm($('#c-q').value).trim(),se=$('#c-se').value,co=$('#c-co').value;
  const rows=CO.filter(c=>(!q||nrm(c.n).includes(q))&&(!se||c.last.se===se)&&(!co||c.last.co===co)).sort((a,b)=>b.last.d.localeCompare(a.last.d));
- $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
+ $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
  $('#c-more').hidden=rows.length<=cN;
 }
 function fundsView(){
- $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${f.i}">${avR(f)}<span><span class="nm">${esc(f.c)}</span><span class="sub" style="display:block">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([f.ci,cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
+ $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${+f.i}">${avR(f)}<span><span class="nm">${esc(f.c)}</span><span class="sub" style="display:block">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([f.ci,cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
 }
 
 /* ---------- startups raising now ---------- */
-let SL=null,IL=[],SLerr=false,MAILON=false;
+let SL=null,IL=[],SLerr=false,MAILON=false,GID='',slP=null,NOGATE=false;
 const mine=()=>{try{return JSON.parse(store.get('raised-mine')||'{}')}catch(e){return{}}};
 function setMine(id,tok){const m=mine();if(tok)m[id]=tok;else delete m[id];store.set('raised-mine',JSON.stringify(m))}
-async function loadSL(force){
- if(SL&&!force)return SL;
- try{const r=await fetch(API,{cache:force?'no-store':'default'});if(!r.ok)throw 0;const j=await r.json();MAILON=!!j.mail;$$('.mailh').forEach(e=>e.hidden=!MAILON);SL=j.startups||[];IL=j.investors||[];SLerr=false}catch(e){SLerr=true;SL=SL||[]}
- return SL;
+// a request that does not answer in time fails like any other (a browser without AbortSignal.timeout simply waits)
+const tmo=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
+// the directory. A failure is retried by the next call; calls made while one is on its way share it;
+// a forced call (after this visitor changed something) skips the few seconds the server keeps the list
+// only the latest call has the last word (an older answer that arrives late never undoes a change), and whoever waits on
+// an older call waits for the latest too; once any call ends the list exists
+let slN=0,slLast=null;
+function loadSL(force){
+ if(SL&&!force&&!SLerr)return Promise.resolve(SL);
+ if(slP&&!force)return slP;
+ const n=++slN,f=slLast=(async()=>{
+  try{const r=await fetch(API+(force?'?fresh=1':''),{cache:force?'no-store':'default',signal:tmo(12000)});if(!r.ok)throw 0;const j=await r.json();if(!j||!Array.isArray(j.startups))throw 0;
+   if(n===slN||!SL||SLerr){MAILON=!!j.mail;GID=typeof j.gid==='string'?j.gid:'';$$('.mailh').forEach(e=>e.hidden=!MAILON);SL=j.startups;IL=Array.isArray(j.investors)?j.investors:[];SLerr=false;gUI()}}
+  catch(e){if(n===slN)SLerr=true}})();
+ const p=slP=(async()=>{let q=f;await q;while(slLast!==q){q=slLast;await q}if(slP===p)slP=null;return SL=SL||[]})();
+ return p;
 }
 async function api(body){
- let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)})}catch(e){throw{error:'generic'}}
- let j={};try{j=await r.json()}catch(e){}
- if(!r.ok)throw(j&&j.error)?j:{error:'generic'};return j;
+ let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:tmo(15000)})}catch(e){throw{error:'generic'}}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||typeof j!=='object')throw(j&&j.error)?j:{error:'generic'};return j;
 }
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+// a link someone typed opens only as http(s); anything else gives no link at all
+const safeUrl=u=>{try{const x=new URL(String(u||''));return/^https?:$/.test(x.protocol)&&!x.username&&!x.password?x.href:''}catch(e){return''}};
+const EMR=/^[^\s@<>"?&]+@[^\s@<>"?&]+\.[a-z]{2,}$/i;
+// what the forms accept as a web address: a host name with a dot, an optional http(s) scheme, nothing else
+const okUrl=x=>/^(https?:\/\/)?[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)*\.\p{L}{2,}(:\d{1,5})?([\/?#]\S*)?$/iu.test(x);
+// the verified mark: an address confirmed at the website's own domain, or a sign-in with that domain's Google account
+const dvB=x=>x&&x.dv?`<span class="dv" title="${esc(t('st.dv'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2 9.8 2.6l2.3-.1.7 2.2 1.9 1.3-.7 2.2.7 2.2-1.9 1.3-.7 2.2-2.3-.1L8 14.8l-1.8-1.4-2.3.1-.7-2.2-1.9-1.3.7-2.2-.7-2.2 1.9-1.3.7-2.2 2.3.1z" fill="currentColor"/><path d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="srt">${esc(t('st.dv'))}</span></span>`:'';
+// a profile that is not there (deleted, or the list could not load): back to where the visitor was, and say so
+const gone=()=>{history.replaceState(null,'',prevHash||'#home');toast(t(SLerr?'err.generic':'err.not_found'))};
+const day=x=>x?String(x).slice(0,10):'';
 function scard(s,why){
- return`<article class="scard"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
+ return`<article class="scard"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}${dvB(s)}</b><small>${esc([sl(s.sector),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
  <p class="pitch">${esc(s.pitch)}</p>
  <p class="sc-f">${esc([[s.founder,s.role].filter(Boolean).join(', '),s.founded?t('founded',{y:s.founded}):'',s.website?host(s.website):''].filter(Boolean).join(' · '))}</p>
  <div class="sc-k"><span class="chip">${esc(stl(s.stage))}</span>${s.target?`<span class="chip r">${esc(t('st.raising',{a:eur(s.target)}))}</span>`:''}${s.traction?`<span class="chip">${esc(s.traction)}</span>`:''}${(why||[]).map(w=>`<span class="chip y">${esc(w)}</span>`).join('')}</div>
- <div class="sc-a"><a class="btn em sm" href="${esc(s.calendar)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(t('st.book'))}</a><button class="btn ghost sm" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></article>`;
+ <div class="sc-a">${safeUrl(s.calendar)?`<a class="btn em sm" href="${esc(safeUrl(s.calendar))}" ${REL}>${esc(t('st.book'))}</a>`:''}<button class="btn ghost sm" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></article>`;
 }
 const ctaCard=()=>`<div class="cta-card"><p>${esc(t(SL&&SL.length?'st.homep':'st.none'))}</p><a class="btn" href="#list">${esc(t('st.cta'))}</a></div>`;
 async function startupsHome(){
@@ -1251,22 +1299,22 @@ async function raisingView(){
  const rows=SL.filter(s=>(!se||s.sector===se)&&(!co||s.country===co)&&(!st||s.stage===st));
  const m=mine();const own=SL.filter(s=>m[s.id]);
  $('#s-mine').innerHTML=own.map(s=>`<div class="mine"><b>${esc(t('st.yours'))}:</b> ${esc(s.name)} <a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a></div>`).join('');
- $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t('st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.raising',{a:''}).trim())}</span></div>`:'';
+ $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t(rows.length===1?'st.n1':'st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.raising',{a:''}).trim())}</span></div>`:'';
  el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:(rows.map(s=>scard(s)).join('')+(SL.length&&!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
 }
 function openStartup(id){
- const s=(SL||[]).find(x=>x.id===id);if(!s){loadSL(true).then(()=>{if((SL||[]).some(x=>x.id===id))openStartup(id)});return}
+ const s=(SL||[]).find(x=>x.id===id);if(!s){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if((SL||[]).some(x=>x.id===id))openStartup(id);else gone()});return}
  const m=mine();
  const kv=[[t('st.raising',{a:''}).trim(),s.target?eur(s.target):'—'],[t('st.committed',{a:''}).trim(),s.raised?eur(s.raised):'—'],[t('chip.s'),stl(s.stage)],[t('d.based'),[s.city,cn(s.country)].filter(Boolean).join(', ')],[t('d.founded'),s.founded||'—'],[t('fm.team'),s.team?num(s.team):'—']];
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))} · ${esc(t('st.listed',{d:fdy(s.created.slice(0,10))}))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div>${s.website?`<a class="dsite" href="${esc(s.website)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(host(s.website))} ↗</a>`:''}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))}${s.created?' · '+esc(t('st.listed',{d:fdy(day(s.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}${dvB(s)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div>${safeUrl(s.website)?`<a class="dsite" href="${esc(safeUrl(s.website))}" ${REL}>${esc(host(s.website))} ↗</a>`:''}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   ${s.about?`<div><div class="lbl">${esc(t('st.about'))}</div><p class="about">${esc(s.about)}</p></div>`:''}
   ${s.traction?`<div><div class="lbl">${esc(t('st.traction'))}</div><p>${esc(s.traction)}</p></div>`:''}
   <div><div class="lbl">${esc(t('st.founder'))}</div><p style="font-size:17px"><b>${esc(s.founder)}</b>${s.role?' · '+esc(s.role):''}</p>
-   <div class="sc-a" style="margin-top:12px"><a class="btn em" href="${esc(s.calendar)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(t('st.book'))}</a><button class="btn ghost" type="button" data-mail="${esc(s.email.split('').reverse().join(''))}">${esc(t('st.email'))}</button></div>
-   <p class="mut" style="font-size:14px;margin-top:8px">${esc(t('st.calnote',{h:host(s.calendar)}))}</p></div>
-  <div class="src">${[[t('st.site'),s.website],[t('st.deck'),s.deck],['LinkedIn',s.linkedin]].filter(x=>x[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc"><small>${esc(n)}</small><span>${esc(host(u))}</span></a>`).join('')}</div>
+   <div class="sc-a" style="margin-top:12px">${safeUrl(s.calendar)?`<a class="btn em" href="${esc(safeUrl(s.calendar))}" ${REL}>${esc(t('st.book'))}</a>`:''}<button class="btn ghost" type="button" data-reveal="${esc(s.id)}">${esc(t('st.email'))}</button></div>
+   ${safeUrl(s.calendar)?`<p class="mut" style="font-size:14px;margin-top:8px">${esc(t('st.calnote',{h:host(s.calendar)}))}</p>`:''}</div>
+  <div class="src">${[[t('st.site'),s.website],[t('st.deck'),s.deck],['LinkedIn',s.linkedin]].map(x=>[x[0],safeUrl(x[1])]).filter(x=>x[1]).map(([n,u])=>`<a href="${esc(u)}" ${REL}><small>${esc(n)}</small><span>${esc(host(u))}</span></a>`).join('')}</div>
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">${m[s.id]?`<a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a>`:'<span></span>'}<button class="linkbtn" type="button" data-report="${esc(s.id)}">${esc(t('st.report'))}</button></div>
   <p class="mut" style="font-size:13px">${esc(t('st.note'))}</p>
  </div>`;
@@ -1296,12 +1344,13 @@ function formHTML(s,edit){
   ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('fm.consent'))}</span></label>`}</section>
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
-  ${fnavH('fm.submit',edit,'fm.delete')}
+  ${fnavH('fm.submit',edit,'fm.delete')}${edit?keysH():gFormH()}
   <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('fm.privacy'))}</p>
  </form></div>`;
 }
 function formVals(){const fm=$('#sform');const o={};FF.forEach(([k])=>{if(k!=='sec'){const e=fm.elements[k];if(e)o[k]=e.value.trim()}});o.hp=fm.elements.hp.value;o.lang=LANG;return o}
 function formErr(e){
+ if(e.field&&!/^[a-z]+$/.test(e.field))e={...e,field:null};
  $$('#sform .fld.err').forEach(x=>x.classList.remove('err'));if(e.field)wzShow($('#sform'),e.field);
  const msg=$('#fmsg');msg.className='fmsg bad';
  if(e.field&&e.error==='invalid'){const fl=$(`#sform .fld[data-k="${e.field}"]`);const def=FF.find(x=>x[0]===e.field);if(fl){fl.classList.add('err');fl.querySelector('input,select,textarea')?.focus()}msg.textContent=t('err.invalid',{f:def?t(def[1]):e.field});return}
@@ -1312,20 +1361,24 @@ function checkLocal(v,needConsent){
   if(req&&!x)return{error:'invalid',field:k};
   if(k==='email'&&x&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x))return{error:'invalid',field:k};
   if(k==='pitch'&&x.length<10)return{error:'invalid',field:k};
-  if(ty==='url'&&x&&!/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(x))return{error:'invalid',field:k}}
+  if(ty==='url'&&x&&!okUrl(x))return{error:'invalid',field:k}}
  if(needConsent&&!$('#sform').elements.consent.checked)return{error:'invalid',field:'consent'};
  return null;
 }
-function openForm(){
+async function openForm(){
  if(MS.role!=='st')setRole('st');
- $('#dlg-c').innerHTML=formHTML({sector:MS.pt.sector,stage:MS.pt.stage,country:MS.pt.country,target:MS.pt.target||''},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ // a device that already holds a listing edits it instead of publishing a second one
+ if(Object.keys(mine()).length){const h=location.hash;await loadSL();if(location.hash!==h)return;
+  const o=ownSt(),id=o?o.id:SLerr?Object.keys(mine())[0]:null;
+  if(id){const k=mine()[id];history.replaceState(null,'','#edit-'+id+'.'+k);openEdit(id,k);return}}
+ $('#dlg-c').innerHTML=formHTML({sector:MS.pt.sector,stage:MS.pt.stage,country:MS.pt.country,target:MS.pt.target||'',...gPre(0)},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  const fm=$('#sform');wizard(fm,formVals,checkLocal,formErr);
  fm.addEventListener('submit',async e=>{
   e.preventDefault();if(!fm._w.last()){fm._w.next();return}
   const v=formVals();const bad=checkLocal(v,true);
   if(bad){if(bad.field==='consent'){$('#fmsg').className='fmsg bad';$('#fmsg').textContent=t('err.consent');}else formErr(bad);return}
   const btn=fm.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=t('fm.sending');
-  try{const r=await api({op:'create',...v,consent:true,el:Date.now()-formOpened});
+  try{const r=await api({op:'create',...v,consent:true,el:Date.now()-formOpened,...gCred()});
    setMine(r.id,r.token);MS.pt={sector:v.sector,stage:v.stage,country:v.country,target:Number(v.target)||0};savePt();setRole('st');await loadSL(true);await loadRQ(true);
    const link=location.href.split('#')[0]+'#edit-'+r.id+'.'+r.token;
    $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.done'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db done"><p>${esc(t('fm.keep'))}</p><div class="plink"><input readonly value="${esc(link)}" id="plink" aria-label="${esc(t('fm.keep'))}"><button class="btn sm" type="button" id="pcopy">${esc(t('fm.copy'))}</button></div><div class="sc-a"><a class="btn em" href="#match-st">${esc(t('fm.seeinv'))}</a><a class="btn ghost" href="#s-${esc(r.id)}">${esc(t('fm.view'))}</a></div></div>`;
@@ -1334,16 +1387,19 @@ function openForm(){
  });
 }
 async function openEdit(id,token){
- let s;try{s=(await api({op:'get',id,token})).listing}catch(e){$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(!dlg.open)dlg.showModal();return}
+ const h=location.hash;
+ let s;try{s=(await api({op:'get',id,token})).listing}catch(e){if(location.hash!==h)return;if(e.error==='not_found')setMine(id,null);$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(!dlg.open)dlg.showModal();return}
+ if(location.hash!==h)return;
  setMine(id,token);if(MS.role!=='st'){setRole('st');if($('[data-v="match"].on'))matchView()}
- $('#dlg-c').innerHTML=formHTML(s,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ $('#dlg-c').innerHTML=formHTML(s,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#sform')._init=fmSnap($('#sform'));
  $('#sform').addEventListener('submit',async e=>{
   e.preventDefault();const v=formVals();const bad=checkLocal(v,false);if(bad){formErr(bad);return}
   const btn=e.submitter||$('#sform button[type=submit]');btn.disabled=true;
-  try{await api({op:'update',id,token,...v});await loadSL(true);if($('[data-v="match"].on'))matchView();$('#fmsg').className='fmsg';$('#fmsg').textContent=t('fm.saved');toast(t('fm.saved'))}catch(err){formErr(err)}
+  try{await api({op:'update',id,token,...v});$('#sform')._init=fmSnap($('#sform'));await loadSL(true);if($('[data-v="match"].on'))matchView();$('#fmsg').className='fmsg';$('#fmsg').textContent=t('fm.saved');toast(t('fm.saved'))}catch(err){formErr(err)}
   btn.disabled=false;
  });
  $('#fdel').onclick=async()=>{if(!confirm(t('fm.delconf')))return;try{await api({op:'delete',id,token});setMine(id,null);await loadSL(true);await loadRQ(true);dlg.close();toast(t('fm.deleted'));location.hash='raising'}catch(err){formErr(err)}};
+ keyBtns('s',id,token);
 }
 
 /* ---------- match: where investors and startups meet ---------- */
@@ -1362,11 +1418,14 @@ const MS={role:(r=>r==='inv'||r==='st'||r==='look'?r:'')(store.get('raised-role'
 ['sectors','stages','regions'].forEach(k=>{if(!Array.isArray(MS.th[k]))MS.th[k]=[]});
 function setRole(r){MS.role=r;store.set('raised-role',r);navBadge()}
 // a link from an email notice carries the key to one profile; this device keeps it from now on
-async function signIn(who,id,tok){
+async function signIn(who,id,tok,ok){
+ const h=location.hash;
  history.replaceState(null,'',who==='i'?'#match-inv':'#match-st'); // the key does not stay in the address bar
- try{await api(who==='i'?{kind:'investor',op:'get',id,token:tok}:{op:'get',id,token:tok});(who==='i'?setIMine:setMine)(id,tok);toast(t('in.ok'))}
- catch(e){toast(t('in.bad'))}
- await loadSL(true);route();
+ prevHash=location.hash;setRole(who==='i'?'inv':'st');show('match');matchView();
+ let fine=true;
+ try{await api({...(who==='i'?{kind:'investor'}:{}),op:'get',id,token:tok,...(ok?{ok}:{})});(who==='i'?setIMine:setMine)(id,tok);toast(t('in.ok'))}
+ catch(e){if(e.error==='not_found')toast(t('in.bad'));else{fine=false;history.replaceState(null,'',h);toast(t('err.generic'))}}
+ await loadSL(true);if(fine)route();else matchView();
 }
 const saveTh=()=>store.set('raised-thesis',JSON.stringify(MS.th)),savePt=()=>store.set('raised-pitch',JSON.stringify(MS.pt));
 const ownSt=()=>{const m=mine();return(SL||[]).find(s=>m[s.id])},ownIv=()=>{const m=imine();return IL.find(v=>m[v.id])};
@@ -1389,19 +1448,22 @@ const REL='target="_blank" rel="noopener noreferrer nofollow ugc"';
 
 /* contact requests: a startup asks, the investor accepts or declines. An investor's contact details are not public:
    the startup receives them only once its request is accepted. */
-const RQ={sent:[],left:null,inbox:[],at:0,key:''};
+const RQ={sent:[],left:null,inbox:[],at:0,key:'',seq:0,dirty:false,p:null};
 async function loadRQ(force){
  const so=ownSt(),io=ownIv(),key=(so?so.id:'')+'|'+(io?io.id:'');
  if(!force&&key===RQ.key&&Date.now()-RQ.at<15000)return;
- let sent=[],inbox=[],left=null;
- await Promise.all([
-  so?api({kind:'request',op:'mine',startup:so.id,token:mine()[so.id]}).then(j=>{sent=j.requests||[];left=j.left??null}).catch(()=>{}):0,
-  io?api({kind:'request',op:'inbox',investor:io.id,token:imine()[io.id]}).then(j=>{inbox=j.requests||[]}).catch(()=>{}):0]);
- Object.assign(RQ,{sent,left,inbox,at:Date.now(),key});navBadge();
+ const n=++RQ.seq,same=key===RQ.key;let sent=same&&so?RQ.sent:[],inbox=same&&io?RQ.inbox:[],left=same&&so?RQ.left:null,bad=false;
+ const p=RQ.p=Promise.all([
+  so?api({kind:'request',op:'mine',startup:so.id,token:mine()[so.id]}).then(j=>{sent=Array.isArray(j.requests)?j.requests:[];left=j.left??null}).catch(()=>{bad=true}):0,
+  io?api({kind:'request',op:'inbox',investor:io.id,token:imine()[io.id]}).then(j=>{inbox=(Array.isArray(j.requests)?j.requests:[]).filter(q=>q&&q.startup&&q.startup.id)}).catch(()=>{bad=true}):0])
+  .then(()=>{if(n!==RQ.seq)return; // a newer call is on its way: it has the last word
+   Object.assign(RQ,{sent,left,inbox,key},bad?{}:{at:Date.now()});navBadge()}); // a failed call keeps what was there and does not count as fresh
+ // whoever waits on an older call waits for the newest one too
+ let q=p;await q;while(RQ.p!==q){q=RQ.p;await q}
 }
 // the button at the top follows who you are: publish, create your profile, or go to your requests (with what is waiting)
 function navBadge(){
- const a=$('#nav-go'),hasI=MS.role==='inv'&&Object.keys(imine()).length>0,hasS=MS.role==='st'&&Object.keys(mine()).length>0;
+ const a=$('#nav-go'),live=SL&&!SLerr,hasI=MS.role==='inv'&&(live?!!ownIv():Object.keys(imine()).length>0),hasS=MS.role==='st'&&(live?!!ownSt():Object.keys(mine()).length>0);
  const n=hasI?RQ.inbox.filter(q=>q.status==='pending').length:0;
  const [k,h]=hasI?['nav.rq','#match-inv']:hasS?['nav.rq','#match-st']:MS.role==='inv'?['nav.prof','#ilist']:['st.cta','#list'];
  a.setAttribute('href',h);a.classList.toggle('has',n>0);
@@ -1409,10 +1471,10 @@ function navBadge(){
  if(n)a.setAttribute('aria-label',`${t('rq.inbox')}: ${n}`);else a.removeAttribute('aria-label');
 }
 function contactBtns(c,sm){
- if(!c)return'';const k=sm?' sm':'';
- return(c.calendar?`<a class="btn em${k}" href="${esc(c.calendar)}" ${REL}>${esc(t('st.book'))}</a>`:'')
-  +(c.linkedin?`<a class="btn${c.calendar?' ghost':' em'}${k}" href="${esc(c.linkedin)}" ${REL}>LinkedIn</a>`:'')
-  +(c.email?`<button class="btn${c.calendar||c.linkedin?' ghost':' em'}${k}" type="button" data-mail="${esc(c.email.split('').reverse().join(''))}">${esc(t('st.email'))}</button>`:'');
+ if(!c)return'';const k=sm?' sm':'',cal=safeUrl(c.calendar),li=safeUrl(c.linkedin),em=typeof c.email==='string'&&EMR.test(c.email)?c.email:'';
+ return(cal?`<a class="btn em${k}" href="${esc(cal)}" ${REL}>${esc(t('st.book'))}</a>`:'')
+  +(li?`<a class="btn${cal?' ghost':' em'}${k}" href="${esc(li)}" ${REL}>LinkedIn</a>`:'')
+  +(em?`<button class="btn${cal||li?' ghost':' em'}${k}" type="button" data-mail="${esc(em.split('').reverse().join(''))}">${esc(t('st.email'))}</button>`:'');
 }
 // what this browser can do about an investor: ask for contact, or see how its request went
 function rqAct(v,sm){
@@ -1428,7 +1490,7 @@ function icard(v,why){
  const few=(a,f,any)=>a.length?a.slice(0,3).map(f).join(', ')+(a.length>3?' +'+(a.length-3):''):t(any);
  const tk=tkl(v.tmin,v.tmax);
  const chips=why?why.map(w=>`<span class="chip y">${esc(w)}</span>`).join(''):`<span class="chip">${esc(few(v.sectors,sl,'iv.anyse'))}</span><span class="chip">${esc(few(v.stages,stl,'iv.anyst'))}</span><span class="chip">${esc(few(v.regions,g=>t('reg.'+g),'iv.anyre'))}</span>`;
- return`<article class="scard icard"><button class="sc-h" type="button" data-iv="${esc(v.id)}"><span class="av">${esc(ini(v.name))}</span><span><b>${esc(v.name)}</b><small>${esc([v.firm,tyl(v.type)].filter(Boolean).join(' · '))}</small></span></button>
+ return`<article class="scard icard"><button class="sc-h" type="button" data-iv="${esc(v.id)}"><span class="av">${esc(ini(v.name))}</span><span><b>${esc(v.name)}${dvB(v)}</b><small>${esc([v.firm,tyl(v.type)].filter(Boolean).join(' · '))}</small></span></button>
  ${v.thesis?`<p class="pitch">${esc(v.thesis)}</p>`:'<span style="flex:1"></span>'}
  <div class="sc-k">${tk?`<span class="chip r">${esc('Ticket '+tk)}</span>`:''}${chips}</div>
  <div class="sc-a">${rqAct(v,true)}<button class="btn ghost sm" type="button" data-iv="${esc(v.id)}">${esc(t('iv.more'))}</button></div></article>`;
@@ -1436,15 +1498,15 @@ function icard(v,why){
 // a request as the investor sees it: the startup, what it wrote, and the decision
 function rqIn(q){
  const s=q.startup;
- return`<article class="rq" data-rq="${esc(q.id)}"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),stl(s.stage),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
+ return`<article class="rq" data-rq="${esc(q.id)}"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}${dvB(s)}</b><small>${esc([sl(s.sector),stl(s.stage),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
  <p class="pitch">${esc(s.pitch)}</p>${q.message?`<blockquote class="rq-m">${esc(q.message)}</blockquote>`:''}
- <div class="sc-k">${s.target?`<span class="chip r">${esc(t('st.raising',{a:eur(s.target)}))}</span>`:''}${s.traction?`<span class="chip">${esc(s.traction)}</span>`:''}<span class="chip n">${esc(fd(q.created.slice(0,10)))}</span></div>
+ <div class="sc-k">${s.target?`<span class="chip r">${esc(t('st.raising',{a:eur(s.target)}))}</span>`:''}${s.traction?`<span class="chip">${esc(s.traction)}</span>`:''}${q.created?`<span class="chip n">${esc(fd(day(q.created)))}</span>`:''}</div>
  <div class="sc-a">${q.status==='pending'?`<button class="btn em sm" type="button" data-dec="accept" data-rid="${esc(q.id)}">${esc(t('rq.accept'))}</button><button class="btn ghost sm" type="button" data-dec="decline" data-rid="${esc(q.id)}">${esc(t('rq.decline'))}</button>`
   :q.status==='accepted'?contactBtns(s,true):`<button class="btn ghost sm" type="button" data-dec="accept" data-rid="${esc(q.id)}">${esc(t('rq.acceptany'))}</button>`}<button class="btn ghost sm" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></article>`;
 }
 // a request as the startup sees it: who it asked, how it went and, once accepted, how to reach them
 function rqOut(q){
- return`<article class="rq" data-rq="${esc(q.id)}"><div class="rq-t"><button class="sc-h" type="button" data-iv="${esc(q.investor)}"><span class="av">${esc(ini(q.name))}</span><span><b>${esc(q.name)}</b><small>${esc([q.firm,fd(q.created.slice(0,10))].filter(Boolean).join(' · '))}</small></span></button>
+ return`<article class="rq" data-rq="${esc(q.id)}"><div class="rq-t"><button class="sc-h" type="button" data-iv="${esc(q.investor)}"><span class="av">${esc(ini(q.name))}</span><span><b>${esc(q.name)}</b><small>${esc([q.firm,q.created?fd(day(q.created)):''].filter(Boolean).join(' · '))}</small></span></button>
  <span class="chip ${q.status==='accepted'?'y':q.status==='pending'?'w':'n'}">${esc(t('rq.'+q.status))}</span></div>
  ${q.status==='accepted'?`<div class="sc-a">${contactBtns(q.contact,true)}</div>`:''}</article>`;
 }
@@ -1458,7 +1520,7 @@ function pick(r){
  history.replaceState(null,'','#'+(r==='inv'?'ilist':'list'));r==='inv'?openIvForm():openForm();
 }
 function gateMaybe(){
- if(MS.role||/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash))return;
+ if(MS.role||NOGATE||/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash))return;
  const g=$('#gate');$('#gate-doors').innerHTML=pickH();if(!g.open)g.showModal();
 }
 function critH(){
@@ -1472,7 +1534,7 @@ function critH(){
   else el.innerHTML=`<h3>${esc(t('mv.crit.i'))}</h3>
   ${cgH('sectors',t('th.sectors'),SECS(),sl,th.sectors,t('mv.anyh'))}${cgH('stages',t('if.stages'),ST6,stl,th.stages)}${cgH('regions',t('if.regions'),I.REGIONS,g=>t('reg.'+g),th.regions)}
   <div class="cg"><label class="cgl" for="m-tmin">${esc(t('mv.tmin'))}</label><select id="m-tmin"><option value="">${esc(t('mv.tnone'))}</option>${TKS.map(x=>`<option value="${x}"${x===Number(th.tmin)?' selected':''}>${esc(eur(x))}</option>`).join('')}${th.tmin&&!TKS.includes(Number(th.tmin))?`<option value="${esc(th.tmin)}" selected>${esc(eur(Number(th.tmin)))}</option>`:''}</select></div>
-  <div class="cg"><a class="btn em" href="#ilist">${esc(t('mv.save.i'))}</a><small>${esc(t('mv.save.ih'))}</small><button class="linkbtn" type="button" data-mclear>${esc(t('mv.clear'))}</button></div>`;
+  <div class="cg"><a class="btn em" href="#ilist">${esc(t('mv.save.i'))}</a><small>${esc(t('mv.save.ih'))}</small><button class="linkbtn" type="button" data-mclear>${esc(t('mv.clear'))}</button></div>${gHaveH()}`;
  }else{
   const own=ownSt();
   const so=(id,label,list,fmt,cur,sorted)=>{const o=list.slice();if(sorted)o.sort((a,b)=>coll().compare(fmt(a),fmt(b)));return`<div class="cg"><label class="cgl" for="${id}">${esc(label)}</label><select id="${id}"><option value="">${esc(t('fm.select'))}</option>${o.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(fmt(x))}</option>`).join('')}</select></div>`};
@@ -1481,7 +1543,7 @@ function critH(){
   else el.innerHTML=`<h3>${esc(t('mv.crit.s'))}</h3>
   ${so('m-se',t('chip.se'),SECS(),sl,p.sector,true)}${so('m-st',t('fm.stage'),ST6,stl,p.stage)}${so('m-co',t('chip.co'),I.COUNTRIES,cn,p.country,true)}
   <div class="cg"><label class="cgl" for="m-tg">${esc(t('fm.target'))}</label><input id="m-tg" type="number" inputmode="numeric" min="1000" step="1000" value="${esc(p.target||'')}"></div>
-  <div class="cg"><a class="btn em" href="#list">${esc(t('st.cta'))}</a><small>${esc(t('mv.pub.sh'))}</small></div>`;
+  <div class="cg"><a class="btn em" href="#list">${esc(t('st.cta'))}</a><small>${esc(t('mv.pub.sh'))}</small></div>${gHaveH()}`;
  }
  el.insertAdjacentHTML('beforeend',`<button class="btn mjump" type="button" data-mjump>${esc(t('mv.jump'))} ↓</button>`);
 }
@@ -1522,6 +1584,7 @@ async function matchView(){
  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',two&&b.dataset.role===MS.role));
  $('.mgrid').classList.toggle('pick',!two);
  if(!two){$('.mgrid').classList.remove('own');$('#mcrit').innerHTML='';$('#mres').innerHTML=`<section class="msec"><h3>${esc(t('gate.h'))}</h3>${pickH()}</section>`;return}
+ if(!SL){$('#mcrit').innerHTML='';$('#mres').innerHTML=`<p class="mut" role="status">${esc(t('mv.loading'))}</p>`} // the first visit waits for the directory: say so
  await loadSL();await loadRQ();
  critH();resH();
  $('.mgrid').classList.toggle('own',!!(MS.role==='inv'?ownIv():ownSt()));
@@ -1550,24 +1613,28 @@ function openReq(id){
  });
 }
 async function decide(btn){
- const io=ownIv();if(!io)return;btn.disabled=true;
+ const io=ownIv();if(!io)return;const all=[...(btn.closest('.rq')||btn.parentNode).querySelectorAll('[data-dec]')];all.forEach(b=>b.disabled=true);
  try{await api({kind:'request',op:'decide',investor:io.id,token:imine()[io.id],id:btn.dataset.rid,decision:btn.dataset.dec});await loadRQ(true);resH();toast(t(btn.dataset.dec==='accept'?'rq.okd':'rq.nod'))}
- catch(e){btn.disabled=false;toast(t('err.generic'))}
+ catch(e){all.forEach(b=>b.disabled=false);toast(t('err.generic'))}
 }
 
 /* a form in steps: one section on screen at a time; Next checks only what has been shown so far */
 function wizard(fm,vals,check,err){
  const S=[...fm.querySelectorAll('.stp')],N=[...fm.querySelectorAll('.stn li')],bk=fm.querySelector('[data-back]'),nx=fm.querySelector('[data-next]'),sb=fm.querySelector('[type=submit]');let cur=0;
- const stepOf=k=>{const f=fm.querySelector(`.fld[data-k="${k}"]`);return f?S.indexOf(f.closest('.stp')):S.length-1};
+ const stepOf=k=>{const f=/^[a-z]+$/.test(k||'')?fm.querySelector(`.fld[data-k="${k}"]`):null;return f?S.indexOf(f.closest('.stp')):S.length-1};
  const go=(i,quiet)=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>{s.hidden=j!==cur});
   N.forEach((l,j)=>{l.classList.toggle('on',j===cur);l.classList.toggle('ok',j<cur);if(j===cur)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
   bk.hidden=cur===0;nx.hidden=cur===S.length-1;sb.hidden=cur!==S.length-1;
   if(!quiet){dlg.scrollTop=0;const f=S[cur].querySelector('input,select,textarea');if(f)f.focus({preventScroll:true})}};
  const next=()=>{const bad=check(vals(),false);if(bad&&stepOf(bad.field)<=cur){err(bad);return false}
   fm.querySelectorAll('.fld.err').forEach(x=>x.classList.remove('err'));const m=fm.querySelector('.fmsg');m.className='fmsg';m.textContent='';go(cur+1);return true};
- bk.onclick=()=>go(cur-1);nx.onclick=next;fm._w={go,next,stepOf,cur:()=>cur,last:()=>cur===S.length-1};go(0,true);
+ bk.onclick=()=>go(cur-1);nx.onclick=next;fm._w={go,next,stepOf,cur:()=>cur,last:()=>cur===S.length-1};go(0,true);fm._init=fmSnap(fm);
 }
 // before pointing at a field, bring the step it lives in on screen
+const fmSnap=fm=>[...fm.querySelectorAll('input:not([name=hp]),select,textarea')].map(x=>x.type==='checkbox'?x.checked:x.value).join('\u0001')+'|'+cgSnap(fm);
+const cgSnap=fm=>[...fm.querySelectorAll('.tg[aria-pressed=true]')].map(b=>b.dataset.cg+b.dataset.val).join();
+// a form in the dialog with something typed and not saved (new profiles in steps, and the edit forms)
+const wzBusy=()=>{const f=$('#dlg form.frm');return!!f&&f._init!=null&&fmSnap(f)!==f._init};
 const wzShow=(fm,k)=>{if(fm&&fm._w&&k){const i=fm._w.stepOf(k);if(i!==fm._w.cur())fm._w.go(i,true)}};
 const stnH=labels=>`<ol class="stn" aria-label="${esc(t('wz.aria'))}">${labels.map((l,i)=>`<li><b>${i+1}</b><span>${esc(l)}</span></li>`).join('')}</ol>`;
 const fnavH=(submit,edit,del)=>edit?`<div class="fnav"><button class="btn em" type="submit">${esc(t('fm.save'))}</button><span style="flex:1"></span><button class="btn ghost" type="button" id="fdel">${esc(t(del))}</button></div>`
@@ -1575,15 +1642,15 @@ const fnavH=(submit,edit,del)=>edit?`<div class="fnav"><button class="btn em" ty
 
 /* an investor's public profile, and the form that creates it */
 function openIv(id){
- const v=IL.find(x=>x.id===id);if(!v){loadSL(true).then(()=>{if(IL.some(x=>x.id===id))openIv(id)});return}
+ const v=IL.find(x=>x.id===id);if(!v){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if(IL.some(x=>x.id===id))openIv(id);else gone()});return}
  const m=imine(),all=(a,f,any)=>a.length?a.map(f).join(', '):t(any);
  const kv=[['Ticket',tkl(v.tmin,v.tmax)||'—'],[t('th.sectors'),all(v.sectors,sl,'iv.anyse')],[t('if.stages'),all(v.stages,stl,'iv.anyst')],[t('if.regions'),all(v.regions,g=>t('reg.'+g),'iv.anyre')],[t('if.type'),tyl(v.type)],[t('d.based'),v.country?cn(v.country):'—']];
- $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))} · ${esc(t('iv.listed',{d:fdy(v.created.slice(0,10))}))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}</div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))}${v.created?' · '+esc(t('iv.listed',{d:fdy(day(v.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}${dvB(v)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}</div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b style="font-size:16px">${esc(b)}</b></div>`).join('')}</div>
   ${v.thesis?`<div><div class="lbl">${esc(t('iv.thesis'))}</div><p class="about">${esc(v.thesis)}</p></div>`:''}
   ${m[v.id]?'':`<div id="iv-rq"><div class="lbl">${esc(t('rq.h'))}</div><div class="sc-a">${rqAct(v)}</div><p class="mut" style="font-size:14px;margin-top:8px">${esc(t('rq.note'))}</p></div>`}
-  ${v.website?`<div class="src"><a href="${esc(v.website)}" ${REL}><small>${esc(t('st.site'))}</small><span>${esc(host(v.website))}</span></a></div>`:''}
+  ${safeUrl(v.website)?`<div class="src"><a href="${esc(safeUrl(v.website))}" ${REL}><small>${esc(t('st.site'))}</small><span>${esc(host(v.website))}</span></a></div>`:''}
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">${m[v.id]?`<a class="btn sm" href="#iedit-${esc(v.id)}.${esc(m[v.id])}">${esc(t('st.edit'))}</a>`:'<span></span>'}<button class="linkbtn" type="button" data-report="${esc(v.id)}" data-rk="investor">${esc(t('st.report'))}</button></div>
   <p class="mut" style="font-size:13px">${esc(t('iv.note'))}</p>
  </div>`;
@@ -1604,13 +1671,13 @@ function ivFormHTML(v,edit){
   ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('if.consent'))}</span></label>`}</section>
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
-  ${fnavH('if.submit',edit,'if.delete')}
+  ${fnavH('if.submit',edit,'if.delete')}${edit?keysH():gFormH()}
   <p class="mut" style="grid-column:1/-1;font-size:13px">${esc(t('if.privacy'))}</p>
  </form></div>`;
 }
 function ivVals(){const fm=$('#iform'),o={};['name','firm','type','country','tmin','tmax','thesis','calendar','linkedin','email','website'].forEach(k=>{o[k]=fm.elements[k].value.trim()});['sectors','stages','regions'].forEach(g=>{o[g]=cgVals(fm,g)});o.hp=fm.elements.hp.value;o.lang=LANG;return o}
 function ivCheck(v,needConsent){
- const url=x=>!x||/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(x);
+ const url=x=>!x||okUrl(x);
  if(v.name.length<2)return{error:'invalid',field:'name'};
  if(!v.type)return{error:'invalid',field:'type'};
  if(!url(v.website))return{error:'invalid',field:'website'};
@@ -1623,6 +1690,7 @@ function ivCheck(v,needConsent){
  return null;
 }
 function ivErr(e){
+ if(e.field&&!/^[a-z]+$/.test(e.field))e={...e,field:null};
  const fm=$('#iform');$$('#iform .fld.err').forEach(x=>x.classList.remove('err'));
  const msg=$('#fmsg');msg.className='fmsg bad';
  if(e.error==='invalid'&&e.field==='consent'){wzShow(fm,'consent');msg.textContent=t('err.consent');return}
@@ -1632,16 +1700,18 @@ function ivErr(e){
 }
 async function openIvForm(){
  if(MS.role!=='inv')setRole('inv');
- await loadSL();
- const m=imine(),own=IL.find(v=>m[v.id]);
- if(own){history.replaceState(null,'','#iedit-'+own.id+'.'+m[own.id]);openIvEdit(own.id,m[own.id]);return}
- $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||''},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ const m=imine();
+ // a device that already holds a profile edits it instead of creating a second one
+ if(Object.keys(m).length){const h=location.hash;await loadSL();if(location.hash!==h)return;
+  const own=IL.find(v=>m[v.id]),id=own?own.id:SLerr?Object.keys(m)[0]:null;
+  if(id){history.replaceState(null,'','#iedit-'+id+'.'+m[id]);openIvEdit(id,m[id]);return}}
+ $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||'',...gPre(1)},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  const fm=$('#iform');wizard(fm,ivVals,ivCheck,ivErr);
  fm.addEventListener('submit',async e=>{
   e.preventDefault();if(!fm._w.last()){fm._w.next();return}
   const v=ivVals(),bad=ivCheck(v,true);if(bad){ivErr(bad);return}
   const btn=fm.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=t('fm.sending');
-  try{const r=await api({kind:'investor',op:'create',...v,consent:true,el:Date.now()-formOpened});
+  try{const r=await api({kind:'investor',op:'create',...v,consent:true,el:Date.now()-formOpened,...gCred()});
    setIMine(r.id,r.token);MS.th=thOf(v);saveTh();setRole('inv');await loadSL(true);await loadRQ(true);
    const link=location.href.split('#')[0]+'#iedit-'+r.id+'.'+r.token;
    $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.done'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db done"><p>${esc(t('if.keep'))}</p><div class="plink"><input readonly value="${esc(link)}" id="plink" aria-label="${esc(t('if.keep'))}"><button class="btn sm" type="button" id="pcopy">${esc(t('fm.copy'))}</button></div><div class="sc-a"><a class="btn em" href="#match-inv">${esc(t('if.see'))}</a><a class="btn ghost" href="#iv-${esc(r.id)}">${esc(t('iv.more'))}</a></div></div>`;
@@ -1650,16 +1720,19 @@ async function openIvForm(){
  });
 }
 async function openIvEdit(id,token){
- let v;try{v=(await api({kind:'investor',op:'get',id,token})).investor}catch(e){$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(e.error==='not_found')setIMine(id,null);if(!dlg.open)dlg.showModal();return}
+ const h=location.hash;
+ let v;try{v=(await api({kind:'investor',op:'get',id,token})).investor}catch(e){if(location.hash!==h)return;$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(e.error==='not_found')setIMine(id,null);if(!dlg.open)dlg.showModal();return}
+ if(location.hash!==h)return;
  setIMine(id,token);if(MS.role!=='inv'){setRole('inv');if($('[data-v="match"].on'))matchView()}
- $('#dlg-c').innerHTML=ivFormHTML(v,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ $('#dlg-c').innerHTML=ivFormHTML(v,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#iform')._init=fmSnap($('#iform'));
  $('#iform').addEventListener('submit',async e=>{
   e.preventDefault();const x=ivVals(),bad=ivCheck(x,false);if(bad){ivErr(bad);return}
   const btn=e.submitter||$('#iform button[type=submit]');btn.disabled=true;
-  try{await api({kind:'investor',op:'update',id,token,...x});MS.th=thOf(x);saveTh();await loadSL(true);$$('#iform .fld.err').forEach(f=>f.classList.remove('err'));$('#fmsg').className='fmsg';$('#fmsg').textContent=t('fm.saved');toast(t('fm.saved'));if($('[data-v="match"].on'))matchView()}catch(err){ivErr(err)}
+  try{await api({kind:'investor',op:'update',id,token,...x});$('#iform')._init=fmSnap($('#iform'));MS.th=thOf(x);saveTh();await loadSL(true);$$('#iform .fld.err').forEach(f=>f.classList.remove('err'));$('#fmsg').className='fmsg';$('#fmsg').textContent=t('fm.saved');toast(t('fm.saved'));if($('[data-v="match"].on'))matchView()}catch(err){ivErr(err)}
   btn.disabled=false;
  });
  $('#fdel').onclick=async()=>{if(!confirm(t('if.delconf')))return;try{await api({kind:'investor',op:'delete',id,token});setIMine(id,null);await loadSL(true);await loadRQ(true);dlg.close();toast(t('if.deleted'));if(location.hash!=='#match')location.hash='match';else matchView();startupsHome()}catch(err){ivErr(err)}};
+ keyBtns('i',id,token);
 }
 
 // no email is sent, so the page keeps itself current: when you come back to the tab, and once a minute while you look
@@ -1673,41 +1746,97 @@ async function rqRefresh(){
   const a=RQ.sent.find(q=>q.status==='accepted'&&!acc.has(q.id)),n=RQ.inbox.filter(q=>q.status==='pending'&&!pend.has(q.id)).length;
   if(a)toast(`${t('rq.accepted')} · ${a.name}`);else if(n)toast(`${t('rq.inbox')}: ${n}`);
  }
- if($('[data-v="match"].on')&&!dlg.open)resH();
+ if($('[data-v="match"].on')&&(MS.role==='inv'||MS.role==='st')){if(dlg.open)RQ.dirty=true;else resH()} // drawn when the dialog closes
 }
 document.addEventListener('visibilitychange',rqRefresh);setInterval(rqRefresh,60000);
+
+/* ---------- the keys of a profile: sign out here, or everywhere ---------- */
+const keysH=()=>`<div class="kx"><p class="mut">${esc(t('k.p'))}</p><div><button class="linkbtn" type="button" id="fout">${esc(t('k.out'))}</button><button class="linkbtn" type="button" id="frekey">${esc(t('k.rekey'))}</button></div></div>`;
+function keyBtns(who,id,token){
+ const set=who==='s'?setMine:setIMine,o=$('#fout'),r=$('#frekey');if(!o||!r)return;
+ o.onclick=()=>{if(!confirm(t('k.outq')))return;set(id,null);dlg.close();toast(t('k.outd'));navBadge();if($('[data-v="match"].on'))matchView()};
+ r.onclick=async()=>{if(!confirm(t('k.rekeyq')))return;r.disabled=true;
+  try{const j=await api({...(who==='i'?{kind:'investor'}:{}),op:'rekey',id,token});if(typeof j.token!=='string')throw{error:'generic'};set(id,j.token);
+   const link=location.href.split('#')[0]+(who==='s'?'#edit-':'#iedit-')+id+'.'+j.token;
+   $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('k.newh'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db done"><p>${esc(t('k.newp'))}</p><div class="plink"><input readonly value="${esc(link)}" id="plink" aria-label="${esc(t('k.newh'))}"><button class="btn sm" type="button" id="pcopy">${esc(t('fm.copy'))}</button></div></div>`;
+   dlg.scrollTop=0;await loadSL(true);loadRQ(true)}
+  catch(e){r.disabled=false;toast(t('err.generic'))}};
+}
+const mailA=(el,a)=>{const l=document.createElement('a');l.className=el.className;l.href='mailto:'+encodeURIComponent(a).replace(/%40/g,'@');l.textContent=a;el.replaceWith(l);l.focus()};
+
+/* ---------- sign in with Google: on only when the directory gives a client id (gid). Google's script loads when the
+   visitor asks for it, never before; the ID token goes to the directory, which checks it and answers the profiles tied to the account. */
+const G={cred:'',name:'',email:'',at:0};let gP=null;
+function gUI(){$$('.gsi').forEach(e=>e.hidden=!GID)}
+// drawn hidden while the directory has not said whether Google is on: gUI() shows them once it has
+const gHaveH=()=>`<div class="cg gsi"${GID?'':' hidden'}><small>${esc(t('gs.have'))}</small><button class="btn ghost sm" type="button" data-gsi>${esc(t('gs.in'))}</button></div>`;
+const gFormH=()=>G.cred?'':`<div class="kx gsi"${GID?'':' hidden'}><p class="mut">${esc(t('gs.form'))}</p><div><button class="btn ghost sm" type="button" data-gsi>${esc(t('gs.in'))}</button></div></div>`;
+// a sign-in still fresh enough to tie a new profile to the account (Google's token lasts an hour)
+const gCred=()=>G.cred&&Date.now()-G.at<50*60e3?{credential:G.cred}:{};
+const gPre=inv=>G.cred?(inv?{name:G.name,email:G.email}:{founder:G.name,email:G.email}):{};
+const gLoad=()=>gP||(gP=loadJS('https://accounts.google.com/gsi/client').then(()=>{const id=window.google&&google.accounts&&google.accounts.id;if(!id)throw 0;
+ id.initialize({client_id:GID,callback:gDone,ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true,context:'signin',use_fedcm_for_button:true});return id}).catch(e=>{gP=null;throw e}));
+async function gStart(btn){
+ const box=document.createElement('div');box.className='gbox';box.textContent=t('gs.load');btn.replaceWith(box);
+ try{const id=await gLoad();box.textContent='';id.renderButton(box,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',logo_alignment:'left',locale:LANG})}
+ catch(e){box.textContent=t('gs.fail')}
+}
+function gFill(){
+ const f=$('#dlg .frm.wz');if(!f)return;
+ for(const[k,v]of Object.entries(gPre(f.id==='iform'))){const x=f.elements[k];if(x&&!x.value&&v)x.value=v}
+ $$('#dlg .frm.wz .gsi').forEach(e=>e.remove());
+}
+async function gDone(resp){
+ const cred=resp&&typeof resp.credential==='string'?resp.credential:'';if(!cred)return;
+ G.cred=cred;G.at=Date.now();
+ const own=[...Object.entries(mine()).map(([id,token])=>({who:'s',id,token})),...Object.entries(imine()).map(([id,token])=>({who:'i',id,token}))].slice(0,4);
+ try{const j=await api({kind:'google',op:'in',credential:cred,own});
+  // the name and address Google confirmed to the directory: only to fill in a form
+  G.name=String(j.name||'').slice(0,80);G.email=EMR.test(String(j.email||''))?String(j.email).slice(0,120):'';
+  const ps=(Array.isArray(j.profiles)?j.profiles:[]).filter(p=>p&&/^[a-z0-9]{1,40}$/.test(p.id)&&typeof p.token==='string'&&/^[A-Za-z0-9_-]{1,200}$/.test(p.token)&&(p.who==='i'||p.who==='s'));
+  ps.forEach(p=>(p.who==='i'?setIMine:setMine)(p.id,p.token));
+  await loadSL(true);await loadRQ(true);
+  if(!ps.length){toast(t('gs.none'));gFill();return}
+  toast(t('gs.ok'));const g=$('#gate');if(g.open)g.close();if(dlg.open)dlg.close();
+  const p=ps.find(x=>x.who===(MS.role==='st'?'s':'i'))||ps[0],r=p.who==='i'?'inv':'st';setRole(r);
+  if(location.hash==='#match-'+r)matchView();else location.hash='#match-'+r;
+ }catch(e){G.cred='';G.at=0;toast(t(e&&e.error==='google'?'gs.bad':'err.generic'))} // a sign-in the directory did not take ties nothing
+}
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg');
 function openRound(id){
  const r=D.rounds.find(x=>x.i==id);if(!r)return;
- const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))];
+ const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))].map(x=>({...x,u:safeUrl(x.u)})).filter(x=>x.u);
  const others=r.v.filter(n=>!r.l.includes(n));
  const prev=CO.find(c=>c.s===slug(r.c));
  const sim=r.k==='round'?D.rounds.filter(x=>x.k==='round'&&x.c!==r.c&&x.se===r.se&&x.s===r.s).slice(0,4):[];
  const ich=(n,ld)=>`<button type="button"${ld?' class="ld"':''} data-i="${esc(slug(n))}">${(D.il||{})[n]?avI(n,'sm'):''}${esc(n)}</button>`;
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${r.dm?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${okDom(r.dm)?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener noreferrer">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
-  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([r.ci,cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f||esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
+  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([r.ci,cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f?+r.f:esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
   ${r.v.length?`<div><div class="lbl">${esc(t(r.l.length?'d.ledthen':'d.took'))}</div><div class="inv">${r.l.map(n=>ich(n,1)).join('')}${others.map(n=>ich(n)).join('')}</div></div>`:''}
   ${prev&&prev.r.length>1?`<div><div class="lbl">${esc(t('d.other'))}</div><div class="list">${prev.r.filter(x=>x.i!==r.i).map(x=>rowH(x)).join('')}</div></div>`:''}
-  <div><div class="lbl">${esc(t('d.sources'))} · ${src.length}</div><div class="src">${src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener"><small>${esc(s.n)}</small><span>${esc(s.t)}</span></a>`).join('')}</div>${r.t?`<p class="mut" style="font-size:14px;margin-top:10px" lang="en">${esc(t('d.reported'))}: “${esc(r.t)}”</p>`:''}</div>
+  <div><div class="lbl">${esc(t('d.sources'))} · ${src.length}</div><div class="src">${src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer"><small>${esc(s.n)}</small><span>${esc(s.t)}</span></a>`).join('')}</div>${r.t?`<p class="mut" style="font-size:14px;margin-top:10px" lang="en">${esc(t('d.reported'))}: “${esc(r.t)}”</p>`:''}</div>
   ${sim.length?`<div><div class="lbl">${esc(t('d.similar',{se:sl(r.se),s:stl(r.s)}))}</div><div class="list">${sim.map(x=>rowH(x)).join('')}</div></div>`:''}
  </div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function openInv(s){
  const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5);
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t('th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${(D.il||{})[i.n]?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t('th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
-  <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div></div>
+  <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div></div>
   <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r,r.l.includes(i.n)?'led':'')).join('')}</div></div>
   <div><button class="btn sm" type="button" data-openinv="${esc(i.s)}">${esc(t('d.openin'))}</button></div>
  </div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
-dlg.addEventListener('close',()=>{if(/^#(r|i|s|edit|iv|iedit)-|^#i?list$/.test(location.hash))history.replaceState(null,'',prevHash||'#home')});
+let dlgDown=null;dlg.addEventListener('mousedown',e=>{dlgDown=e.target});
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===dlg&&dlgDown===dlg&&!wzBusy()))dlg.close()});
+dlg.addEventListener('cancel',e=>{if(wzBusy()&&!confirm(t('wz.leave')))e.preventDefault()});
+dlg.addEventListener('close',()=>{if(/^#(r|i|s|edit|iv|iedit)-|^#i?list$/.test(location.hash))history.replaceState(null,'',prevHash||'#home');
+ if(RQ.dirty){RQ.dirty=false;if($('[data-v="match"].on')&&(MS.role==='inv'||MS.role==='st'))resH()}});
 
 /* ---------- routing ---------- */
 let prevHash='#home';
@@ -1721,15 +1850,15 @@ function ensureView(v){if(!document.querySelector('[data-v].on'))show(v)}
 function route(){
  const h=location.hash||'#home';let m;
  if(m=h.match(/^#r-(\d+)$/)){ensureView('home');openRound(+m[1]);return}
- if(m=h.match(/^#i-([a-z0-9-]+)$/)){if(!document.querySelector('[data-v].on')){show('investors');invView()}openInv(m[1]);return}
- if(m=h.match(/^#s-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('raising');raisingView()}openStartup(m[1]);return}
- if(m=h.match(/^#edit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('raising');raisingView()}openEdit(m[1],m[2]);return}
- if(h==='#list'){if(!document.querySelector('[data-v].on')){show('raising');raisingView()}openForm();return}
- if(m=h.match(/^#iv-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIv(m[1]);return}
- if(m=h.match(/^#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIvEdit(m[1],m[2]);return}
- if(h==='#ilist'){if(!document.querySelector('[data-v].on')){show('match');matchView()}openIvForm();return}
- if(m=h.match(/^#in-([is])-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){signIn(m[1],m[2],m[3]);return}
- if(m=h.match(/^#nomail-([is])-([a-z0-9]+)\.([a-f0-9]{32})$/)){history.replaceState(null,'','#home');api({kind:'mail',op:'off',who:m[1],id:m[2],sig:m[3]}).then(()=>toast(t('mail.off')),()=>toast(t('in.bad')));route();return}
+ if(m=h.match(/^#i-([a-z0-9-]+)$/)){if(!document.querySelector('[data-v].on')){show('investors');invView();prevHash='#investors'}openInv(m[1]);return}
+ if(m=h.match(/^#s-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('raising');raisingView();prevHash='#raising'}openStartup(m[1]);return}
+ if(m=h.match(/^#edit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('raising');raisingView();prevHash='#raising'}openEdit(m[1],m[2]);return}
+ if(h==='#list'){if(!document.querySelector('[data-v].on')){show('raising');raisingView();prevHash='#raising'}openForm();return}
+ if(m=h.match(/^#iv-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView();prevHash='#match'}openIv(m[1]);return}
+ if(m=h.match(/^#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView();prevHash='#match'}openIvEdit(m[1],m[2]);return}
+ if(h==='#ilist'){if(!document.querySelector('[data-v].on')){show('match');matchView();prevHash='#match'}openIvForm();return}
+ if(m=h.match(/^#in-([is])-([a-z0-9]+)\.([A-Za-z0-9_-]+)(?:\.([A-Za-z0-9_-]{22}))?$/)){signIn(m[1],m[2],m[3],m[4]);return}
+ if(m=h.match(/^#nomail-([is])-([a-z0-9]+)\.([a-f0-9]{32})$/)){NOGATE=true;history.replaceState(null,'','#home');api({kind:'mail',op:'off',who:m[1],id:m[2],sig:m[3]}).then(()=>toast(t('mail.off')),()=>toast(t('in.bad')));route();return}
  prevHash=h;if(dlg.open)dlg.close();
  if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();window.scrollTo(0,0);return}
  if(h==='#ask'||h==='#globe'){show('home');const a=$$('nav .links a').find(a=>a.getAttribute('href')===h);if(a)a.setAttribute('aria-current','page');requestAnimationFrame(()=>{$(h).scrollIntoView();drawTm(tmRows());skyFit()});if(h==='#globe')mountGlobe();return}
@@ -1746,7 +1875,7 @@ document.addEventListener('click',e=>{
  const i=e.target.closest('[data-i]');if(i){e.preventDefault();location.hash='i-'+i.dataset.i;return}
  const s=e.target.closest('[data-s]');if(s){e.preventDefault();location.hash='s-'+s.dataset.s;return}
  const iv=e.target.closest('[data-iv]');if(iv){e.preventDefault();location.hash='iv-'+iv.dataset.iv;return}
- const ro=e.target.closest('[data-role]');if(ro){setRole(ro.dataset.role);matchView();return}
+ const ro=e.target.closest('[data-role]');if(ro){setRole(ro.dataset.role);if($('[data-v="match"].on')){prevHash='#match-'+ro.dataset.role;history.replaceState(null,'',prevHash)}matchView();return}
  const tg=e.target.closest('.tg[data-cg]');if(tg){tg.setAttribute('aria-pressed',tg.getAttribute('aria-pressed')!=='true');const mc=tg.closest('#mcrit');if(mc){MS.th[tg.dataset.cg]=cgVals(mc,tg.dataset.cg);saveTh();resH()}return}
  if(e.target.closest('[data-mjump]')){$('#mres').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  if(e.target.closest('[data-mclear]')){MS.th={sectors:[],stages:[],regions:[],tmin:0};saveTh();critH();resH();return}
@@ -1764,7 +1893,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#askopen')){const f=lastAsk;resetF({s:f.s||'',se:f.se||'',re:f.re||'',co:f.co||'',min:f.min?String(f.min):'',max:f.max?String(f.max):'',inv:f.inv||'',led:!!f.led,ci:f.ci||'',days:f.days||0});location.hash='rounds';return}
  const oi=e.target.closest('[data-openinv]');if(oi){const iv=invMap.get(oi.dataset.openinv);resetF({inv:iv.n});dlg.close();location.hash='rounds';return}
  const so=e.target.closest('[data-sort]');if(so){iSort=so.dataset.sort;invView();return}
- const ml=e.target.closest('[data-mail]');if(ml){const a=ml.dataset.mail.split('').reverse().join('');const l=document.createElement('a');l.className=ml.className;l.href='mailto:'+a;l.textContent=a;ml.replaceWith(l);return}
+ const ml=e.target.closest('[data-mail]');if(ml){const a=ml.dataset.mail.split('').reverse().join('');if(EMR.test(a))mailA(ml,a);return}
+ const rv=e.target.closest('[data-reveal]');if(rv){rv.disabled=true;api({op:'reveal',id:rv.dataset.reveal}).then(j=>{const a=String(j.email||'');if(EMR.test(a))mailA(rv,a);else{rv.disabled=false;toast(t('err.generic'))}},er=>{rv.disabled=false;toast(t(er&&er.error==='rate'?'err.reveal':'err.generic'))});return}
+ const gs=e.target.closest('[data-gsi]');if(gs){gStart(gs);return}
  const rp=e.target.closest('[data-report]');if(rp){if(confirm(t('st.reportq')))api({op:'report',id:rp.dataset.report,...(rp.dataset.rk?{kind:rp.dataset.rk}:{})}).then(()=>toast(t('st.reported'))).catch(()=>toast(t('err.generic')));return}
  if(e.target.closest('#pcopy')){const i=$('#plink');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(()=>document.execCommand('copy'));e.target.textContent=t('fm.copied');return}
 });

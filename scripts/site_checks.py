@@ -42,6 +42,7 @@ class Mock:
     def __init__(self):
         self.S = startups0(); self.I = investors0(); self.Q = []; self.tok = {'sfin': 'tokS', 'ia': 'tokA', 'ib': 'tokB'}
         self.posts = []; self.n = 0; self.down = False; self.fail = None; self.mail = False
+        self.gid = ''; self.gprof = []; self.gbad = False; self.reveal_rate = False; self.gets = []
     def fits(self, v, s):
         reg = REG.get(s.get('country') or '', '')
         return ((not v['sectors'] or s['sector'] in v['sectors']) and (not v['stages'] or s['stage'] in v['stages'])
@@ -51,7 +52,11 @@ class Mock:
         if self.down: return route.abort()
         def out(code, o): return route.fulfill(status=code, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(o))
         if rq.method == 'GET':
-            return out(200, {'updated': NOW, 'mail': self.mail, 'startups': self.S, 'investors': [{k: x for k, x in v.items() if k not in PRIV} for v in self.I]})
+            if 'logo=' in rq.url: return route.fulfill(status=404, content_type='text/plain', headers={'access-control-allow-origin': '*'}, body='')
+            self.gets.append(rq.url)
+            # like the real directory: a founder's email is never in the list (it is asked for, one listing at a time)
+            return out(200, {'updated': NOW, 'mail': self.mail, 'gid': self.gid, 'startups': [{k: x for k, x in s.items() if k != 'email'} for s in self.S],
+                             'investors': [{k: x for k, x in v.items() if k not in PRIV} for v in self.I]})
         if rq.method == 'OPTIONS':
             return route.fulfill(status=204, headers={'access-control-allow-origin': '*', 'access-control-allow-headers': '*'})
         b = json.loads(rq.post_data or '{}'); self.posts.append(b); op = b.get('op')
@@ -60,6 +65,10 @@ class Mock:
         if b.get('kind') == 'mail':  # the link at the foot of an email notice
             good = op == 'off' and b.get('who') in ('i', 's') and re.match(r'^[a-f0-9]{32}$', b.get('sig') or '')
             return out(200, {'ok': True}) if good else out(404, {'error': 'not_found'})
+        if b.get('kind') == 'google':  # sign in with Google: the profiles tied to the account
+            if op != 'in' or not b.get('credential'): return out(400, {'error': 'invalid', 'field': 'op'})
+            if self.gbad: return out(401, {'error': 'google'})
+            return out(200, {'ok': True, 'email': 'zz.google@prueba.example', 'name': 'ZZ Google Prueba', 'tied': [], 'profiles': self.gprof})
         if b.get('kind') == 'request':
             if op == 'send':
                 s = find(self.S, b.get('startup')); v = find(self.I, b.get('investor'))
@@ -89,15 +98,22 @@ class Mock:
         inv = b.get('kind') == 'investor'; lst = self.I if inv else self.S; key = 'investor' if inv else 'listing'
         if op == 'create':
             self.n += 1; i = ('nv' if inv else 'ns') + str(self.n); tk = 'tok' + str(self.n); self.tok[i] = tk
-            rec = {k: v for k, v in b.items() if k not in ('op', 'kind', 'hp', 'el', 'consent', 'lang')}
+            rec = {k: v for k, v in b.items() if k not in ('op', 'kind', 'hp', 'el', 'consent', 'lang', 'credential')}
             for k in ('tmin', 'tmax', 'target'):
                 if k in rec: rec[k] = int(rec[k]) if str(rec[k]).strip() else None
             rec.update({'id': i, 'created': NOW, 'updated': NOW}); lst.insert(0, rec)
             return out(201, {'id': i, 'token': tk})
         rec = find(lst, b.get('id'))
         if op == 'report': return out(200, {'ok': True})
+        if op == 'reveal':
+            if inv: return out(400, {'error': 'invalid', 'field': 'op'})
+            if not rec: return out(404, {'error': 'not_found'})
+            if self.reveal_rate: return out(429, {'error': 'rate'})
+            return out(200, {'ok': True, 'email': rec.get('email', '')})
         if not rec or not mine(rec['id']): return out(404, {'error': 'not_found'})
-        if op == 'get': return out(200, {key: rec})
+        if op == 'get': return out(200, {key: rec, 'confirmed': bool(b.get('ok'))})
+        if op == 'rekey':
+            self.n += 1; tk = 'newkey%dxxxxxxxxxx' % self.n; self.tok[rec['id']] = tk; return out(200, {'ok': True, 'token': tk})
         if op == 'update':
             for k, v in b.items():
                 if k in ('op', 'kind', 'hp', 'el', 'id', 'token', 'lang'): continue
@@ -116,10 +132,11 @@ def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None):
     seed = dict(store or {})
     if role: seed['raised-role'] = role
     if seed: ctx.add_init_script("(() => { const s = %s; for (const k in s) if (localStorage.getItem(k) === null) localStorage.setItem(k, s[k]) })()" % json.dumps(seed))
-    pg = ctx.new_page(); pg.errs = []
+    pg = ctx.new_page(); pg.errs = []; pg.ans = True; pg.asked = []; pg.reqs = []
+    pg.on('request', lambda r: pg.reqs.append(r.url))
     pg.on('console', lambda m: pg.errs.append('console: ' + m.text[:200]) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     pg.on('pageerror', lambda e: pg.errs.append('pageerror: ' + str(e)[:300]))
-    pg.on('dialog', lambda d: d.accept())
+    pg.on('dialog', lambda d: (pg.asked.append(d.message), d.accept() if pg.ans else d.dismiss()))
     return ctx, pg
 def go(pg, path):
     pg.goto(BASE + path, wait_until='domcontentloaded')
@@ -127,7 +144,7 @@ def go(pg, path):
     pg.wait_for_timeout(500)
 def hash_(pg, h, wait=0.5):
     pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(int(wait * 1000))
-RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|end|gate|wz|rq|for|flow|mock|home|ft|in|mail)\.[a-z0-9.]+$', re.I)
+RAW = re.compile(r'^(mv|if|iv|door|mt|cta|info|ity|tk|nav|fm|st|err|reg|th|d|fig|g|gs|k|end|gate|wz|rq|for|flow|mock|home|ft|in|mail)\.[a-z0-9.]+$', re.I)
 def rawkeys(pg):
     got = pg.evaluate("""() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) { const s = w.currentNode.nodeValue.trim(); if (s && s.length < 40 && !/\\s/.test(s)) o.push(s) } return o }""")
@@ -621,6 +638,118 @@ with sync_playwright() as p:
         c = ev(pg, "() => { const e = document.querySelector('#sform .mailh'); return !!e && !e.hidden && e.textContent.length > 20 }")
         chk('forms promise an email only when notices are on (%s)' % ('on' if on else 'off'), a == on and c == on, [a, c])
         chk('L hints %s: no raw keys, no page errors' % on, not rawkeys(pg) and not pg.errs, [rawkeys(pg)[:3], pg.errs[:3]]); ctx.close()
+
+    # ---- M. what the directory keeps private, links people type, keys, Google
+    print('M. privacy, links, keys, Google')
+    GSTUB = """window.google={accounts:{id:{initialize(o){window.__g=o},renderButton(el,o){window.__go=o;const b=document.createElement('button');b.type='button';b.id='gbtn';b.textContent='Google';
+      b.onclick=()=>window.__g.callback({credential:'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln'});el.appendChild(b)}}}};"""
+    def gstub(ctx): ctx.route('https://accounts.google.com/**', lambda r: r.fulfill(status=200, content_type='text/javascript', body=GSTUB))
+    lastToast = lambda pg: ev(pg, "() => { const t = [...document.querySelectorAll('.toast')]; return t.length ? t[t.length - 1].textContent : '' }")
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#s-sfin'); until(pg, "() => !!document.querySelector('#dlg-c [data-reveal]')")
+    chk('startup sheet: the email is not in the page until asked for', count(pg, '#dlg-c [data-reveal="sfin"]') == 1 and 'zz1@prueba.example' not in ev(pg, "() => document.documentElement.outerHTML"))
+    pg.click('#dlg-c [data-reveal="sfin"]')
+    chk('startup sheet: asking shows it, as a mail link', until(pg, "() => !!document.querySelector('#dlg-c a[href=\"mailto:zz1@prueba.example\"]')") and
+        any(x.get('op') == 'reveal' and x.get('id') == 'sfin' for x in mock.posts))
+    chk('startup sheet: the booking link stays', count(pg, '#dlg-c a[href="https://calendly.com/zz/finlo"]') == 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    mock.reveal_rate = True; hash_(pg, 's-sai', 0.8); pg.click('#dlg-c [data-reveal="sai"]')
+    chk('too many emails asked for: said in words, the button works again', until(pg, "() => [...document.querySelectorAll('.toast')].some(t => t.textContent.length > 15)") and
+        ev(pg, "() => { const b = document.querySelector('#dlg-c [data-reveal]'); return !!b && !b.disabled }") and 'zz2@prueba.example' not in ev(pg, "() => document.documentElement.outerHTML"), lastToast(pg))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    hash_(pg, 's-gone1', 0.3)
+    chk('a listing that is gone: back where the visitor was, and said so', until(pg, "() => location.hash != '#s-gone1' && !document.querySelector('#dlg').open") and len(lastToast(pg)) > 8, [ev(pg, "() => location.hash"), lastToast(pg)])
+    chk('M privacy: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # links people type: only http(s) ever becomes a link
+    mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
+        'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
+    mock.S.append(sbad); mock.I[0]['website'] = 'javascript:alert(3)'; mock.I[0]['dv'] = True; mock.S[0]['dv'] = True
+    ctx, pg = page(b, mock, role='look'); go(pg, 'es/#raising'); until(pg, "() => document.querySelectorAll('#s-list .scard').length == 4")
+    unsafe = "() => [...document.querySelectorAll('a[href]')].filter(a => !/^(https?:|mailto:|#|\\.|\\/)/.test(a.getAttribute('href'))).map(a => a.getAttribute('href'))"
+    chk('typed links: nothing but http(s) becomes a link in the list', ev(pg, unsafe) == [], ev(pg, unsafe))
+    chk('typed links: no booking button without a real booking link', ev(pg, "() => { const c = [...document.querySelectorAll('#s-list .scard')].find(x => x.textContent.includes('ZZ Malo')); return !!c && !c.querySelector('a.btn') }"))
+    chk('verified mark on the card that has it, and only there', count(pg, '#s-list .scard .dv') == 1 and 'ZZ Finlo' in ev(pg, "() => document.querySelector('#s-list .scard .dv').closest('.scard').textContent"))
+    hash_(pg, 's-sbad', 0.8)
+    chk('typed links: the sheet shows no site, booking or source links', dlg(pg) and ev(pg, unsafe) == [] and count(pg, '#dlg-c a.dsite') == 0 and count(pg, '#dlg-c .src a') == 0 and count(pg, '#dlg-c a.btn') == 0)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300); hash_(pg, 's-sfin', 0.8)
+    chk('verified mark on the sheet, named for screen readers', count(pg, '#dlg-c h2 .dv') == 1 and len(ev(pg, "() => document.querySelector('#dlg-c h2 .dv .srt').textContent")) > 5)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300); hash_(pg, 'iv-ia', 0.8)
+    chk('investor sheet: verified mark, and no unsafe site link', count(pg, '#dlg-c h2 .dv') == 1 and ev(pg, unsafe) == [] and count(pg, '#dlg-c .src a') == 0)
+    chk('M links: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # one startup: singular
+    mock = Mock(); mock.S = mock.S[:1]; ctx, pg = page(b, mock, role='look'); go(pg, '#raising'); until(pg, "() => !!document.querySelector('#s-sum span')")
+    chk('one startup: the count says startup, not startups', ev(pg, "() => document.querySelector('#s-sum span').textContent") == 'startup', ev(pg, "() => document.querySelector('#s-sum span').textContent"))
+    ctx.close()
+
+    # keys: sign out here, sign out everywhere
+    mock = Mock(); ctx, pg = page(b, mock, role='st', store={'raised-mine': json.dumps({'sfin': 'tokS'})}); go(pg, 'es/#list')
+    chk('a device with a listing edits it instead of publishing a second one', until(pg, "() => location.hash == '#edit-sfin.tokS' && !!document.querySelector('#fdel')") and count(pg, '#sform .stn') == 0)
+    chk('edit: both key buttons, no raw keys', count(pg, '#fout') == 1 and count(pg, '#frekey') == 1 and not rawkeys(pg), rawkeys(pg)[:4])
+    n0 = len(mock.gets); pg.click('#frekey')
+    chk('sign out everywhere: a new private link, kept on this device', until(pg, "() => ((document.querySelector('#plink') || {}).value || '').includes('#edit-sfin.newkey')") and
+        ev(pg, "() => JSON.parse(localStorage.getItem('raised-mine')).sfin").startswith('newkey') and any(x.get('op') == 'rekey' and x.get('token') == 'tokS' for x in mock.posts))
+    chk('sign out everywhere: the list is asked for fresh', any('fresh=1' in u for u in mock.gets[n0:]), mock.gets[n0:])
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    tk = ev(pg, "() => JSON.parse(localStorage.getItem('raised-mine')).sfin"); hash_(pg, 'edit-sfin.' + tk, 0.8)
+    pg.click('#fout'); pg.wait_for_timeout(500)
+    chk('sign out here: the key leaves this device, the dialog closes', ev(pg, "() => localStorage.getItem('raised-mine')") in ('{}', None) and not dlg(pg))
+    chk('M keys: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # a link from a confirmation email carries a code; the directory gets it
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/#in-s-sfin.tokS.' + 'A' * 22)
+    chk('confirmation link: signed in, the code sent once, no gate', until(pg, "() => location.hash == '#match-st'") and not gate(pg) and
+        until(pg, "() => JSON.parse(localStorage.getItem('raised-mine') || '{}').sfin == 'tokS'") and [x.get('ok') for x in mock.posts if x.get('op') == 'get'] == ['A' * 22])
+    chk('M confirm: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # the side switch follows in the address
+    mock = Mock(); ctx, pg = page(b, mock, role='inv'); go(pg, 'es/#match-inv'); pg.click('[data-role="st"]'); pg.wait_for_timeout(500)
+    chk('side switch: the address follows', ev(pg, "() => location.hash") == '#match-st' and role(pg) == 'st')
+    ctx.close()
+
+    # a form in steps with something typed: a stray click outside does not lose it; Escape asks first
+    mock = Mock(); ctx, pg = page(b, mock, role='inv'); go(pg, 'es/#ilist'); until(pg, "() => !!document.querySelector('#iv-name')")
+    pg.fill('#iv-name', 'ZZ Algo escrito'); pg.mouse.click(4, 4); pg.wait_for_timeout(300)
+    chk('typed form: a click outside keeps it open', dlg(pg) and ev(pg, "() => document.querySelector('#iv-name').value") == 'ZZ Algo escrito')
+    pg.ans = False; pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+    chk('typed form: Escape asks, and staying keeps it', dlg(pg) and len(pg.asked) == 1 and len(pg.asked[0]) > 10, pg.asked)
+    pg.ans = True; pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+    chk('typed form: confirming closes it', not dlg(pg))
+    hash_(pg, 'ilist', 0.8); pg.mouse.click(4, 4); pg.wait_for_timeout(400)
+    chk('untouched form: a click outside closes it', not dlg(pg))
+    chk('M forms: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # Google: off until the directory gives a client id; then the gate, the panel and the forms offer it
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/'); pg.wait_for_timeout(600)
+    chk('Google off: nothing shown, nothing loaded from Google', gate(pg) and not vis(pg, '#gate .gsi') and not any('accounts.google.com' in u for u in pg.reqs))
+    ctx.close()
+    mock = Mock(); mock.gid = 'zz-test.apps.googleusercontent.com'; mock.gprof = [{'who': 'i', 'id': 'ia', 'name': 'ZZ Alba Ruiz', 'token': 'tokA'}]
+    ctx, pg = page(b, mock, role=None); gstub(ctx); go(pg, 'es/')
+    chk('Google on: the gate offers it, without loading Google yet', until(pg, "() => { const e = document.querySelector('#gate .gsi'); return !!e && !e.hidden }") and
+        not any('accounts.google.com' in u for u in pg.reqs) and not rawkeys(pg), rawkeys(pg)[:4])
+    pg.click('#gate [data-gsi]')
+    chk('Google on: asking loads the official button with this site\'s client id', until(pg, "() => !!document.querySelector('#gbtn')") and
+        ev(pg, "() => window.__g.client_id") == mock.gid and ev(pg, "() => window.__g.auto_select") is False)
+    pg.click('#gbtn')
+    chk('Google sign-in: the account\'s profile is on this device, straight to its panel', until(pg, "() => location.hash == '#match-inv' && !!document.querySelector('#rq-inbox')", ms=15000) and
+        not gate(pg) and ev(pg, "() => JSON.parse(localStorage.getItem('raised-imine') || '{}').ia") == 'tokA')
+    gp = next((x for x in mock.posts if x.get('kind') == 'google'), {})
+    chk('Google sign-in: the token goes to the directory, with what the device already holds', gp.get('op') == 'in' and gp.get('credential', '').startswith('eyJ') and gp.get('own') == [], gp)
+    chk('M google: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); mock.gid = 'zz-test.apps.googleusercontent.com'; ctx, pg = page(b, mock, role='inv'); gstub(ctx); go(pg, 'es/#ilist')
+    until(pg, "() => !!document.querySelector('#iform [data-gsi]')"); pg.click('#iform [data-gsi]'); until(pg, "() => !!document.querySelector('#gbtn')"); pg.click('#gbtn')
+    chk('Google, no profile yet: the form fills in name and email', until(pg, "() => document.querySelector('#iv-email').value == 'zz.google@prueba.example'") and
+        ev(pg, "() => document.querySelector('#iv-name').value") == 'ZZ Google Prueba' and dlg(pg) and len(lastToast(pg)) > 8)
+    pg.select_option('#iv-type', 'Angel'); nxt(pg, '#iform'); nxt(pg, '#iform')
+    pg.check('#iform input[name=consent]'); pg.wait_for_timeout(4200); sub(pg, '#iform'); pg.wait_for_timeout(800)
+    cr = next((x for x in mock.posts if x.get('op') == 'create'), {})
+    chk('Google, no profile yet: the new profile goes with the sign-in, to be tied to the account',
+        cr.get('kind') == 'investor' and cr.get('credential', '').startswith('eyJ') and cr.get('email') == 'zz.google@prueba.example' and cr.get('name') == 'ZZ Google Prueba', cr)
+    ctx.close()
+    mock = Mock(); mock.gid = 'zz-test.apps.googleusercontent.com'; mock.gbad = True; ctx, pg = page(b, mock, role='look'); gstub(ctx); go(pg, 'es/#match-inv')
+    until(pg, "() => !!document.querySelector('#mcrit [data-gsi], #mres [data-gsi]')"); pg.click('[data-gsi]'); until(pg, "() => !!document.querySelector('#gbtn')"); pg.click('#gbtn')
+    chk('Google refused: said in words, nothing stored', until(pg, "() => document.querySelectorAll('.toast').length > 0") and ev(pg, "() => localStorage.getItem('raised-imine')") in (None, '{}'), lastToast(pg))
+    chk('M google errors: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
     b.close()
 
 print('\n%d checks, %d passed, %d failed' % (ok + bad, ok, bad))

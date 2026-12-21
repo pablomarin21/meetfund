@@ -165,7 +165,8 @@ def trusted():
 def all_domains():
     s = set(trusted())
     for f in ("domains.json", "investor_domains.json"):
-        for v in load(D("data", f), {}).values(): s.add(v["dom"])
+        for v in load(D("data", f), {}).values():
+            if v.get("ok") is not False: s.add(v["dom"])  # a guess the review turned down is never shown, so its logo is not fetched
     return sorted(s)
 
 # ---------------------------------------------------------------- discover

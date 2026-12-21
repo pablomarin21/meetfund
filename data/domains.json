@@ -2522,15 +2522,12 @@
 "ok": false
 },
 "Q-CTRL": {
-"dom": "qctrl.tech",
+"dom": "q-ctrl.com",
+"how": "checked",
 "title": "We make quantum technology useful | Q-CTRL",
-"hits": [
-"position",
-"quantum",
-"tracking"
-],
-"how": "guess",
-"ok": true
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: qctrl.tech is a 'Coming Soon' page; q-ctrl.com is the company"
 },
 "Hatz AI": {
 "dom": "hatzai.com",
@@ -2938,15 +2935,12 @@
 "ok": true
 },
 "LanceDB": {
-"dom": "lancedb.co",
+"dom": "lancedb.com",
+"how": "checked",
 "title": "LanceDB | Multimodal Lakehouse for AI",
-"hits": [
-"applications",
-"multimodal",
-"training"
-],
-"how": "guess",
-"ok": true
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: the company's own domain; lancedb.co only mirrors it"
 },
 "Ember": {
 "dom": "emberlabs.com",
@@ -3507,5 +3501,13 @@
 ],
 "how": "guess",
 "ok": true
+},
+"Equity Link": {
+"dom": "equitylink.com.mx",
+"how": "checked",
+"title": "Inicio",
+"hits": [],
+"ok": true,
+"note": "site-check 21 Dec 2026: equitylink.com.mx is the factoring company; equitylink.mx, linked by one article, does not answer"
 }
 }

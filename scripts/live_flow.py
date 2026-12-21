@@ -10,10 +10,11 @@ B = (sys.argv[1] if len(sys.argv) > 1 else 'https://pablomarin21.github.io/raise
 API = 'https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups'
 IMAIL, SMAIL = 'zz-inversor@example.com', 'zz-startup@example.com'
 def directory():
-    rq = urllib.request.Request(API, headers={'User-Agent': 'site-check'})
+    rq = urllib.request.Request(API + '?fresh=1', headers={'User-Agent': 'site-check'})  # not the copy the directory keeps for a few seconds
     j = json.loads(urllib.request.urlopen(rq, timeout=30).read()); return j.get('startups', []), j.get('investors', [])
 def post(body):
-    rq = urllib.request.Request(API, data=json.dumps(body).encode(), headers={'Content-Type': 'text/plain;charset=UTF-8', 'User-Agent': 'site-check'}, method='POST')
+    # the directory takes changes only from its own site's pages
+    rq = urllib.request.Request(API, data=json.dumps(body).encode(), headers={'Content-Type': 'text/plain;charset=UTF-8', 'User-Agent': 'site-check', 'Origin': 'https://pablomarin21.github.io'}, method='POST')
     try: return urllib.request.urlopen(rq, timeout=30).status
     except Exception as e: return str(e)
 s0, i0 = directory(); print('before: startups', len(s0), 'investors', len(i0))
@@ -73,6 +74,13 @@ with sync_playwright() as p:
             if step < 2: ps.click('#sform [data-next]'); ps.wait_for_timeout(300)
         ps.wait_for_timeout(4300); posting(ps, 'create', lambda: ps.click('#sform button[type=submit]'))
         st = plink(ps, 'edit'); ok('startup: published through the three steps', st, T(ps, '#fmsg'))
+        if st:
+            s1, i1 = directory()
+            ok('startup: listed, and the public directory carries no founder email', any(x['id'] == st[0] for x in s1) and SMAIL not in json.dumps(s1))
+            pr = visitor(b); boot(pr, '#s-' + st[0]); until(pr, "() => !!document.querySelector('#dlg-c [data-reveal]')")
+            before = SMAIL in pr.evaluate("() => document.documentElement.outerHTML")
+            pr.click('#dlg-c [data-reveal]')
+            ok('visitor: the founder email appears only when asked for', not before and until(pr, "m => !!document.querySelector('#dlg-c a[href=\"mailto:' + m + '\"]')", SMAIL))
         if st and inv:
             ps.click('#dlg-c a[href="#match-st"]')
             fit = "() => { const e = document.querySelector('#mres .msec:not([id])'); return e ? e.innerText : '' }"

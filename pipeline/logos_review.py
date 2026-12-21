@@ -13,6 +13,8 @@ Rules for a guess (how == 'guess'); a link taken from the article itself is alwa
   - a dictionary-word name needs a word of the round's description in the title and two specific keyword hits;
   - a dictionary-word name on some other label (ember -> emberlabs.com) is never accepted;
   - DENY / DENY_INV hold the matches a person read and found wrong or unproven.
+An entry with how == 'checked' is a site a person opened and confirmed (its note says when and why): it is always kept, and build.py
+prefers it to the article's own link, whose other hosts are then not shown as the company's.
 """
 import html
 import json
