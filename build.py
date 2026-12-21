@@ -354,6 +354,8 @@ def fold(hit, r):
         if s['u'] != hit['u'] and not any(m['u'] == s['u'] for m in hit.get('m', [])):
             hit.setdefault('m', []).append(s)
     for f in ('a', 'at', 'ci', 'co', 'f', 'w'):
+        if f == 'ci' and hit.get('co') and r.get('co') and hit['co'] != r['co']:
+            continue  # a city goes with its own country: never Atlanta from one report on Brazil from another
         if f not in lock and not hit.get(f) and r.get(f):
             hit[f] = r[f]
             if f == 'a' and 'at' not in lock:
