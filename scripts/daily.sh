@@ -14,6 +14,8 @@ PUSH=1; [ "${1:-}" = "--no-push" ] && PUSH=0
 if [ "$PUSH" = 1 ]; then
   git pull -q --rebase origin main || { echo "git pull failed"; exit 1; }
 fi
+# one call a day to the directory API, so it clears its expired logs even on a day with no visitors
+curl -s -o /dev/null -A site-check --max-time 20 https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups || echo "directory API did not answer"
 out=$(python3 -I pipeline/fetch_new.py) || { echo "fetch failed: $out"; exit 1; }
 echo "$out"
 

@@ -30,6 +30,7 @@ Recoge rondas de financiación de startups publicadas por la prensa y sus invers
 
 - Datos: tu nombre y las rondas en las que la prensa te citó como inversor.
 - Fuente: artículos públicos de EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda y Entrackr, enlazados desde cada ronda.
+- Tratamiento: un modelo de IA (Claude, de Anthropic, EE. UU.) lee esos artículos y extrae los datos de cada ronda; solo guardamos esos datos, nunca el texto de los artículos.
 - Finalidad y base jurídica: un registro gratuito y público de rondas de financiación, por nuestro interés legítimo, y el del público, en información ya publicada (art. 6.1.f RGPD).
 - Destinatarios: cualquiera; la lista completa se puede descargar como rounds.json.
 - Conservación: mientras Raised esté en línea, salvo que la entrada se corrija o se elimine.
@@ -50,7 +51,7 @@ Informar a cada persona por separado exigiría un esfuerzo desproporcionado (art
 - Supabase, Inc. gestiona la base de datos y la API en servidores de la UE (Irlanda, AWS eu-west-1). [Política de privacidad](https://supabase.com/privacy).
 - Google LLC (EE. UU.) envía nuestros correos a través de Gmail y ofrece «Entrar con Google», también según su propia [política de privacidad](https://policies.google.com/privacy).
 
-Las transferencias a GitHub y Google se amparan en el Marco de Privacidad de Datos UE-EE. UU. Cualquier otro acceso desde fuera del Espacio Económico Europeo debe usar las garantías del RGPD, como las cláusulas contractuales tipo.
+Las transferencias a GitHub y Google se amparan en el Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework). Cualquier otro acceso desde fuera del Espacio Económico Europeo debe usar las garantías del RGPD, como las cláusulas contractuales tipo.
 
 ## Cuánto tiempo guardamos los datos
 

@@ -12,11 +12,11 @@ Verantwortlich ist {{owner}} (Steuernummer NIF/CIF {{id}}), {{address}}. Für An
 
 - Startup-Profil: Name des Startups, Website, Pitch in einem Satz, Beschreibung, Branche, Land, Stadt, Gründungsjahr, Teamgröße, Phase, gesuchter und bereits eingesammelter Betrag, Traktion, Link zum Deck, Name, Rolle und E-Mail-Adresse des Gründers, Kalenderlink, LinkedIn-Link und Sprache der Seite sowie das Icon Ihrer Website, das unser Server als Logo speichert.
 - Investorenprofil: Name, Firma oder Fonds, Art, Branchen, Phasen, Regionen, minimales und maximales Ticket, Investmentthese, Land und Website sowie private Kontaktdaten (E-Mail, Kalenderlink oder LinkedIn; mindestens eines davon).
-- Kontaktanfragen: welches Startup welchen Investor angefragt hat, die optionale Nachricht, der Status (offen, angenommen oder abgelehnt) und die Zeitpunkte.
-- E-Mails: Bei der Veröffentlichung erhält die Adresse des Profils eine Willkommens-E-Mail mit Ihrem privaten Link; das Öffnen des Links bestätigt die Adresse. Nur bestätigte Adressen erhalten Benachrichtigungen („Ein Startup bittet um Ihre Kontaktdaten“, „Ein Investor hat Ihre Anfrage angenommen“), jeweils mit einem Link zum Abbestellen per Klick, und nie mehr als 6 E-Mails pro Tag.
+- Kontaktanfragen: welches Startup welchen Investor angefragt hat, die optionale Nachricht, der Status und die Zeitpunkte.
+- E-Mails: Bei der Veröffentlichung erhält die Adresse des Profils eine Willkommens-E-Mail mit Ihrem privaten Link; das Öffnen des Links bestätigt die Adresse. Nur bestätigte Adressen erhalten Benachrichtigungen über neue oder angenommene Kontaktanfragen, jeweils mit einem Link zum Abbestellen per Klick, und nie mehr als 6 E-Mails pro Tag.
 - Anmeldung mit Google (freiwillig): Google übermittelt uns E-Mail-Adresse, Namen und ID Ihres Kontos. Name und E-Mail-Adresse dienen nur dazu, das Formular für Sie auszufüllen. Die ID wird nie angezeigt und verknüpft nur Ihre Profile mit diesem Konto, damit Sie sie durch Anmelden öffnen können, auch Profile mit einer E-Mail-Adresse, für die Google bürgt; diese gilt dann als bestätigt.
 - Abzeichen „Verifizierte Domain“: erscheint, wenn Sie eine E-Mail-Adresse unter der Domain der Startup-Website bestätigt oder sich mit einem Google-Workspace-Konto dieser Domain angemeldet haben; dieses Konto wird dann auch mit dem Profil des Startups verknüpft.
-- Missbrauchsschutz-Code: ein gesalzener, nicht umkehrbarer Hash Ihrer IP-Adresse (bei IPv6 ihrer ersten 64 Bit), nie die IP-Adresse selbst. Er wird bei den Profilen gespeichert, die Ihre Verbindung veröffentlicht oder meldet, sowie in einem Aktionsprotokoll (Meldungen, angezeigte E-Mail-Adressen) für Tageslimits. Jeder kann ein Profil als Spam oder falsch melden; 5 Meldungen blenden es automatisch aus.
+- Missbrauchsschutz-Code: ein gesalzener, nicht umkehrbarer Hash Ihrer IP-Adresse (bei IPv6 ihrer ersten 64 Bit), nie die IP-Adresse selbst. Er wird bei den Profilen gespeichert, die Ihre Verbindung veröffentlicht oder meldet, sowie in einem Aktionsprotokoll (Meldungen, angezeigte E-Mail-Adressen) für Tageslimits.
 
 ## Zwecke und Rechtsgrundlagen
 
@@ -30,6 +30,7 @@ Sie listet von der Presse gemeldete Finanzierungsrunden von Startups und deren I
 
 - Daten: Ihr Name und die Runden, in denen die Presse Sie als Investor genannt hat.
 - Quelle: öffentliche Artikel von EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda und Entrackr, die bei jeder Runde verlinkt sind.
+- Verarbeitung: Ein KI-Modell (Claude von Anthropic, USA) liest diese Artikel und entnimmt ihnen die Daten jeder Runde; wir speichern nur diese Daten, nie den Text der Artikel.
 - Zweck und Rechtsgrundlage: ein kostenloses, öffentliches Verzeichnis von Finanzierungsrunden, gestützt auf unser berechtigtes Interesse und das der Öffentlichkeit an bereits veröffentlichten Informationen (Art. 6 Abs. 1 lit. f DSGVO).
 - Empfänger: alle; die vollständige Liste kann als rounds.json heruntergeladen werden.
 - Speicherdauer: solange Raised online ist, sofern der Eintrag nicht berichtigt oder entfernt wird.
@@ -66,7 +67,7 @@ Sie können Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung u
 
 ## Automatisierte Entscheidungen
 
-Wir treffen keine, die Ihnen gegenüber rechtliche Wirkung entfalten oder Sie ähnlich erheblich beeinträchtigen. „Vernetzen“ schlägt nur Profile vor, die passen könnten; Sie entscheiden, wen Sie kontaktieren. Auf Anfrage prüft ein Mensch jedes Profil, das durch Meldungen ausgeblendet wurde.
+Wir treffen keine, die Ihnen gegenüber rechtliche Wirkung entfalten oder Sie ähnlich erheblich beeinträchtigen. „Vernetzen“ schlägt nur Profile vor, die passen könnten; Sie entscheiden, wen Sie kontaktieren. Jeder Besucher kann ein Profil melden, und 5 Meldungen blenden es automatisch aus; auf Anfrage prüft es ein Mensch.
 
 ## Cookies und lokaler Speicher
 

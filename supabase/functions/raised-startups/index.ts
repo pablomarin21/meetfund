@@ -433,6 +433,18 @@ const json = (status, obj, extra = {}) => new Response(JSON.stringify(obj), { st
 const later = p => { try { EdgeRuntime.waitUntil(p); } catch { /* not on this runtime: it simply runs on */ } return p; };
 // the public list, kept for a few seconds so a loop of requests reads memory, not the database; a write here drops it
 let LIST = { at: 0, body: '' };
+// the logs keep what the privacy policy says: email log 90 days, action log 2 days. Checked at most once an hour per instance, after the answer
+let PURGED = 0;
+const purge = () => {
+  if (Date.now() - PURGED < 3600e3) return;
+  PURGED = Date.now();
+  later((async () => {
+    try {
+      await sql`delete from raised.outbox where created < now() - interval '90 days'`;
+      await sql`delete from raised.hits where created < now() - interval '2 days'`;
+    } catch (e) { PURGED = 0; console.error('purge', e); }
+  })());
+};
 const FAV = 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=https://';
 // A listing's logo: the server asks for the site's icon once and keeps it, so a visitor's browser never asks a third party for it.
 // The icon service answers an unknown site with its default globe and status 404: then there is no logo, and the page shows initials.
@@ -456,6 +468,7 @@ Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   try {
     await init();
+    purge();
     if (req.method === 'GET') {
       const q = new URL(req.url).searchParams, lid = q.get('logo');
       if (lid != null) {

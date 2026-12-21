@@ -10,31 +10,32 @@ Le responsable est {{owner}} (NIF/CIF {{id}}), {{address}}. Pour toute demande c
 
 ## Données utilisées
 
-- Profil de startup : nom de la startup, site web, accroche, description, secteur, pays, ville, année de création, taille de l’équipe, stade, montant recherché et levé, traction, lien vers le deck, nom, fonction et e-mail du fondateur, lien d’agenda, lien LinkedIn et langue de la page, ainsi que l’icône de votre site, que notre serveur enregistre comme logo.
+- Profil de startup : nom de la startup, site web, accroche, description, secteur, pays, ville, année de création, taille de l’équipe, stade, montant recherché et levé, traction, lien du deck, nom, fonction et e-mail du fondateur, lien d’agenda, lien LinkedIn et langue de la page, plus l’icône de votre site, que notre serveur enregistre comme logo.
 - Profil d’investisseur : nom, société ou fonds, type, secteurs, stades, régions, ticket minimum et maximum, thèse, pays et site web, plus des coordonnées privées (e-mail, lien d’agenda ou LinkedIn ; au moins une).
-- Demandes de contact : quelle startup a contacté quel investisseur, le message facultatif, le statut (en attente, acceptée ou refusée) et les dates.
-- E-mails : à la publication, l’adresse du profil reçoit un e-mail de bienvenue avec votre lien privé ; l’ouvrir confirme l’adresse. Seules les adresses confirmées reçoivent des avis (« une startup demande vos coordonnées », « un investisseur a accepté votre demande »), chacun avec un lien de désinscription en un clic, et jamais plus de 6 e-mails par jour.
-- Connexion avec Google (facultative) : Google nous transmet l’e-mail, le nom et l’identifiant de votre compte. Le nom et l’e-mail servent uniquement à pré-remplir le formulaire. L’identifiant, jamais affiché, sert uniquement à relier vos profils à ce compte pour que vous puissiez les ouvrir en vous connectant, y compris les profils dont l’e-mail est garanti par Google, qui compte alors comme confirmé.
-- Badge « Domaine vérifié » : affiché si vous avez confirmé un e-mail du domaine du site de la startup ou si vous vous êtes connecté avec un compte Google Workspace de ce domaine, qui est alors aussi relié au profil de cette startup.
-- Code anti-abus : un hachage salé et irréversible de votre adresse IP (en IPv6, de ses 64 premiers bits), jamais l’IP elle-même. Il est enregistré avec les profils que votre connexion publie ou signale, et dans un journal d’actions (signalements, e-mails affichés) servant aux limites quotidiennes. Chacun peut signaler un profil comme spam ou faux ; 5 signalements le masquent automatiquement.
+- Demandes de contact : quelle startup a contacté quel investisseur, le message facultatif, le statut et les dates.
+- E-mails : à la publication, l’adresse du profil reçoit un e-mail de bienvenue avec votre lien privé ; l’ouvrir confirme l’adresse. Seules les adresses confirmées reçoivent des avis de demandes de contact nouvelles ou acceptées, chacun avec un lien de désinscription en un clic, et jamais plus de 6 e-mails par jour.
+- Connexion avec Google (facultative) : Google nous transmet l’e-mail, le nom et l’identifiant de votre compte. Le nom et l’e-mail servent seulement à pré-remplir le formulaire. L’identifiant, jamais affiché, relie seulement vos profils à ce compte, pour les ouvrir en vous connectant, y compris ceux dont l’e-mail est garanti par Google, alors considéré comme confirmé.
+- Badge « Domaine vérifié » : affiché si vous avez confirmé un e-mail du domaine du site de la startup ou si vous vous êtes connecté avec un compte Google Workspace de ce domaine, alors aussi relié au profil de la startup.
+- Code anti-abus : un hachage salé et irréversible de votre adresse IP (en IPv6, de ses 64 premiers bits), jamais l’IP elle-même. Il est enregistré avec les profils que votre connexion publie ou signale, et dans un journal d’actions (signalements, e-mails affichés) servant aux limites quotidiennes.
 
 ## Finalités et bases légales
 
 - Profils, demandes de contact, e-mails de bienvenue et connexion avec Google : fournir le service que vous demandez (art. 6.1.b RGPD).
 - Avis : votre consentement, donné en confirmant votre adresse et révocable à tout moment avec le lien de chaque avis (art. 6.1.a RGPD).
-- Code anti-abus et journaux : notre intérêt légitime à empêcher le spam, les faux profils et la collecte massive d’e-mails, et à vérifier la remise des e-mails (art. 6.1.f RGPD).
+- Code anti-abus et journaux : notre intérêt légitime à empêcher le spam, les faux profils et la collecte massive d’e-mails, et à vérifier leur remise (art. 6.1.f RGPD).
 
 ## La base de données des levées
 
-Elle recense les levées de fonds de startups rapportées par la presse et leurs investisseurs : surtout des sociétés, mais aussi quelques business angels à titre individuel. Pour eux, comme l’exige l’art. 14 RGPD :
+Elle recense les levées de fonds de startups rapportées par la presse et leurs investisseurs : surtout des sociétés, mais aussi quelques business angels individuels. Pour eux, comme l’exige l’art. 14 RGPD :
 
-- Données : votre nom et les levées pour lesquelles la presse vous a cité comme investisseur.
+- Données : votre nom et les levées où la presse vous a cité comme investisseur.
 - Source : articles publics d’EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda et Entrackr, liés depuis chaque levée.
-- Finalité et base légale : un registre gratuit et public des levées de fonds, fondé sur notre intérêt légitime, et celui du public, à accéder à des informations déjà publiées (art. 6.1.f RGPD).
-- Destinataires : tout le monde ; la liste complète peut être téléchargée (rounds.json).
+- Traitement : un modèle d’IA (Claude, d’Anthropic, États-Unis) lit ces articles et en extrait les données de chaque levée ; nous ne conservons que ces données, jamais le texte des articles.
+- Finalité et base légale : un registre gratuit et public des levées, fondé sur notre intérêt légitime, et celui du public, à accéder aux informations déjà publiées (art. 6.1.f RGPD).
+- Destinataires : tout le monde ; la liste complète est téléchargeable (rounds.json).
 - Conservation : tant que Raised est en ligne, sauf correction ou suppression de l’entrée.
 
-Informer chaque personne individuellement exigerait des efforts disproportionnés (art. 14.5.b RGPD). Pour corriger vos données ou vous opposer à leur utilisation, écrivez à [{{email}}](mailto:{{email}}) en indiquant la levée.
+Informer chaque personne exigerait des efforts disproportionnés (art. 14.5.b RGPD). Pour corriger vos données ou vous opposer à leur utilisation, écrivez à [{{email}}](mailto:{{email}}) en indiquant la levée.
 
 ## Qui voit quoi
 
@@ -47,18 +48,18 @@ Informer chaque personne individuellement exigerait des efforts disproportionné
 ## Prestataires et transferts internationaux
 
 - GitHub, Inc. (États-Unis) héberge le site ; pour servir les pages, il traite les adresses IP des visiteurs dans ses journaux de serveur (notre intérêt légitime, art. 6.1.f RGPD). [Déclaration de confidentialité](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- Supabase, Inc. fait fonctionner la base de données et l’API sur des serveurs dans l’UE (Irlande, AWS eu-west-1). [Politique de confidentialité](https://supabase.com/privacy).
+- Supabase, Inc. exploite la base de données et l’API dans l’UE (Irlande, AWS eu-west-1). [Politique de confidentialité](https://supabase.com/privacy).
 - Google LLC (États-Unis) envoie nos e-mails via Gmail et fournit « Se connecter avec Google », aussi selon ses propres [règles de confidentialité](https://policies.google.com/privacy).
 
-Les transferts vers GitHub et Google reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework). Tout autre accès depuis l’extérieur de l’Espace économique européen doit utiliser les garanties du RGPD, comme les clauses contractuelles types.
+Les transferts vers GitHub et Google reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework). Tout autre accès hors de l’Espace économique européen doit utiliser les garanties du RGPD, comme les clauses contractuelles types.
 
 ## Durées de conservation
 
-- Profils, avec leur logo et leurs codes : jusqu’à ce que vous les supprimiez ou que nous les retirions.
+- Profils, logo et codes compris : jusqu’à ce que vous les supprimiez ou que nous les retirions.
 - Demandes de contact : supprimées avec le profil de la startup ou de l’investisseur.
-- Journal des e-mails (type, objet, statut, date et code irréversible de l’adresse, jamais l’adresse) : 90 jours au maximum.
+- Journal des e-mails (type, objet, statut, date et code irréversible de l’adresse, jamais l’adresse) : 90 jours maximum.
 - Journal des actions : 2 jours.
-- Sauvegardes techniques : les données supprimées peuvent y subsister pendant une durée limitée.
+- Sauvegardes techniques : les données supprimées peuvent y subsister un temps limité.
 
 ## Vos droits
 
@@ -66,7 +67,7 @@ Vous pouvez demander l’accès, la rectification, l’effacement, la limitation
 
 ## Décisions automatisées
 
-Nous n’en prenons aucune qui produise des effets juridiques à votre égard ou vous affecte de manière significative. « Mise en relation » ne fait que suggérer des profils susceptibles de convenir ; vous décidez qui contacter. Sur demande, une personne examinera tout profil masqué par des signalements.
+Nous n’en prenons aucune ayant des effets juridiques ou d’importance similaire. « Mise en relation » suggère seulement des profils qui pourraient convenir ; vous décidez qui contacter. Tout visiteur peut signaler un profil, et 5 signalements le masquent automatiquement ; sur demande, une personne l’examinera.
 
 ## Cookies et stockage local
 
@@ -77,7 +78,7 @@ Raised n’utilise aucun cookie. Les polices et images viennent de Raised lui-m�
 - vos filtres dans « Mise en relation » ;
 - les clés privées de vos propres profils sur cet appareil, pour rester connecté.
 
-Vous pouvez l’effacer dans les paramètres du navigateur ; il vous faudra alors votre lien privé pour ouvrir votre profil.
+Vous pouvez l’effacer dans votre navigateur ; il vous faudra alors votre lien privé pour ouvrir votre profil.
 
 ## Mineurs
 

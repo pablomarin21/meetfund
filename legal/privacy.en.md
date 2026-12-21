@@ -30,6 +30,7 @@ It lists startup funding rounds reported by the press and their investors: mostl
 
 - Data: your name and the rounds in which the press named you as an investor.
 - Source: public articles by EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda and Entrackr, linked from each round.
+- Processing: an AI model (Claude, by Anthropic, USA) reads those articles and extracts the data of each round; we keep only those data, never the text of the articles.
 - Purpose and legal basis: a free, public record of funding rounds, under our legitimate interest, and the public’s, in information already published (Art. 6.1.f GDPR).
 - Recipients: anyone; the full list can be downloaded as rounds.json.
 - Retention: while Raised is online, unless the entry is corrected or removed.

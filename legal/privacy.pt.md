@@ -10,13 +10,13 @@ O responsável pelo tratamento é {{owner}} (NIF/CIF {{id}}), {{address}}. Para 
 
 ## Que dados utilizamos
 
-- Perfil de startup: nome da startup, site, apresentação numa frase, descrição, setor, país, cidade, ano de fundação, dimensão da equipa, fase, montante procurado e angariado, tração, ligação para o deck, nome, cargo e email do fundador, ligação para o calendário, ligação para o LinkedIn e idioma da página, além do ícone do seu site, que o nosso servidor guarda como logótipo.
+- Perfil de startup: nome da startup, site, apresentação numa frase, descrição, setor, país, cidade, ano de fundação, dimensão da equipa, fase, montante procurado e angariado, tração, nome, cargo e email do fundador, ligações para o deck, o calendário e o LinkedIn, e idioma da página, além do ícone do seu site, que o nosso servidor guarda como logótipo.
 - Perfil de investidor: nome, empresa ou fundo, tipo, setores, fases, regiões, ticket mínimo e máximo, tese, país e site, mais dados de contacto privados (email, ligação para o calendário ou LinkedIn; pelo menos um).
-- Pedidos de contacto: que startup contactou que investidor, a mensagem opcional, o estado (pendente, aceite ou recusado) e as datas.
-- Emails: ao publicar, o endereço do perfil recebe um email de boas-vindas com a sua ligação privada; abri-la confirma o endereço. Só os endereços confirmados recebem avisos («uma startup pede o seu contacto», «um investidor aceitou o seu pedido»), cada um com uma ligação para deixar de os receber com um clique, e nunca mais de 6 emails por dia.
-- Iniciar sessão com o Google (opcional): a Google dá-nos o email, o nome e o ID da sua conta. O nome e o email servem apenas para preencher o formulário por si. O ID, nunca mostrado, serve apenas para associar os seus perfis a essa conta, para que os possa abrir iniciando sessão, incluindo perfis com um email garantido pela Google, que passa então a contar como confirmado.
-- Selo «Domínio verificado»: aparece se confirmou um email do domínio do site da startup ou iniciou sessão com uma conta Google Workspace desse domínio, que fica então também associada ao perfil dessa startup.
-- Código antiabuso: um hash com sal, irreversível, do seu endereço IP (em IPv6, dos seus primeiros 64 bits), nunca o próprio IP. É guardado com os perfis que a sua ligação à internet publica ou denuncia, e num registo de ações (denúncias, emails mostrados) usado para os limites diários. Qualquer pessoa pode denunciar um perfil como spam ou falso; 5 denúncias ocultam-no automaticamente.
+- Pedidos de contacto: que startup contactou que investidor, a mensagem opcional, o estado e as datas.
+- Emails: ao publicar, o endereço do perfil recebe um email de boas-vindas com a sua ligação privada; abri-la confirma o endereço. Só os endereços confirmados recebem avisos de pedidos de contacto novos ou aceites, cada um com uma ligação para os desativar com um clique, e nunca mais de 6 emails por dia.
+- Iniciar sessão com o Google (opcional): a Google dá-nos o email, o nome e o ID da sua conta. O nome e o email só preenchem o formulário por si. O ID, nunca mostrado, só associa os seus perfis a essa conta, para que os abra iniciando sessão, incluindo perfis com um email garantido pela Google, que fica então confirmado.
+- Selo «Domínio verificado»: aparece se confirmou um email do domínio do site da startup ou iniciou sessão com uma conta Google Workspace desse domínio, que fica também associada ao perfil da startup.
+- Código antiabuso: um hash com sal, irreversível, do seu endereço IP (em IPv6, dos seus primeiros 64 bits), nunca o próprio IP. É guardado com os perfis que a sua ligação à internet publica ou denuncia, e num registo de ações (denúncias, emails mostrados) usado para os limites diários.
 
 ## Finalidades e fundamento jurídico
 
@@ -26,10 +26,11 @@ O responsável pelo tratamento é {{owner}} (NIF/CIF {{id}}), {{address}}. Para 
 
 ## A base de dados de rondas
 
-Reúne rondas de financiamento de startups noticiadas pela imprensa e os respetivos investidores: sobretudo empresas, mas também alguns business angels a título individual. Para estes, como exige o art. 14 RGPD:
+Reúne rondas de financiamento de startups noticiadas pela imprensa e os respetivos investidores: sobretudo empresas, mas também alguns business angels individuais. Para estes, como exige o art. 14 RGPD:
 
 - Dados: o seu nome e as rondas em que a imprensa o citou como investidor.
 - Fonte: artigos públicos da EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda e Entrackr, com ligação a partir de cada ronda.
+- Tratamento: um modelo de IA (Claude, da Anthropic, EUA) lê esses artigos e extrai os dados de cada ronda; guardamos apenas esses dados, nunca o texto dos artigos.
 - Finalidade e fundamento jurídico: um registo gratuito e público de rondas de financiamento, com base no nosso interesse legítimo, e no do público, em informação já publicada (art. 6.1.f RGPD).
 - Destinatários: qualquer pessoa; a lista completa pode ser descarregada como rounds.json.
 - Conservação: enquanto a Raised estiver online, salvo se a entrada for corrigida ou eliminada.
@@ -50,23 +51,23 @@ Informar cada pessoa individualmente exigiria um esforço desproporcionado (art.
 - A Supabase, Inc. gere a base de dados e a API em servidores na UE (Irlanda, AWS eu-west-1). [Política de privacidade](https://supabase.com/privacy).
 - A Google LLC (EUA) envia os nossos emails através do Gmail e disponibiliza «Iniciar sessão com o Google», também segundo a sua própria [política de privacidade](https://policies.google.com/privacy).
 
-As transferências para a GitHub e a Google baseiam-se no Quadro de Privacidade de Dados UE-EUA (Data Privacy Framework). Qualquer outro acesso a partir de fora do Espaço Económico Europeu deve usar as garantias do RGPD, como as cláusulas contratuais-tipo.
+As transferências para a GitHub e a Google baseiam-se no Quadro de Privacidade de Dados UE-EUA (Data Privacy Framework). Qualquer outro acesso de fora do Espaço Económico Europeu deve usar as garantias do RGPD, como as cláusulas contratuais-tipo.
 
 ## Durante quanto tempo guardamos os dados
 
-- Perfis, com o logótipo e os códigos: até que os apague ou que nós os retiremos.
+- Perfis, com o logótipo e os códigos: até que os apague ou nós os retiremos.
 - Pedidos de contacto: apagados com o perfil da startup ou do investidor.
 - Registo de emails (tipo, assunto, estado, data e um código irreversível do endereço, nunca o endereço): 90 dias no máximo.
 - Registo de ações: 2 dias.
-- Cópias de segurança técnicas: os dados apagados podem permanecer nelas durante um tempo limitado.
+- Cópias de segurança técnicas: os dados apagados podem ficar nelas por tempo limitado.
 
 ## Os seus direitos
 
-Pode pedir o acesso, a retificação, o apagamento, a limitação e a portabilidade dos seus dados, opor-se ao tratamento baseado no interesse legítimo e retirar o seu consentimento a qualquer momento, sem afetar o tratamento anterior. Com a sua ligação privada, pode editar ou apagar o seu perfil, e cada aviso tem uma ligação para deixar de os receber. Para tudo o resto, escreva para [{{email}}](mailto:{{email}}); respondemos no prazo de um mês e podemos pedir-lhe que demonstre que os dados são seus. Pode também apresentar reclamação à Agência Espanhola de Proteção de Dados (AEPD), [www.aepd.es](https://www.aepd.es), ou à autoridade do seu país.
+Pode pedir acesso, retificação, apagamento, limitação e portabilidade dos seus dados, opor-se ao tratamento baseado no interesse legítimo e retirar o seu consentimento a qualquer momento, sem afetar o tratamento anterior. Com a sua ligação privada, pode editar ou apagar o seu perfil, e cada aviso tem uma ligação para os desativar. Para tudo o resto, escreva para [{{email}}](mailto:{{email}}); respondemos no prazo de um mês e podemos pedir-lhe que demonstre que os dados são seus. Pode também apresentar reclamação à Agência Espanhola de Proteção de Dados (AEPD), [www.aepd.es](https://www.aepd.es), ou à autoridade do seu país.
 
 ## Decisões automatizadas
 
-Não tomamos nenhuma com efeitos jurídicos ou igualmente significativos. A secção «Conectar» apenas sugere perfis que podem ser adequados; a decisão de quem contactar é sua. A pedido, uma pessoa analisará qualquer perfil ocultado por denúncias.
+Não tomamos nenhuma com efeitos jurídicos ou igualmente significativos. A secção «Conectar» apenas sugere perfis que podem ser adequados; a decisão de quem contactar é sua. Qualquer visitante pode denunciar um perfil, e 5 denúncias ocultam-no automaticamente; a pedido, será revisto por uma pessoa.
 
 ## Cookies e armazenamento local
 
@@ -85,7 +86,7 @@ A Raised destina-se a uso profissional e não se dirige a menores de 18 anos.
 
 ## Segurança
 
-Guardamos apenas um hash da sua ligação privada, e todas as comunicações usam HTTPS. A sua ligação privada e as ligações dos nossos emails funcionam como uma palavra-passe: quem as tiver pode gerir o seu perfil. Se forem divulgadas, «Terminar sessão em todo o lado» cria uma nova ligação privada e desativa a anterior em todo o lado, incluindo nos seus emails.
+Guardamos apenas um hash da sua ligação privada, e todas as comunicações usam HTTPS. A sua ligação privada e as ligações dos nossos emails funcionam como uma palavra-passe: quem as tiver pode gerir o seu perfil. Se forem divulgadas, «Terminar sessão em todo o lado» cria uma nova ligação privada e desativa a anterior em todo o lado, emails incluídos.
 
 ## Alterações a esta política
 

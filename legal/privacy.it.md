@@ -12,11 +12,11 @@ Il titolare del trattamento è {{owner}} (NIF/CIF {{id}}), {{address}}. Per qual
 
 - Profilo della startup: nome della startup, sito web, presentazione in una frase, descrizione, settore, paese, città, anno di fondazione, dimensione del team, fase, importo cercato e raccolto, trazione, link al deck, nome, ruolo ed email del fondatore, link al calendario, link a LinkedIn e lingua della pagina, oltre all’icona del tuo sito, che il nostro server salva come logo.
 - Profilo dell’investitore: nome, società o fondo, tipo, settori, fasi, regioni, ticket minimo e massimo, tesi, paese e sito web, più dati di contatto privati (email, link al calendario o LinkedIn; almeno uno).
-- Richieste di contatto: quale startup ha contattato quale investitore, il messaggio facoltativo, lo stato (in attesa, accettata o rifiutata) e le date.
-- Email: alla pubblicazione, l’indirizzo del profilo riceve un’email di benvenuto con il tuo link privato; aprirlo conferma l’indirizzo. Solo gli indirizzi confermati ricevono avvisi («una startup chiede i tuoi contatti», «un investitore ha accettato la tua richiesta»), ognuno con un link per disiscriversi con un clic, e mai più di 6 email al giorno.
+- Richieste di contatto: quale startup ha contattato quale investitore, il messaggio facoltativo, lo stato e le date.
+- Email: alla pubblicazione, l’indirizzo del profilo riceve un’email di benvenuto con il tuo link privato; aprirlo conferma l’indirizzo. Solo gli indirizzi confermati ricevono avvisi su richieste di contatto nuove o accettate, ognuno con un link per disiscriversi con un clic, e mai più di 6 email al giorno.
 - Accesso con Google (facoltativo): Google ci comunica email, nome e ID del tuo account. Nome ed email servono solo a compilare il modulo per te. L’ID, mai mostrato, serve solo a collegare i tuoi profili a quell’account perché tu possa aprirli accedendo, compresi i profili con un’email garantita da Google, che risulta allora confermata.
 - Badge «Dominio verificato»: compare se hai confermato un’email del dominio del sito della startup o hai effettuato l’accesso con un account Google Workspace di quel dominio, che viene così collegato anche al profilo di quella startup.
-- Codice antiabuso: un hash con sale, irreversibile, del tuo indirizzo IP (per IPv6, dei suoi primi 64 bit), mai l’IP stesso. Viene salvato con i profili che la tua connessione pubblica o segnala, e in un registro di azioni (segnalazioni, email mostrate) usato per i limiti giornalieri. Chiunque può segnalare un profilo come spam o falso; 5 segnalazioni lo nascondono automaticamente.
+- Codice antiabuso: un hash con sale, irreversibile, del tuo indirizzo IP (per IPv6, dei suoi primi 64 bit), mai l’IP stesso. Viene salvato con i profili che la tua connessione pubblica o segnala, e in un registro di azioni (segnalazioni, email mostrate) usato per i limiti giornalieri.
 
 ## Finalità e base giuridica
 
@@ -30,6 +30,7 @@ Elenca i round di finanziamento delle startup riportati dalla stampa e i loro in
 
 - Dati: il tuo nome e i round in cui la stampa ti ha citato come investitore.
 - Fonte: articoli pubblici di EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda ed Entrackr, collegati da ogni round.
+- Trattamento: un modello di IA (Claude, di Anthropic, USA) legge questi articoli ed estrae i dati di ogni round; conserviamo solo questi dati, mai il testo degli articoli.
 - Finalità e base giuridica: un registro gratuito e pubblico dei round di finanziamento, basato sul nostro legittimo interesse, e su quello del pubblico, a informazioni già pubblicate (art. 6.1.f GDPR).
 - Destinatari: chiunque; l’elenco completo si può scaricare come rounds.json.
 - Conservazione: finché Raised è online, salvo correzione o rimozione della voce.
@@ -66,7 +67,7 @@ Puoi chiedere l’accesso, la rettifica, la cancellazione, la limitazione e la p
 
 ## Decisioni automatizzate
 
-Non ne prendiamo nessuna con effetti giuridici o altrettanto significativi. La sezione Matching suggerisce solo profili che potrebbero fare al caso tuo; sei tu a decidere chi contattare. Su richiesta, una persona esaminerà qualsiasi profilo nascosto per segnalazioni.
+Non ne prendiamo nessuna con effetti giuridici o altrettanto significativi. La sezione Matching suggerisce solo profili che potrebbero fare al caso tuo; sei tu a decidere chi contattare. Ogni visitatore può segnalare un profilo, e 5 segnalazioni lo nascondono automaticamente; su richiesta, una persona lo esaminerà.
 
 ## Cookie e archiviazione locale
 
