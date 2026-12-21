@@ -30,7 +30,7 @@ Elenca i round di finanziamento delle startup riportati dalla stampa e i loro in
 
 - Dati: il tuo nome e i round in cui la stampa ti ha citato come investitore.
 - Fonte: articoli pubblici di EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda ed Entrackr, collegati da ogni round.
-- Trattamento: un modello di IA (Claude, di Anthropic, USA) legge questi articoli ed estrae i dati di ogni round; conserviamo solo questi dati, mai il testo degli articoli.
+- Trattamento: un modello di IA (Claude, di Anthropic, USA) legge questi articoli ed estrae i dati di ogni round. Dal solo nome, lo stesso modello distingue inoltre i business angel (persone) dalle società, per indicarli nella vista Investitori. Conserviamo solo questi dati, mai il testo degli articoli.
 - Finalità e base giuridica: un registro gratuito e pubblico dei round di finanziamento, basato sul nostro legittimo interesse, e su quello del pubblico, a informazioni già pubblicate (art. 6.1.f GDPR).
 - Destinatari: chiunque; l’elenco completo si può scaricare come rounds.json.
 - Conservazione: finché Raised è online, salvo correzione o rimozione della voce.

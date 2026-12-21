@@ -8,6 +8,9 @@
    Each batch is checked by `python3 -I pipeline/ingest.py --slot <n>`; a refused batch goes back to the queue, and after a second refusal to `work/failed.jsonl`.
    It stops when the queue is empty or the week's plan usage reaches 79% (`CAP`); whatever is left is read on the next run.
 3. `python3 -I build.py --geo 200`. New cities are geocoded, at most 200 a run.
+   Then `python3 -I pipeline/investor_kinds.py` asks Claude (Haiku) whether each investor name not seen before is a business angel (one person),
+   a network of angels or a firm, keeps the answer in `data/investor_kinds.json`, and the build runs again (`--geo 0`) if any name was new.
+   The Investors view uses it for its Business angels filter and tag.
 4. `git status` should show changes only under `data/` and `docs/`. Commit them and push to `main`. GitHub Pages publishes `docs/` within a few minutes.
 
 Never commit anything from `work/`: it holds article text, which is not ours to publish.

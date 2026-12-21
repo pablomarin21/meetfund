@@ -377,6 +377,10 @@ td .nm{font-weight:700}
 .tg{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:600;color:var(--ink);transition:background .12s,border-color .12s,color .12s}
 .tg:hover{border-color:var(--sea)}
 .tg[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.ikind{margin:-4px 0 16px}.ikind .tg span{font-weight:500;font-variant-numeric:tabular-nums}
+.kd{flex:none;font:700 12px/1.2 var(--sans);background:var(--sand);color:var(--ink);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.row .kd{display:inline-block;margin-inline-start:8px;vertical-align:2px}
+#i-none{padding:18px 0}
 .mres{display:grid;gap:38px}
 .msec{display:grid;gap:14px}
 .msec h3{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-weight:560;font-size:clamp(22px,2.2vw,28px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
@@ -660,7 +664,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
  <div class="band" id="meet"><div class="wrap">
   <div class="sh rv" data-io><div><h2 data-t="mt.h">Deux portes, un point de rencontre</h2><p data-t="mt.p">L’investisseur indique ce qu’il cherche ; le fondateur, ce qu’il lève. Raised montre à chacun qui lui correspond. Le fondateur demande un contact et l’investisseur décide.</p></div></div>
   <div class="dgrid">
-   <a class="door di rv" data-io href="#match-inv" data-gate="inv"><span class="k" data-t="for.2k">Pour les investisseurs</span><h3 data-t="door.ih">Réglez vos filtres et voyez les startups qui correspondent</h3><p data-t="door.ip">Secteur, stade, région et ticket minimum. Seules les startups qui correspondent peuvent vous demander un contact, et vous acceptez ou refusez.</p><span class="mock" aria-hidden="true"><span class="mk-t" data-t="mock.eg">Exemple</span><span class="mk-h"><span class="av" style="--h:#b84a2e">S</span><span><b data-t="mock.st">Une startup qui vous correspond</b><small>Fintech · Seed · Madrid</small></span></span><span class="mk-n" data-t="mock.note">« Trésorerie pour exportateurs. 40 clients payants. »</span><span class="mk-a"><i class="b1" data-t="rq.accept">Accepter</i><i class="b2" data-t="rq.decline">Refuser</i></span></span><span class="crit"><i data-t="chip.se">Secteur</i><i data-t="chip.s">Stade</i><i data-t="chip.re">Région</i><i data-t="mv.tmin">Ticket minimum</i></span><span class="dn" id="dn-i"></span><span class="btn em" data-t="cta.inv">Je suis investisseur</span></a>
+   <a class="door di rv" data-io href="#match-inv" data-gate="inv"><span class="k" data-t="for.2k">Pour les investisseurs</span><h3 data-t="door.ih">Réglez vos filtres et voyez les startups qui correspondent</h3><p data-t="door.ip">Pour les fonds comme pour les business angels : secteur, stade, région et ticket minimum. Seules les startups qui correspondent peuvent vous demander un contact, et vous acceptez ou refusez.</p><span class="mock" aria-hidden="true"><span class="mk-t" data-t="mock.eg">Exemple</span><span class="mk-h"><span class="av" style="--h:#b84a2e">S</span><span><b data-t="mock.st">Une startup qui vous correspond</b><small>Fintech · Seed · Madrid</small></span></span><span class="mk-n" data-t="mock.note">« Trésorerie pour exportateurs. 40 clients payants. »</span><span class="mk-a"><i class="b1" data-t="rq.accept">Accepter</i><i class="b2" data-t="rq.decline">Refuser</i></span></span><span class="crit"><i data-t="chip.se">Secteur</i><i data-t="chip.s">Stade</i><i data-t="chip.re">Région</i><i data-t="mv.tmin">Ticket minimum</i></span><span class="dn" id="dn-i"></span><span class="btn em" data-t="cta.inv">Je suis investisseur</span></a>
    <div class="dmid" aria-hidden="true"><svg viewBox="0 0 46 30"><circle cx="15" cy="15" r="13" fill="#1f5b78"/><circle cx="31" cy="15" r="13" fill="#d9603f"/><path d="M23 4.75A13 13 0 0 1 23 25.25A13 13 0 0 1 23 4.75Z" fill="#f2c868"/></svg></div>
    <a class="door ds rv" data-io style="--d:.08s" href="#match-st" data-gate="st"><span class="k" data-t="for.1k">Pour les fondateurs</span><h3 data-t="door.sh">Inscrivez votre startup et voyez quels investisseurs correspondent</h3><p data-t="door.sp">Demandez un contact aux investisseurs inscrits qui vous correspondent ; s’ils acceptent, vous recevez leurs coordonnées. Vous voyez aussi les investisseurs qui ont financé des entreprises comme la vôtre.</p><span class="mock" aria-hidden="true"><span class="mk-t" data-t="mock.eg">Exemple</span><span class="mk-h"><span class="av p" style="--h:#1f5b78">I</span><span><b data-t="mock.inv">Un investisseur qui vous correspond</b><small>VC · Seed</small></span></span><span class="mk-a"><i class="ck">Fintech</i><i class="ck">Seed</i><i class="ck" data-t="reg.EU">Europe</i></span><span class="mk-a"><i class="b1" data-t="rq.ask">Demander un contact</i><i class="ar">→</i><i class="ck" data-t="rq.accepted">Acceptée</i></span></span><span class="crit"><i data-t="chip.se">Secteur</i><i data-t="chip.s">Stade</i><i data-t="chip.co">Pays</i><i data-t="door.amt">Montant</i></span><span class="dn" id="dn-s"></span><span class="btn" data-t="cta.st">J’ai une startup</span></a>
   </div>
@@ -784,10 +788,12 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
 
 <!-- INVESTORS -->
 <section data-v="investors" class="view">
-<div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="nav.investors">Investisseurs</h2><p data-t="iv.p">Tous les investisseurs cités dans une levée recensée : à combien de ces levées ils ont participé, combien ils en ont mené et la taille de leur levée type.</p></div></div></div></div>
+<div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="nav.investors">Investisseurs</h2><p data-t="iv.p">Tous les investisseurs cités dans une levée recensée, des fonds et sociétés aux business angels : à combien de ces levées ils ont participé, combien ils en ont mené et la taille de leur levée type.</p></div></div></div></div>
 <div class="band"><div class="wrap">
  <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><input id="i-q" type="search" data-tp="iv.q" data-ta="iv.q" placeholder="Trouver un investisseur" aria-label="Trouver un investisseur"><select id="i-se" data-ta="chip.se" aria-label="Secteur"></select></div>
+ <div class="cgs ikind" id="i-kind" role="group" data-ta="if.type" hidden aria-label="Type d’investisseur"></div>
  <div class="scroll"><table class="stack" id="itab"></table></div>
+ <p class="mut" id="i-none" data-t="ik.none" hidden>Aucun investisseur de ce type ne correspond à la recherche.</p>
  <div class="more"><button class="btn ghost sm" id="i-more" type="button" data-t="more">Voir plus</button></div>
 </div></div></section>
 
@@ -810,7 +816,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
 <!-- METHOD -->
 <section data-v="method" class="view">
 <div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="m.h">Comment les données sont construites</h2><p id="m-intro"></p></div></div></div></div>
-<div class="band"><div class="wrap prose" id="method-body"><h3>Ce qui compte comme une levée</h3><p>Une levée est de l’argent qu’une startup a annoncé avoir levé : capital, obligations convertibles, dette venture ou un mélange. Les subventions et marchés publics sont conservés mais signalés comme subventions. Les nouveaux fonds ont leur propre liste et ne comptent jamais dans le capital levé par les startups.</p><h3>Montants</h3><p>Les montants sont affichés en euros. Une levée annoncée dans une autre devise est convertie au taux de référence de la Banque centrale européenne du jour de sa publication ; le chiffre d’origine reste sur la fiche de la levée. « Non communiqué » signifie qu’aucun montant n’a été rendu public : ces levées comptent dans le nombre de levées, mais pas dans le capital.</p><h3>Stades et secteurs</h3><p>Le stade est celui annoncé par l’entreprise (pré-amorçage, amorçage, série A, B, C, D et au-delà, croissance, dette). S’il n’est pas indiqué, il reste « non communiqué » plutôt que deviné. Chaque entreprise est classée dans l’un des dix-neuf secteurs ; un produit d’IA pour un secteur précis va dans ce secteur.</p><h3>Investisseurs</h3><p>Les investisseurs sont ceux que cite l’annonce. Les chefs de file sont uniquement ceux désignés comme menant ou co-menant la levée. Les noms sont débarrassés des descriptions (« le VC suédois EQT Ventures » devient EQT Ventures) et fusionnés lorsqu’un même fonds apparaît sous deux graphies.</p><h3>Sources et mises à jour</h3><p>Chaque levée renvoie à l’article de presse où elle a été trouvée et, quand l’article le donne, au site ou au communiqué de l’entreprise. Les sources sont lues chaque jour à la recherche de nouvelles levées.</p><h3>Startups qui lèvent des fonds</h3><p>Cette liste est rédigée par les fondateurs eux-mêmes, qui gardent un lien privé pour modifier ou supprimer leur annonce. Raised ne vérifie pas ces annonces ; tout le monde peut en signaler une, et une annonce signalée plusieurs fois est masquée.</p><h3>Langues</h3><p>L’interface et les descriptions des entreprises sont traduites ; les noms des entreprises et des investisseurs ainsi que les titres d’origine restent tels que publiés.</p><h3>Couverture</h3><p id="m-cov"></p></div></div></section>
+<div class="band"><div class="wrap prose" id="method-body"><h3>Ce qui compte comme une levée</h3><p>Une levée est de l’argent qu’une startup a annoncé avoir levé : capital, obligations convertibles, dette venture ou un mélange. Les subventions et marchés publics sont conservés mais signalés comme subventions. Les nouveaux fonds ont leur propre liste et ne comptent jamais dans le capital levé par les startups.</p><h3>Montants</h3><p>Les montants sont affichés en euros. Une levée annoncée dans une autre devise est convertie au taux de référence de la Banque centrale européenne du jour de sa publication ; le chiffre d’origine reste sur la fiche de la levée. « Non communiqué » signifie qu’aucun montant n’a été rendu public : ces levées comptent dans le nombre de levées, mais pas dans le capital.</p><h3>Stades et secteurs</h3><p>Le stade est celui annoncé par l’entreprise (pré-amorçage, amorçage, série A, B, C, D et au-delà, croissance, dette). S’il n’est pas indiqué, il reste « non communiqué » plutôt que deviné. Chaque entreprise est classée dans l’un des dix-neuf secteurs ; un produit d’IA pour un secteur précis va dans ce secteur.</p><h3>Investisseurs</h3><p>Les investisseurs sont ceux que cite l’annonce. Les chefs de file sont uniquement ceux désignés comme menant ou co-menant la levée. Les noms sont débarrassés des descriptions (« le VC suédois EQT Ventures » devient EQT Ventures) et fusionnés lorsqu’un même fonds apparaît sous deux graphies. Chaque investisseur est aussi classé comme société, business angel (une personne) ou réseau de business angels. Un modèle d’IA en décide à partir du seul nom : une étiquette peut donc parfois être erronée.</p><h3>Sources et mises à jour</h3><p>Chaque levée renvoie à l’article de presse où elle a été trouvée et, quand l’article le donne, au site ou au communiqué de l’entreprise. Les sources sont lues chaque jour à la recherche de nouvelles levées.</p><h3>Startups qui lèvent des fonds</h3><p>Cette liste est rédigée par les fondateurs eux-mêmes, qui gardent un lien privé pour modifier ou supprimer leur annonce. Raised ne vérifie pas ces annonces ; tout le monde peut en signaler une, et une annonce signalée plusieurs fois est masquée.</p><h3>Langues</h3><p>L’interface et les descriptions des entreprises sont traduites ; les noms des entreprises et des investisseurs ainsi que les titres d’origine restent tels que publiés.</p><h3>Couverture</h3><p id="m-cov"></p></div></div></section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -872,6 +878,7 @@ const avR=(r,cls)=>av(r.c,{dom:r.dm,lg:r.lg,cls:typeof cls==='string'?cls:''}); 
 // startups people publish: the icon the directory fetched once from their own site, served by the directory (never by a third party)
 const avS=(s,cls)=>av(s.name,{src:s.lg&&/^[a-z0-9]{1,40}$/.test(s.id||'')?API+'?logo='+s.id:'',cls});
 const avI=(n,cls)=>av(n,{dom:(D.il||{})[n],lg:1,cls});                           // investors in the rounds
+const kdH=i=>i.k?`<span class="kd">${esc(t(i.k==='a'?'ity.Angel':'ik.net'))}</span>`:'';   // the tag of a business angel or an angel network
 // a logo that does not load gives way to the monogram
 const noLogo=i=>{if(i.parentNode){i.parentNode.classList.remove('lg');i.remove()}};
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('lgi'))noLogo(i)},true);
@@ -903,7 +910,8 @@ function prep(){
  R.forEach(r=>{r.v=r.v||[];r.l=r.l||[]});
  const m=new Map();
  for(const r of R.filter(r=>r.k==='round'))for(const n of r.v){const s=slug(n);if(!m.has(s))m.set(s,{n,s,r:[],ld:0});const o=m.get(s);o.r.push(r);if(r.l.includes(n))o.ld++}
- INV=[...m.values()].map(o=>({...o,c:o.r.length,md:med(o.r.map(r=>r.a)),tot:sum(o.r.map(r=>r.a)),last:o.r[0].d,se:top(o.r.map(r=>r.se),2),co:top(o.r.map(r=>r.co),2)})).sort((a,b)=>b.c-a.c||b.ld-a.ld||b.tot-a.tot);
+ const KA=new Set((D.ia||[]).map(slug)),KN=new Set((D.in||[]).map(slug));
+ INV=[...m.values()].map(o=>({...o,k:KA.has(o.s)?'a':KN.has(o.s)?'n':'',c:o.r.length,md:med(o.r.map(r=>r.a)),tot:sum(o.r.map(r=>r.a)),last:o.r[0].d,se:top(o.r.map(r=>r.se),2),co:top(o.r.map(r=>r.co),2)})).sort((a,b)=>b.c-a.c||b.ld-a.ld||b.tot-a.tot);
  invMap=new Map(INV.map(i=>[i.s,i]));
  const cm=new Map();for(const r of R){const s=slug(r.c);if(!cm.has(s))cm.set(s,{n:r.c,s,r:[]});cm.get(s).r.push(r)}
  CO=[...cm.values()].map(o=>({...o,tot:sum(o.r.map(r=>r.a)),last:o.r[0]}));
@@ -956,7 +964,7 @@ function home(){
  $('#tmcap').textContent=t('tm.cap',{n:num(m30.length),a:eur(sum(m30.map(r=>r.a)))});
  drawTm(m30);
  const ti=INV.slice(0,10);
- $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span>${kdH(i)}</span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#fhome').innerHTML=F.slice(0,6).map(fcard).join('');
  $('#ex').innerHTML=I.EX[LANG].map(e=>`<button type="button">${esc(e)}</button>`).join('');
  runAsk(I.EX[LANG][0]);
@@ -1240,14 +1248,18 @@ function roundsView(){
 }
 
 /* ---------- investors, companies, funds ---------- */
-let iSort='c',iN=50;
+let iSort='c',iN=50,iKind='';
 function invView(){
  const q=slug($('#i-q').value),se=$('#i-se').value;
- let rows=INV.filter(i=>(!q||i.s.includes(q))&&(!se||i.r.some(r=>r.se===se)));
+ const base=INV.filter(i=>(!q||i.s.includes(q))&&(!se||i.r.some(r=>r.se===se))),nA=base.filter(i=>i.k).length;
+ const kb=$('#i-kind');kb.hidden=!(D.ia&&D.ia.length);
+ kb.innerHTML=[['','ik.all',base.length],['a','ik.ang',nA],['o','ik.org',base.length-nA]].map(([k,l,n])=>`<button class="tg" type="button" data-ik="${k}" aria-pressed="${iKind===k}">${esc(t(l))} <span>${num(n)}</span></button>`).join('');
+ let rows=base.filter(i=>!iKind||(iKind==='a')===!!i.k);
+ $('#i-none').hidden=!!rows.length;
  if(se)rows=rows.map(i=>{const r=i.r.filter(x=>x.se===se);return{...i,c:r.length,ld:r.filter(x=>x.l.includes(i.n)).length,md:med(r.map(x=>x.a))}});
  rows=rows.slice().sort((a,b)=>iSort==='md'?(b.md||0)-(a.md||0):iSort==='ld'?b.ld-a.ld||b.c-a.c:b.c-a.c||b.ld-a.ld);
  const H=[['','th.inv'],['c','th.rounds'],['ld','th.led'],['md','th.typ'],['','th.sectors'],['','th.countries'],['','th.latest']];
- $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span>${kdH(i)}</span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#i-more').hidden=rows.length<=iN;
 }
 let cN=60;
@@ -1593,7 +1605,7 @@ function resH(){
    :`<div class="empty"><p>${esc(t('mv.i.none'))}</p>${own?'':`<a class="btn em sm" href="#list">${esc(t('st.cta'))}</a>`}</div>`,ok&&reg.length?t('rq.note'):'');
   if(p.sector){
    const act=INV.map(i=>{let c=0,cs=0,cr=0;for(const r of i.r)if(r.se===p.sector){c++;if(p.stage&&st6(r.s)===p.stage)cs++;if(re&&I.REG[r.co]===re)cr++}return{i,c,cs,cr,sc:c+2*cs+1.5*cr}}).filter(x=>x.c).sort((a,b)=>b.sc-a.sc||b.i.last.localeCompare(a.i.last));
-   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>`<button class="row" type="button" data-i="${esc(x.i.s)}">${avI(x.i.n)}<span><span class="nm">${esc(x.i.n)}</span><span class="sub" style="display:block">${esc([nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(x.i.md)}<small>${esc(t('th.typ'))}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
+   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>`<button class="row" type="button" data-i="${esc(x.i.s)}">${avI(x.i.n)}<span><span class="nm">${esc(x.i.n)}</span>${kdH(x.i)}<span class="sub" style="display:block">${esc([nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(x.i.md)}<small>${esc(t('th.typ'))}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
   }
   if(IL.length&&!SLerr)h+=sec(t('mv.inv.all'),IL.length,`<div class="sgrid">${IL.slice(0,12).map(v=>icard(v)).join('')}</div>`);
  }
@@ -1683,7 +1695,7 @@ function ivFormHTML(v,edit){
  const grp=(k,list,fmt,hint)=>`<div class="fld w" data-k="${k}">${cgH(k,t(IVL[k]),list,fmt,v[k]||[],hint)}</div>`;
  return`<div class="dh"><div><h2 id="dlg-h">${esc(t(edit?'if.edith':'if.h'))}</h2><div style="margin-top:8px;font-size:16px">${esc(t('if.p'))}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db"><form class="frm${edit?'':' wz'}" id="iform" novalidate>${edit?'':stnH([t('if.sec1'),t('mv.crit.i'),t('wz.s3')])}
-  <section class="stp"><h3>${esc(t('if.sec1'))}</h3>${inp('name','text',{req:1,max:80})}${inp('firm','text',{max:80})}
+  <section class="stp"><h3>${esc(t('if.sec1'))}</h3>${inp('name','text',{req:1,max:80})}${inp('firm','text',{max:80,ph:t('if.firmph')})}
   <div class="fld" data-k="type"><label for="iv-type">${esc(t('if.type'))} <i>*</i></label><select id="iv-type" name="type" required><option value="">${esc(t('fm.select'))}</option>${ITY.map(x=>`<option value="${esc(x)}"${x===v.type?' selected':''}>${esc(tyl(x))}</option>`).join('')}</select></div>
   <div class="fld" data-k="country"><label for="iv-country">${esc(t('chip.co'))}</label><select id="iv-country" name="country">${selOpts('country',v.country)}</select></div>${inp('website','url',{ph:'https://',w:1})}</section>
   <section class="stp"><h3>${esc(t('mv.crit.i'))}</h3>${grp('sectors',SECS(),sl,t('mv.anyh'))}${grp('stages',ST6,stl)}${grp('regions',I.REGIONS,g=>t('reg.'+g))}${inp('tmin','num')}${inp('tmax','num')}${inp('thesis','area',{max:300,w:1})}</section>
@@ -1844,7 +1856,7 @@ function openRound(id){
 }
 function openInv(s){
  const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5);
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t('th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t(i.k==='a'?'ity.Angel':i.k==='n'?'ik.net':'th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
   <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div></div>
   <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r,r.l.includes(i.n)?'led':'')).join('')}</div></div>
@@ -1913,6 +1925,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#askopen')){const f=lastAsk;resetF({s:f.s||'',se:f.se||'',re:f.re||'',co:f.co||'',min:f.min?String(f.min):'',max:f.max?String(f.max):'',inv:f.inv||'',led:!!f.led,ci:f.ci||'',days:f.days||0});location.hash='rounds';return}
  const oi=e.target.closest('[data-openinv]');if(oi){const iv=invMap.get(oi.dataset.openinv);resetF({inv:iv.n});dlg.close();location.hash='rounds';return}
  const so=e.target.closest('[data-sort]');if(so){iSort=so.dataset.sort;invView();return}
+ const ik=e.target.closest('[data-ik]');if(ik){iKind=ik.dataset.ik;iN=50;invView();return}
  const ml=e.target.closest('[data-mail]');if(ml){const a=ml.dataset.mail.split('').reverse().join('');if(EMR.test(a))mailA(ml,a);return}
  const rv=e.target.closest('[data-reveal]');if(rv){rv.disabled=true;api({op:'reveal',id:rv.dataset.reveal}).then(j=>{const a=String(j.email||'');if(EMR.test(a))mailA(rv,a);else{rv.disabled=false;toast(t('err.generic'))}},er=>{rv.disabled=false;toast(t(er&&er.error==='rate'?'err.reveal':'err.generic'))});return}
  const gs=e.target.closest('[data-gsi]');if(gs){gStart(gs);return}

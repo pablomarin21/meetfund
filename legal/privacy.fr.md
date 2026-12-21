@@ -30,7 +30,7 @@ Elle recense les levées de fonds de startups rapportées par la presse et leurs
 
 - Données : votre nom et les levées où la presse vous a cité comme investisseur.
 - Source : articles publics d’EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda et Entrackr, liés depuis chaque levée.
-- Traitement : un modèle d’IA (Claude, d’Anthropic, États-Unis) lit ces articles et en extrait les données de chaque levée ; nous ne conservons que ces données, jamais le texte des articles.
+- Traitement : un modèle d’IA (Claude, d’Anthropic, États-Unis) lit ces articles et en extrait les données de chaque levée. À partir du seul nom, le même modèle distingue aussi les business angels (des personnes) des sociétés, pour les signaler dans la vue Investisseurs. Nous ne conservons que ces données, jamais le texte des articles.
 - Finalité et base légale : un registre gratuit et public des levées, fondé sur notre intérêt légitime, et celui du public, à accéder aux informations déjà publiées (art. 6.1.f RGPD).
 - Destinataires : tout le monde ; la liste complète est téléchargeable (rounds.json).
 - Conservation : tant que Raised est en ligne, sauf correction ou suppression de l’entrée.

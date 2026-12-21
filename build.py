@@ -6,6 +6,7 @@ Inputs (all committed):
   data/what_i18n.json  the one-line company description in es, fr, de, it, pt
   data/geo_cities.json coordinates of each (city, country)
   data/fx.json         ECB euro reference rates, to convert amounts
+  data/investor_kinds.json  which investor names are business angels or angel networks (pipeline/investor_kinds.py)
 Checks every extracted amount against the amounts in the article, converts it to euros, cleans investor names, merges spellings,
 merges the same round reported by several sources, attaches the sources, and writes docs/rounds.json, docs/w/<lang>.json,
 docs/geo.json and one page per language.
@@ -445,8 +446,18 @@ for r in out:
             r['lg'] = 1
 il = {n: v['dom'] for n, v in _idom.items() if isinstance(v, dict) and _has(v.get('dom'))}
 print('with site', sum(1 for r in out if r.get('dm')), 'with logo', sum(1 for r in out if r.get('lg')), 'investor logos', len(il))
-res = dict(since=min(dates), updated=max(dates), built=built, rounds=out, il=il, sources=dict(srcs.most_common()),
+# business angels: who is one person (ia) or a network of angels (in), as pipeline/investor_kinds.py classified the names
+try:
+    _kinds = json.load(open(os.path.join(ROOT, 'data', 'investor_kinds.json')))
+except Exception:
+    _kinds = {}
+_named = {n for r in out for n in (r.get('v') or []) + (r.get('l') or [])}
+ia = sorted(n for n in _named if _kinds.get(n) == 'a')
+inet = sorted(n for n in _named if _kinds.get(n) == 'n')
+print('business angels', len(ia), 'angel networks', len(inet), 'not classified yet', len([n for n in _named if n not in _kinds]))
+res = dict(since=min(dates), updated=max(dates), built=built, rounds=out, il=il, ia=ia, sources=dict(srcs.most_common()),
            notes='Amounts in other currencies are converted to euros at the ECB reference rate of the day the round was reported.')
+res['in'] = inet
 os.makedirs(os.path.join(OUT, 'w'), exist_ok=True)
 json.dump(res, open(os.path.join(OUT, 'rounds.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 keys = {f'{a}|{b}' for a, b in pairs}
