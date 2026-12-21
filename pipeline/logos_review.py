@@ -24,7 +24,8 @@ import sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 DENY = {'Agent.Shop', 'Alta', 'Clutch Industries', 'Forward Deployed', 'IMIO', 'Kalshi', 'Re-Leased', 'Reckless Brewing',
-        'Reflexivity', 'Scuba', 'Sentra', 'Volantis', 'Plato', 'Kaon', 'Ember', 'CareVision', 'The Stack', 'Hardshell'}
+        'Reflexivity', 'Scuba', 'Sentra', 'Volantis', 'Plato', 'Kaon', 'Ember', 'CareVision', 'The Stack', 'Hardshell',
+        'Launchpoint', 'Probus'}  # 21 Dec 2026: launchpoint.dev is a software agency, probus.co a consultancy, not these companies
 DENY_INV = {'Lightspeed', 'Blackbird', 'Benchmark', 'Lux Capital', 'Plug and Play'}
 GEN = set('''platform software company solutions solution technology technologies services service powered based using
 provides develops helps tools tool business businesses digital online global advanced direct consumer consumers brand brands

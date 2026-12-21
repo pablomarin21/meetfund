@@ -18,7 +18,7 @@ LOGOS = D("docs", "logos")
 MEDIA = ('linkedin', 'lnkd.in', 'twitter', 'x.com', 'youtube', 'gov.uk', 'europa.eu', 'oecd', 'dealroom', 'crunchbase', 'techcrunch',
          'sifted', 'bloomberg', 'reuters', 'ft.com', 'nvidia', 'bcg.com', 'investeurope', 'esa.int', 'wikipedia', 'chatgpt', 'google',
          'alleywatch', 'latamlist', 'techcabal', 'disrupt-africa', 'inc42', 'betakit', 'startupdaily', 'wamda', 'pandaily', 'entrackr',
-         'elreferente', 'maddyness', 'startupticker',
+         'elreferente', 'maddyness', 'startupticker', 'presse.bpifrance',
          'facebook', 'instagram', 'apple.com', 'wsj.com', 'cnbc', 'forbes', 'businessinsider', 'axios', 'pitchbook',
          'play.google', 'apps.apple', 'github', 'medium.com', 'notion.', 'linktr.ee', 'substack', 'f6s', 'wellfound', 'producthunt',
          'eu-startups', 'tech.eu', 'bit.ly', 't.co', 'tiktok', 'vimeo', 'spotify', 'eventbrite', 'angel.co', 'tracxn', 'cbinsights',
@@ -89,6 +89,12 @@ def make_logo(body):
     im2 = im.resize((nw, nh), Image.LANCZOS)
     out = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     out.paste(im2, ((128 - nw) // 2, (128 - nh) // 2))
+    # one flat colour filling its own box is a blank tile, not a logo (cesiumastro.com gave a plain black square)
+    vis = out.getchannel("A").point(lambda v: 255 if v > 32 else 0); bx = vis.getbbox()
+    px = [p[:3] for p in out.getdata() if p[3] > 32]
+    if not bx or not px: return None
+    if all(max(c[i] for c in px) - min(c[i] for c in px) <= 8 for i in range(3)) and len(px) >= 0.9 * (bx[2] - bx[0]) * (bx[3] - bx[1]):
+        return None
     return out, max(w, h)
 
 def icon_links(html, base):
