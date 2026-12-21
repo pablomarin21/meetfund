@@ -74,6 +74,11 @@ English, `amount` a plain number: `2,9 millones de euros` is `2900000`, `CHF 1,5
   (rows of `date | name | sector | … | round size | round type | investors | lead investor`) lists Indian startups: `"country": "India"`,
   one object per row; a `–` round type is `Undisclosed`.
 - Elsewhere a bare `$` is US dollars.
+- `Crunchbase News` weekly lists ("The Week's 10 Biggest Funding Rounds") and other round-ups say who led each item ("led by X",
+  "with participation from Y"): those names go in that item's `lead_investors` and `investors`. Leave them empty only when the item
+  names nobody.
+- Take a figure as the article states it, in its own currency; never convert it to another currency or work it out from other
+  figures: if the article says `$2.4 million`, `amount` is `2400000`, `currency` `USD` and `amount_text` `$2.4 million`.
 
 ## Checks before you run ingest
 

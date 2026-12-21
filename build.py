@@ -216,17 +216,27 @@ for e in ext:
         a, cur = e.get('amount'), e.get('currency')
         if not isinstance(a, (int, float)) or a <= 0 or not cur:
             a = None
+        said = [(c, v) for c, v in (r.get('money') or [])] + money(t)
+        # a bare "$" is read as USD by money(); Australian or Canadian sources mean their own dollar by it
+        in_article = lambda a, cur: any((c == cur or (c == 'USD' and cur in LOCAL_DOLLAR)) and abs(a - v) / v < 0.011 for c, v in said)
+        if a is not None and not in_article(a, cur):
+            log.append(f"amount dropped {e['company']}: {a} {cur} is not in the article ({said[:4]})")
+            a = None
+        if a is None and (e.get('amount_text') or '').strip():
+            # the reader's own words for the amount ("NZ$500,000"), read again: kept only when the article states exactly that figure
+            got = {(c, round(v)) for c, v in money(e['amount_text'])}
+            if len(got) == 1:
+                wc, wv = got.pop()  # not c or v: those names are the build's own further down
+                if wc == 'USD' and cur in LOCAL_DOLLAR and not re.search(r'US\$|USD', e['amount_text']):
+                    wc = cur  # a bare "$" in an Australian or Canadian article
+                if in_article(wv, wc):
+                    log.append(f"amount from its own words {e['company']}: {e['amount_text']} = {wv} {wc}")
+                    a, cur = wv, wc
         if a is not None:
-            said = [(c, v) for c, v in (r.get('money') or [])] + money(t)
-            # a bare "$" is read as USD by money(); Australian or Canadian sources mean their own dollar by it
-            if not any((c == cur or (c == 'USD' and cur in LOCAL_DOLLAR)) and abs(a - v) / v < 0.011 for c, v in said):
-                log.append(f"amount dropped {e['company']}: {a} {cur} is not in the article ({said[:4]})")
-                a = None
-            else:
-                eur = fx.to_eur(a, cur, r['date'])
-                if eur is None:
-                    log.append(f"amount not converted {e['company']}: no euro rate for {cur}")
-                a = eur
+            eur = fx.to_eur(a, cur, r['date'])
+            if eur is None:
+                log.append(f"amount not converted {e['company']}: no euro rate for {cur}")
+            a = eur
     if a is not None:
         a = round(float(a))
     st = e.get('stage') if e.get('stage') in STAGES else 'Undisclosed'
