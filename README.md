@@ -17,7 +17,7 @@ EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (S
 
 - `pipeline/fetch_new.py` reads the sources' feeds. Only metadata is kept in `data/articles.json`: title, link, date, tags, outbound links and the amounts quoted. Article text is never stored here: it waits in the git-ignored `work/queue.jsonl` until it has been read.
 - `scripts/extract.sh` has Claude read the queued articles to a fixed schema (`pipeline/EXTRACT.md`), in batches; `pipeline/ingest.py` checks each batch before it is merged.
-- `build.py` checks every amount against the amounts in the article, converts other currencies to euros at the ECB reference rate of the day (`pipeline/fx.py`, rates from the free Frankfurter API), merges investor spellings, merges a round reported by several sources, geocodes cities (OpenStreetMap Nominatim), and writes the static site to `docs/`.
+- `build.py` checks every amount against the amounts in the article, converts other currencies to euros at the ECB reference rate of the day (`pipeline/fx.py`, rates from the free Frankfurter API), merges investor spellings (`data/aliases.json`: the spellings of one firm, and look-alike names of different firms that are never merged; names that may still be one firm are listed in `data/duplicados.md` for a person to decide; `python3 -I scripts/test_aliases.py` checks it), merges a round reported by several sources, geocodes cities (OpenStreetMap Nominatim), and writes the static site to `docs/`.
 - `pipeline/world.json` lists every country with its ISO codes and region.
 - The "startups raising now" listings live behind a small API (`supabase/functions/raised-startups`).
 - It updates every day: see `ROUTINE.md`.

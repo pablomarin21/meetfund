@@ -7,9 +7,10 @@ Inputs (all committed):
   data/geo_cities.json coordinates of each (city, country)
   data/fx.json         ECB euro reference rates, to convert amounts
   data/investor_kinds.json  which investor names are business angels or angel networks (pipeline/investor_kinds.py)
+  data/aliases.json    spellings of one investor, counted as one, and look-alike names of different firms (pipeline/aliases.py)
 Checks every extracted amount against the amounts in the article, converts it to euros, cleans investor names, merges spellings,
 merges the same round reported by several sources, attaches the sources, and writes docs/rounds.json, docs/w/<lang>.json,
-docs/geo.json and one page per language.
+docs/geo.json and one page per language, and data/duplicados.md: the investor names that may still be one firm, for a person.
 Run: python3 -I build.py [--geo N]   (N = most new cities to look up, default 40)
 """
 import json, re, collections, unicodedata, os, sys, datetime, shutil, html
@@ -25,6 +26,7 @@ from money import money  # noqa: E402
 from world import WORLD, country  # noqa: E402
 from fetch_new import NAME, MULTI  # noqa: E402
 import fx  # noqa: E402
+import aliases  # noqa: E402
 
 raw = {x['id']: x for x in json.load(open(os.path.join(D, 'articles.json')))}
 ext = json.load(open(os.path.join(D, 'extracted.json')))
@@ -286,18 +288,17 @@ def base(s):
         if s.endswith(suf) and len(s) - len(suf) >= 4:
             return s[:-len(suf)]
     return s
-ALIAS = {'NEA': 'New Enterprise Associates', 'Twenty Minute VC': '20VC'}  # the same firm under two names: counted as one
-forms = collections.defaultdict(collections.Counter)
-for r in rows:
-    for x in r['v']:
-        forms[base(slug(ALIAS.get(x, x)))][x] += 1
-canon = {}
-for b, c in forms.items():
-    best = max(c.items(), key=lambda kv: (kv[1], len(kv[0])))[0]
-    for x in c:
-        canon[x] = best
-        if x != best:
-            log.append(f'investor merge: {x} -> {best}')
+# data/aliases.json: spellings of one firm (counted as one) and look-alike names of different firms (never merged); pipeline/aliases.py
+SAME, DIFFERENT = aliases.load()
+for e in aliases.check(SAME, DIFFERENT):
+    print('aliases.json:', e)
+spell = collections.Counter(x for r in rows for x in dict.fromkeys(r['v'] + r['l']))
+canon, refused = aliases.canon(spell, lambda x: base(slug(x)), SAME, DIFFERENT)
+canon = {x: y for x, y in canon.items() if x != y}
+for x, y in sorted(canon.items()):
+    log.append(f'investor merge: {x} -> {y}')
+for a, b in refused:
+    log.append(f'investor merge refused (different firms in aliases.json): {a} / {b}')
 for r in rows:
     r['v'] = list(dict.fromkeys(canon.get(x, x) for x in r['v']))
     r['l'] = list(dict.fromkeys(canon.get(x, x) for x in r['l']))
@@ -387,6 +388,8 @@ for r in out:
         k = root(slug(x))
         if k and len(x) > len(longest.get(k, '')):
             longest[k] = x
+    # as before aliases.json: one round that names two spellings of one root names one firm (Lightspeed and Lightspeed Venture
+    # Partners in a US round); different keeps names apart when rounds are counted, above
     same = {x: longest.get(root(slug(x)), x) for x in r['v'] + r['l']}
     for x, y in same.items():
         if x != y:
@@ -396,6 +399,16 @@ for r in out:
 for r in out:
     for f in ('_lock', '_same', '_ds', '_ids'):
         r.pop(f, None)
+
+# names that may still be one firm, for a person to decide: data/duplicados.md (in Spanish, for the owner)
+nrounds, ncountry = collections.Counter(), collections.defaultdict(collections.Counter)
+for r in out:
+    for x in dict.fromkeys(r['v'] + r['l']):
+        nrounds[x] += 1
+        if r.get('co'):
+            ncountry[x][r['co']] += 1
+with open(os.path.join(ROOT, 'data', 'duplicados.md'), 'w') as f:
+    f.write(aliases.report(nrounds, ncountry, canon, SAME, DIFFERENT))
 
 # coordinates for the globe (new cities are looked up, at most --geo a run)
 from geocode import fill  # noqa: E402

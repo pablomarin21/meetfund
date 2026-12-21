@@ -1,0 +1,280 @@
+# Inversores: posibles duplicados
+
+Lo genera `build.py` en cada compilación. Los nombres de abajo comparten las mismas palabras una vez quitadas «Capital», «Ventures», «Fund», «LLC»… y todavía cuentan como firmas distintas. Para decidir, escribe en `data/aliases.json`:
+
+- si son la misma firma: en `same`, `"Nombre que sobra": "Nombre que se queda"`;
+- si son firmas distintas: en `different`, `["Nombre A", "Nombre B"]`, y desaparecen de esta lista.
+
+Dudosos: 37 grupos. Ya unidos: 229 grafías. Separados a propósito: 24 pares.
+
+- **valor**: Valor Equity Partners (7 rondas; United States) · Valor Capital Group (2 rondas; United States, Brazil) · Valor (1 ronda; United States)
+- **eic**: EIC Fund (7 rondas; Germany, Iceland) · EIC (1 ronda; Iceland)
+- **morgan stanley**: Morgan Stanley Investment Management (4 rondas; United States, Spain) · Morgan Stanley (3 rondas; United States, Brazil)
+- **d e shaw**: D. E. Shaw & Co (3 rondas; United States) · D. E. Shaw Ventures (3 rondas; United States, United Kingdom)
+- **goldman sachs**: Goldman Sachs (3 rondas; Brazil, Canada) · Goldman Sachs Growth Equity (3 rondas; United States)
+- **catalyst**: Catalyst Fund (2 rondas; Nigeria, Tanzania) · Catalyst (1 ronda; Brazil) · Catalyst Investors (1 ronda; United States) · Growth Catalyst Investment Company (1 ronda; Saudi Arabia)
+- **together**: Together Fund (3 rondas; United States, India) · Together Ventures (1 ronda; United Kingdom) · Ventures Together (1 ronda; United Kingdom)
+- **bdc**: BDC Capital (3 rondas; Canada) · BDC (1 ronda; Canada)
+- **ebrd**: EBRD (3 rondas; Bulgaria, United Kingdom) · EBRD Venture Capital (1 ronda; Poland)
+- **kfw**: KfW (2 rondas; Germany, Switzerland) · KfW Capital (2 rondas; Germany)
+- **neon**: Neon Fund (3 rondas; India, United States) · Neon (1 ronda; United States)
+- **sands**: Sands Capital Ventures (3 rondas; United States, Austria) · Sands Capital (1 ronda; Sweden)
+- **superangel**: SuperAngel (2 rondas; Estonia, United States) · SuperAngel.Fund (2 rondas; United States)
+- **vista**: Vista Equity Partners (3 rondas; United States) · Vista (1 ronda; United States)
+- **diffusion**: Diffusion (2 rondas; United States) · Diffusion Capital Partners (1 ronda; Germany)
+- **hanwha**: Hanwha Asset Management (2 rondas; United States) · Hanwha (1 ronda; United States)
+- **innovation x**: Innovation X (2 rondas; United States) · Innovation X Advisors (1 ronda; United States)
+- **j p morgan**: J.P. Morgan Growth Equity Partners (2 rondas; United States) · J.P. Morgan Asset Management (1 ronda; United States)
+- **keen**: Keen Venture Partners (2 rondas; Germany, France) · Keen (1 ronda; Germany)
+- **stargazer**: Stargazer Fund (2 rondas; India) · Stargazer (1 ronda; India)
+- **201**: 201 (1 ronda; Italy) · 201 Ventures (1 ronda; Germany)
+- **alter**: Alter VC (1 ronda; Brazil) · Alter Venture Partners (1 ronda; United States)
+- **at t**: AT&T (1 ronda; United States) · AT&T Ventures (1 ronda; United States)
+- **axian**: Axian (1 ronda; ?) · Axian Investment Partners (1 ronda; United States)
+- **blue lion**: Blue Lion (1 ronda; United States) · Blue Lion Global (1 ronda; United Kingdom)
+- **bradesco**: Bradesco (1 ronda; Uruguay) · Bradesco Venture Capital (1 ronda; Brazil)
+- **drw**: DRW (1 ronda; France) · DRW Venture Capital (1 ronda; United States)
+- **golub**: Golub Capital (1 ronda; United States) · Golub Growth (1 ronda; Canada)
+- **haufe**: Haufe (1 ronda; Germany) · Haufe Group Ventures (1 ronda; Germany)
+- **itau**: Itaú Asset (1 ronda; Brazil) · Itaú Ventures (1 ronda; Colombia)
+- **logos**: Logos (1 ronda; Italy) · Logos Fund (1 ronda; United States)
+- **macquarie**: Macquarie Asset Management (1 ronda; United States) · Macquarie Capital Venture Capital (1 ronda; Belgium)
+- **mirae**: Mirae Asset Capital (1 ronda; United States) · Mirae Asset Venture Investments (1 ronda; India)
+- **propel**: Propel Capital (1 ronda; Sweden) · Propel Venture Partners (1 ronda; Brazil)
+- **research**: Capital Research (1 ronda; Sweden) · Capital Research Global Investors (1 ronda; United States)
+- **sprout**: Sprout Fund (1 ronda; Canada) · Sprout Venture Partners (1 ronda; India)
+- **xyz**: XYZ (1 ronda; United Kingdom) · XYZ Venture Capital (1 ronda; United States)
+
+## Ya unidos
+
+- 13books Capital ← 13Books Capital
+- 20VC ← Twenty Minute VC
+- 2100 Ventures ← 2100
+- 3i Partners ← VC 3i Partners
+- a16z speedrun ← a16z Speedrun
+- Abstract ← Abstract Ventures
+- Abu Dhabi Investment Authority (ADIA) ← ADIA
+- Accion Ventures ← Accion
+- Activant Capital ← Activant
+- Activate ← Activate Capital
+- Airtree ← Airtree Ventures
+- Album Ventures ← Album VC
+- alfa8 ← Alfa8
+- Alive VC ← ALIVE Ventures
+- Alpha Wave Global ← Alpha Wave
+- Altimeter Capital ← Altimeter
+- Amplify Partners ← Amplify · Amplify Capital
+- ARCH Venture Partners ← Arch Venture Partners
+- Archangel ← Archangel Ventures
+- ARCHIV ← Archiv
+- Arm Holdings ← Arm
+- Arāya Ventures ← Araya · Araya Ventures
+- Atreides Management ← Atreides
+- AUM Ventures ← Aum Ventures
+- Avenir ← Avenir Growth Capital
+- BAI capital ← BAI Capital
+- Balderton Capital ← Balderton
+- BDC Thrive Venture Fund ← BDC Capital Thrive Fund
+- Benchmark ← Benchmark Capital
+- Berkeley SkyDeck Fund ← Berkeley SkyDeck
+- Beyond Seed ← BeyondSeed
+- Blackbird ← Blackbird Ventures
+- BlackFin Capital Partners ← BlackFin
+- BlackSoil Capital ← BlackSoil
+- BluStone Capital ← BluStone
+- Bond ← BOND
+- Boost VC ← Boost
+- Bpifrance ← BPI France · BPIFrance
+- Breega ← BREEGA
+- Bright Pixel Capital ← Bright Pixel
+- Bynd Venture Capital ← Bynd
+- Cambium Capital Partners ← Cambium Capital
+- CapitalG ← Capital G
+- Capnamic Ventures ← Capnamic
+- CDP Venture Capital ← CDP Venture Capital SGR · CDP Venture Capital Sgr
+- Citi Ventures ← Citi
+- Clearlake Capital Group ← Clearlake · Clearlake Capital
+- Cloudberry Ventures ← Cloudberry VC
+- Costanoa Ventures ← Costanoa
+- Council ← Council Capital
+- Crane Venture Partners ← Crane Ventures
+- Crédit Agricole Alpes Développement (C2AD) ← C2AD
+- Curiosity VC ← Curiosity · CuriosityVC
+- D. E. Shaw Ventures ← D.E. Shaw
+- Definition ← Definition Capital
+- Didac Lee ← Dídac Lee
+- Dragoneer Investment Group ← Dragoneer
+- e2vc ← E2VC
+- EBRD ← European Bank for Reconstruction and Development (EBRD)
+- EIC Fund ← European Innovation Council (EIC) Fund · European Innovation Council Fund (EIC Fund)
+- Eli Lilly ← Eli Lilly and Company
+- Eniac Ventures ← ENIAC Ventures · Eniac
+- Enrission India Capital ← ENRISSION INDIA CAPITAL · Enrission India Capital Inc
+- Entree Capital ← Entrée Capital
+- Essence VC ← Essence
+- European Investment Fund ← EIF · European Investment Fund (EIF)
+- f7 Ventures ← F7 Ventures
+- FEN Ventures ← Fen Ventures
+- Fidelity ← Fidelity Management
+- FirstMark ← FirstMark Capital
+- Firstminute Capital ← firstminute capital
+- FIRSTPICK VC ← FirstPick
+- Flipkart Ventures ← Flipkart
+- Flying Fish Partners ← Flying Fish Ventures
+- Forbion ← Forbion Capital Partners
+- Foreground Capital ← Foreground
+- Fortino ← Fortino Capital · Fortino Ventures
+- Forward One ← FORWARD.one
+- Foundry Ventures ← Foundry Group
+- Genesis Ventures ← Genesis
+- Google Ventures ← Google
+- Great Wave Ventures ← Great Wave
+- Greylock ← Greylock Partners
+- Haatch ← Haatch Ventures
+- Headline ← Headline Ventures
+- HelloWorld ← helloworld
+- Henkel Ventures ← Henkel
+- High-Tech Gründerfonds ← HTGF · High-Tech Gründerfonds (HTGF)
+- Hummingbird Ventures ← Hummingbird
+- HV ← HV Capital
+- Hyderabad Angels ← Hyderabad Angels Fund
+- IAG Capital Partners ← IAG Capital
+- ICONIQ Capital ← ICONIQ · ICONIQ Growth · Iconiq
+- ifMagic Ventures ← IfMagic Ventures
+- Index Ventures ← Index
+- Info Edge Ventures ← Info Edge · Info Edge Group · InfoEdge Ventures
+- Innovation X ← Innovation X Capital
+- Inovo VC ← Inovo.vc
+- Insight Partners ← Insight Venture Partners
+- Intel Capital ← Intel
+- Interlagos Capital ← Interlagos
+- International Finance Corporation ← International Finance Corporation (IFC)
+- ISAI ← Isai
+- ISV Capital ← ISV
+- Janus Henderson Investors ← Janus Henderson
+- Jump Trading ← Jump Trading LLC
+- Kindred ← Kindred Ventures
+- Labcorp Venture Fund ← LabCorp Venture Fund
+- Lattice Capital ← Lattice
+- Launch Africa Ventures ← Launch Africa
+- Launch Capital ← LAUNCH
+- Legion VC ← Legion
+- Lightbank ← LightBank
+- Lightspeed ← Lightspeed Ventures
+- Long Journey Ventures ← Long Journey
+- Long View Ventures ← Longview Ventures
+- Lux Capital ← Lux Capital Management, LLC
+- Madrona ← Madrona Venture Group
+- Main Sequence ← Main Sequence Ventures
+- Marlinspike Capital ← Marlinspike
+- Maven 11 Capital ← Maven 11
+- Maverick Ventures ← Maverick Capital
+- MGF-Kavachh ← MGF Kavachh
+- Michael & Susan Dell Foundation ← Michael and Susan Dell Foundation
+- Mistral Ventures ← Mistral
+- Monashees ← MONASHEES
+- Montis VC ← Montis
+- Morgan Stanley Investment Management ← Morgan Stanley Investment Management (1GT)
+- Mubadala Capital ← Mubadala
+- National Reconstruction Fund Corporation ← National Reconstruction Fund
+- New Enterprise Associates ← NEA · New Enterprise Associates (NEA)
+- Newbond Holdings ← Newbond
+- Nexus Luxury Collection ← NEXUS Luxury Collection
+- noa ← Noa
+- Nordic Web Ventures ← Nordic Web
+- Norte Ventures ← Norte
+- NVIDIA ← Nvidia
+- OrbiMed ← Orbimed
+- Orios Venture Partners ← Orios Capital
+- OVNI Capital ← Ovni Capital
+- Pace Capital ← Pace Ventures
+- PactVC ← Pact
+- Paeonia Capital ← Paeonia · Paeonia Group
+- ParaFi Capital ← ParaFi
+- Passion Capital ← Passion
+- Pathlight ← Pathlight Ventures
+- Peak XV Partners ← Peak XV
+- Peercheque ← peercheque
+- Pershing Square Inc ← Pershing Square
+- pi Ventures ← Pi Ventures
+- Plug and Play ← Plug and Play Ventures
+- Point72 ← Point72 Ventures
+- Powerhouse Ventures ← Powerhouse Capital
+- PROfounders Capital ← PROfounders
+- Prosus Ventures ← Prosus
+- Prototype Capital ← PROTOTYPE
+- PSG Equity ← PSG
+- Purdue Innovates Ventures ← Purdue Innovates
+- QED Investors ← QED
+- Qualcomm Ventures ← Qualcomm
+- Quona Capital ← Quona
+- Reach Capital ← Reach
+- Redpoint ← Redpoint Ventures
+- Reinventure Capital ← Reinventure
+- Repeat Ventures ← Repeat.vc
+- Ripple Ventures ← Ripple
+- Rock Creek ← RockCreek
+- Salesforce Ventures ← Salesforce
+- Samsung Next ← Samsung NEXT
+- Sauce.VC ← Sauce · Sauce.Vc · Sauce.vc
+- Sequel ← sequel
+- Sequoia Capital ← Sequoia
+- Sequoia Capital Global Equities ← Sequoia Global Equities
+- Serena Ventures ← Serena · Serena Capital
+- Shakti VC ← SHAKTI
+- Shine Ventures ← Shine Capital
+- Side Stage Ventures ← SideStage Ventures
+- Silicon Catalyst Ventures ← Silicon Catalyst
+- SmartFin ← Smartfin
+- Sorenson Capital ← Sorenson Ventures
+- Square Peg ← Square Peg Capital · Square Peg Ventures
+- Standard Capital ← Standard
+- SteerX Ventures ← SteerX VC
+- Streamlined Ventures ← Streamlined
+- SuperAngel ← Superangel
+- Sure Valley Ventures ← Sure Valley Ventures (SVV)
+- Tether ← Tether Capital · Tether Ventures
+- Tiger Global Management ← Tiger Global
+- Titan Capital ← Titan Ventures
+- TLcom Capital Partners ← TLCOM
+- Transition Venture Capital ← Transition VC
+- UK Sovereign AI Fund ← U.K. Sovereign AI Fund
+- Uncorrelated Ventures ← Uncorrelated
+- Vertex Ventures Southeast Asia & India ← Vertex Ventures SEA & India · Vertex Ventures SEA and India · Vertex Ventures Southeast Asia and India
+- Verve Ventures ← Verve Ventures VC
+- Visa Ventures ← Visa
+- Watchfire Ventures ← Watchfire
+- Waterbridge Ventures ← WaterBridge Ventures
+- Waves Capital ← Waves Capital Partners
+- Wellington Management ← Wellington Capital Management
+- Wintermute Ventures ← Wintermute
+- Wyser VC ← Wyser
+- Zero Prime Ventures ← ZeroPrime
+- Zoom ← Zoom Ventures
+
+## Separados a propósito
+
+- A* ≠ A+ Ventures
+- Activate ≠ Activate Capital Partners
+- Capital Factory ≠ Factory
+- Capital International Investors ≠ Invest International
+- Capri Global ≠ Capri Ventures
+- Catalyst Fund ≠ Catalyst Investors
+- Climate Capital ≠ Climate Investment
+- Construct Capital ≠ Construct Venture
+- Detroit Venture Partners ≠ Invest Detroit Ventures
+- Founders Capital ≠ Founders Fund
+- Founders Capital ≠ Global Founders Capital
+- Founders Fund ≠ Global Founders Capital
+- Fulcrum Equity Partners ≠ Fulcrum Global Capital
+- Good Capital ≠ Good Growth Capital
+- Lattice Capital ≠ Lattice Fund
+- Lightspeed ≠ Lightspeed Venture Partners
+- NGP Energy Technology Partners ≠ National Grid Partners (NGP)
+- Nova Global ≠ Nova Ventures
+- Scale Capital ≠ Scale Investors
+- Scale Capital ≠ Scale Venture Partners
+- Scale Investors ≠ Scale Venture Partners
+- Tribe Capital ≠ Tribe Global Ventures
+- Valor Capital Group ≠ Valor Equity Partners
+- Virta Equity ≠ Virta Ventures

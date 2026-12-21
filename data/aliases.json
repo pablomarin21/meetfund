@@ -1,0 +1,157 @@
+{
+  "_": "Investor names: the same firm under several spellings counts as one (build.py applies this before counting, pipeline/aliases.py). same: a spelling -> the name it counts under (the most used spelling, so logos and links keep working). different: names that look alike but are other firms; they are never merged across rounds, not even by the automatic rule (one name is the other plus Capital, Partners...). Names that only may be the same are listed in data/duplicados.md, rewritten by every build, for a person to decide; write the decision here.",
+  "same": {
+    "NEA": "New Enterprise Associates",
+    "New Enterprise Associates (NEA)": "New Enterprise Associates",
+    "Twenty Minute VC": "20VC",
+    "Insight Venture Partners": "Insight Partners",
+    "Lux Capital Management, LLC": "Lux Capital",
+    "ICONIQ Growth": "ICONIQ Capital",
+    "European Investment Fund (EIF)": "European Investment Fund",
+    "EIF": "European Investment Fund",
+    "CDP Venture Capital SGR": "CDP Venture Capital",
+    "QED": "QED Investors",
+    "Morgan Stanley Investment Management (1GT)": "Morgan Stanley Investment Management",
+    "Madrona Venture Group": "Madrona",
+    "Janus Henderson": "Janus Henderson Investors",
+    "High-Tech Gründerfonds (HTGF)": "High-Tech Gründerfonds",
+    "HTGF": "High-Tech Gründerfonds",
+    "Crane Ventures": "Crane Venture Partners",
+    "Wellington Capital Management": "Wellington Management",
+    "Clearlake Capital": "Clearlake Capital Group",
+    "Forbion Capital Partners": "Forbion",
+    "National Reconstruction Fund": "National Reconstruction Fund Corporation",
+    "Eli Lilly and Company": "Eli Lilly",
+    "Michael and Susan Dell Foundation": "Michael & Susan Dell Foundation",
+    "Dragoneer": "Dragoneer Investment Group",
+    "International Finance Corporation (IFC)": "International Finance Corporation",
+    "Transition VC": "Transition Venture Capital",
+    "Avenir Growth Capital": "Avenir",
+    "HV Capital": "HV",
+    "Verve Ventures VC": "Verve Ventures",
+    "Vertex Ventures Southeast Asia and India": "Vertex Ventures Southeast Asia & India",
+    "Vertex Ventures SEA & India": "Vertex Ventures Southeast Asia & India",
+    "Vertex Ventures SEA and India": "Vertex Ventures Southeast Asia & India",
+    "Enrission India Capital Inc": "Enrission India Capital",
+    "PSG": "PSG Equity",
+    "BlackFin": "BlackFin Capital Partners",
+    "European Innovation Council (EIC) Fund": "EIC Fund",
+    "European Innovation Council Fund (EIC Fund)": "EIC Fund",
+    "Cambium Capital": "Cambium Capital Partners",
+    "BDC Capital Thrive Fund": "BDC Thrive Venture Fund",
+    "TLCOM": "TLcom Capital Partners",
+    "Bynd": "Bynd Venture Capital",
+    "VC 3i Partners": "3i Partners",
+    "Alpha Wave": "Alpha Wave Global",
+    "Hyderabad Angels Fund": "Hyderabad Angels",
+    "Berkeley SkyDeck": "Berkeley SkyDeck Fund",
+    "Newbond": "Newbond Holdings",
+    "Sequoia Global Equities": "Sequoia Capital Global Equities",
+    "ISV": "ISV Capital",
+    "Sure Valley Ventures (SVV)": "Sure Valley Ventures",
+    "Waves Capital Partners": "Waves Capital",
+    "Orios Capital": "Orios Venture Partners",
+    "Arm": "Arm Holdings",
+    "European Bank for Reconstruction and Development (EBRD)": "EBRD",
+    "C2AD": "Crédit Agricole Alpes Développement (C2AD)",
+    "ADIA": "Abu Dhabi Investment Authority (ADIA)"
+  },
+  "different": [
+    [
+      "Lightspeed",
+      "Lightspeed Venture Partners"
+    ],
+    [
+      "Founders Fund",
+      "Founders Capital"
+    ],
+    [
+      "Founders Fund",
+      "Global Founders Capital"
+    ],
+    [
+      "Founders Capital",
+      "Global Founders Capital"
+    ],
+    [
+      "Valor Equity Partners",
+      "Valor Capital Group"
+    ],
+    [
+      "Scale Venture Partners",
+      "Scale Investors"
+    ],
+    [
+      "Scale Venture Partners",
+      "Scale Capital"
+    ],
+    [
+      "Scale Investors",
+      "Scale Capital"
+    ],
+    [
+      "Catalyst Fund",
+      "Catalyst Investors"
+    ],
+    [
+      "Detroit Venture Partners",
+      "Invest Detroit Ventures"
+    ],
+    [
+      "Activate Capital Partners",
+      "Activate"
+    ],
+    [
+      "Construct Capital",
+      "Construct Venture"
+    ],
+    [
+      "Factory",
+      "Capital Factory"
+    ],
+    [
+      "Good Growth Capital",
+      "Good Capital"
+    ],
+    [
+      "Tribe Capital",
+      "Tribe Global Ventures"
+    ],
+    [
+      "Invest International",
+      "Capital International Investors"
+    ],
+    [
+      "Lattice Capital",
+      "Lattice Fund"
+    ],
+    [
+      "Virta Equity",
+      "Virta Ventures"
+    ],
+    [
+      "Climate Investment",
+      "Climate Capital"
+    ],
+    [
+      "Fulcrum Equity Partners",
+      "Fulcrum Global Capital"
+    ],
+    [
+      "Nova Ventures",
+      "Nova Global"
+    ],
+    [
+      "National Grid Partners (NGP)",
+      "NGP Energy Technology Partners"
+    ],
+    [
+      "A*",
+      "A+ Ventures"
+    ],
+    [
+      "Capri Global",
+      "Capri Ventures"
+    ]
+  ]
+}
