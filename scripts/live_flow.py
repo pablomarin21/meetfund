@@ -39,8 +39,13 @@ def post(body):
     try: return urllib.request.urlopen(rq, timeout=30).status
     except Exception as e: return str(e)
 def mails(addr):
-    """The emails the test copy kept for an address, newest first (staging only)."""
-    return [] if PROD else get(STAGE_API + '?mails=' + urllib.parse.quote(addr)).get('mails', [])
+    """The emails the test copy kept for an address during this run, newest first (staging only). Staging keeps them and the
+    addresses are the same on every run, so the ones that were there before the run started are left out."""
+    return [] if PROD else [m for m in get(STAGE_API + '?mails=' + urllib.parse.quote(addr)).get('mails', [])
+                            if (addr, m.get('created'), m.get('subject')) not in SEEN]
+SEEN = set()
+for _a in (IMAIL, SMAIL):
+    SEEN.update((_a, m.get('created'), m.get('subject')) for m in mails(_a))
 def mail(addr, pred, ms=30000):
     end = time.time() + ms / 1000
     while time.time() < end:
@@ -221,7 +226,7 @@ with sync_playwright() as p:
             n0 = len(mails(IMAIL))
             pn.fill('#rc-mail', IMAIL); pn.click('#rcform button[type=submit]')
             ok('recovery: the answer says what happens next', until(pn, "() => /Si algún perfil usa esa dirección/.test((document.querySelector('#fmsg') || {}).innerText || '')"), T(pn, '#fmsg'))
-            r = mail(IMAIL, lambda m: 'Tu enlace privado' in m['subject'])
+            r = mail(IMAIL, lambda m: 'Tu enlace privado' in m['subject'] and '#rc-i-' in m['text'])
             rl = link(r, r'#rc-i-[a-z0-9]+\.\d+\.[A-Za-z0-9_-]{22}')
             ok('recovery email: one link for the profile, valid for an hour', r and rl and rl.startswith('#rc-i-%s.' % inv[0]) and len(mails(IMAIL)) == n0 + 1 and 'una hora' in r['text'], (r or {}).get('text', '')[:300])
             boot(pn, re.sub(r'\.[A-Za-z0-9_-]{22}$', '.AAAAAAAAAAAAAAAAAAAAAA', rl or '#rc-i-x.1.y'))
