@@ -358,6 +358,11 @@ td .nm{font-weight:700}
 .icard .av{border-radius:50%;background:var(--tint-s);color:var(--sea2)}
 .cta-card{background:linear-gradient(150deg,var(--deep),var(--deep2));color:var(--cream);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;min-height:180px}
 .cta-card p{font-size:17px}
+.first{grid-column:1/-1;background:linear-gradient(150deg,var(--deep),var(--deep2));color:var(--cream);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.first h3{font-family:var(--serif);font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0}.first p{font-size:17px;max-width:60ch;margin:0}.first .fsn{font-weight:600}
+.first .btn{background:var(--cta);border-color:var(--cta);color:#fff}
+.claim{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.claim p{margin:0}
+.clh{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
 .cta-card .btn{background:var(--cta);border-color:var(--cta);color:#fff;align-self:flex-start}
 .note{font-size:14px;margin-top:18px}
 .mine{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--sand);color:var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
@@ -1320,6 +1325,8 @@ function scard(s,why){
  <div class="sc-a">${safeUrl(s.calendar)?`<a class="btn em sm" href="${esc(safeUrl(s.calendar))}" ${REL}>${esc(t('st.book'))}</a>`:''}<button class="btn ghost sm" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></article>`;
 }
 const ctaCard=()=>`<div class="cta-card"><p>${esc(t(SL&&SL.length?'st.homep':'st.none'))}</p><a class="btn" href="#list">${esc(t('st.cta'))}</a></div>`;
+// the directory while it is young: a plain count, and the way in
+const firstH=()=>`<div class="first"><h3>${esc(t('fs.h'))}</h3><p class="fsn">${esc(SL.length?t('fs.n',{x:t(SL.length===1?'st.n1':'st.n',{n:num(SL.length)}),y:t(IL.length===1?'fs.i1':'fs.i',{n:num(IL.length)})}):t('fs.0'))}</p><p>${esc(t('fs.p'))}</p><a class="btn em" href="#list">${esc(t('st.cta'))}</a></div>`;
 async function startupsHome(){
  const el=$('#s-home');await loadSL();
  el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.slice(0,2).map(s=>scard(s)).join('')+ctaCard();
@@ -1334,7 +1341,7 @@ async function raisingView(){
  const m=mine();const own=SL.filter(s=>m[s.id]);
  $('#s-mine').innerHTML=own.map(s=>`<div class="mine"><b>${esc(t('st.yours'))}:</b> ${esc(s.name)} <a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a></div>`).join('');
  $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t(rows.length===1?'st.n1':'st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.raising',{a:''}).trim())}</span></div>`:'';
- el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:(rows.map(s=>scard(s)).join('')+(SL.length&&!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
+ el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.length<5?firstH()+rows.map(s=>scard(s)).join(''):(rows.map(s=>scard(s)).join('')+(!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
 }
 function openStartup(id){
  const s=(SL||[]).find(x=>x.id===id);if(!s){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if((SL||[]).some(x=>x.id===id))openStartup(id);else gone()});return}
@@ -1715,12 +1722,13 @@ const fnavH=(submit,edit,del)=>edit?`<div class="fnav"><button class="btn em" ty
 /* an investor's public profile, and the form that creates it */
 function openIv(id){
  const v=IL.find(x=>x.id===id);if(!v){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if(IL.some(x=>x.id===id))openIv(id);else gone()});return}
- const m=imine(),all=(a,f,any)=>a.length?a.map(f).join(', '):t(any);
+ const m=imine(),all=(a,f,any)=>a.length?a.map(f).join(', '):t(any),ci=v.claim&&invMap.get(v.claim),cv=ci&&claimOf(ci)===v;
  const kv=[['Ticket',tkl(v.tmin,v.tmax)||'—'],[t('th.sectors'),all(v.sectors,sl,'iv.anyse')],[t('if.stages'),all(v.stages,stl,'iv.anyst')],[t('if.regions'),all(v.regions,g=>t('reg.'+g),'iv.anyre')],[t('if.type'),tyl(v.type)],[t('d.based'),v.country?cn(v.country):'—']];
  $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))}${v.created?' · '+esc(t('iv.listed',{d:fdy(day(v.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}${dvB(v)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}</div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b style="font-size:16px">${esc(b)}</b></div>`).join('')}</div>
   ${v.thesis?`<div><div class="lbl">${esc(t('iv.thesis'))}</div><p class="about">${esc(v.thesis)}</p></div>`:''}
+  ${cv?`<p class="claim">${esc(t('cl.is'))} <a href="#i-${esc(ci.s)}">${esc(ci.n)}</a> · ${esc(t('cl.rounds',{n:ci.c}))}</p>`:''}
   ${m[v.id]?'':`<div id="iv-rq"><div class="lbl">${esc(t('rq.h'))}</div><div class="sc-a">${rqAct(v)}</div><p class="mut" style="font-size:14px;margin-top:8px">${esc(t('rq.note'))}</p></div>`}
   ${safeUrl(v.website)?`<div class="src"><a href="${esc(safeUrl(v.website))}" ${REL}><small>${esc(t('st.site'))}</small><span>${esc(host(v.website))}</span></a></div>`:''}
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">${m[v.id]?`<a class="btn sm" href="#iedit-${esc(v.id)}.${esc(m[v.id])}">${esc(t('st.edit'))}</a>`:'<span></span>'}<button class="linkbtn" type="button" data-report="${esc(v.id)}" data-rk="investor">${esc(t('st.report'))}</button></div>
@@ -1777,13 +1785,15 @@ async function openIvForm(){
  if(Object.keys(m).length){const h=location.hash;await loadSL();if(location.hash!==h)return;
   const own=IL.find(v=>m[v.id]),id=own?own.id:SLerr?Object.keys(m)[0]:null;
   if(id){history.replaceState(null,'','#iedit-'+id+'.'+m[id]);openIvEdit(id,m[id]);return}}
- $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||'',...gPre(1)},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ const cl=CLAIM;CLAIM=null;
+ $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||'',...gPre(1),...(cl?cl.v:{})},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ if(cl)$('#iform').insertAdjacentHTML('afterbegin',`<p class="kx clh" style="grid-column:1/-1">${esc(t('cl.note',{n:cl.n}))}</p>`);
  const fm=$('#iform');wizard(fm,ivVals,ivCheck,ivErr);
  fm.addEventListener('submit',async e=>{
   e.preventDefault();if(!fm._w.last()){fm._w.next();return}
   const v=ivVals(),bad=ivCheck(v,true);if(bad){ivErr(bad);return}
   const btn=fm.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=t('fm.sending');
-  try{const r=await api({kind:'investor',op:'create',...v,consent:true,el:Date.now()-formOpened,...gCred()});
+  try{const r=await api({kind:'investor',op:'create',...v,...(cl?{claim:cl.s}:{}),consent:true,el:Date.now()-formOpened,...gCred()});
    setIMine(r.id,r.token);MS.th=thOf(v);saveTh();setRole('inv');await loadSL(true);await loadRQ(true);
    const link=location.href.split('#')[0]+'#iedit-'+r.id+'.'+r.token;
    $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.done'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db done"><p>${esc(t('if.keep'))}</p><div class="plink"><input readonly value="${esc(link)}" id="plink" aria-label="${esc(t('if.keep'))}"><button class="btn sm" type="button" id="pcopy">${esc(t('fm.copy'))}</button></div><div class="sc-a"><a class="btn em" href="#match-inv">${esc(t('if.see'))}</a><a class="btn ghost" href="#iv-${esc(r.id)}">${esc(t('iv.more'))}</a></div></div>`;
@@ -1895,14 +1905,38 @@ function openRound(id){
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function openInv(s){
- const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5);
+ const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5),stg=top(i.r.map(r=>st6(r.s)),3);
  $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t(i.k==='a'?'ity.Angel':i.k==='n'?'ik.net':'th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
-  <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div></div>
+  <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div>${stg.length?`<div><span>${esc(t('if.stages'))}</span><b>${esc(stg.map(stl).join(', '))}</b></div>`:''}</div>
   <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r,r.l.includes(i.n)?'led':'')).join('')}</div></div>
   <div><button class="btn sm" type="button" data-openinv="${esc(i.s)}">${esc(t('d.openin'))}</button></div>
+  ${claimH(i)}
  </div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ // a verified claim needs the directory, which this view may not have asked for yet: its block is redrawn when it comes
+ if(!SL&&invDom(i)){const h=location.hash;loadSL().then(()=>{const c=$('#dlg-c .claim');if(location.hash===h&&c&&claimOf(i))c.outerHTML=claimH(i)}).catch(()=>{})}
+}
+// the end of a database investor's sheet: its verified profile on Raised, or the way to claim it
+function claimH(i){
+ const dom=invDom(i),cl=claimOf(i);
+ return`<div class="claim">${cl?`<p>${dvB(cl)} ${esc(t('cl.on',{d:dom}))}</p><button class="btn sm" type="button" data-iv="${esc(cl.id)}">${esc(t('cl.see'))}</button>`
+  :`<p><b>${esc(t(i.k==='a'?'cl.q':'cl.qf',{n:i.n}))}</b> ${esc(t(dom?'cl.p':'cl.pa',{d:dom}))}</p><button class="btn sm" type="button" data-claim="${esc(i.s)}">${esc(t('cl.go'))}</button>`}</div>`;
+}
+// the website of an investor of the rounds database, when the logos found one
+const invDom=i=>okDom((D.il||{})[i.n])?D.il[i.n].toLowerCase():'';
+const atDom=(h,d)=>!!h&&!!d&&(h===d||h.endsWith('.'+d));
+// a directory profile that claims an investor of the database counts only when it is verified at that investor's own website:
+// an email confirmed at the profile's website, and that website is the one the database knows for the investor
+const claimOf=i=>{const d=invDom(i);return d?IL.find(v=>v.claim===i.s&&v.dv&&atDom(host(v.website||''),d)):null};
+// claiming it: the investor form, started from what the press says
+let CLAIM=null;
+function claimInv(s){
+ const i=invMap.get(s);if(!i)return;const dom=invDom(i);
+ CLAIM={s:i.s,n:i.n,v:{...(i.k==='a'?{name:i.n,type:'Angel'}:{firm:i.n,type:i.k==='n'?'Other':'VC'}),
+  sectors:top(i.r.map(r=>r.se),3).filter(x=>SECS().includes(x)),stages:top(i.r.map(r=>st6(r.s)),3),
+  regions:[...new Set(i.r.map(r=>I.REG[r.co]).filter(Boolean))],website:dom?'https://'+dom:''}};
+ location.hash='ilist';
 }
 let dlgDown=null;dlg.addEventListener('mousedown',e=>{dlgDown=e.target});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===dlg&&dlgDown===dlg&&!wzBusy()))dlg.close()});
@@ -1968,6 +2002,7 @@ document.addEventListener('click',e=>{
  const oi=e.target.closest('[data-openinv]');if(oi){const iv=invMap.get(oi.dataset.openinv);resetF({inv:iv.n});dlg.close();location.hash='rounds';return}
  const so=e.target.closest('[data-sort]');if(so){iSort=so.dataset.sort;invView();return}
  const ik=e.target.closest('[data-ik]');if(ik){iKind=ik.dataset.ik;iN=50;invView();return}
+ const cm=e.target.closest('[data-claim]');if(cm){claimInv(cm.dataset.claim);return}
  const ml=e.target.closest('[data-mail]');if(ml){const a=ml.dataset.mail.split('').reverse().join('');if(EMR.test(a))mailA(ml,a);return}
  const rv=e.target.closest('[data-reveal]');if(rv){rv.disabled=true;api({op:'reveal',id:rv.dataset.reveal}).then(j=>{const a=String(j.email||'');if(EMR.test(a))mailA(rv,a);else{rv.disabled=false;toast(t('err.generic'))}},er=>{rv.disabled=false;toast(t(er&&er.error==='rate'?'err.reveal':'err.generic'))});return}
  const gs=e.target.closest('[data-gsi]');if(gs){gStart(gs);return}

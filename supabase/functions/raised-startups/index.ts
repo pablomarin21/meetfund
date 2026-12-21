@@ -146,6 +146,8 @@ function cleanInv(b) {
   d.tmin = amt(b.tmin, 'tmin'); d.tmax = amt(b.tmax, 'tmax');
   if (d.tmin && d.tmax && d.tmin > d.tmax) bad('tmax');
   d.thesis = line(b.thesis, 300);
+  // claim: the investor of the rounds database this profile says it is (its slug on the site); the page shows it as theirs only once verified
+  d.claim = typeof b.claim === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(b.claim) ? b.claim : '';
   d.country = b.country ? (COUNTRIES.includes(b.country) ? b.country : bad('country')) : '';
   d.website = b.website ? (link(b.website) || bad('website')) : '';
   d.linkedin = b.linkedin ? (link(b.linkedin) || bad('linkedin')) : '';
@@ -164,7 +166,7 @@ const confirmed = d => !!d.email && d.mok === d.email;
 const under = (h, dom) => !!h && !!dom && (h === dom || h.endsWith('.' + dom));
 const dvOf = d => { const h = host(d.website || ''); return !!h && ((confirmed(d) && under(h, d.email.split('@')[1])) || under(h, d.ghd)); };
 
-const IPUBLIC = ['id', 'name', 'firm', 'type', 'sectors', 'stages', 'regions', 'tmin', 'tmax', 'thesis', 'country', 'website', 'dv', 'lang', 'created', 'updated'];
+const IPUBLIC = ['id', 'name', 'firm', 'type', 'sectors', 'stages', 'regions', 'tmin', 'tmax', 'thesis', 'country', 'website', 'dv', 'claim', 'lang', 'created', 'updated'];
 const ICONTACT = ['email', 'calendar', 'linkedin'];   // private: the owner sees them, and a startup whose request was accepted
 const IFULL = [...IPUBLIC, ...ICONTACT];
 // does a startup fit what an investor looks for? An empty list accepts anything; what the startup has not said is not held against it.
