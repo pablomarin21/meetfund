@@ -15,6 +15,10 @@
 -34.9282,
 138.5999
 ],
+"Aix-en-Provence|France": [
+43.5298,
+5.4475
+],
 "Alameda|United States": [
 37.7652,
 -122.2416
@@ -70,6 +74,10 @@
 "Aventura|United States": [
 25.9565,
 -80.1392
+],
+"Baar|Switzerland": [
+47.1952,
+8.5254
 ],
 "Baltimore|United States": [
 39.2909,
@@ -183,6 +191,10 @@
 50.8467,
 4.3525
 ],
+"Brétigny-sur-Orge|France": [
+48.61,
+2.3075
+],
 "Bucaramanga|Colombia": [
 7.1275,
 -73.1191
@@ -246,6 +258,14 @@
 "Christchurch|New Zealand": [
 -43.531,
 172.6364
+],
+"Clermont-Ferrand|France": [
+45.7775,
+3.0819
+],
+"Cleveland|United States": [
+41.4997,
+-81.6937
 ],
 "Cologne|Germany": [
 50.9384,
@@ -379,6 +399,10 @@
 48.2514,
 11.651
 ],
+"Geneva|Switzerland": [
+46.2018,
+6.1466
+],
 "Ghent|Belgium": [
 51.0538,
 3.725
@@ -459,6 +483,10 @@
 42.683,
 -89.0227
 ],
+"Janzé|France": [
+47.9577,
+-1.4972
+],
 "Jülich|Germany": [
 50.9221,
 6.3611
@@ -503,6 +531,10 @@
 34.6853,
 33.0333
 ],
+"Linköping|Sweden": [
+58.4098,
+15.6245
+],
 "Lisbon|Portugal": [
 38.7078,
 -9.1366
@@ -534,6 +566,10 @@
 "Lyon|France": [
 45.7578,
 4.832
+],
+"Madison|United States": [
+43.0747,
+-89.3842
 ],
 "Madrid|Spain": [
 40.4168,
@@ -639,6 +675,10 @@
 -5.8054,
 -35.2081
 ],
+"New South Wales|Australia": [
+-32.163,
+147.032
+],
 "New York|United States": [
 40.7127,
 -74.006
@@ -707,6 +747,10 @@
 40.4407,
 -80.0026
 ],
+"Plan-les-Ouates|Switzerland": [
+46.1683,
+6.1179
+],
 "Portland|United States": [
 45.5202,
 -122.6742
@@ -746,6 +790,10 @@
 "Reykjavík|Iceland": [
 64.146,
 -21.9422
+],
+"Rillieux-La-Pape|France": [
+45.8235,
+4.8994
 ],
 "Rio de Janeiro|Brazil": [
 -22.911,
@@ -838,6 +886,10 @@
 "Sofia|Bulgaria": [
 42.6977,
 23.3217
+],
+"Solon|United States": [
+41.8072,
+-91.4941
 ],
 "South San Francisco|United States": [
 37.6535,
@@ -978,6 +1030,10 @@
 "Zug|Switzerland": [
 47.168,
 8.5174
+],
+"Zurich|Netherlands": [
+53.1118,
+5.393
 ],
 "Zurich|Switzerland": [
 47.3744,

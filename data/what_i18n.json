@@ -11877,5 +11877,768 @@
 "de": "XR-Startup, das Extended-Reality-Technologien entwickelt.",
 "it": "Startup XR che sviluppa tecnologie di realtà estesa.",
 "pt": "Startup de XR desenvolvendo tecnologias de realidade estendida."
+},
+"891": {
+"es": "Financia startups de movilidad en etapa inicial en el Reino Unido y Europa para mejorar el transporte urbano.",
+"fr": "Finance les startups de mobilité en phase de démarrage au Royaume-Uni et en Europe pour améliorer les transports urbains.",
+"de": "Finanziert Early-Stage-Mobilitätsstartups in Großbritannien und Europa zur Verbesserung des städtischen Verkehrs.",
+"it": "Finanzia startup di mobilità in fase iniziale nel Regno Unito e in Europa per migliorare i trasporti urbani.",
+"pt": "Financia startups de mobilidade em estágio inicial no Reino Unido e Europa para melhorar o transporte urbano."
+},
+"892": {
+"es": "Construye una capa de inteligencia para dispositivos personales que ejecuta modelos de IA especializados localmente para privacidad y eficiencia.",
+"fr": "Crée une couche d'intelligence pour les appareils personnels qui exécute des modèles d'IA spécialisés localement pour la confidentialité et l'efficacité.",
+"de": "Entwickelt eine Intelligenzschicht für persönliche Geräte, die spezialisierte KI-Modelle lokal für Datenschutz und Effizienz ausführt.",
+"it": "Sviluppa uno strato di intelligenza per dispositivi personali che esegue modelli di IA specializzati localmente per privacy ed efficienza.",
+"pt": "Constrói uma camada de inteligência para dispositivos pessoais que executa modelos de IA especializados localmente para privacidade e eficiência."
+},
+"893": {
+"es": "Desarrolla sistemas de crecimiento de cristales de carburo de silicio y fabrica obleas SiC semiaislantes para aplicaciones semiconductoras.",
+"fr": "Développe des systèmes de croissance cristalline de carbure de silicium et fabrique des plaquettes SiC semi-isolantes pour les applications de semi-conducteurs.",
+"de": "Entwickelt Siliziumcarbid-Kristallzüchtungssysteme und stellt halbisol ierende SiC-Wafer für Halbleiteranwendungen her.",
+"it": "Sviluppa sistemi di crescita cristallina in carburo di silicio e produce wafer SiC semisolanti per applicazioni a semiconduttori.",
+"pt": "Desenvolve sistemas de crescimento de cristais de carbeto de silício e fabrica wafers SiC semi-isolantes para aplicações semicondutoras."
+},
+"894": {
+"es": "Proporciona servicios de gestión de asistencia sanitaria empresarial con clínicos e IA para ayudar a reducir costos de asistencia sanitaria.",
+"fr": "Fournit des services de gestion des soins de santé des employeurs avec des cliniciens et l'IA pour aider à réduire les coûts des soins de santé.",
+"de": "Bietet Arbeitgeber-Gesundheitsmanagement-Services mit Klinikern und KI zur Senkung der Gesundheitskosten.",
+"it": "Fornisce servizi di gestione dell'assistenza sanitaria aziendale con clinici e IA per ridurre i costi dell'assistenza sanitaria.",
+"pt": "Fornece serviços de gestão de assistência à saúde do empregador com clínicos e IA para ajudar a reduzir custos de saúde."
+},
+"895": {
+"es": "Crea mascarillas faciales y oculares de cuidado de la piel de hidrogel.",
+"fr": "Crée des masques de soin de la peau en hydrogel pour le visage et les yeux.",
+"de": "Stellt Hydrogel-Hautpflege-Gesichts- und Augenmasken her.",
+"it": "Crea maschere idrogel per la cura della pelle del viso e degli occhi.",
+"pt": "Cria máscaras de cuidados com a pele de hidrogel para rosto e olhos."
+},
+"896": {
+"es": "Plataforma de seguridad de datos nativa de IA para que las empresas descubran, clasifiquen, gobiernen y protejan datos sensibles.",
+"fr": "Plateforme de sécurité des données native de l'IA pour les entreprises afin de découvrir, classifier, gouverner et protéger les données sensibles.",
+"de": "KI-native Datensicherheitsplattform für Unternehmen zur Erkennung, Klassifizierung, Verwaltung und zum Schutz sensibler Daten.",
+"it": "Piattaforma di sicurezza dei dati nativa dell'IA per le aziende per scoprire, classificare, governare e proteggere i dati sensibili.",
+"pt": "Plataforma de segurança de dados nativa de IA para empresas descobrirem, classificarem, governarem e protegerem dados sensíveis."
+},
+"896.1": {
+"es": "Empresa de IA que desarrolla aprendizaje automático para robots y otros dispositivos físicos.",
+"fr": "Entreprise d'IA développant l'apprentissage automatique pour les robots et autres appareils physiques.",
+"de": "KI-Unternehmen, das maschinelles Lernen für Roboter und andere physische Geräte entwickelt.",
+"it": "Azienda di IA che sviluppa apprendimento automatico per robot e altri dispositivi fisici.",
+"pt": "Empresa de IA que desenvolve aprendizado de máquina para robôs e outros dispositivos físicos."
+},
+"896.2": {
+"es": "Desarrolla microreactores nucleares modulares para generación de electricidad en aplicaciones remotas, críticas y espaciales.",
+"fr": "Développe des microréacteurs nucléaires modulaires pour la production d'électricité dans les applications éloignées, critiques et spatiales.",
+"de": "Entwickelt modulare Kernmikroreaktoren zur Stromerzeugung in entfernten, kritischen und Raumanwendungen.",
+"it": "Sviluppa microreattori nucleari modulari per la generazione di elettricità in applicazioni remote, critiche e spaziali.",
+"pt": "Desenvolve microrreatores nucleares modulares para geração de eletricidade em aplicações remotas, críticas e espaciais."
+},
+"896.3": {
+"es": "Herramientas de investigación de IA y software para comprender, interpretar y dar forma a modelos de aprendizaje automático.",
+"fr": "Outils de recherche IA et logiciels pour comprendre, interpréter et façonner les modèles d'apprentissage automatique.",
+"de": "KI-Forschungswerkzeuge und Software zum Verstehen, Interpretieren und Gestalten von Machine-Learning-Modellen.",
+"it": "Strumenti di ricerca IA e software per comprendere, interpretare e modellare i modelli di apprendimento automatico.",
+"pt": "Ferramentas de pesquisa de IA e software para compreender, interpretar e moldar modelos de aprendizado de máquina."
+},
+"896.4": {
+"es": "Plataforma de seguridad de IA que monitorea, gestiona y protege los sistemas de IA empresarial.",
+"fr": "Plateforme de sécurité de l'IA qui surveille, gère et protège les systèmes d'IA d'entreprise.",
+"de": "KI-Sicherheitsplattform, die Unternehmens-KI-Systeme überwacht, verwaltet und schützt.",
+"it": "Piattaforma di sicurezza dell'IA che monitora, governa e protegge i sistemi di IA aziendale.",
+"pt": "Plataforma de segurança de IA que monitora, governa e protege sistemas de IA corporativos."
+},
+"896.5": {
+"es": "Empresa de tecnología financiera que desarrolla software para gestión de gastos corporativos y pagos comerciales.",
+"fr": "Entreprise de technologie financière développant des logiciels de gestion des dépenses d'entreprise et de paiements commerciaux.",
+"de": "Fintech-Unternehmen, das Software für Unternehmensausgabenmanagement und Geschäftszahlungen entwickelt.",
+"it": "Azienda di tecnologia finanziaria che sviluppa software per la gestione delle spese aziendali e i pagamenti commerciali.",
+"pt": "Empresa de tecnologia financeira que desenvolve software para gestão de despesas corporativas e pagamentos comerciais."
+},
+"896.6": {
+"es": "Plataforma de comunicación sanitaria y automatización de flujos de trabajo impulsada por IA para gestión del ciclo de ingresos.",
+"fr": "Plateforme de communication sanitaire et d'automatisation des flux de travail alimentée par l'IA pour la gestion du cycle de revenus.",
+"de": "KI-gestützte Plattform für Gesundheitskommunikation und Workflow-Automatisierung für das Revenue-Cycle-Management.",
+"it": "Piattaforma di comunicazione sanitaria e automazione dei flussi di lavoro basata su IA per la gestione del ciclo di ricavi.",
+"pt": "Plataforma de comunicação de saúde e automação de fluxo de trabalho alimentada por IA para gestão do ciclo de receita."
+},
+"896.7": {
+"es": "Utiliza biología del cáncer, microscopía multimodal e IA para potenciar la toma de decisiones clínicas.",
+"fr": "Utilise la biologie du cancer, la microscopie multimodale et l'IA pour améliorer la prise de décision clinique.",
+"de": "Nutzt Krebsbiologie, multimodale Mikroskopie und KI, um klinische Entscheidungsfindung zu unterstützen.",
+"it": "Utilizza la biologia del cancro, la microscopia multivariata e l'IA per potenziare il processo decisionale clinico.",
+"pt": "Usa biologia do câncer, microscopia multimodal e IA para potencializar a tomada de decisão clínica."
+},
+"896.8": {
+"es": "Permite a empresas Web3 aceptar pagos tradicionales y convertir criptomonedas a USD para pagos.",
+"fr": "Permet aux entreprises Web3 d'accepter les paiements traditionnels et de convertir les cryptomonnaies en USD pour les paiements.",
+"de": "Ermöglicht Web3-Unternehmen die Annahme traditioneller Zahlungen und die Umwandlung von Kryptowährungen in USD für Auszahlungen.",
+"it": "Consente alle aziende Web3 di accettare pagamenti tradizionali e convertire le criptovalute in USD per i pagamenti.",
+"pt": "Permite que empresas Web3 aceitem pagamentos tradicionais e convertam criptografia em USD para pagamentos."
+},
+"896.9": {
+"es": "Empresa de tecnología sanitaria que desarrolla soluciones de IA para participación de pacientes y gestión de la atención.",
+"fr": "Entreprise de technologie sanitaire développant des solutions d'IA pour l'engagement des patients et la gestion des soins.",
+"de": "Gesundheitstechnologieunternehmen, das KI-Lösungen für Patientenbeteiligung und Pflegemanagement entwickelt.",
+"it": "Azienda di tecnologia sanitaria che sviluppa soluzioni di IA per l'engagement dei pazienti e la gestione dell'assistenza.",
+"pt": "Empresa de tecnologia de saúde que desenvolve soluções de IA para engajamento de pacientes e gestão de cuidados."
+},
+"896.10": {
+"es": "Software para gestión de infraestructuras de red e IT, documentación y visibilidad operativa.",
+"fr": "Logiciel pour la gestion des infrastructures réseau et informatique, la documentation et la visibilité opérationnelle.",
+"de": "Software für Netzwerk- und IT-Infrastrukturverwaltung, Dokumentation und operative Transparenz.",
+"it": "Software per la gestione dell'infrastruttura di rete e IT, documentazione e visibilità operativa.",
+"pt": "Software para gerenciamento de infraestrutura de rede e TI, documentação e visibilidade operacional."
+},
+"896.11": {
+"es": "Diseña sistemas de fotónica integrada y motores de luz para computación cuántica, detección y comunicaciones.",
+"fr": "Conçoit des systèmes de photonique intégrée et des moteurs lumineux pour l'informatique quantique, la détection et les communications.",
+"de": "Entwirft integrierte Photonik-Systeme und Licht-Engines für Quantencomputer, Sensorik und Kommunikation.",
+"it": "Progetta sistemi di fotonici integrati e motori di luce per l'informatica quantistica, il rilevamento e le comunicazioni.",
+"pt": "Projeta sistemas de fotônica integrada e motores de luz para computação quântica, detecção e comunicações."
+},
+"896.12": {
+"es": "Conecta marcas con creadores de redes sociales a través de marketing de influencers y gestión de campañas.",
+"fr": "Connecte les marques avec les créateurs de médias sociaux grâce au marketing d'influenceurs et à la gestion de campagnes.",
+"de": "Verbindet Marken mit Social-Media-Erstellern durch Influencer-Marketing und Kampagnenverwaltung.",
+"it": "Collega marchi a creatori di social media attraverso marketing di influencer e gestione delle campagne.",
+"pt": "Conecta marcas com criadores de mídia social por meio de marketing de influenciadores e gerenciamento de campanhas."
+},
+"896.13": {
+"es": "Plataforma de mercados de capitales que apoya la financiación de proyectos de energía limpia e infraestructura crítica.",
+"fr": "Plateforme de marchés des capitaux soutenant le financement de projets d'énergie propre et d'infrastructure critique.",
+"de": "Kapitalmarktplattform zur Unterstützung der Finanzierung von Projekten für saubere Energie und kritische Infrastruktur.",
+"it": "Piattaforma di mercati dei capitali che sostiene il finanziamento di progetti di energia pulita e infrastrutture critiche.",
+"pt": "Plataforma de mercados de capitais que apoia o financiamento de projetos de energia limpa e infraestrutura crítica."
+},
+"896.14": {
+"es": "Plataforma en línea que ofrece terapia y gestión de medicamentos para condiciones psiquiátricas.",
+"fr": "Plateforme en ligne offrant une thérapie et une gestion des médicaments pour les conditions psychiatriques.",
+"de": "Online-Plattform, die Therapie und Medikamentenverwaltung für psychiatrische Erkrankungen anbietet.",
+"it": "Piattaforma online che offre terapia e gestione dei farmaci per condizioni psichiatriche.",
+"pt": "Plataforma online que oferece terapia e gerenciamento de medicamentos para condições psiquiátricas."
+},
+"896.15": {
+"es": "Empresa de IA que desarrolla modelos fundacionales y software para ingeniería y diseño asistido por computadora.",
+"fr": "Entreprise d'IA développant des modèles fondamentaux et des logiciels pour l'ingénierie et la conception assistée par ordinateur.",
+"de": "KI-Unternehmen, das Grundlagenmodelle und Software für Ingenieurwesen und computergestützte Konstruktion entwickelt.",
+"it": "Azienda di IA che sviluppa modelli fondamentali e software per l'ingegneria e la progettazione assistita da computer.",
+"pt": "Empresa de IA que desenvolve modelos fundacionais e software para engenharia e projeto assistido por computador."
+},
+"896.16": {
+"es": "Software de operaciones de ingresos para alinear la planificación de ventas con la ejecución operativa.",
+"fr": "Logiciel d'opérations commerciales pour aligner la planification des ventes à l'exécution opérationnelle.",
+"de": "Revenue-Operations-Software zur Abstimmung der Vertriebsplanung mit der operativen Ausführung.",
+"it": "Software di revenue operations per allineare la pianificazione delle vendite all'esecuzione operativa.",
+"pt": "Software de operações de receita para alinhar o planejamento de vendas à execução operacional."
+},
+"896.17": {
+"es": "Soluciones de verificación de identidad y prevención de fraudes impulsadas por IA para interacciones digitales.",
+"fr": "Solutions de vérification d'identité et de prévention de la fraude alimentées par l'IA pour les interactions numériques.",
+"de": "KI-gestützte Lösungen für Identitätsverifizierung und Betrugsprävention für digitale Interaktionen.",
+"it": "Soluzioni di verifica dell'identità e prevenzione delle frodi alimentate da IA per le interazioni digitali.",
+"pt": "Soluções de verificação de identidade e prevenção de fraude alimentadas por IA para interações digitais."
+},
+"896.18": {
+"es": "Plataforma educativa impulsada por IA que conecta enseñanza, aprendizaje, evaluación y apoyo estudiantil.",
+"fr": "Plateforme éducative alimentée par l'IA connectant l'enseignement, l'apprentissage, l'évaluation et le soutien aux étudiants.",
+"de": "KI-gestützte Bildungsplattform, die Unterricht, Lernen, Bewertung und Studentenunterstützung verbindet.",
+"it": "Piattaforma educativa alimentata da IA che connette insegnamento, apprendimento, valutazione e supporto studentesco.",
+"pt": "Plataforma educacional alimentada por IA conectando ensino, aprendizagem, avaliação e suporte estudantil."
+},
+"896.19": {
+"es": "Software impulsado por IA para monitoreo de construcción y gestión de proyectos.",
+"fr": "Logiciel alimenté par l'IA pour la surveillance de la construction et la gestion de projets.",
+"de": "KI-gestützte Software für Bauverwachung und Projektmanagement.",
+"it": "Software alimentato da IA per il monitoraggio della costruzione e la gestione del progetto.",
+"pt": "Software alimentado por IA para monitoramento de construção e gestão de projetos."
+},
+"896.20": {
+"es": "Software de teleoperación y servicios de operación remota de robots con datos de entrenamiento del mundo real.",
+"fr": "Logiciel de téléconduite et services de télécommande robotique avec données d'entraînement du monde réel.",
+"de": "Teleoperation-Software und Remote-Roboterservices mit echten Trainingsdaten.",
+"it": "Software di teleoperazione e servizi di funzionamento remoto di robot con dati di addestramento del mondo reale.",
+"pt": "Software de teleoperação e serviços de operação remota de robôs com dados de treinamento do mundo real."
+},
+"896.21": {
+"es": "Fabricante líder estadounidense de módulos celulares.",
+"fr": "Principal fabricant américain de modules cellulaires.",
+"de": "Führender amerikanischer Hersteller von Mobilfunkmodulen.",
+"it": "Principale produttore americano di moduli cellulari.",
+"pt": "Principal fabricante americano de módulos celulares."
+},
+"896.22": {
+"es": "Soluciones de infraestructura de IA que mejoran la eficiencia informática y reducen la energía para cargas de trabajo de IA.",
+"fr": "Solutions d'infrastructure IA améliorant l'efficacité informatique et réduisant l'énergie pour les charges de travail IA.",
+"de": "KI-Infrastrukturlösungen zur Verbesserung der Recheneffizienz und Verringerung der Energie für KI-Workloads.",
+"it": "Soluzioni di infrastruttura IA che migliorano l'efficienza informatica e riducono l'energia per i carichi di lavoro IA.",
+"pt": "Soluções de infraestrutura de IA melhorando eficiência de computação e reduzindo energia para cargas de trabalho de IA."
+},
+"896.23": {
+"es": "Software de IA para navegación de vehículos autónomos e inteligencia espacial.",
+"fr": "Logiciel IA pour la navigation des véhicules autonomes et l'intelligence spatiale.",
+"de": "KI-Software für autonome Fahrzeugnavigation und Raumungsintelligenz.",
+"it": "Software di IA per la navigazione dei veicoli autonomi e l'intelligenza spaziale.",
+"pt": "Software de IA para navegação de veículos autônomos e inteligência espacial."
+},
+"896.24": {
+"es": "Desarrolla semiconductores de diamante de ultra alta pureza y materiales térmicos para hardware avanzado.",
+"fr": "Développe des semi-conducteurs en diamant de très haute pureté et des matériaux thermiques pour le matériel avancé.",
+"de": "Entwickelt hochreine Diamantsemikonductoren und Thermalmaterialien für fortgeschrittene Hardware.",
+"it": "Sviluppa semiconduttori di diamante ultrapuri e materiali termici per hardware avanzato.",
+"pt": "Desenvolve semicondutores de diamante de ultra alta pureza e materiais térmicos para hardware avançado."
+},
+"896.25": {
+"es": "Reinventa el almacenamiento de archivos con tecnología de almacenamiento óptico.",
+"fr": "Réinvente le stockage d'archives avec la technologie de stockage optique.",
+"de": "Erfindet die Archivspeicherung mit optischer Speichertechnologie neu.",
+"it": "Reinventa l'archiviazione di archivi con la tecnologia di archiviazione ottica.",
+"pt": "Reinventa armazenamento de arquivo com tecnologia de armazenamento óptico."
+},
+"896.26": {
+"es": "Empresa estadounidense que fabrica actuadores de robots y motores de drones.",
+"fr": "Entreprise américaine fabricant des actionneurs de robots et des moteurs de drones.",
+"de": "Amerikanisches Unternehmen, das Roboter-Aktuatoren und Drohnen-Motoren herstellt.",
+"it": "Azienda americana che produce attuatori di robot e motori per droni.",
+"pt": "Empresa americana que fabrica atuadores de robôs e motores de drones."
+},
+"896.27": {
+"es": "Plataforma de IA que combina asistencia personal, automatización de codificación y herramientas de creación de contenido.",
+"fr": "Plateforme IA combinant assistance personnelle, automatisation du codage et outils de création de contenu.",
+"de": "KI-Plattform, die persönliche Assistenz, Code-Automatisierung und Content-Creation-Tools kombiniert.",
+"it": "Piattaforma di IA che combina assistenza personale, automazione della codifica e strumenti di creazione di contenuti.",
+"pt": "Plataforma de IA combinando assistência pessoal, automação de codificação e ferramentas de criação de conteúdo."
+},
+"898": {
+"es": "Spinout de CSIRO que desarrolla tecnología de energía solar térmica concentrada para producción de calor industrial.",
+"fr": "Spinout du CSIRO développant la technologie solaire thermique concentrée pour la production de chaleur industrielle.",
+"de": "CSIRO-Spinout, das konzentrierte Solarthermie-Technologie für industrielle Wärmeerzeugung entwickelt.",
+"it": "Spinout del CSIRO che sviluppa tecnologia solare termica concentrata per la produzione di calore industriale.",
+"pt": "Spinout do CSIRO desenvolvendo tecnologia solar térmica concentrada para produção de calor industrial."
+},
+"899": {
+"es": "Empresa de productos de consumo de múltiples categorías que opera seis marcas en cuidado de bebés, cuidado personal y bienestar.",
+"fr": "Entreprise de produits de consommation multi-catégories exploitant six marques dans les soins bébé, les soins personnels et le bien-être.",
+"de": "Multi-Kategorie-Konsumgüterunternehmen mit sechs Marken in den Bereichen Babypflege, Körperpflege und Wellness.",
+"it": "Azienda di prodotti di consumo multi-categoria che opera sei marchi nella cura dei bambini, cura personale e benessere.",
+"pt": "Empresa de produtos de consumo multi-categoria operando seis marcas em cuidados com bebês, cuidados pessoais e bem-estar."
+},
+"900": {
+"es": "Marca de cuidado de mascotas que proporciona productos de marca, distribución digital y venta minorista dirigida por peluquería.",
+"fr": "Marque de soin des animaux de compagnie offrant des produits de marque, la distribution numérique et le commerce de détail dirigé par le toilettage.",
+"de": "Heimische Haustierpflegemarke mit Markenprodukten, digitaler Verteilung und Grooming-orientiertem Einzelhandel.",
+"it": "Marchio di cura degli animali domestici che fornisce prodotti di marca, distribuzione digitale e vendita al dettaglio guidata dal grooming.",
+"pt": "Marca de cuidados com animais de estimação oferecendo produtos de marca, distribuição digital e varejo liderado por grooming."
+},
+"901": {
+"es": "Fondo de capital privado para crecimiento e internacionalización de empresas españolas.",
+"fr": "Fonds de capital-investissement pour la croissance et l'internationalisation des entreprises espagnoles.",
+"de": "Private-Equity-Fonds für Wachstum und Internationalisierung spanischer Unternehmen.",
+"it": "Fondo di private equity per la crescita e l'internazionalizzazione delle aziende spagnole.",
+"pt": "Fundo de capital privado para crescimento e internacionalização de empresas espanholas."
+},
+"902": {
+"es": "Moviliza capital para mejorar la vida de los niños en el África subsahariana mediante inversión de impacto.",
+"fr": "Mobilise le capital pour améliorer la vie des enfants en Afrique subsaharienne par l'investissement d'impact.",
+"de": "Mobilisiert Kapital zur Verbesserung des Lebens von Kindern in der Subsahara-Afrika durch Impact Investing.",
+"it": "Mobilita il capitale per migliorare la vita dei bambini nell'Africa subsahariana attraverso investimenti di impatto.",
+"pt": "Mobiliza capital para melhorar a vida das crianças na África subsaariana através de investimento de impacto."
+},
+"903": {
+"es": "Invierte en startups que transforman la protección de las familias e innovación aseguradora.",
+"fr": "Investit dans les startups transformant la protection des familles et l'innovation assurantielle.",
+"de": "Investiert in Startups, die Familienschutz und Versicherungsinnovation transformieren.",
+"it": "Investe in startup che trasformano la protezione delle famiglie e l'innovazione assicurativa.",
+"pt": "Investe em startups que transformam a proteção familiar e a inovação de seguros."
+},
+"904": {
+"es": "Construye infraestructura de cómputo para IA con capacidad de 10MW de potencia y almacenamiento soberano.",
+"fr": "Construit une infrastructure de calcul pour l'IA avec une capacité de 10MW d'électricité et un stockage souverain.",
+"de": "Baut Compute-Infrastruktur für KI mit 10MW Leistungskapazität und souveränem Speicher auf.",
+"it": "Costruisce infrastruttura di calcolo per l'IA con capacità di 10MW di energia e archiviazione sovrana.",
+"pt": "Constrói infraestrutura de computação para IA com capacidade de 10MW de energia e armazenamento soberano."
+},
+"905": {
+"es": "Construye centros de datos de IA ubicados en sitios de energía renovable para implementación más rápida.",
+"fr": "Construit des centres de données IA situés à côté des sources d'énergie renouvelable pour un déploiement plus rapide.",
+"de": "Baut KI-Rechenzentren am selben Standort wie erneuerbare Energiequellen für schnellere Bereitstellung auf.",
+"it": "Costruisce data center AI ubicati insieme a fonti di energia rinnovabile per distribuire più velocemente.",
+"pt": "Constrói centros de dados de IA colocalizados com fontes de energia renovável para implantação mais rápida."
+},
+"906": {
+"es": "Plataforma de reserva de citas médicas que conecta pacientes con proveedores de atención médica.",
+"fr": "Plateforme de réservation de rendez-vous médicaux connectant les patients aux prestataires de soins.",
+"de": "Medizinische Terminalplattform, die Patienten mit Gesundheitsanbietern verbindet.",
+"it": "Piattaforma di prenotazione appuntamenti medici che connette pazienti ai fornitori di assistenza sanitaria.",
+"pt": "Plataforma de agendamento de consultas médicas conectando pacientes com provedores de cuidados."
+},
+"907": {
+"es": "Un agente de ventas de IA que encuentra clientes potenciales interesados y gestiona campañas de prospección.",
+"fr": "Un agent commercial IA qui trouve des prospects intéressés et gère les campagnes de prospection.",
+"de": "Ein KI-Vertriebsagent, der interessierte Leads findet und Prospektierungskampagnen verwaltet.",
+"it": "Un agente di vendita IA che trova lead interessati e gestisce campagne di prospecting.",
+"pt": "Um agente de vendas com IA que encontra clientes em potencial interessados e gerencia campanhas de prospecção."
+},
+"908": {
+"es": "Proporciona una plataforma de datos para que los directores financieros agreguen y estructuren datos financieros y comerciales.",
+"fr": "Fournit une plateforme de données permettant aux directeurs financiers d'agréger et structurer les données financières et commerciales.",
+"de": "Bietet eine Datenplattform für CFOs zur Aggregation und Strukturierung von Finanz- und Geschäftsdaten.",
+"it": "Fornisce una piattaforma dati per i CFO per aggregare e strutturare i dati finanziari e commerciali.",
+"pt": "Fornece uma plataforma de dados para CFOs agregarem e estruturarem dados financeiros e comerciais."
+},
+"909": {
+"es": "Automatiza el cumplimiento de KYC y AML para instituciones financieras usando agentes de IA.",
+"fr": "Automatise la conformité KYC et AML pour les institutions financières en utilisant des agents IA.",
+"de": "Automatisiert KYC- und AML-Compliance für Finanzinstitute mit KI-Agenten.",
+"it": "Automatizza la conformità KYC e AML per gli istituti finanziari usando agenti IA.",
+"pt": "Automatiza conformidade KYC e AML para instituições financeiras usando agentes de IA."
+},
+"910": {
+"es": "Desarrolla procesadores cuánticos utilizando qubits de silicio para producción industrial a gran escala.",
+"fr": "Développe des processeurs quantiques utilisant des qubits de silicium pour la production industrielle à grande échelle.",
+"de": "Entwickelt Quantenprozessoren mit Silizium-Qubits für großflächige industrielle Produktion.",
+"it": "Sviluppa processori quantici utilizzando qubit di silicio per la produzione industriale su larga scala.",
+"pt": "Desenvolve processadores quânticos usando qubits de silício para produção industrial em larga escala."
+},
+"911": {
+"es": "Plataforma que permite a inversores minoristas acceder a operaciones de capital privado y capital de riesgo.",
+"fr": "Plateforme permettant aux investisseurs de détail d'accéder aux opérations de capital-investissement et de capital-risque.",
+"de": "Plattform, die Privatanlegern den Zugang zu Private-Equity- und Venture-Capital-Deals ermöglicht.",
+"it": "Piattaforma che consente agli investitori al dettaglio di accedere a operazioni di private equity e venture capital.",
+"pt": "Plataforma que permite aos investidores de varejo acessar negócios de private equity e capital de risco."
+},
+"912": {
+"es": "Desarrolla tratamiento de inmunomodulación para alergias a cacahuetes mediante inmunoterapia oral.",
+"fr": "Développe un traitement d'immunomodulation pour les allergies aux arachides par immunothérapie orale.",
+"de": "Entwickelt Immunomodulations-Behandlung für Erdnussallergien mittels oraler Immuntherapie.",
+"it": "Sviluppa trattamento di immunomodulazione per allergie alle arachidi mediante immunoterapia orale.",
+"pt": "Desenvolve tratamento de imunomodulação para alergias a amendoim por meio de imunoterapia oral."
+},
+"913": {
+"es": "Imprime en 3D geometrías de silicona complejas para implantes médicos y juntas industriales.",
+"fr": "Imprime en 3D des géométries complexes en silicone pour les implants médicaux et les joints industriels.",
+"de": "Druckt komplexe Silikon-Geometrien im 3D-Verfahren für medizinische Implantate und industrielle Dichtungen.",
+"it": "Stampa in 3D geometrie complesse in silicone per impianti medici e guarnizioni industriali.",
+"pt": "Imprime em 3D geometrias complexas de silicone para implantes médicos e juntas industriais."
+},
+"914": {
+"es": "Plataforma de IA que optimiza la gestión energética de edificios analizando dinámicas térmicas en tiempo real.",
+"fr": "Plateforme IA optimisant la gestion énergétique des bâtiments en analysant la dynamique thermique en temps réel.",
+"de": "KI-Plattform zur Optimierung des Gebäudeergie-Managements durch Echtzeitanalyse der Thermodynamik.",
+"it": "Piattaforma IA che ottimizza la gestione energetica degli edifici analizzando la dinamica termica in tempo reale.",
+"pt": "Plataforma de IA otimizando o gerenciamento de energia de edifícios analisando dinâmicas térmicas em tempo real."
+},
+"916": {
+"es": "Construye ordenadores cuánticos fotónicos utilizando partículas de luz para procesar información cuántica.",
+"fr": "Construit des ordinateurs quantiques photoniques utilisant des particules de lumière pour traiter l'information quantique.",
+"de": "Entwickelt photonische Quantencomputer, die Lichtteilchen zur Verarbeitung von Quanteninformationen verwenden.",
+"it": "Costruisce computer quantici fotonici utilizzando particelle di luce per elaborare informazioni quantiche.",
+"pt": "Constrói computadores quânticos fotônicos usando partículas de luz para processar informações quânticas."
+},
+"917": {
+"es": "Software de interoperabilidad que orquesta robots de servicio de diferentes fabricantes.",
+"fr": "Logiciel d'interopérabilité orchestrant les robots de service de différents fabricants.",
+"de": "Interoperabilitätssoftware, die Serviceroboter verschiedener Hersteller orchestriert.",
+"it": "Software di interoperabilità che orchestra robot di servizio di diversi produttori.",
+"pt": "Software de interoperabilidade orquestrando robôs de serviço de diferentes fabricantes."
+},
+"918": {
+"es": "Extrae membrana rica en colágeno y carbonato de calcio biosintético de cáscaras de huevo.",
+"fr": "Extrait une membrane riche en collagène et du carbonate de calcium biosourcé à partir de coquilles d'œufs.",
+"de": "Extrahiert kollagenreiche Membran und biobasiertes Calciumcarbonat aus Eierschalen.",
+"it": "Estrae membrana ricca di collagene e carbonato di calcio biosourcato dai gusci d'uovo.",
+"pt": "Extrai membrana rica em colágeno e carbonato de cálcio biosintético de cascas de ovo."
+},
+"919": {
+"es": "Detecta e intercepta drones hostiles utilizando radar y tecnología de intercepción autónoma.",
+"fr": "Détecte et intercepte les drones hostiles à l'aide du radar et de la technologie d'interception autonome.",
+"de": "Erkennt und fängt feindselige Drohnen mit Radar- und autonomer Abfangtechnologie ab.",
+"it": "Rileva e intercetta droni ostili utilizzando radar e tecnologia di intercettazione autonoma.",
+"pt": "Detecta e intercepta drones hostis usando radar e tecnologia de interceptação autônoma."
+},
+"920": {
+"es": "Dispositivo de pago con geolocalización satelital para pagos automáticos de parquímetros.",
+"fr": "Dispositif de paiement avec géolocalisation satellitaire pour les paiements automatiques des horodateurs.",
+"de": "Zahlungsgerät mit Satellitengeolokalisierung für automatische Parkplatzbezahlungen.",
+"it": "Dispositivo di pagamento con geolocalizzazione satellitare per pagamenti automatici dei parcheggi.",
+"pt": "Dispositivo de pagamento com geolocalização por satélite para pagamentos automáticos de estacionamento."
+},
+"921": {
+"es": "Desarrolla modelos de fundación de IA y hardware diseñados específicamente para robótica.",
+"fr": "Développe des modèles de fondation IA et du matériel conçus spécifiquement pour la robotique.",
+"de": "Entwickelt KI-Grundlagenmodelle und Hardware speziell für Robotik konzipiert.",
+"it": "Sviluppa modelli di fondazione IA e hardware progettati specificamente per la robotica.",
+"pt": "Desenvolve modelos de fundação de IA e hardware projetados especificamente para robótica."
+},
+"922": {
+"es": "Estaciones de carga de vehículos eléctricos modulares y mejorables con módulos electrónicos intercambiables.",
+"fr": "Bornes de recharge de véhicules électriques modulaires et évolutives avec modules électroniques interchangeables.",
+"de": "Modulare und aufrüstbare Ladestationen für E-Fahrzeuge mit austauschbaren Elektronikmodulen.",
+"it": "Stazioni di ricarica per veicoli elettrici modulari e aggiornabili con moduli elettronici intercambiabili.",
+"pt": "Estações de carregamento de veículos elétricos modulares e atualizáveis com módulos eletrônicos intercambiáveis."
+},
+"923": {
+"es": "Transforma trazas de ejecución de agentes de IA en modelos especializados de dominio para empresas.",
+"fr": "Transforme les traces d'exécution des agents IA en modèles spécialisés de domaine pour les entreprises.",
+"de": "Wandelt KI-Agenten-Ausführungstraces in spezialisierte Domänenmodelle für Unternehmen um.",
+"it": "Trasforma le tracce di esecuzione degli agenti IA in modelli di dominio specializzati per le imprese.",
+"pt": "Transforma os rastros de execução de agentes de IA em modelos de domínio especializados para empresas."
+},
+"924": {
+"es": "Fondo de capital de riesgo corporativo que invierte en startups tecnológicas europeas en IA, ciberseguridad y nube.",
+"fr": "Fonds de capital-risque d'entreprise investissant dans les startups technologiques européennes en IA, cybersécurité et cloud.",
+"de": "Unternehmens-Risikokapitalfonds, der in europäische Tech-Startups in KI, Cybersecurity und Cloud investiert.",
+"it": "Fondo di venture capital aziendale che investe in startup tecnologiche europee in IA, cybersecurity e cloud.",
+"pt": "Fundo de venture capital corporativo que investe em startups de tecnologia europeia em IA, cibersegurança e nuvem."
+},
+"925": {
+"es": "Fondo de capital riesgo que invierte en empresas europeas de biotech y medtech en etapa tardía con innovaciones validadas.",
+"fr": "Fonds de capital-risque investissant dans les entreprises européennes de biopharmacie et medtech en stade avancé avec innovations validées.",
+"de": "Risikokapitalfonds, der in europäische Biotech- und Medtech-Unternehmen in fortgeschrittenem Stadium mit validierten Innovationen investiert.",
+"it": "Fondo di venture capital che investe in società biotech e medtech europee in fase avanzata con innovazioni validate.",
+"pt": "Fundo de venture capital que investe em empresas europeias de biotech e medtech em estágio avançado com inovações validadas."
+},
+"926": {
+"es": "Asistente de IA que automatiza tareas diarias para ejecutivos de PYMES y delega decisiones.",
+"fr": "Assistant IA qui automatise les tâches quotidiennes des dirigeants de PME et délègue les décisions.",
+"de": "KI-Assistent, der tägliche Aufgaben für KMU-Manager automatisiert und Entscheidungen delegiert.",
+"it": "Assistente IA che automatizza i compiti giornalieri per i dirigenti delle PMI e delega le decisioni.",
+"pt": "Assistente de IA que automatiza tarefas diárias para executivos de PME e delega decisões."
+},
+"927": {
+"es": "Fabrica robots humanoides y brazos automatizados potenciados por IA para modernizar fábricas.",
+"fr": "Fabrique des robots humanoïdes et des bras automatisés alimentés par l'IA pour moderniser les usines.",
+"de": "Entwickelt Humanoiden-Roboter und KI-gesteuerte Automatisierungsarme zur Modernisierung von Fabriken.",
+"it": "Costruisce robot umanoidi e braccia automatizzate alimentate da IA per modernizzare le fabbriche.",
+"pt": "Constrói robôs humanoides e braços automatizados alimentados por IA para modernizar fábricas."
+},
+"928": {
+"es": "Fondo público para startups industriales no deeptech que desarrollan innovaciones incrementales.",
+"fr": "Fonds public pour les startups industrielles non deeptech développant des innovations progressistes.",
+"de": "Öffentlicher Fonds für nicht-Deeptech-Industriestartups, die inkrementelle Innovationen entwickeln.",
+"it": "Fondo pubblico per startup industriali non-deeptech che sviluppano innovazioni incrementali.",
+"pt": "Fundo público para startups industriais não-deeptech que desenvolvem inovações incrementais."
+},
+"929": {
+"es": "Fondo de capital riesgo dirigido a startups europeas de ciberseguridad en fase inicial, desde pre-seed hasta Series A.",
+"fr": "Fonds de capital-risque ciblant les startups européennes en phase précoce de la cybersécurité, du pré-seed à la série A.",
+"de": "Risikokapitalfonds für frühe europäische Cybersecurity-Startups von Pre-Seed bis Series A.",
+"it": "Fondo di venture capital rivolto a startup europee di cybersecurity in fase iniziale da pre-seed a Serie A.",
+"pt": "Fundo de capital de risco direcionado a startups europeias de cibersegurança em estágio inicial de pré-seed até Série A."
+},
+"930": {
+"es": "Motor de búsqueda médica que encuentra y evalúa evidencia científica para responder preguntas de proveedores de salud.",
+"fr": "Moteur de recherche médical qui trouve et évalue la preuve scientifique pour répondre aux questions des professionnels de santé.",
+"de": "Medizinische Suchmaschine, die wissenschaftliche Belege findet und bewertet, um Fragen von Gesundheitsdienstleistern zu beantworten.",
+"it": "Motore di ricerca medico che trova e valuta prove scientifiche per rispondere alle domande dei fornitori di assistenza sanitaria.",
+"pt": "Motor de busca médica que encontra e avalia evidências científicas para responder perguntas de provedores de saúde."
+},
+"931": {
+"es": "Dispositivo inteligente que reduce el consumo de electricidad del calentador de agua optimizando ciclos de calor.",
+"fr": "Dispositif intelligent qui réduit la consommation électrique du chauffe-eau en optimisant les cycles de chauffage.",
+"de": "Intelligentes Gerät, das den Stromverbrauch des Warmwasserspeichers durch Optimierung der Heizzyklen reduziert.",
+"it": "Dispositivo intelligente che riduce il consumo di elettricità dello scaldabagno ottimizzando i cicli di riscaldamento.",
+"pt": "Dispositivo inteligente que reduz o consumo de eletricidade do aquecedor de água otimizando ciclos de aquecimento."
+},
+"932": {
+"es": "Software de planificación empresarial impulsado por IA con agentes autónomos para toma de decisiones financieras.",
+"fr": "Logiciel de planification d'entreprise alimenté par l'IA avec des agents autonomes pour la prise de décisions financières.",
+"de": "KI-gestützte Unternehmensplanungssoftware mit autonomen Agenten für finanzielle Entscheidungsfindung.",
+"it": "Software di pianificazione aziendale basato su IA con agenti autonomi per il processo decisionale finanziario.",
+"pt": "Software de planejamento empresarial com tecnologia IA com agentes autônomos para tomada de decisão financeira."
+},
+"933": {
+"es": "Plataforma de automatización contable usando IA para simplificar la contabilidad y la planificación financiera.",
+"fr": "Plateforme d'automatisation comptable utilisant l'IA pour simplifier la tenue de livres et la planification financière.",
+"de": "Buchhaltungsautomationplattform mit KI zur Vereinfachung der Buchhaltung und Finanzplanung.",
+"it": "Piattaforma di automazione contabile utilizzando l'IA per semplificare la contabilità e la pianificazione finanziaria.",
+"pt": "Plataforma de automação contábil usando IA para simplificar contabilidade e planejamento financeiro."
+},
+"935": {
+"es": "Usa imágenes satelitales e IA para medir y reducir emisiones de metano en cultivos de arroz.",
+"fr": "Utilise l'imagerie satellite et l'IA pour mesurer et réduire les émissions de méthane dans la riziculture.",
+"de": "Nutzt Satellitenbilder und KI zur Messung und Verringerung von Methanemissionen aus der Reisproduktion.",
+"it": "Utilizza immagini satellitari e IA per misurare e ridurre le emissioni di metano dalla coltivazione del riso.",
+"pt": "Usa imagens de satélite e IA para medir e reduzir emissões de metano do cultivo de arroz."
+},
+"936": {
+"es": "Plataforma de financiamiento de inventario usando IA para convertir existencias en liquidez inmediata.",
+"fr": "Plateforme de financement de stock utilisant l'IA pour convertir l'inventaire en liquidité immédiate.",
+"de": "Stock-Finanzierungsplattform mit KI zur Umwandlung von Inventar in sofortige Liquidität.",
+"it": "Piattaforma di finanziamento delle scorte utilizzando l'IA per convertire l'inventario in liquidità immediata.",
+"pt": "Plataforma de financiamento de estoque usando IA para converter inventário em liquidez imediata."
+},
+"937": {
+"es": "Plataforma de optimización de ingresos para transporte de pasajeros y venta de entradas de eventos deportivos.",
+"fr": "Plateforme d'optimisation des revenus pour le transport de passagers et les événements sportifs.",
+"de": "Revenue-Optimierungsplattform für Personentransport und Ticketing für Sportveranstaltungen.",
+"it": "Piattaforma di ottimizzazione dei ricavi per il trasporto passeggeri e la vendita di biglietti per eventi sportivi.",
+"pt": "Plataforma de otimização de receita para transporte de passageiros e vendas de ingressos de eventos esportivos."
+},
+"938": {
+"es": "Automatiza la cobranza de facturas y recuperación de pagos usando IA para cuentas por cobrar.",
+"fr": "Automatise le recouvrement des factures et la récupération des paiements avec l'IA.",
+"de": "Automatisiert Rechnungsinkasso und Zahlungswiederherstellung mit KI für Forderungen.",
+"it": "Automatizza il recupero delle fatture e il recupero dei pagamenti usando l'IA per crediti.",
+"pt": "Automatiza cobrança de faturas e recuperação de pagamentos usando IA para contas a receber."
+},
+"939": {
+"es": "Desarrolla ingrediente proteico basado en espirulina para la industria alimentaria como alternativa a la carne.",
+"fr": "Développe un ingrédient protéiné à base de spiruline pour l'industrie alimentaire comme alternative à la viande.",
+"de": "Entwickelt Protein-Zutat auf Spirulinabasis für die Lebensmittelindustrie als Fleischalternative.",
+"it": "Sviluppa ingrediente proteico a base di spirulina per l'industria alimentare come alternativa alla carne.",
+"pt": "Desenvolve ingrediente proteico à base de espirulina para a indústria alimentar como alternativa à carne."
+},
+"940": {
+"es": "Asistente de voz IA para administración médica que maneja llamadas de pacientes y programación.",
+"fr": "Assistant vocal IA pour l'administration médicale gérant les appels des patients et les rendez-vous.",
+"de": "KI-Sprachassistent für medizinische Verwaltung zur Bearbeitung von Patientenanrufen und Terminplanung.",
+"it": "Assistente vocale IA per l'amministrazione medica che gestisce le chiamate dei pazienti e la pianificazione.",
+"pt": "Assistente de voz IA para administração médica que gerencia chamadas de pacientes e agendamento."
+},
+"941": {
+"es": "Añade visión 3D e IA a robots industriales para adaptación en tiempo real sin sustitución.",
+"fr": "Ajoute la vision 3D et l'IA aux robots industriels pour une adaptation en temps réel sans remplacement.",
+"de": "Ergänzt Industrieroboter mit 3D-Vision und KI für Echtzeitanpassung ohne Austausch.",
+"it": "Aggiunge visione 3D e IA ai robot industriali per l'adattamento in tempo reale senza sostituzione.",
+"pt": "Adiciona visão 3D e IA aos robôs industriais para adaptação em tempo real sem substituição."
+},
+"942": {
+"es": "Agentes de IA para servicio al cliente inmobiliario que gestionen llamadas, emails, SMS y chats.",
+"fr": "Agents IA pour le service client immobilier traitant les appels, emails, SMS et chats.",
+"de": "KI-Agenten für Immobilien-Kundenservice für Anrufe, E-Mails, SMS und Chats.",
+"it": "Agenti IA per il servizio clienti immobiliare gestendo chiamate, email, SMS e chat.",
+"pt": "Agentes IA para atendimento ao cliente imobiliário tratando chamadas, emails, SMS e chats."
+},
+"943": {
+"es": "Plataforma de colaboración de diseño basada en web para arquitectos de interiores con capacidades de IA.",
+"fr": "Plateforme de collaboration en design basée sur le web pour architectes d'intérieur avec IA.",
+"de": "Webbasierte Design-Kollaborationsplattform für Innenarchitekten mit KI-Funktionen.",
+"it": "Piattaforma di collaborazione di design basata sul web per architetti d'interni con capacità IA.",
+"pt": "Plataforma de colaboração de design baseada na web para arquitetos de interiores com IA."
+},
+"944": {
+"es": "Fondo MD Start IV para lanzar y desarrollar empresas de medtech a través de Series A y B.",
+"fr": "Fonds MD Start IV pour lancer et développer des sociétés medtech à travers les séries A et B.",
+"de": "MD Start IV-Fonds zur Gründung und Entwicklung von Medtech-Unternehmen durch Series A und B.",
+"it": "Fondo MD Start IV per avviare e sviluppare società medtech attraverso le serie A e B.",
+"pt": "Fundo MD Start IV para lançar e desenvolver empresas de medtech através das séries A e B."
+},
+"945": {
+"es": "Plataforma para organizar y asegurar las transiciones de pacientes del hospital a la atención domiciliaria.",
+"fr": "Plateforme pour organiser et sécuriser le retour à domicile des patients à la sortie de l'hôpital.",
+"de": "Plattform zur Organisation und Sicherung von Patientenübergängen vom Krankenhaus zur häuslichen Pflege.",
+"it": "Piattaforma per organizzare e proteggere le transizioni dei pazienti dall'ospedale all'assistenza domiciliare.",
+"pt": "Plataforma para organizar e assegurar as transições de pacientes do hospital para cuidados em casa."
+},
+"946": {
+"es": "Desarrolla un sistema de reemplazo de válvula mitral por catéter para enfermedades cardíacas.",
+"fr": "Développe un système de remplacement de la valve mitrale par cathéter pour les maladies cardiaques.",
+"de": "Entwickelt ein kathetergestütztes Mitralklappenersatzsystem für Herzerkrankungen.",
+"it": "Sviluppa un sistema di sostituzione della valvola mitrale percutaneo per le malattie cardiache.",
+"pt": "Desenvolve sistema de substituição de válvula mitral por cateter para doenças cardíacas."
+},
+"947": {
+"es": "Agrega datos de herramientas de seguridad para centralizar y priorizar vulnerabilidades.",
+"fr": "Agrège les données de plusieurs outils de sécurité pour centraliser et hiérarchiser les vulnérabilités.",
+"de": "Aggregiert Daten von Sicherheitstools, um Schwachstellen zu zentralisieren und zu priorisieren.",
+"it": "Aggrega i dati da strumenti di sicurezza per centralizzare e dare priorità alle vulnerabilità.",
+"pt": "Agrega dados de ferramentas de segurança para centralizar e priorizar vulnerabilidades."
+},
+"948": {
+"es": "Desarrolla empleados IA autónomos para empresas que gestionen procesos comerciales complejos.",
+"fr": "Développe des employés IA autonomes pour les entreprises afin de gérer des processus métier complexes.",
+"de": "Entwickelt autonome KI-Mitarbeiter für Unternehmen zur Bewältigung komplexer Geschäftsprozesse.",
+"it": "Sviluppa dipendenti IA autonomi per le aziende al fine di gestire processi aziendali complessi.",
+"pt": "Desenvolve funcionários IA autônomos para empresas gerenciarem processos comerciais complexos."
+},
+"950": {
+"es": "Startup de Zúrich desarrollando concentrado de matcha líquido de alta calidad para gastronomía e industria.",
+"fr": "Startup zurichoise développant un concentré de matcha liquide de haute qualité pour la gastronomie et l'industrie.",
+"de": "Zürcher Startup, das hochwertiges flüssiges Matcha-Konzentrat für Gastronomie und Industrie entwickelt.",
+"it": "Startup di Zurigo che sviluppa concentrato di matcha liquido di alta qualità per la gastronomia e l'industria.",
+"pt": "Startup de Zurique desenvolvendo concentrado de matcha líquido de alta qualidade para gastronomia e indústria."
+},
+"951": {
+"es": "Construye plataformas digitales para clubes deportivos, ligas y federaciones para gestionar relaciones con aficionados y generar ingresos.",
+"fr": "Crée des plateformes numériques pour les clubs sportifs, les ligues et les fédérations afin de gérer les relations avec les fans et générer des revenus.",
+"de": "Entwickelt digitale Plattformen für Sportclubs, Ligen und Verbände, um Fanbeziehungen zu verwalten und Einnahmen zu generieren.",
+"it": "Costruisce piattaforme digitali per club sportivi, leghe e federazioni per gestire le relazioni con i fan e generare entrate.",
+"pt": "Constrói plataformas digitais para clubes desportivos, ligas e federações para gerenciar relacionamentos com fãs e gerar receita."
+},
+"952": {
+"es": "Una plataforma de búsqueda de destinos al aire libre con clasificación en tiempo real de más de 100,000 destinos y actividades al aire libre en todo el mundo.",
+"fr": "Une plateforme de recherche de destinations de plein air avec classement en direct de plus de 100,000 destinations et activités en plein air dans le monde.",
+"de": "Eine Outdoor-Zielsuche-Plattform mit Live-Ranking von über 100,000 Outdoor-Destinationen und Aktivitäten weltweit.",
+"it": "Una piattaforma di ricerca di destinazioni all'aperto con classificazione in tempo reale di oltre 100,000 destinazioni e attività all'aperto in tutto il mondo.",
+"pt": "Uma plataforma de busca de destinos ao ar livre com classificação ao vivo de mais de 100,000 destinos e atividades ao ar livre em todo o mundo."
+},
+"953": {
+"es": "Construye un motor de contexto de cliente para agentes de IA empresariales que unifica datos de cliente en sistemas empresariales desconectados.",
+"fr": "Crée un moteur de contexte client pour les agents d'IA d'entreprise qui unifie les données client dans les systèmes d'entreprise déconnectés.",
+"de": "Entwickelt eine Kundenkontextengine für Enterprise-AI-Agenten, die Kundendaten über getrennte Unternehmenssysteme hinweg vereinheitlicht.",
+"it": "Sviluppa un motore di contesto cliente per agenti di IA aziendale che unifica i dati cliente su sistemi aziendali disconnessi.",
+"pt": "Constrói um motor de contexto de cliente para agentes de IA empresariais que unifica dados de cliente em sistemas empresariais desconectados."
+},
+"954": {
+"es": "Una aplicación de gestión de patrimonio para jubilados con capacidades de planificación de jubilación impulsadas por IA.",
+"fr": "Une application de gestion de patrimoine pour les retraités avec des capacités de planification de la retraite alimentées par l'IA.",
+"de": "Eine Vermögensmanagement-App für Rentner mit KI-gestützten Altersvorsorgeplanungsfunktionen.",
+"it": "Un'app di gestione patrimoniale per i pensionati con capacità di pianificazione del pensionamento alimentate dall'IA.",
+"pt": "Um aplicativo de gestão de patrimônio para aposentados com recursos de planejamento de aposentadoria alimentados por IA."
+},
+"954.1": {
+"es": "Desarrolla bebidas funcionales basadas en hongos medicinales enriquecidos con extractos de hongos de vitalidad.",
+"fr": "Développe des boissons fonctionnelles à base de champignons médicinaux enrichis d'extraits de champignons de vitalité.",
+"de": "Entwickelt funktionale Getränke auf Basis von Heilpilzen, angereichert mit Vitalitätspilzextrakten.",
+"it": "Sviluppa bevande funzionali a base di funghi medicinali arricchiti con estratti di funghi di vitalità.",
+"pt": "Desenvolve bebidas funcionais à base de cogumelos medicinais enriquecidos com extratos de cogumelos de vitalidade."
+},
+"954.2": {
+"es": "Fabrica una sartén de fondue dividida que permite la preparación de cuatro fondues diferentes simultáneamente.",
+"fr": "Fabrique une poêle à fondue divisée qui permet la préparation de quatre fondues différentes simultanément.",
+"de": "Stellt eine geteilte Fonduepfanne her, die die gleichzeitige Zubereitung von vier verschiedenen Fondues ermöglicht.",
+"it": "Produce una padella per fonduta divisa che consente la preparazione di quattro fondute diverse simultaneamente.",
+"pt": "Fabrica uma panela de fondue dividida que permite o preparo de quatro fondues diferentes simultaneamente."
+},
+"955": {
+"es": "Proporciona una plataforma de crecimiento basada en IA que ayuda a bancos privados a atraer nuevos clientes con información comercial personalizada.",
+"fr": "Fournit une plateforme de croissance basée sur l'IA qui aide les banques privées à conquérir de nouveaux clients grâce à des informations commerciales personnalisées.",
+"de": "Bietet eine KI-gestützte Wachstumsplattform, die Privatbanken hilft, neue Kunden mit personalisierten Geschäftseinblicken zu gewinnen.",
+"it": "Fornisce una piattaforma di crescita basata sull'IA che aiuta le banche private a acquisire nuovi clienti con informazioni commerciali personalizzate.",
+"pt": "Fornece uma plataforma de crescimento baseada em IA que ajuda bancos privados a conquistar novos clientes com insights de negócios personalizados."
+},
+"955.1": {
+"es": "Desarrolla dispositivos médicos de ácido hialurónico termosensible para inyectables estéticos y médicos regenerativos.",
+"fr": "Développe des dispositifs médicaux en acide hyaluronique thermosensible pour les injectables esthétiques et médicaux régénératifs.",
+"de": "Entwickelt temperaturempfindliche Hyaluronsäure-Medizinprodukte für regenerative ästhetische und medizinische Injektionen.",
+"it": "Sviluppa dispositivi medici in acido ialuronico termoreattivo per iniettabili estetici e medicali rigenerativi.",
+"pt": "Desenvolve dispositivos médicos de ácido hialurônico termossensível para inijetáveis estéticos e médicos regenerativos."
+},
+"955.2": {
+"es": "Desarrolla un soporte para paneles solares bifaciales verticales que se gira durante tormentas para reducir la resistencia al viento.",
+"fr": "Développe un support pour panneaux solaires bifaciaux verticaux qui pivote pendant les tempêtes pour réduire la résistance au vent.",
+"de": "Entwickelt eine Halterung für vertikale bifaziale Solarpanels, die sich während Stürmen dreht, um den Windwiderstand zu verringern.",
+"it": "Sviluppa un supporto per pannelli solari bifacciali verticali che ruota durante le tempeste per ridurre la resistenza al vento.",
+"pt": "Desenvolve um suporte para painéis solares bifaciais verticais que pivota durante tempestades para reduzir a resistência ao vento."
+},
+"956": {
+"es": "Invierte en startups tecnológicas de la región DACH que hacen que las PYMES y la industria sean más competitivas.",
+"fr": "Investit dans les startups technologiques de la région DACH rendant les PME et l'industrie plus compétitives.",
+"de": "Investiert in Technologie-Startups in der DACH-Region, die KMU und Industrie wettbewerbsfähiger machen.",
+"it": "Investe in startup tecnologiche della regione DACH che rendono le PMI e l'industria più competitive.",
+"pt": "Investe em startups de tecnologia da região DACH tornando PMEs e indústria mais competitivas."
+},
+"957": {
+"es": "Desarrolla un catéter para la entrega directa de oxígeno durante procedimientos de broncoscopia flexible.",
+"fr": "Développe un cathéter pour l'administration directe d'oxygène lors des procédures de bronchoscopie flexible.",
+"de": "Entwickelt einen Katheter zur direkten Sauerstoffverabreichung bei flexiblen Bronchoskopie-Verfahren.",
+"it": "Sviluppa un catetere per la somministrazione diretta di ossigeno durante le procedure di broncoscopia flessibile.",
+"pt": "Desenvolve um cateter para administração direta de oxigênio durante procedimentos de broncoscopia flexível."
+},
+"958": {
+"es": "Desarrolla una plataforma de perfusión hepática normotérmica para la preservación y trasplante de órganos.",
+"fr": "Développe une plateforme de perfusion hépatique normothermique pour la préservation et la transplantation d'organes.",
+"de": "Entwickelt eine normotherme Leberperfusionsplattform zur Organkonservierung und Transplantation.",
+"it": "Sviluppa una piattaforma di perfusione epatica normotemica per la preservazione e il trapianto di organi.",
+"pt": "Desenvolve uma plataforma de perfusão hepática normotérmica para preservação e transplante de órgãos."
+},
+"959": {
+"es": "Desarrolla un brazo robótico con IA para clasificación y procesamiento automático de residuos.",
+"fr": "Développe un bras robotique avec IA pour le tri et le traitement automatisé des déchets.",
+"de": "Entwickelt einen Roboterarm mit KI zur automatisierten Abfallsortierung und -verarbeitung.",
+"it": "Sviluppa un braccio robotico con IA per l'ordinamento e la lavorazione automatizzata dei rifiuti.",
+"pt": "Desenvolve um braço robótico com IA para classificação e processamento automático de resíduos."
+},
+"960": {
+"es": "Desarrolla una prueba rápida en el punto de atención para la preeclampsia utilizando tecnología de flujo lateral electroquímico.",
+"fr": "Développe un test rapide au point de soins pour la prééclampsie utilisant la technologie d'écoulement latéral électrochimique.",
+"de": "Entwickelt einen schnellen Point-of-Care-Test für Präeklampsie mit Hilfe einer elektrochemischen Lateral-Flow-Technologie.",
+"it": "Sviluppa un test rapido al punto di cura per la preeclampsia utilizzando la tecnologia del flusso laterale elettrochimico.",
+"pt": "Desenvolve um teste rápido no ponto de atendimento para pré-eclâmpsia usando tecnologia de fluxo lateral eletroquímico."
+},
+"961": {
+"es": "Desarrolla automatización para difracción de electrones 3D en análisis de estructura química del estado sólido.",
+"fr": "Développe l'automatisation pour la diffraction d'électrons 3D en analyse de structure chimique à l'état solide.",
+"de": "Entwickelt Automatisierung für 3D-Elektronendiffraktion in der Festkörperchemie-Strukturanalyse.",
+"it": "Sviluppa automazione per la diffrazione di elettroni 3D nell'analisi della struttura chimica dello stato solido.",
+"pt": "Desenvolve automação para difração de elétrons 3D na análise de estrutura química no estado sólido."
+},
+"962": {
+"es": "Utiliza retroalimentación neurofisiológica basada en pupilas para ayudar a las personas a regular su estado de alerta.",
+"fr": "Utilise la neurorétroaction basée sur la pupille pour aider les gens à réguler leur état d'alerte.",
+"de": "Nutzt pupillengestützte Neurofeedback, um Menschen bei der Regulierung ihres Erregungszustands zu helfen.",
+"it": "Utilizza il neurofeedback basato sulla pupilla per aiutare le persone a regolare il loro stato di arousal.",
+"pt": "Usa neurofeedback baseado em pupilas para ajudar pessoas a regular seu estado de alerta."
+},
+"963": {
+"es": "Una insurtech que proporciona seguros para robótica, IA, sistemas autónomos y activos digitales.",
+"fr": "Une insurtech proposant des assurances pour la robotique, l'IA, les systèmes autonomes et les actifs numériques.",
+"de": "Ein Insurtech, das Versicherungen für Robotik, KI, autonome Systeme und digitale Vermögenswerte anbietet.",
+"it": "Un'insurtech che fornisce assicurazioni per robotica, IA, sistemi autonomi e asset digitali.",
+"pt": "Uma insurtech que fornece seguros para robótica, IA, sistemas autônomos e ativos digitais."
+},
+"964": {
+"es": "Proporciona infraestructura de datos para entrenar e implementar robots de IA física a escala.",
+"fr": "Fournit une infrastructure de données pour former et déployer des robots d'IA physique à grande échelle.",
+"de": "Bietet Dateninfrastruktur zum Trainieren und Bereitstellen von Physical-AI-Robotern in großem Maßstab.",
+"it": "Fornisce infrastruttura dati per l'addestramento e il dispiegamento di robot AI fisici su larga scala.",
+"pt": "Fornece infraestrutura de dados para treinar e implantar robôs de IA física em escala."
+},
+"966": {
+"es": "Desarrolla terapias con anticuerpos para una preparación más segura del trasplante de células madre de sangre.",
+"fr": "Développe des thérapies par anticorps pour une préparation plus sûre de la transplantation de cellules souches sanguines.",
+"de": "Entwickelt Antikörpertherapien für eine sicherere Vorbereitung der Blutstammzelltransplantation.",
+"it": "Sviluppa terapie anticorpali per una preparazione più sicura del trapianto di cellule staminali ematiche.",
+"pt": "Desenvolve terapias com anticorpos para preparação mais segura do transplante de células-tronco do sangue."
+},
+"967": {
+"es": "Proporciona software de drones autónomos y aviónica para sistemas militares multifabricantes.",
+"fr": "Fournit des logiciels de drones autonomes et de l'avionique pour les systèmes militaires multi-fabricants.",
+"de": "Bietet autonome Drohnensoftware und Avionik für Multi-Hersteller-Militärsysteme.",
+"it": "Fornisce software di droni autonomi e avionica per i sistemi militari multi-produttore.",
+"pt": "Fornece software de drones autônomos e aviónica para sistemas militares multifabricantes."
+},
+"968": {
+"es": "Desarrolla un sistema de microscopía confocal para imágenes de tejido intraoperatoria en tiempo real.",
+"fr": "Développe un système de microscopie confocale pour l'imagerie tissulaire peropératoire en temps réel.",
+"de": "Entwickelt ein konfokales Mikroskopsystem für die Echtzeit-Intraoperativ-Gewebeabbildung.",
+"it": "Sviluppa un sistema di microscopia confocale per l'imaging tissutale intraoperatorio in tempo reale.",
+"pt": "Desenvolve um sistema de microscopia confocal para imagem de tecido intraoperatória em tempo real."
+},
+"969": {
+"es": "Fabrica un disco menstrual de silicona reutilizable como alternativa a productos menstruales tradicionales.",
+"fr": "Fabrique un disque menstruel en silicone réutilisable comme alternative aux produits menstruels traditionnels.",
+"de": "Stellt eine wiederverwendbare Silikon-Menstruationsscheibe als Alternative zu herkömmlichen Menstruationsprodukten her.",
+"it": "Produce un disco mestruale in silicone riutilizzabile come alternativa ai tradizionali prodotti mestruali.",
+"pt": "Fabrica um disco menstrual de silicone reutilizável como alternativa aos produtos menstruais tradicionais."
+},
+"970": {
+"es": "Proporciona sistemas de medición, control y análisis de datos impulsados por IA para desarrollo de reactores de fusión.",
+"fr": "Fournit des systèmes de mesure, de contrôle et d'analyse de données pilotés par l'IA pour le développement de réacteurs à fusion.",
+"de": "Bietet Mess-, Kontroll- und KI-gesteuerte Datensysteme für die Fusionsreaktor-Entwicklung.",
+"it": "Fornisce sistemi di misurazione, controllo e analisi dei dati guidati dall'IA per lo sviluppo di reattori a fusione.",
+"pt": "Fornece sistemas de medição, controle e análise de dados orientados por IA para desenvolvimento de reatores de fusão."
+},
+"971": {
+"es": "Desarrolla terapias neuroprotectoras para la neuritis óptica y condiciones neurológicas.",
+"fr": "Développe des thérapies neuroprotectrices pour la neurite optique et les conditions neurologiques.",
+"de": "Entwickelt neuroprotektive Therapien für Optikusneuritis und neurologische Erkrankungen.",
+"it": "Sviluppa terapie neuroprotettive per la neurite ottica e le condizioni neurologiche.",
+"pt": "Desenvolve terapias neuroprotetoras para neurite óptica e condições neurológicas."
+},
+"972": {
+"es": "Produce combustibles sintéticos sostenibles a partir de energía renovable y residuos biogénicos.",
+"fr": "Produit des carburants synthétiques durables à partir d'énergie renouvelable et de déchets biogéniques.",
+"de": "Produziert nachhaltige synthetische Kraftstoffe aus erneuerbaren Energien und biogenen Abfällen.",
+"it": "Produce carburanti sintetici sostenibili da energia rinnovabile e rifiuti biogenici.",
+"pt": "Produz combustíveis sintéticos sustentáveis a partir de energia renovável e resíduos biogênicos."
+},
+"973": {
+"es": "Desarrolla nanopartículas lipidales para entregar GM1 neuroprotector en el tratamiento del Parkinson.",
+"fr": "Développe des nanoparticules liposomales pour administrer du GM1 neuroprotecteur pour traiter la maladie de Parkinson.",
+"de": "Entwickelt liposomale Nanopartikel zur Verabreichung von neuroprotektivem GM1 zur Behandlung der Parkinson-Krankheit.",
+"it": "Sviluppa nanoparticelle liposomiali per somministrare GM1 neuroprotettivo nel trattamento del Parkinson.",
+"pt": "Desenvolve nanopartículas lipossolúveis para entregar GM1 neuroprotetor no tratamento da doença de Parkinson."
 }
 }

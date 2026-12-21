@@ -1,4 +1,11 @@
 {
+ "3deusdynamics.com": {
+  "ci": "Rillieux-La-Pape",
+  "how": "address",
+  "url": "https://3deusdynamics.com/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
  "aidenai.com": {
   "ci": "Hyderabad",
   "how": "address",
@@ -88,6 +95,13 @@
   "co": "Chile",
   "at": "2026-12-21"
  },
+ "blocksport.io": {
+  "ci": "Zug",
+  "how": "schema.org",
+  "url": "https://blocksport.io/",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
  "bloquo.com": {
   "ci": "Rio de Janeiro",
   "how": "address",
@@ -161,6 +175,13 @@
  "chowdeck.com": {
   "none": "no address",
   "co": "Nigeria",
+  "at": "2026-12-21"
+ },
+ "circulegg.fr": {
+  "ci": "Janzé",
+  "how": "schema.org",
+  "url": "https://circulegg.fr/",
+  "co": "France",
   "at": "2026-12-21"
  },
  "citizensofsoil.com": {
@@ -273,6 +294,18 @@
  "freyaindustries.com": {
   "none": "no address",
   "co": "Sweden",
+  "at": "2026-12-21"
+ },
+ "fundora.fr": {
+  "ci": "Aix-en-Provence",
+  "how": "schema.org",
+  "url": "https://www.fundora.fr/",
+  "co": "France",
+  "at": "2026-12-21"
+ },
+ "fusionality.com": {
+  "none": "no address",
+  "co": "Switzerland",
   "at": "2026-12-21"
  },
  "gaidly.com": {
@@ -407,6 +440,11 @@
   "co": "Argentina",
   "at": "2026-12-21"
  },
+ "leomab.com": {
+  "none": "no address",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
  "loadsfoods.com": {
   "none": "no address",
   "co": "Chile",
@@ -467,6 +505,13 @@
   "co": "United Kingdom",
   "at": "2026-12-21"
  },
+ "mindmetrix.ch": {
+  "ci": "Genève",
+  "how": "schema.org",
+  "url": "https://www.mindmetrix.ch/",
+  "co": "Switzerland",
+  "at": "2026-12-21"
+ },
  "minemindai.com": {
   "none": "no address",
   "co": "Brazil",
@@ -505,6 +550,13 @@
   "how": "address",
   "url": "https://mottu.com.br/",
   "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "mralps.com": {
+  "ci": "Zurich",
+  "how": "schema.org",
+  "url": "https://mralps.com/en/about",
+  "co": "Switzerland",
   "at": "2026-12-21"
  },
  "narvo.ae": {
@@ -563,6 +615,13 @@
   "how": "address",
   "url": "https://www.nomadglobal.com/",
   "co": "Brazil",
+  "at": "2026-12-21"
+ },
+ "notipark.com": {
+  "ci": "Paris",
+  "how": "address",
+  "url": "https://notipark.com/",
+  "co": "France",
   "at": "2026-12-21"
  },
  "novadip.com": {
