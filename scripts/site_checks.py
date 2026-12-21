@@ -677,7 +677,8 @@ with sync_playwright() as p:
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
     mock.S.append(sbad); mock.I[0]['website'] = 'javascript:alert(3)'; mock.I[0]['dv'] = True; mock.S[0]['dv'] = True
     ctx, pg = page(b, mock, role='look'); go(pg, 'es/#raising'); until(pg, "() => document.querySelectorAll('#s-list .scard').length == 4")
-    unsafe = "() => [...document.querySelectorAll('a[href]')].filter(a => !/^(https?:|mailto:|#|\\.|\\/)/.test(a.getAttribute('href'))).map(a => a.getAttribute('href'))"
+    # the site's own pages (privacy.html, legal.html, linked from the footer and the consent boxes) are the only plain relative links
+    unsafe = "() => [...document.querySelectorAll('a[href]')].filter(a => !/^(https?:|mailto:|#|\\.|\\/|(privacy|legal)\\.html$)/.test(a.getAttribute('href'))).map(a => a.getAttribute('href'))"
     chk('typed links: nothing but http(s) becomes a link in the list', ev(pg, unsafe) == [], ev(pg, unsafe))
     chk('typed links: no booking button without a real booking link', ev(pg, "() => { const c = [...document.querySelectorAll('#s-list .scard')].find(x => x.textContent.includes('ZZ Malo')); return !!c && !c.querySelector('a.btn') }"))
     chk('verified mark on the card that has it, and only there', count(pg, '#s-list .scard .dv') == 1 and 'ZZ Finlo' in ev(pg, "() => document.querySelector('#s-list .scard .dv').closest('.scard').textContent"))
