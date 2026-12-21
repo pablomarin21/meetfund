@@ -7,6 +7,8 @@
 //      with kind: 'request': send | mine | inbox | decide. A startup asks an investor for contact; the investor accepts or declines.
 //      An investor's contact details are never in the public listing: a startup receives them only once its request is accepted.
 //      with kind: 'mail', op: 'off': the link at the foot of an email notice, which stops them for that profile.
+//      with kind: 'recover': send | redeem. Someone who lost the private link asks for it by email: every profile with that address
+//      gets a link that works for an hour (redeem turns it into the profile's key). The answer never says whether a profile exists.
 //      with kind: 'google', op: 'in': sign in with a Google account. Answers with the profiles tied to it, each with a key for this device.
 //      It is on only when GOOGLE_CLIENT_ID is set in the function's secrets; the public list then carries it as gid, for the page's button.
 // Email notices (a new request, an accepted request) go out only when a sender is configured in the function's secrets
@@ -20,6 +22,9 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 import { Buffer } from 'node:buffer';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL'), { prepare: false, max: 2, idle_timeout: 20, connect_timeout: 10 });
+// The copy that scripts/staging.sh deploys as raised-staging has this set to true: its own schema (raised_staging), and no email
+// ever leaves it; each one is kept instead, for the checks to read (GET ?mails=<address>, test addresses only).
+const STAGING = false;
 const SECTORS = ['AI & data', 'B2B software', 'Fintech', 'Health & medtech', 'Biotech & pharma', 'Energy & climate', 'Mobility & logistics',
   'Defence & security', 'Cybersecurity', 'Space', 'Quantum & semiconductors', 'Robotics & hardware', 'Agrifood', 'Proptech & construction',
   'Consumer & commerce', 'Edtech & HR', 'Legal & govtech', 'Industrial & materials', 'Other'];
@@ -67,6 +72,8 @@ const MAX_REPORTS_DAY = 5;    // reports one connection can make in a day; past 
 const MAX_REVEAL_DAY = 40;    // founders' email addresses one connection can ask to see in a day
 const MAX_REQ_DAY = 5;        // contact requests one startup can send in a day
 const MAX_MAIL_DAY = 6;       // notices one address can receive in a day (two of them welcome or confirmation emails)
+const MAX_RECOVER_DAY = 3;   // emails with a recovery link one address can receive in a day
+const RECOVER_MIN = 60;      // minutes a recovery link works
 
 class Fail extends Error { constructor(code, field, status = 400) { super(code); this.code = code; this.field = field; this.status = status; } }
 const sha = s => createHash('sha256').update(String(s)).digest('hex');
@@ -181,6 +188,8 @@ const hmac = s => { if (!KSEC) throw new Error('key secret not loaded'); return 
 const dkey = (who, id, kv) => hmac('key|' + who + '|' + id + '|' + (Number(kv) || 0)).toString('base64url');
 const owner = (r, token) => !!r && typeof token === 'string' && token.length > 20
   && (same(sha(token), r.th) || ((r.who === 'i' || r.who === 's') && same(token, dkey(r.who, r.id, r.kv))));
+// a recovery link: which profile, until when (minutes since 1970) and the server's signature; it stops working when the keys change
+const rsig = (who, id, kv, exp, email) => hmac('rc|' + who + '|' + id + '|' + (Number(kv) || 0) + '|' + exp + '|' + email).toString('base64url').slice(0, 22);
 // the code in a welcome or confirmation email: opening its link confirms the address the email went to
 const csig = (who, id, email) => hmac('ok|' + who + '|' + id + '|' + email).toString('base64url').slice(0, 22);
 
@@ -230,9 +239,10 @@ async function gverify(cred, aud, keysOf, now = Date.now()) {
 const SITE = (Deno.env.get('RAISED_SITE') || 'https://pablomarin21.github.io/raised/').replace(/\/*$/, '/');
 // only the site's own pages may write: a page elsewhere cannot make its visitors report, publish or ask in their name
 const ORIGINS = new Set([new URL(SITE).origin, ...(Deno.env.get('RAISED_ORIGINS') || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean)]);
+if (STAGING) ['http://127.0.0.1:8772', 'http://localhost:8772'].forEach(o => ORIGINS.add(o)); // the checks run the built pages on this machine
 const MAIL = { from: Deno.env.get('MAIL_FROM') || '', resend: Deno.env.get('RESEND_API_KEY') || '', brevo: Deno.env.get('BREVO_API_KEY') || '',
   hook: Deno.env.get('MAIL_HOOK_URL') || '', hookKey: Deno.env.get('MAIL_HOOK_KEY') || '' };
-const mailOn = () => !!(((MAIL.resend || MAIL.brevo) && MAIL.from) || MAIL.hook);
+const mailOn = () => STAGING || !!(((MAIL.resend || MAIL.brevo) && MAIL.from) || MAIL.hook);
 // the key the hook checks: MAIL_HOOK_KEY, or one worked out from the server's secret, which the hook takes from its first notice and holds to
 const hookKey = () => MAIL.hookKey || hmac('mail-hook|1').toString('hex').slice(0, 48);
 // addresses that can never receive mail (RFC 2606 and 6761): the checks use them, and nothing is sent there
@@ -245,9 +255,22 @@ const LI = Object.fromEntries(LANGS.map((l, i) => [l, i]));
 const MT = { // en, es, fr, de, it, pt
   'req.s': ['{s} would like to reach you on Raised', '{s} quiere contactar contigo en Raised', '{s} souhaite vous contacter sur Raised', '{s} möchte Sie über Raised kontaktieren', '{s} vuole mettersi in contatto con te su Raised', '{s} quer entrar em contacto consigo na Raised'],
   'req.b': ['{s} ({m}) is asking for your contact details. You decide: if you accept, they receive them; if not, nothing happens.', '{s} ({m}) te pide tus datos de contacto. Tú decides: si aceptas, los recibe; si no, no pasa nada.', '{s} ({m}) demande vos coordonnées. C’est vous qui décidez : si vous acceptez, elle les reçoit ; sinon, rien ne se passe.', '{s} ({m}) bittet um Ihre Kontaktdaten. Sie entscheiden: Wenn Sie annehmen, erhält das Startup sie; wenn nicht, passiert nichts.', '{s} ({m}) chiede i tuoi dati di contatto. Decidi tu: se accetti, li riceve; altrimenti non succede nulla.', '{s} ({m}) pede os seus dados de contacto. A decisão é sua: se aceitar, recebe-os; se não, nada acontece.'],
-  'req.c': ['See the request', 'Ver la solicitud', 'Voir la demande', 'Anfrage ansehen', 'Vedi la richiesta', 'Ver o pedido'],
+  'req.c': ['See the request on Raised', 'Ver la solicitud en Raised', 'Voir la demande sur Raised', 'Anfrage auf Raised ansehen', 'Vedi la richiesta su Raised', 'Ver o pedido na Raised'],
   'acc.s': ['{i} accepted your contact request', '{i} ha aceptado tu solicitud de contacto', '{i} a accepté votre demande de contact', '{i} hat Ihre Kontaktanfrage angenommen', '{i} ha accettato la tua richiesta di contatto', '{i} aceitou o seu pedido de contacto'],
-  'acc.b': ['Good news: {i} accepted the request {s} sent on Raised. Their contact details are waiting for you.', 'Buenas noticias: {i} ha aceptado la solicitud que envió {s} en Raised. Sus datos de contacto ya te esperan.', 'Bonne nouvelle : {i} a accepté la demande envoyée par {s} sur Raised. Ses coordonnées vous attendent.', 'Gute Nachricht: {i} hat die Anfrage von {s} auf Raised angenommen. Die Kontaktdaten stehen für Sie bereit.', 'Buone notizie: {i} ha accettato la richiesta inviata da {s} su Raised. I suoi dati di contatto ti aspettano.', 'Boas notícias: {i} aceitou o pedido enviado por {s} na Raised. Os dados de contacto já estão à sua espera.'],
+  'acc.b': ['Good news: {i} accepted the request {s} sent on Raised. Here are their contact details; you will also find them on Raised.', 'Buenas noticias: {i} ha aceptado la solicitud que envió {s} en Raised. Aquí tienes sus datos de contacto; también los verás en Raised.', 'Bonne nouvelle : {i} a accepté la demande envoyée par {s} sur Raised. Voici ses coordonnées ; vous les retrouverez aussi sur Raised.', 'Gute Nachricht: {i} hat die Anfrage von {s} auf Raised angenommen. Hier sind die Kontaktdaten; Sie finden sie auch auf Raised.', 'Buone notizie: {i} ha accettato la richiesta inviata da {s} su Raised. Ecco i suoi dati di contatto; li trovi anche su Raised.', 'Boas notícias: {i} aceitou o pedido enviado por {s} na Raised. Aqui tem os dados de contacto; também os encontra na Raised.'],
+  'k.email': ['Email', 'Email', 'E-mail', 'E-Mail', 'Email', 'Email'],
+  'k.calendar': ['Calendar', 'Calendario', 'Agenda', 'Kalender', 'Calendario', 'Calendário'],
+  'k.linkedin': ['LinkedIn', 'LinkedIn', 'LinkedIn', 'LinkedIn', 'LinkedIn', 'LinkedIn'],
+  'req.a': ['Accept', 'Aceptar', 'Accepter', 'Annehmen', 'Accetta', 'Aceitar'],
+  'req.d': ['Decline', 'Rechazar', 'Refuser', 'Ablehnen', 'Rifiuta', 'Recusar'],
+  'dec.s': ['{i} answered your contact request', '{i} ha respondido a tu solicitud de contacto', '{i} a répondu à votre demande de contact', '{i} hat auf Ihre Kontaktanfrage geantwortet', '{i} ha risposto alla tua richiesta di contatto', '{i} respondeu ao seu pedido de contacto'],
+  'dec.b': ['For now, {i} will not take the request {s} sent any further. It happens: every investor has their own focus. Other registered investors may fit you better.', 'Por ahora, {i} no seguirá adelante con la solicitud que envió {s}. Es normal: cada inversor tiene su foco. Puede que otros inversores registrados encajen mejor contigo.', 'Pour l’instant, {i} ne donnera pas suite à la demande envoyée par {s}. C’est normal : chaque investisseur a ses priorités. D’autres investisseurs inscrits vous correspondent peut-être mieux.', '{i} wird die Anfrage von {s} vorerst nicht weiterverfolgen. Das ist normal: Jeder Investor hat seinen eigenen Fokus. Andere registrierte Investoren passen vielleicht besser zu Ihnen.', 'Per ora, {i} non darà seguito alla richiesta inviata da {s}. È normale: ogni investitore ha il suo focus. Altri investitori registrati potrebbero essere più adatti a te.', 'Por agora, {i} não vai dar seguimento ao pedido enviado por {s}. É normal: cada investidor tem o seu foco. Outros investidores registados podem encaixar melhor consigo.'],
+  'dec.c': ['See the investors that fit', 'Ver los inversores que encajan', 'Voir les investisseurs qui correspondent', 'Passende Investoren ansehen', 'Vedi gli investitori adatti', 'Ver os investidores que encaixam'],
+  'rec.s': ['Your private link to Raised', 'Tu enlace privado de Raised', 'Votre lien privé Raised', 'Ihr privater Link zu Raised', 'Il tuo link privato di Raised', 'A sua ligação privada da Raised'],
+  'rec.b': ['Someone asked for the private link of the profiles that use this address on Raised. Each link works for one hour and opens the profile on the device where you open it. If it was not you, ignore this email: nothing changes.', 'Alguien ha pedido el enlace privado de los perfiles que usan esta dirección en Raised. Cada enlace sirve durante una hora y abre el perfil en el dispositivo donde lo abras. Si no has sido tú, ignora este correo: no cambia nada.', 'Quelqu’un a demandé le lien privé des profils qui utilisent cette adresse sur Raised. Chaque lien est valable une heure et ouvre le profil sur l’appareil où vous l’ouvrez. Si ce n’était pas vous, ignorez ce message : rien ne change.', 'Jemand hat den privaten Link der Profile angefordert, die diese Adresse auf Raised verwenden. Jeder Link gilt eine Stunde und öffnet das Profil auf dem Gerät, auf dem Sie ihn öffnen. Wenn Sie das nicht waren, ignorieren Sie diese E-Mail: Es ändert sich nichts.', 'Qualcuno ha chiesto il link privato dei profili che usano questo indirizzo su Raised. Ogni link vale un’ora e apre il profilo sul dispositivo dove lo apri. Se non sei stato tu, ignora questa email: non cambia nulla.', 'Alguém pediu a ligação privada dos perfis que usam este endereço na Raised. Cada ligação é válida durante uma hora e abre o perfil no dispositivo onde a abrir. Se não foi o próprio, ignore este email: nada muda.'],
+  'rec.c': ['Open my profile', 'Abrir mi perfil', 'Ouvrir mon profil', 'Mein Profil öffnen', 'Apri il mio profilo', 'Abrir o meu perfil'],
+  'rec.i': ['Open my investor profile', 'Abrir mi perfil de inversor', 'Ouvrir mon profil d’investisseur', 'Mein Investorenprofil öffnen', 'Apri il mio profilo di investitore', 'Abrir o meu perfil de investidor'],
+  'rec.st': ['Open my startup listing', 'Abrir la ficha de mi startup', 'Ouvrir la fiche de ma startup', 'Mein Startup-Profil öffnen', 'Apri la scheda della mia startup', 'Abrir a ficha da minha startup'],
   'acc.c': ['See their contact details', 'Ver sus datos de contacto', 'Voir ses coordonnées', 'Kontaktdaten ansehen', 'Vedi i dati di contatto', 'Ver os dados de contacto'],
   'wel.s': ['Your Raised profile is live: keep this private link', 'Tu perfil en Raised ya está publicado: guarda este enlace privado', 'Votre profil Raised est en ligne : gardez ce lien privé', 'Ihr Raised-Profil ist online: Bewahren Sie diesen privaten Link auf', 'Il tuo profilo su Raised è online: conserva questo link privato', 'O seu perfil na Raised está publicado: guarde esta ligação privada'],
   'wel.b': ['Your profile is now on Raised. This private link opens it from any device, to follow your requests, edit it or delete it, and it confirms this address, so Raised can let you know when something happens. Keep it to yourself: whoever has it can manage the profile.',
@@ -275,24 +298,36 @@ const MT = { // en, es, fr, de, it, pt
   'off': ['Stop these emails', 'No recibir más avisos', 'Ne plus recevoir ces messages', 'Keine Benachrichtigungen mehr', 'Non ricevere più avvisi', 'Deixar de receber avisos'],
 };
 const mt = (lang, k, vars = {}) => (MT[k][LI[lang] ?? 0] || MT[k][0]).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
-// the email itself; a startup's note to an investor stays on the site, never in the email
-function compose(lang, k, vars, url, off, after) {
-  const subject = mt(lang, k + '.s', vars).slice(0, 150), body = mt(lang, k + '.b', vars), cta = mt(lang, k + '.c'), foot = mt(lang, 'foot');
+// the email itself; a startup's note to an investor stays on the site, never in the email.
+// more: btns, the buttons ([text, url, 'p' | 's'], instead of the one button of the template); rows, lines after the text ([label, value, url]);
+// link, a plain link under the buttons ([text, url])
+function compose(lang, k, vars, url, off, after, more = {}) {
+  const subject = mt(lang, k + '.s', vars).slice(0, 150), body = mt(lang, k + '.b', vars), foot = mt(lang, 'foot');
+  const btns = more.btns && more.btns.length ? more.btns : [[mt(lang, k + '.c'), url, 'p']], rows = more.rows || [];
+  const F = 'font-family:Helvetica,Arial,sans-serif;';
+  const bH = btns.map(([t, u, kind]) => `<a href="${hesc(u)}" style="display:inline-block;margin:0 8px 8px 0;${kind === 's' ? 'background:#fffdf8;color:#1b2930;border:1px solid #1b2930;padding:11px 19px;' : 'background:#b84a2e;color:#ffffff;padding:12px 20px;'}text-decoration:none;${F}font-weight:700;font-size:15px;border-radius:10px">${hesc(t)}</a>`).join('');
+  const rH = rows.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 10px">${rows.map(([l, v, u]) => `<tr><td style="${F}font-size:14px;color:#7a8286;padding:4px 14px 4px 0;vertical-align:top">${hesc(l)}</td><td style="${F}font-size:15px;padding:4px 0">${u ? `<a href="${hesc(u)}" style="color:#1f5b78">${hesc(v)}</a>` : hesc(v)}</td></tr>`).join('')}</table>` : '';
   const html = `<!doctype html><html lang="${hesc(lang)}"><body style="margin:0;background:#f6f2e9;color:#1b2930"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f2e9"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffdf8;border:1px solid #e3dccb;border-radius:16px"><tr><td style="padding:28px">
 <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700">Raised</div>
 <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;margin:18px 0 10px;font-weight:600">${hesc(subject)}</h1>
-<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;margin:0 0 14px;color:#3d4a50">${hesc(body)}</p>
-<p style="margin:22px 0 4px"><a href="${hesc(url)}" style="display:inline-block;background:#b84a2e;color:#ffffff;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px">${hesc(cta)}</a></p>${after ? `
-<p style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;margin:18px 0 0;color:#7a8286">${hesc(after)}</p>` : ''}
+<p style="${F}font-size:15px;line-height:1.55;margin:0 0 14px;color:#3d4a50">${hesc(body)}</p>${rH}
+<p style="margin:22px 0 4px">${bH}</p>${more.link ? `
+<p style="${F}font-size:14px;margin:6px 0 0"><a href="${hesc(more.link[1])}" style="color:#1f5b78">${hesc(more.link[0])}</a></p>` : ''}${after ? `
+<p style="${F}font-size:13px;line-height:1.5;margin:18px 0 0;color:#7a8286">${hesc(after)}</p>` : ''}
 </td></tr></table>
-<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#7a8286;max-width:520px;margin:14px auto 0">${hesc(foot)}${off ? ` <a href="${hesc(off)}" style="color:#7a8286">${hesc(mt(lang, 'off'))}</a>` : ''}</p>
+<p style="${F}font-size:12px;line-height:1.5;color:#7a8286;max-width:520px;margin:14px auto 0">${hesc(foot)}${off ? ` <a href="${hesc(off)}" style="color:#7a8286">${hesc(mt(lang, 'off'))}</a>` : ''}</p>
 </td></tr></table></body></html>`;
-  const text = [subject, '', body, '', cta + ': ' + url, ...(after ? ['', after] : []), '', foot, ...(off ? [mt(lang, 'off') + ': ' + off] : [])].join('\n');
+  const text = [subject, '', body, ...rows.map(([l, v]) => l + ': ' + v), '', ...btns.map(([t, u]) => t + ': ' + u), ...(more.link ? [more.link[0] + ': ' + more.link[1]] : []),
+    ...(after ? ['', after] : []), '', foot, ...(off ? [mt(lang, 'off') + ': ' + off] : [])].join('\n');
   return { subject, html, text };
 }
 async function deliver(m, key) { // -> [status, info]; never throws
   try {
+    if (STAGING) { // a test copy: the email is kept for the checks, never sent
+      await sql`insert into raised.mails (id, rcpt, subject, text, html) values (${key}, ${m.to}, ${m.subject}, ${m.text}, ${m.html})`;
+      return ['sent', 'staging: kept, not sent'];
+    }
     const signal = AbortSignal.timeout(8000);
     if (MAIL.resend && MAIL.from) {
       const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal, headers: { Authorization: 'Bearer ' + MAIL.resend, 'Content-Type': 'application/json', 'User-Agent': 'raised-directory/1.0', 'Idempotency-Key': 'raised-' + key },
@@ -325,11 +360,11 @@ async function notify(kind, ref, rcpt, to, lang, m, skip) {
     let st, info;
     if (skip) [st, info] = ['skipped', skip];
     else if (!to) [st, info] = ['skipped', 'no address'];
-    else if (RESERVED.test(to.split('@')[1] || '')) [st, info] = ['skipped', 'reserved domain'];
+    else if (!STAGING && RESERVED.test(to.split('@')[1] || '')) [st, info] = ['skipped', 'reserved domain'];
     else {
-      const [{ n, w }] = await sql`select count(*)::int as n, (count(*) filter (where kind in ('welcome', 'confirm')))::int as w
+      const [{ n, w, rc }] = await sql`select count(*)::int as n, (count(*) filter (where kind in ('welcome', 'confirm')))::int as w, (count(*) filter (where kind = 'recover'))::int as rc
         from raised.outbox where ah = ${ah} and status = 'sent' and created > now() - interval '1 day'`;
-      if (n >= MAX_MAIL_DAY || ((kind === 'welcome' || kind === 'confirm') && w >= 2)) [st, info] = ['skipped', 'daily cap'];
+      if (n >= MAX_MAIL_DAY || ((kind === 'welcome' || kind === 'confirm') && w >= 2) || (kind === 'recover' && rc >= MAX_RECOVER_DAY)) [st, info] = ['skipped', 'daily cap'];
       else [st, info] = await deliver({ ...m, to }, id);
     }
     await sql`insert into raised.outbox (id, kind, ref, rcpt, lang, subject, status, info, ah) values (${id}, ${kind}, ${ref}, ${rcpt}, ${lang}, ${m.subject}, ${st}, ${info}, ${ah})`;
@@ -342,22 +377,46 @@ async function notify(kind, ref, rcpt, to, lang, m, skip) {
 const noticed = async f => { try { return await f(); } catch (e) { console.error('notice', e); return 'error'; } };
 const offUrl = (lang, who, id) => page(lang, '#nomail-' + who + '-' + id + '.' + msig(who, id));
 const why = d => d.nomail ? 'opted out' : !confirmed(d) ? 'unconfirmed' : '';
-async function noticeRequest(reqId, v, s) { // to the investor: a startup asks for contact
+async function noticeRequest(reqId, v, s) { // to the investor: a startup asks for contact. Accept and Decline open the site, which asks once more
   const lang = v.data.lang || 'en';
   const meta = [s.data.stage, s.data.sector, s.data.country].filter(Boolean).join(' · ');
+  const base = '#rq-i-' + v.id + '.' + dkey('i', v.id, v.kv) + '.' + reqId + '.';
   return await notify('request', reqId, 'i:' + v.id, v.data.email, lang,
-    compose(lang, 'req', { s: s.data.name, m: meta }, page(lang, '#in-i-' + v.id + '.' + dkey('i', v.id, v.kv)), offUrl(lang, 'i', v.id), ''), why(v.data));
+    compose(lang, 'req', { s: s.data.name, m: meta }, '', offUrl(lang, 'i', v.id), '', {
+      btns: [[mt(lang, 'req.a'), page(lang, base + 'a'), 'p'], [mt(lang, 'req.d'), page(lang, base + 'd'), 's']],
+      link: [mt(lang, 'req.c'), page(lang, '#in-i-' + v.id + '.' + dkey('i', v.id, v.kv))] }), why(v.data));
 }
-async function noticeAccepted(reqId, v, s) { // to the founder: the investor said yes
+// how to reach an investor, as lines of an email: only what the investor chose to give
+const contactRows = (lang, d) => [
+  ...(d.email ? [[mt(lang, 'k.email'), d.email, 'mailto:' + d.email]] : []),
+  ...(d.calendar ? [[mt(lang, 'k.calendar'), d.calendar, d.calendar]] : []),
+  ...(d.linkedin ? [[mt(lang, 'k.linkedin'), d.linkedin, d.linkedin]] : [])];
+async function noticeAccepted(reqId, v, s) { // to the founder: the investor said yes, with how to reach them
   const lang = s.data.lang || 'en';
   const who = v.data.firm ? v.data.name + ' (' + v.data.firm + ')' : v.data.name;
   return await notify('accepted', reqId, 's:' + s.id, s.data.email, lang,
-    compose(lang, 'acc', { i: who, s: s.data.name }, page(lang, '#in-s-' + s.id + '.' + dkey('s', s.id, s.kv)), offUrl(lang, 's', s.id), ''), why(s.data));
+    compose(lang, 'acc', { i: who, s: s.data.name }, page(lang, '#in-s-' + s.id + '.' + dkey('s', s.id, s.kv)), offUrl(lang, 's', s.id), '',
+      { rows: contactRows(lang, v.data) }), why(s.data));
+}
+async function noticeDeclined(reqId, v, s) { // to the founder: a neutral word that the investor will not go on
+  const lang = s.data.lang || 'en';
+  const who = v.data.firm ? v.data.name + ' (' + v.data.firm + ')' : v.data.name;
+  return await notify('declined', reqId, 's:' + s.id, s.data.email, lang,
+    compose(lang, 'dec', { i: who, s: s.data.name }, page(lang, '#in-s-' + s.id + '.' + dkey('s', s.id, s.kv)), offUrl(lang, 's', s.id), ''), why(s.data));
 }
 async function noticeWelcome(who, id, d, token) { // on publishing: the private link, which also confirms the address
   const lang = d.lang || 'en';
   return await notify('welcome', id, who + ':' + id, d.email, lang,
     compose(lang, 'wel', {}, page(lang, '#in-' + who + '-' + id + '.' + token + '.' + csig(who, id, d.email)), '', mt(lang, 'not')), '');
+}
+async function noticeRecover(to, rows, lang) { // every profile with this address, one button each. Names only when the address was confirmed
+  const exp = Math.floor(Date.now() / 60e3) + RECOVER_MIN;
+  const btns = rows.map(r => {
+    const label = rows.length === 1 ? mt(lang, 'rec.c') : mt(lang, r.who === 'i' ? 'rec.i' : 'rec.st') + (confirmed(r.data) && r.data.name ? ': ' + r.data.name : '');
+    return [label, page(lang, '#rc-' + r.who + '-' + r.id + '.' + exp + '.' + rsig(r.who, r.id, r.kv, exp, to)), 'p'];
+  });
+  return await notify('recover', rows.map(r => r.who + ':' + r.id).join(',').slice(0, 200), rows.length === 1 ? rows[0].who + ':' + rows[0].id : 'rc', to, lang,
+    compose(lang, 'rec', {}, '', '', '', { btns }), '');
 }
 async function noticeConfirm(who, r, d) { // the owner gave a new address: a link to confirm it
   const lang = d.lang || 'en';
@@ -415,6 +474,8 @@ function init() {
       await tx`revoke all on schema raised from anon, authenticated`;
       await tx`insert into raised.meta (k, v) values ('schema', ${String(SCHEMA)}) on conflict (k) do update set v = excluded.v`;
     });
+    // the test copy keeps the emails it would have sent
+    if (STAGING) await sql`create table if not exists raised.mails (id text primary key, rcpt text not null, subject text not null, text text not null, html text not null, created timestamptz not null default now())`;
     await sql`insert into raised.meta (k, v) values ('ksec', ${randomBytes(32).toString('hex')}), ('salt', ${randomBytes(16).toString('hex')}) on conflict (k) do nothing`;
     const kv = Object.fromEntries((await sql`select k, v from raised.meta where k in ('ksec', 'salt')`).map(r => [r.k, r.v]));
     KSEC = Deno.env.get('RAISED_KEY_SECRET') || kv.ksec;
@@ -471,6 +532,11 @@ Deno.serve(async req => {
     purge();
     if (req.method === 'GET') {
       const q = new URL(req.url).searchParams, lid = q.get('logo');
+      if (STAGING && q.get('mails') != null) { // the test copy: the emails kept for a test address
+        const a = String(q.get('mails')).toLowerCase();
+        if (!/@example\.(com|net|org)$/.test(a)) throw new Fail('not_found', null, 404);
+        return json(200, { mails: await sql`select rcpt, subject, text, html, created from raised.mails where rcpt = ${a} order by created desc limit 20` });
+      }
       if (lid != null) {
         const [l] = /^[a-z0-9]{4,12}$/.test(lid) ? await sql`select ct, img from raised.logos where id = ${lid}` : [];
         if (!l) return new Response(null, { status: 404, headers: { ...CORS, 'Cache-Control': 'public, max-age=600' } });
@@ -583,6 +649,35 @@ Deno.serve(async req => {
       return json(200, { ok: true });
     }
 
+    if (b.kind === 'recover') { // a lost private link: every profile with this address gets an email with a link that works for an hour
+      if (b.op === 'send') {
+        const to = line(b.email, 120).toLowerCase();
+        if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/.test(to)) throw new Fail('invalid', 'email');
+        if (!(await hit('recover', STAGING ? 100 : 5))) throw new Fail('rate', null, 429); // the test copy is asked many times a day
+        const lang = LANGS.includes(b.lang) ? b.lang : 'en';
+        const iv = await sql`select id, kv, data from raised.investors where data->>'email' = ${to} order by created desc limit 5`;
+        const st = await sql`select id, kv, data from raised.listings where data->>'email' = ${to} order by created desc limit 5`;
+        const rows = [...iv.map(r => ({ ...r, who: 'i' })), ...st.map(r => ({ ...r, who: 's' }))];
+        // the same answer whether or not a profile uses the address, and the email goes out after it
+        if (rows.length) later(noticed(() => noticeRecover(to, rows, lang)));
+        return json(200, { ok: true });
+      }
+      if (b.op === 'redeem') { // the link of that email: answers the profile's key, and confirms the address it went to
+        if (!(await hit('redeem', 30))) throw new Fail('rate', null, 429);
+        const who = b.who === 'i' ? 'i' : b.who === 's' ? 's' : null, exp = Number(b.exp);
+        const r = who === 'i' ? await ione(b.id) : who === 's' ? await one(b.id) : null;
+        if (!r || !r.data.email || !Number.isInteger(exp) || !same(String(b.sig || ''), rsig(who, r.id, r.kv, exp, r.data.email))) throw new Fail('not_found', null, 404);
+        if (exp < Date.now() / 60e3) throw new Fail('expired', null, 410);
+        if (!confirmed(r.data)) {
+          if (who === 'i') await sql`update raised.investors set data = data || ${sql.json({ mok: r.data.email })}::jsonb where id = ${r.id}`;
+          else await sql`update raised.listings set data = data || ${sql.json({ mok: r.data.email })}::jsonb where id = ${r.id}`;
+          LIST.at = 0;
+        }
+        return json(200, { ok: true, who, id: r.id, token: dkey(who, r.id, r.kv) });
+      }
+      throw new Fail('invalid', 'op');
+    }
+
     if (b.kind === 'request') {
       if (b.op === 'send') {
         const s = await one(b.startup);
@@ -621,8 +716,9 @@ Deno.serve(async req => {
           const [q] = await sql`update raised.requests set status = ${to}, decided = now() where id = ${String(b.id || '')} and investor = ${v.id}
             and (status = 'pending' or (status = 'declined' and ${to} = 'accepted')) returning id, status, startup`;
           if (!q) throw new Fail('not_found', null, 404);
-          let notice = null; // only an acceptance is announced
-          if (q.status === 'accepted') { const s = await one(q.startup); if (s) notice = await noticed(() => noticeAccepted(q.id, v, s)); }
+          let notice = null; // the founder hears either way: the contact on a yes, a neutral word on a no
+          const s = await one(q.startup);
+          if (s) notice = await noticed(() => q.status === 'accepted' ? noticeAccepted(q.id, v, s) : noticeDeclined(q.id, v, s));
           return json(200, { ok: true, id: q.id, status: q.status, notice });
         }
         // the startups that asked, with the founder's address: they asked this investor for contact
@@ -699,6 +795,7 @@ Deno.serve(async req => {
       if (b.op === 'delete') {
         if (inv) { await sql`delete from raised.requests where investor = ${r.id}`; await sql`delete from raised.outbox where rcpt = ${'i:' + r.id}`; await sql`delete from raised.investors where id = ${r.id}`; }
         else { await sql`delete from raised.requests where startup = ${r.id}`; await sql`delete from raised.outbox where rcpt = ${'s:' + r.id}`; await sql`delete from raised.logos where id = ${r.id}`; await sql`delete from raised.listings where id = ${r.id}`; }
+        await sql`delete from raised.outbox where kind = 'recover' and ref like ${'%' + T + ':' + r.id + '%'}`;
         LIST.at = 0;
         return json(200, { ok: true });
       }
@@ -726,6 +823,7 @@ Deno.serve(async req => {
     if (e instanceof Fail) return json(e.status, { error: e.code, field: e.field || null });
     if (e instanceof SyntaxError) return json(400, { error: 'invalid', field: null });
     console.error(e);
-    return json(500, { error: 'generic', field: null });
+    // the test copy says what went wrong; the real one never does
+    return json(500, { error: 'generic', field: null, ...(STAGING ? { detail: String((e && e.message) || e).slice(0, 300) } : {}) });
   }
 });

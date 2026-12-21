@@ -3,3 +3,6 @@ project_id = "raised-europe"
 
 [functions.raised-startups]
 verify_jwt = false
+
+[functions.raised-staging]
+verify_jwt = false

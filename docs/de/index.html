@@ -36,7 +36,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomarin21.github.io/raised/de/#website","name":"Raised","url":"https://pablomarin21.github.io/raised/de/","inLanguage":"de","description":"Finden Sie passende Startups oder Investoren nach Sektor, Phase, Region und Ticket – auf Basis von Finanzierungsrunden aus aller Welt, jede mit Quelle."},{"@type":"Dataset","@id":"https://pablomarin21.github.io/raised/de/#rounds","name":"Finanzierungsrunden von Startups weltweit","description":"Finanzierungsrunden von Startups aus aller Welt, automatisch aus öffentlichen Presseartikeln gelesen: Unternehmen, Betrag (in Euro umgerechnet), Phase, Sektor, Land, Investoren und der Artikel, der über jede Runde berichtet hat. Die Zahlen stammen aus der Presse und werden nicht unabhängig geprüft.","url":"https://pablomarin21.github.io/raised/de/","inLanguage":"de","keywords":["Startup-Finanzierung","Finanzierungsrunden","Risikokapital","Startups","Investoren"],"isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Raised","url":"https://pablomarin21.github.io/raised/"},"spatialCoverage":"Worldwide","temporalCoverage":"2026-09-14/2026-12-20","dateModified":"2026-12-21","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://pablomarin21.github.io/raised/rounds.json"}]}]}</script>
 <link rel="preload" href="../vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='../vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
+<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!/^#(r|i|s|iv|edit|iedit|in|nomail|rq|rc)-|^#i?list$|^#match-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='../vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
 /* Fraunces italic latin-ext */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(../vendor/fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -831,7 +831,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
  <div class="gate-top"><span class="mark"><i></i>Raised</span><select id="gate-lang" data-ta="lang" aria-label="Sprache"></select></div>
  <div class="gate-ph"><small class="ph-c">NASA · ISS</small><h2 id="gate-h" data-t="gate.h" tabindex="-1" autofocus>Zuerst: Wer sind Sie?</h2><p class="gp" data-t="gate.p">Raised bringt Investoren und Startups zusammen. Wählen Sie Ihre Seite, Ihr Profil ist in zwei Minuten fertig.</p></div>
  <div id="gate-doors"></div>
- <p class="gsi" hidden><span data-t="gs.have">Sie haben schon ein Profil?</span><button class="linkbtn" type="button" data-gsi data-t="gs.in">Mit Google anmelden</button></p>
+ <p class="hv" hidden><span data-t="gs.have">Sie haben schon ein Profil?</span> <button class="linkbtn gsi" type="button" data-gsi data-t="gs.in" hidden>Mit Google anmelden</button> <button class="linkbtn mailh" type="button" data-rc data-t="rc.ask" hidden>Link verloren? Per E-Mail anfordern</button></p>
  <div class="gate-foot"><button class="linkbtn" type="button" data-gate="look" data-t="gate.look">Ich möchte nur die Daten ansehen</button></div>
 </div></dialog>
 
@@ -1420,7 +1420,7 @@ async function openForm(){
 }
 async function openEdit(id,token){
  const h=location.hash;
- let s;try{s=(await api({op:'get',id,token})).listing}catch(e){if(location.hash!==h)return;if(e.error==='not_found')setMine(id,null);$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(!dlg.open)dlg.showModal();return}
+ let s;try{s=(await api({op:'get',id,token})).listing}catch(e){if(location.hash!==h)return;if(e.error==='not_found')setMine(id,null);$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p>${MAILON&&e.error==='not_found'?`<p style="margin-top:14px"><button class="btn ghost sm" type="button" data-rc>${esc(t('rc.ask'))}</button></p>`:''}</div>`;if(!dlg.open)dlg.showModal();return}
  if(location.hash!==h)return;
  setMine(id,token);if(MS.role!=='st'){setRole('st');if($('[data-v="match"].on'))matchView()}
  $('#dlg-c').innerHTML=formHTML(s,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#sform')._init=fmSnap($('#sform'));
@@ -1450,7 +1450,7 @@ const MS={role:(r=>r==='inv'||r==='st'||r==='look'?r:'')(store.get('raised-role'
 ['sectors','stages','regions'].forEach(k=>{if(!Array.isArray(MS.th[k]))MS.th[k]=[]});
 function setRole(r){MS.role=r;store.set('raised-role',r);navBadge()}
 // a link from an email notice carries the key to one profile; this device keeps it from now on
-async function signIn(who,id,tok,ok){
+async function signIn(who,id,tok,ok,dq){
  const h=location.hash;
  history.replaceState(null,'',who==='i'?'#match-inv':'#match-st'); // the key does not stay in the address bar
  prevHash=location.hash;setRole(who==='i'?'inv':'st');show('match');matchView();
@@ -1458,6 +1458,44 @@ async function signIn(who,id,tok,ok){
  try{await api({...(who==='i'?{kind:'investor'}:{}),op:'get',id,token:tok,...(ok?{ok}:{})});(who==='i'?setIMine:setMine)(id,tok);toast(t('in.ok'))}
  catch(e){if(e.error==='not_found')toast(t('in.bad'));else{fine=false;history.replaceState(null,'',h);toast(t('err.generic'))}}
  await loadSL(true);if(fine)route();else matchView();
+ if(fine&&dq)decAsk(dq);
+}
+// the buttons of a request email open the request here, to confirm with one more click: a link alone never decides
+// (mail scanners open links), and the investor sees what they are about to answer
+async function decAsk(dq){
+ await loadRQ(true);if($('[data-v="match"].on'))resH();
+ const q=RQ.inbox.find(x=>x.id===dq.rid),acc=dq.act==='a';
+ if(!q||(acc?q.status==='accepted':q.status!=='pending')){toast(t('rq.gone'));return}
+ const s=q.startup;
+ $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(t(acc?'rq.dq.ah':'rq.dq.dh'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ <div class="db" id="dq"><p class="about">${esc(t(acc?'rq.dq.a':'rq.dq.d'))}</p>${q.message?`<blockquote class="rq-m">${esc(q.message)}</blockquote>`:''}
+  <div class="sc-a"><button class="btn${acc?' em':''}" type="button" data-dec="${acc?'accept':'decline'}" data-rid="${esc(q.id)}">${esc(t(acc?'rq.accept':'rq.decline'))}</button><button class="btn ghost" type="button" data-close>${esc(t('rq.dq.no'))}</button><button class="btn ghost" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+// a link from the recovery email: this device gets the profile's key, as the one that made it did
+async function recoverIn(who,id,exp,sig){
+ NOGATE=true;history.replaceState(null,'',who==='i'?'#match-inv':'#match-st'); // the link does not stay in the address bar
+ prevHash=location.hash;setRole(who==='i'?'inv':'st');show('match');matchView();
+ let old=false;
+ try{const j=await api({kind:'recover',op:'redeem',who,id,exp,sig});(who==='i'?setIMine:setMine)(j.id,j.token);toast(t('rc.ok'))}
+ catch(e){old=e.error==='expired';toast(t(old?'rc.old':e.error==='not_found'?'in.bad':'err.generic'))}
+ await loadSL(true);route();if(old&&MAILON)openRec();
+}
+// asking for the private link again, by email: the answer is the same whether or not a profile uses the address
+function openRec(){
+ $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('rc.h'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ <div class="db"><form class="frm" id="rcform" novalidate><p class="about" style="grid-column:1/-1">${esc(t('rc.p'))}</p>
+  <div class="fld w"><label for="rc-mail">${esc(t('rc.mail'))}</label><input id="rc-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
+  <p class="fmsg" id="fmsg" role="alert"></p>
+  <div class="fnav"><button class="btn em" type="submit">${esc(t('rc.go'))}</button></div></form></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#rc-mail').focus();
+ $('#rcform').addEventListener('submit',async e=>{
+  e.preventDefault();const a=$('#rc-mail').value.trim(),m=$('#fmsg'),btn=$('#rcform button[type=submit]');
+  if(!EMR.test(a)){m.className='fmsg bad';m.textContent=t('err.invalid',{f:t('rc.mail')});$('#rc-mail').focus();return}
+  btn.disabled=true;
+  try{await api({kind:'recover',op:'send',email:a,lang:LANG});m.className='fmsg';m.textContent=t('rc.sent');btn.hidden=true}
+  catch(err){btn.disabled=false;m.className='fmsg bad';m.textContent=t(err&&err.error==='rate'?'err.rate':'err.generic')}
+ });
 }
 const saveTh=()=>store.set('raised-thesis',JSON.stringify(MS.th)),savePt=()=>store.set('raised-pitch',JSON.stringify(MS.pt));
 const ownSt=()=>{const m=mine();return(SL||[]).find(s=>m[s.id])},ownIv=()=>{const m=imine();return IL.find(v=>m[v.id])};
@@ -1552,7 +1590,7 @@ function pick(r){
  history.replaceState(null,'','#'+(r==='inv'?'ilist':'list'));r==='inv'?openIvForm():openForm();
 }
 function gateMaybe(){
- if(MS.role||NOGATE||/^#(r|i|s|iv|edit|iedit|in|nomail)-|^#i?list$|^#match-/.test(location.hash))return;
+ if(MS.role||NOGATE||/^#(r|i|s|iv|edit|iedit|in|nomail|rq|rc)-|^#i?list$|^#match-/.test(location.hash))return;
  const g=$('#gate');$('#gate-doors').innerHTML=pickH();if(!g.open)g.showModal();
 }
 function critH(){
@@ -1646,7 +1684,7 @@ function openReq(id){
 }
 async function decide(btn){
  const io=ownIv();if(!io)return;const all=[...(btn.closest('.rq')||btn.parentNode).querySelectorAll('[data-dec]')];all.forEach(b=>b.disabled=true);
- try{await api({kind:'request',op:'decide',investor:io.id,token:imine()[io.id],id:btn.dataset.rid,decision:btn.dataset.dec});await loadRQ(true);resH();toast(t(btn.dataset.dec==='accept'?'rq.okd':'rq.nod'))}
+ try{await api({kind:'request',op:'decide',investor:io.id,token:imine()[io.id],id:btn.dataset.rid,decision:btn.dataset.dec});if(btn.closest('#dlg')&&dlg.open)dlg.close();await loadRQ(true);resH();toast(t(btn.dataset.dec==='accept'?'rq.okd':'rq.nod'))}
  catch(e){all.forEach(b=>b.disabled=false);toast(t('err.generic'))}
 }
 
@@ -1753,7 +1791,7 @@ async function openIvForm(){
 }
 async function openIvEdit(id,token){
  const h=location.hash;
- let v;try{v=(await api({kind:'investor',op:'get',id,token})).investor}catch(e){if(location.hash!==h)return;$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p></div>`;if(e.error==='not_found')setIMine(id,null);if(!dlg.open)dlg.showModal();return}
+ let v;try{v=(await api({kind:'investor',op:'get',id,token})).investor}catch(e){if(location.hash!==h)return;$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p>${MAILON&&e.error==='not_found'?`<p style="margin-top:14px"><button class="btn ghost sm" type="button" data-rc>${esc(t('rc.ask'))}</button></p>`:''}</div>`;if(e.error==='not_found')setIMine(id,null);if(!dlg.open)dlg.showModal();return}
  if(location.hash!==h)return;
  setIMine(id,token);if(MS.role!=='inv'){setRole('inv');if($('[data-v="match"].on'))matchView()}
  $('#dlg-c').innerHTML=ivFormHTML(v,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#iform')._init=fmSnap($('#iform'));
@@ -1799,9 +1837,9 @@ const mailA=(el,a)=>{const l=document.createElement('a');l.className=el.classNam
 /* ---------- sign in with Google: on only when the directory gives a client id (gid). Google's script loads when the
    visitor asks for it, never before; the ID token goes to the directory, which checks it and answers the profiles tied to the account. */
 const G={cred:'',name:'',email:'',at:0};let gP=null;
-function gUI(){$$('.gsi').forEach(e=>e.hidden=!GID)}
+function gUI(){$$('.gsi').forEach(e=>e.hidden=!GID);$$('.hv').forEach(e=>e.hidden=!GID&&!MAILON)}
 // drawn hidden while the directory has not said whether Google is on: gUI() shows them once it has
-const gHaveH=()=>`<div class="cg gsi"${GID?'':' hidden'}><small>${esc(t('gs.have'))}</small><button class="btn ghost sm" type="button" data-gsi>${esc(t('gs.in'))}</button></div>`;
+const gHaveH=()=>`<div class="cg hv"${GID||MAILON?'':' hidden'}><small>${esc(t('gs.have'))}</small><button class="btn ghost sm gsi" type="button" data-gsi${GID?'':' hidden'}>${esc(t('gs.in'))}</button><button class="linkbtn mailh" type="button" data-rc${MAILON?'':' hidden'}>${esc(t('rc.ask'))}</button></div>`;
 const gFormH=()=>G.cred?'':`<div class="kx gsi"${GID?'':' hidden'}><p class="mut">${esc(t('gs.form'))}</p><div><button class="btn ghost sm" type="button" data-gsi>${esc(t('gs.in'))}</button></div></div>`;
 // a sign-in still fresh enough to tie a new profile to the account (Google's token lasts an hour)
 const gCred=()=>G.cred&&Date.now()-G.at<50*60e3?{credential:G.cred}:{};
@@ -1890,6 +1928,8 @@ function route(){
  if(m=h.match(/^#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$/)){if(!document.querySelector('[data-v].on')){show('match');matchView();prevHash='#match'}openIvEdit(m[1],m[2]);return}
  if(h==='#ilist'){if(!document.querySelector('[data-v].on')){show('match');matchView();prevHash='#match'}openIvForm();return}
  if(m=h.match(/^#in-([is])-([a-z0-9]+)\.([A-Za-z0-9_-]+)(?:\.([A-Za-z0-9_-]{22}))?$/)){signIn(m[1],m[2],m[3],m[4]);return}
+ if(m=h.match(/^#rq-i-([a-z0-9]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{4,40})\.([ad])$/)){signIn('i',m[1],m[2],'',{rid:m[3],act:m[4]});return}
+ if(m=h.match(/^#rc-([is])-([a-z0-9]+)\.(\d{6,10})\.([A-Za-z0-9_-]{22})$/)){recoverIn(m[1],m[2],+m[3],m[4]);return}
  if(m=h.match(/^#nomail-([is])-([a-z0-9]+)\.([a-f0-9]{32})$/)){NOGATE=true;history.replaceState(null,'','#home');api({kind:'mail',op:'off',who:m[1],id:m[2],sig:m[3]}).then(()=>toast(t('mail.off')),()=>toast(t('in.bad')));route();return}
  prevHash=h;if(dlg.open)dlg.close();
  if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();window.scrollTo(0,0);return}
@@ -1929,6 +1969,7 @@ document.addEventListener('click',e=>{
  const ml=e.target.closest('[data-mail]');if(ml){const a=ml.dataset.mail.split('').reverse().join('');if(EMR.test(a))mailA(ml,a);return}
  const rv=e.target.closest('[data-reveal]');if(rv){rv.disabled=true;api({op:'reveal',id:rv.dataset.reveal}).then(j=>{const a=String(j.email||'');if(EMR.test(a))mailA(rv,a);else{rv.disabled=false;toast(t('err.generic'))}},er=>{rv.disabled=false;toast(t(er&&er.error==='rate'?'err.reveal':'err.generic'))});return}
  const gs=e.target.closest('[data-gsi]');if(gs){gStart(gs);return}
+ if(e.target.closest('[data-rc]')){const g=$('#gate');if(g.open){NOGATE=true;g.close()}openRec();return}
  const rp=e.target.closest('[data-report]');if(rp){if(confirm(t('st.reportq')))api({op:'report',id:rp.dataset.report,...(rp.dataset.rk?{kind:rp.dataset.rk}:{})}).then(()=>toast(t('st.reported'))).catch(()=>toast(t('err.generic')));return}
  if(e.target.closest('#pcopy')){const i=$('#plink');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(()=>document.execCommand('copy'));e.target.textContent=t('fm.copied');return}
 });
