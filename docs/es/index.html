@@ -1320,7 +1320,15 @@ const okUrl=x=>/^(https?:\/\/)?[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)*\.\p{L}{2,}(:\d{
 // the verified mark: an address confirmed at the website's own domain, or a sign-in with that domain's Google account
 const dvB=x=>x&&x.dv?`<span class="dv" title="${esc(t('st.dv'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2 9.8 2.6l2.3-.1.7 2.2 1.9 1.3-.7 2.2.7 2.2-1.9 1.3-.7 2.2-2.3-.1L8 14.8l-1.8-1.4-2.3.1-.7-2.2-1.9-1.3.7-2.2-.7-2.2 1.9-1.3.7-2.2 2.3.1z" fill="currentColor"/><path d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="srt">${esc(t('st.dv'))}</span></span>`:'';
 // a profile that is not there (deleted, or the list could not load): back to where the visitor was, and say so
-const gone=()=>{history.replaceState(null,'',prevHash||'#home');toast(t(SLerr?'err.generic':'err.not_found'))};
+/* a startup or investor profile that is not listed: said in a sheet, unless the directory could not be read (then it may still be there) */
+const gone=k=>{if(SLerr){history.replaceState(null,'',prevHash||'#home');toast(t('err.generic'))}else notFound(k)};
+/* a link to something that is not here (a round, an investor, a listing, a profile) or to no page at all: a sheet says so and leads to its section */
+const NFV={r:'rounds',i:'investors',s:'raising',iv:'match'};
+function notFound(k){
+ const v=NFV[k]||'home';NOGATE=true;history.replaceState(null,'','#'+v);route(); // came through a link: no first choice on top
+ $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('nf.h'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t('nf.'+(NFV[k]?k:'x')))}</p><p><a class="btn em" href="#${v}" data-close>${esc(t('nf.go.'+v))}</a></p></div>`;
+ if(!dlg.open)dlg.showModal();
+}
 const day=x=>x?String(x).slice(0,10):'';
 function scard(s,why){
  return`<article class="scard"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}${dvB(s)}</b><small>${esc([sl(s.sector),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
@@ -1349,7 +1357,7 @@ async function raisingView(){
  el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.length<5?firstH()+rows.map(s=>scard(s)).join(''):(rows.map(s=>scard(s)).join('')+(!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
 }
 function openStartup(id){
- const s=(SL||[]).find(x=>x.id===id);if(!s){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if((SL||[]).some(x=>x.id===id))openStartup(id);else gone()});return}
+ const s=(SL||[]).find(x=>x.id===id);if(!s){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if((SL||[]).some(x=>x.id===id))openStartup(id);else gone('s')});return}
  const m=mine();
  const kv=[[t('st.raising',{a:''}).trim(),s.target?eur(s.target):'—'],[t('st.committed',{a:''}).trim(),s.raised?eur(s.raised):'—'],[t('chip.s'),stl(s.stage)],[t('d.based'),[s.city,cn(s.country)].filter(Boolean).join(', ')],[t('d.founded'),s.founded||'—'],[t('fm.team'),s.team?num(s.team):'—']];
  $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))}${s.created?' · '+esc(t('st.listed',{d:fdy(day(s.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}${dvB(s)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div>${safeUrl(s.website)?`<a class="dsite" href="${esc(safeUrl(s.website))}" ${REL}>${esc(host(s.website))} ↗</a>`:''}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
@@ -1728,7 +1736,7 @@ const fnavH=(submit,edit,del)=>edit?`<div class="fnav"><button class="btn em" ty
 
 /* an investor's public profile, and the form that creates it */
 function openIv(id){
- const v=IL.find(x=>x.id===id);if(!v){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if(IL.some(x=>x.id===id))openIv(id);else gone()});return}
+ const v=IL.find(x=>x.id===id);if(!v){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if(IL.some(x=>x.id===id))openIv(id);else gone('iv')});return}
  const m=imine(),all=(a,f,any)=>a.length?a.map(f).join(', '):t(any),ci=v.claim&&invMap.get(v.claim),cv=ci&&claimOf(ci)===v;
  const kv=[['Ticket',tkl(v.tmin,v.tmax)||'—'],[t('th.sectors'),all(v.sectors,sl,'iv.anyse')],[t('if.stages'),all(v.stages,stl,'iv.anyst')],[t('if.regions'),all(v.regions,g=>t('reg.'+g),'iv.anyre')],[t('if.type'),tyl(v.type)],[t('d.based'),v.country?cn(v.country):'—']];
  $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))}${v.created?' · '+esc(t('iv.listed',{d:fdy(day(v.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}${dvB(v)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}</div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
@@ -1895,7 +1903,7 @@ async function gDone(resp){
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg');
 function openRound(id){
- const r=D.rounds.find(x=>x.i==id);if(!r)return;
+ const r=D.rounds.find(x=>x.i==id);if(!r){notFound('r');return}
  const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))].map(x=>({...x,u:safeUrl(x.u)})).filter(x=>x.u);
  const others=r.v.filter(n=>!r.l.includes(n));
  const prev=CO.find(c=>c.s===slug(r.c));
@@ -1912,7 +1920,7 @@ function openRound(id){
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function openInv(s){
- const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5),stg=top(i.r.map(r=>st6(r.s)),3);
+ const i=invMap.get(s);if(!i){notFound('i');return}const sec=top(i.r.map(r=>r.se),5),stg=top(i.r.map(r=>st6(r.s)),3);
  $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t(i.k==='a'?'ity.Angel':i.k==='n'?'ik.net':'th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
   <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div>${stg.length?`<div><span>${esc(t('if.stages'))}</span><b>${esc(stg.map(stl).join(', '))}</b></div>`:''}</div>
@@ -1977,7 +1985,8 @@ function route(){
  prevHash=h;if(dlg.open)dlg.close();
  if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();window.scrollTo(0,0);return}
  if(h==='#ask'||h==='#globe'){show('home');const a=$$('nav .links a').find(a=>a.getAttribute('href')===h);if(a)a.setAttribute('aria-current','page');requestAnimationFrame(()=>{$(h).scrollIntoView();drawTm(tmRows());skyFit()});if(h==='#globe')mountGlobe();return}
- const v=VIEWS.includes(h.slice(1))?h.slice(1):'home';
+ if(!VIEWS.includes(h.slice(1))){notFound(({r:'r',i:'i',s:'s',iv:'iv'})[(h.match(/^#(r|i|s|iv)-/)||[])[1]]||'');return}
+ const v=h.slice(1);
  show(v);if(v==='rounds')roundsView();if(v==='investors')invView();if(v==='companies')coView();if(v==='funds')fundsView();if(v==='raising')raisingView();if(v==='match')matchView();
  if(v==='home')requestAnimationFrame(()=>{drawTm(tmRows());skyFit()});
  window.scrollTo(0,0);

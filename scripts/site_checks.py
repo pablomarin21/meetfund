@@ -209,6 +209,9 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(500)
     chk('the gate only once: back again without choosing, no gate', not gate(pg) and role(pg) is None)
     chk('gate once: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/#foo')
+    chk('a first visit through a broken link: the not-found sheet, not the gate on top of it', until(pg, "() => document.querySelector('#dlg').open") and not gate(pg) and txt(pg, '#dlg-h') == 'No hemos encontrado esto', txt(pg, '#dlg-h'))
+    ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/')
     pg.click('#gate-doors .door[data-gate="st"]'); pg.wait_for_timeout(700)
     chk('startup door: onboarding opens at step 1', not gate(pg) and dlg(pg) and count(pg, '#sform') == 1 and step(pg, '#sform') == '0/1' and role(pg) == 'st' and ev(pg, "() => location.hash") == '#list')
@@ -691,8 +694,25 @@ with sync_playwright() as p:
         ev(pg, "() => { const b = document.querySelector('#dlg-c [data-reveal]'); return !!b && !b.disabled }") and 'zz2@prueba.example' not in ev(pg, "() => document.documentElement.outerHTML"), lastToast(pg))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     hash_(pg, 's-gone1', 0.3)
-    chk('a listing that is gone: back where the visitor was, and said so', until(pg, "() => location.hash != '#s-gone1' && !document.querySelector('#dlg').open") and len(lastToast(pg)) > 8, [ev(pg, "() => location.hash"), lastToast(pg)])
+    chk('a listing that is gone: a sheet says so and leads to the startups', until(pg, "() => location.hash == '#raising' && document.querySelector('#dlg').open && !!document.querySelector('#dlg-c a[href=\"#raising\"]')") and
+        txt(pg, '#dlg-h') == 'No hemos encontrado esto', [ev(pg, "() => location.hash"), txt(pg, '#dlg-c')[:80]])
     chk('M privacy: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+
+    # addresses of things that are not here: a sheet says so, the address shows the section, and its button leads there
+    for h, v in [('#r-999999', 'rounds'), ('#r-abc', 'rounds'), ('#i-noexiste', 'investors'), ('#s-noexiste', 'raising'), ('#iv-noexiste', 'match'), ('#foo', 'home')]:
+        mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/' + h)
+        said = until(pg, "() => document.querySelector('#dlg').open && document.querySelector('#dlg-h').textContent == 'No hemos encontrado esto'")
+        st = ev(pg, "() => [location.hash, (document.querySelector('[data-v].on') || {dataset: {}}).dataset.v, document.querySelectorAll('#dlg-c a[href=\"#%s\"]').length, document.querySelector('#dlg-c').innerText.length]" % v)
+        chk('not found %s: said, in the %s section, with a way there' % (h, v), said and st[0] == '#' + v and st[1] == v and st[2] == 1 and st[3] > 60, st)
+        pg.click('#dlg-c a[href="#%s"]' % v); pg.wait_for_timeout(500)
+        chk('not found %s: the button closes the sheet on %s' % (h, v), not dlg(pg) and ev(pg, "() => (document.querySelector('[data-v].on') || {dataset: {}}).dataset.v") == v and not pg.errs, pg.errs[:3])
+        ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#edit-x.y')
+    chk('an edit link that does not work: said in its sheet', until(pg, "() => document.querySelector('#dlg').open && /no es válido/.test(document.querySelector('#dlg-c').innerText)"), txt(pg, '#dlg-c')[:120])
+    ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, '#r-999999')
+    chk('not found in English too', until(pg, "() => document.querySelector('#dlg').open && document.querySelector('#dlg-h').textContent == 'We couldn’t find this'"), txt(pg, '#dlg-h'))
+    ctx.close()
 
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
