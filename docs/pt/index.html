@@ -37,7 +37,7 @@
 <link rel="preload" href="../vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data; low, as the choice waits for the data anyway */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='../vendor/horizon.webp';l.setAttribute('fetchpriority','low');document.head.appendChild(l)}}catch(e){}</script>
-<script>/* the data starts with the page, not after the scripts: the home asks first for its light file (home.json: the first screen, a few KB), then the whole base; any other address asks for the whole base at once */try{(function(){var b=document.documentElement.getAttribute('data-root')||'',P=window.PF={},h=/^(#home|#globe|#ask)?$/.test(location.hash);if(h){P.h=fetch(b+'home.json').then(function(r){if(!r.ok)throw r.status;return r.json()});P.h.catch(function(){})}P.r=fetch(b+'rounds.json',h?{priority:'low'}:{});P.r.catch(function(){})})()}catch(e){}</script>
+<script>/* the data starts with the page, not after the scripts: the home asks for its light file (home.json: the first screen, a few KB) and leaves the whole base to its scripts, so that the base does not slow the fonts and scripts the first screen needs on a slow line; any other address asks for the whole base at once */try{(function(){var b=document.documentElement.getAttribute('data-root')||'',P=window.PF={},h=/^(#home|#globe|#ask)?$/.test(location.hash);if(h){P.h=fetch(b+'home.json').then(function(r){if(!r.ok)throw r.status;return r.json()});P.h.catch(function(){})}else{P.r=fetch(b+'rounds.json');P.r.catch(function(){})}})()}catch(e){}</script>
 <link rel="preload" href="../i18n.js" as="script">
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
@@ -509,6 +509,8 @@ footer .colh{color:#a9b9bf}
  .hero .l>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
  .hero .l>:nth-child(2){animation-delay:.06s}.hero .l>:nth-child(3){animation-delay:.12s}.hero .l>:nth-child(4){animation-delay:.18s}.hero .l>:nth-child(5){animation-delay:.24s}.hero .l>:nth-child(6){animation-delay:.3s}
  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+ .hero .l>.lead{animation-name:riseT} /* the largest text of the first screen: it slides in but is never transparent, so the browser counts it as painted at once (largest contentful paint) */
+ @keyframes riseT{from{transform:translateY(18px)}}
 }
 @media (prefers-reduced-motion:reduce){.tick div,.dot,.gmk,.glmsg::before,.tcard.sw>*,.tbar i.run{animation:none}.sk-b{transition:none}.btn,.door,.scard,.fcard{transition:none}}
 @media(max-width:1180px){

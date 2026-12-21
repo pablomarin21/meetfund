@@ -1,7 +1,8 @@
 """The home on a phone over 4G, as Lighthouse's mobile run sets it: 150 ms round trip, 1.6 Mbit/s down, 750 kbit/s up and a
 CPU four times slower. For a first visit and a returning one it prints, in ms, the first paint, the first screen's figures
 (painted from home.json), the largest paint and the moment the whole base is in, then the KB downloaded by then.
-The directory API is answered here, so nothing is written anywhere. Goal: first paint and first screen under 2.5 s.
+The directory API is answered here, so nothing is written anywhere. Goal: first paint, first screen and largest paint (what
+Google measures) under 2.5 s.
 
   python3 scripts/serve.py &                                  # docs/ on 8772, compressed like GitHub Pages
   python3 scripts/perf_home.py                                # 3 runs of es/ on the local build
@@ -49,7 +50,7 @@ with sync_playwright() as p:
         med = {k: statistics.median([r[k] or 0 for r in res]) for k in ('fcp', 'first', 'lcp', 'data', 'kb')}
         print(f"{visit:5s} visit, median of {RUNS}: first paint {med['fcp']:.0f} ms, first screen {med['first']:.0f} ms, "
               f"largest paint {med['lcp']:.0f} ms, whole base {med['data']:.0f} ms, {med['kb']:.0f} KB by then")
-        worst = max(worst, med['fcp'], med['first'])
+        worst = max(worst, med['fcp'], med['first'], med['lcp'])
     b.close()
-print('goal met: first paint and first screen under 2.5 s' if worst < 2500 else 'goal missed: %.0f ms' % worst)
+print('goal met: first paint, first screen and largest paint under 2.5 s' if worst < 2500 else 'goal missed: %.0f ms' % worst)
 sys.exit(0 if worst < 2500 else 1)
