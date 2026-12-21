@@ -29,7 +29,7 @@ El responsable es {{owner}} (NIF/CIF {{id}}), {{address}}. Para cualquier solici
 Recoge rondas de financiación de startups publicadas por la prensa y sus inversores: sobre todo firmas, pero también algunos business angels particulares. Para ellos, como exige el art. 14 RGPD:
 
 - Datos: tu nombre y las rondas en las que la prensa te citó como inversor.
-- Fuente: artículos públicos de EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda y Entrackr, enlazados desde cada ronda.
+- Fuente: artículos públicos de EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness y Startupticker, enlazados desde cada ronda.
 - Tratamiento: un modelo de IA (Claude, de Anthropic, EE. UU.) lee esos artículos y extrae los datos de cada ronda. Con solo el nombre, el mismo modelo distingue además a los business angels (personas) de las firmas, para etiquetarlos en la vista Inversores. Solo guardamos esos datos, nunca el texto de los artículos.
 - Finalidad y base jurídica: un registro gratuito y público de rondas de financiación, por nuestro interés legítimo, y el del público, en información ya publicada (art. 6.1.f RGPD).
 - Destinatarios: cualquiera; la lista completa se puede descargar como rounds.json.

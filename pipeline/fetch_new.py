@@ -27,13 +27,38 @@ FUND = re.compile(r'\b(?:rais(?:es|ed|ing)|secur(?:es|ed)|bags?|lands?|clos(?:es
                   r'nets?|grabs?|draws?|collects?|complet(?:es|ed)|wraps? up|finali[sz]es|announces?)\b.{0,90}?(?:\$|€|£|₹|\brs\.?\s?\d|\binr\b|\busd\b|\d+(?:\.\d+)?\s?(?:m|mn|million|bn|billion|cr|crore|k)\b|'
                   r'funding|round|seed|series|investment|financing|capital)|\bfunding (?:report|round|galore)|\bseries [a-h]\b|\bpre-?seed\b|'
                   r'\bseed (?:round|funding)|biggest funding rounds|\b(?:launches|closes|unveils) .{0,40}\bfund\b', re.I)
+# the same for headlines in Spanish, French, German, Italian and Portuguese, plus a few phrasings of the European sources
+# ("obtains funding", "invests in", "CHF 7 million to fuel ..."). Only sources with filt='intl' use it, and they try FUND too.
+_EU_AMT = (r"\d[\d.,'’]*\s?(?:mill(?:ones|ón|on)|millions?|milliards?|mio\b|millionen|million|mrd|milliarden?|milion[ei]|miliard[io]|mila\b|"
+           r"milh(?:ões|oes|ão|ao)|mil\s+millones|m€|k€|euros?\b|€)")
+FUND_INTL = re.compile(
+    r"\b(?:capta|captan|levanta|levantan|recauda|recaudan|obtiene|obtienen|consigue|consiguen|logra|logran|recibe|reciben|cierra|cierran|"
+    r"suma|asegura|nace|ha (?:cerrado|captado|levantado|conseguido|obtenido|logrado|recibido)|apuestan? por|invertir[áa]n?|prev[ée]n? invertir|"
+    r"l[èe]ve|l[èe]vent|boucle|bouclent|r[ée]colte|obtient|obtiennent|s[ée]curise|empoche|d[ée]croche|finalise|annonce|cl[ôo]ture|se dote|"
+    r"sammelt|sammeln|erh[äa]lt|erhalten|sichert sich|holt sich|bekommt|kassiert|schlie(?:ß|ss)t|"
+    r"raccoglie|raccolgono|ottiene|incassa|chiude|angaria|recebe|"
+    r"rais(?:es|ed)|secur(?:es|ed)|obtains?|receives?|gets?|closes?|lands?|awards?|commits?)\b"
+    r".{0,90}?(?:" + _EU_AMT + r"|\$|£|\b(?:chf|eur|usd)(?:\b|(?=\d))|ronda|financiaci[oó]n|inversi[oó]n|capital|kapital|serie [a-h]\b|series|"
+    r"semilla|seed|lev[ée]e de fonds|tour de table|financement|s[ée]rie [a-h]\b|amor[çc]age|finanzierung|runde|investment|investimento|"
+    r"round|finanziamento|rodada|funding|financing|inversor)"
+    r"|\bronda (?:de (?:inversi[oó]n|financiaci[oó]n)|semilla|pre-?semilla|serie)|\b(?:primera|nueva|segunda) ronda\b|\bampliaci[oó]n de capital|"
+    r"(?<!sans )\blev[ée]es? de fonds|\bl[èe]ve(?:nt)? des fonds|\btour de table|\bs[ée]rie [a-h]\b|\bse financ(?:e|ent)\b|"
+    r"\bouvre(?:nt)? (?:son|leur) capital|\bau capital d(?:e|u|es)\b|\bau capital d['’]|"
+    r"\bfinanzierungsrunde|\bkapitalspritze|\bmillionen-(?:investment|finanzierung|runde)|\b(?:seed|series-[a-h])-(?:runde|finanzierung)|"
+    r"\bround (?:di|da) |\b(?:ronda|rodada) de investimento|"
+    r"\b(?:invests? in|backs|investiert in|invierten? en|investit dans|investissent dans|investe in|investe em)\b|"
+    r"\b(?:investment|finanzierung|kapital) f[üu]r\b|"
+    r"\b(?:lanza|lanzan|nace|presenta|prepara|cierra|lance|lancent|pr[ée]pare|boucle|cl[ôo]ture|legt|lanciert|lancia|lan[çc]a)\b.{0,50}\b(?:fondo|fonds|fund|fundo)\b|"
+    r"^(?:chf|eur|usd|€|\$)\s?\d", re.I)
 # an article that lists many rounds: read more of it
 MULTI = re.compile(r'funding report|biggest funding rounds|funding galore|weekly funding|funding round-?up|funding roundup|this week in (?:startup )?funding|'
                    r'startups? (?:that )?raised this week|raised .{0,40}this week|funding tracker', re.I)
 SKIP = re.compile(r'weekly funding round-up! all of the european', re.I)
 
 SOURCES = [
-    # key, name, feed (page number in {}), whether the feed carries the text, headline filter: False (all), True (FUND) or 'multi' (round-up lists only)
+    # key, name, feed (page number in {}), whether the feed carries the text, headline filter: False (all), True (FUND), 'intl' (FUND or
+    # FUND_INTL) or 'multi' (round-up lists only); optional: delay (seconds between two requests to the site, as its robots.txt asks),
+    # page=True (the feed's content:encoded is only a teaser: read the article page)
     dict(key='eus', name='EU-Startups', feed='https://www.eu-startups.com/category/fundin/feed/?paged={}', content=True, filt=False),
     dict(key='aw', name='AlleyWatch', feed='https://www.alleywatch.com/category/funding/feed/?paged={}', content=True, filt=False),
     dict(key='cb', name='Crunchbase News', feed='https://news.crunchbase.com/sections/venture/feed/?paged={}', content=True, filt=True),
@@ -45,6 +70,13 @@ SOURCES = [
     dict(key='sd', name='Startup Daily', feed='https://www.startupdaily.net/topic/funding/feed/?paged={}', content=False, filt=False),
     dict(key='wamda', name='Wamda', feed='https://www.wamda.com/feed', content=False, filt=True),
     dict(key='entrackr', name='Entrackr', feed='https://entrackr.com/rss', content=False, filt=True),
+    # robots.txt allows only /feed/ itself ("Allow: /feed/$", "Disallow: /*/feed/$"): no page numbers, no category feeds
+    dict(key='elref', name='El Referente', feed='https://elreferente.es/feed/', content=False, filt='intl', delay=1.5),
+    # the category feed carries only "L'article … est apparu en premier sur Maddyness"; the weekly MaddyMoney lists are for subscribers
+    dict(key='mad', name='Maddyness', feed='https://www.maddyness.com/category/actus/feed/?paged={}', content=False, page=True, filt='intl',
+         delay=1.5),
+    # an Atom feed of the last 50 news, in English and German; robots.txt asks for "Crawl-Delay: 5"
+    dict(key='stt', name='Startupticker', feed='https://www.startupticker.ch/en/rss/news', content=False, filt='intl', delay=5),
 ]
 NAME = {s['key']: s['name'] for s in SOURCES}
 
@@ -112,6 +144,16 @@ def items(src, page):
         c = re.search(r'<content:encoded><!\[CDATA\[(.*?)\]\]>', it, re.S)
         desc = re.search(r'<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>', it, re.S)
         out.append(dict(title=title, link=link, date=d, cats=cats[:12], html=c.group(1) if c else '', desc=clean(desc.group(1)) if desc else '', own=own))
+    for it in ([] if out else re.findall(r'<entry>(.*?)</entry>', x, re.S)):  # an Atom feed (Startupticker)
+        t = re.search(r'<title[^>]*>(.*?)</title>', it, re.S)
+        lk = re.search(r'<link\b(?![^>]*\brel="(?!alternate")[^"]*")[^>]*\bhref="([^"]+)"', it)
+        pd = re.search(r'<published>(\d{4}-\d{2}-\d{2})', it) or re.search(r'<updated>(\d{4}-\d{2}-\d{2})', it)
+        if not (t and lk and pd):
+            continue
+        desc = re.search(r'<summary[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</summary>', it, re.S)
+        out.append(dict(title=clean(re.sub(r'<!\[CDATA\[(.*?)\]\]>', r'\1', t.group(1), flags=re.S)), link=html.unescape(lk.group(1)),
+                        date=pd.group(1), cats=[clean(c) for c in re.findall(r'<category\b[^>]*\bterm="([^"]*)"', it)][:12], html='',
+                        desc=clean(desc.group(1)) if desc else '', own=own))
     return out
 
 
@@ -167,17 +209,19 @@ def main():
             for g in got:
                 if g['link'] in known or g['date'] < floor or SKIP.search(g['title']):
                     continue
-                if (src['filt'] == 'multi' and not MULTI.search(g['title'])) or (src['filt'] is True and not FUND.search(g['title'])):
+                if (src['filt'] == 'multi' and not MULTI.search(g['title'])) or (src['filt'] is True and not FUND.search(g['title'])) or \
+                        (src['filt'] == 'intl' and not (FUND.search(g['title']) or FUND_INTL.search(g['title']))):
                     continue
                 known.add(g['link'])
                 multi = bool(MULTI.search(g['title']))
-                if g['html']:
+                if g['html'] and not src.get('page'):
                     paras, links = paragraphs(g['html'], g['own'])
                 elif dry:
                     paras, links = [g['desc']], []
                 else:
+                    time.sleep(src.get('delay', 0))  # a site with a delay gets it between its feed and its first article too
                     paras, links = page_text(g['link'], g['own'])
-                    time.sleep(0.5)
+                    time.sleep(src.get('delay', 0.5))
                     if not paras and g['desc']:
                         paras = [g['desc']]
                 text = '\n'.join(paras)[: 24000 if multi else 2600]
@@ -186,7 +230,7 @@ def main():
                 nid += 1; kept += 1
             if min(g['date'] for g in got) < floor:
                 break
-            time.sleep(0.7)
+            time.sleep(src.get('delay', 0.7))
         report.append(f"{src['name']}: {kept} new (read {got_n} items back to {floor})")
     if reached == 0:
         print('NETWORK: no source could be reached'); print('\n'.join(report)); sys.exit(3)

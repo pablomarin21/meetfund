@@ -29,7 +29,7 @@ Verantwortlich ist {{owner}} (Steuernummer NIF/CIF {{id}}), {{address}}. Für An
 Sie listet von der Presse gemeldete Finanzierungsrunden von Startups und deren Investoren auf: meist Unternehmen, aber auch einzelne Business Angels. Für sie gilt nach Art. 14 DSGVO:
 
 - Daten: Ihr Name und die Runden, in denen die Presse Sie als Investor genannt hat.
-- Quelle: öffentliche Artikel von EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda und Entrackr, die bei jeder Runde verlinkt sind.
+- Quelle: öffentliche Artikel von EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness und Startupticker, die bei jeder Runde verlinkt sind.
 - Verarbeitung: Ein KI-Modell (Claude von Anthropic, USA) liest diese Artikel und entnimmt ihnen die Daten jeder Runde. Allein anhand des Namens unterscheidet dasselbe Modell außerdem Business Angels (Personen) von Firmen, um sie in der Ansicht Investoren zu kennzeichnen. Wir speichern nur diese Daten, nie den Text der Artikel.
 - Zweck und Rechtsgrundlage: ein kostenloses, öffentliches Verzeichnis von Finanzierungsrunden, gestützt auf unser berechtigtes Interesse und das der Öffentlichkeit an bereits veröffentlichten Informationen (Art. 6 Abs. 1 lit. f DSGVO).
 - Empfänger: alle; die vollständige Liste kann als rounds.json heruntergeladen werden.

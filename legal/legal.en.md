@@ -29,7 +29,7 @@ Contacts and agreements between users are their own responsibility. Check everyt
 
 ## The funding round database
 
-Each round is compiled from articles by EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda and Entrackr, and links to its source. Amounts are converted to euros at the European Central Bank rate of that day, so they are approximate. The data are extracted automatically and may contain errors: always check the article.
+Each round is compiled from articles by EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness and Startupticker, and links to its source. Amounts are converted to euros at the European Central Bank rate of that day, so they are approximate. The data are extracted automatically and may contain errors: always check the article.
 
 To have a round corrected or removed, for example because you appear in it, write to [{{email}}](mailto:{{email}}); the privacy policy covers personal data. If you reuse the downloadable list (rounds.json), you must do so lawfully, including under data protection law.
 

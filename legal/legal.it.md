@@ -29,7 +29,7 @@ I contatti e gli accordi tra utenti sono sotto la loro responsabilità. Verifica
 
 ## Il database dei round
 
-Ogni round è compilato a partire da articoli di EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda ed Entrackr, e rimanda alla sua fonte. Gli importi sono convertiti in euro al tasso della Banca centrale europea di quel giorno, quindi sono approssimativi. I dati vengono estratti automaticamente e possono contenere errori: controlla sempre l’articolo.
+Ogni round è compilato a partire da articoli di EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness e Startupticker, e rimanda alla sua fonte. Gli importi sono convertiti in euro al tasso della Banca centrale europea di quel giorno, quindi sono approssimativi. I dati vengono estratti automaticamente e possono contenere errori: controlla sempre l’articolo.
 
 Per far correggere o rimuovere un round, per esempio perché vi compari, scrivi a [{{email}}](mailto:{{email}}); per i dati personali vale l’informativa sulla privacy. Se riutilizzi l’elenco scaricabile (rounds.json), devi farlo nel rispetto della legge, compresa quella sulla protezione dei dati.
 

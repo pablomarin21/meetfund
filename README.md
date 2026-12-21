@@ -11,7 +11,7 @@ Startup funding rounds from around the world, with who raised, how much, at what
 
 ## Sources
 
-EU-Startups (Europe), AlleyWatch, Crunchbase News and TechCrunch (United States and global), BetaKit (Canada), LatamList (Latin America), TechCabal (Africa), Wamda (Middle East), Inc42 and Entrackr (India) and Startup Daily (Australia), read from their public RSS feeds.
+EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (Switzerland), AlleyWatch, Crunchbase News and TechCrunch (United States and global), BetaKit (Canada), LatamList (Latin America), TechCabal (Africa), Wamda (Middle East), Inc42 and Entrackr (India) and Startup Daily (Australia), read from their public RSS feeds.
 
 ## How it is built
 

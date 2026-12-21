@@ -29,7 +29,7 @@ O responsável pelo tratamento é {{owner}} (NIF/CIF {{id}}), {{address}}. Para 
 Reúne rondas de financiamento de startups noticiadas pela imprensa e os respetivos investidores: sobretudo empresas, mas também alguns business angels individuais. Para estes, como exige o art. 14 RGPD:
 
 - Dados: o seu nome e as rondas em que a imprensa o citou como investidor.
-- Fonte: artigos públicos da EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda e Entrackr, com ligação a partir de cada ronda.
+- Fonte: artigos públicos da EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness e Startupticker, com ligação a partir de cada ronda.
 - Tratamento: um modelo de IA (Claude, da Anthropic, EUA) lê esses artigos e extrai os dados de cada ronda. Apenas a partir do nome, o mesmo modelo distingue ainda os business angels (pessoas) das firmas, para os assinalar na vista Investidores. Guardamos apenas esses dados, nunca o texto dos artigos.
 - Finalidade e fundamento jurídico: um registo gratuito e público de rondas de financiamento, com base no nosso interesse legítimo, e no do público, em informação já publicada (art. 6.1.f RGPD).
 - Destinatários: qualquer pessoa; a lista completa pode ser descarregada como rounds.json.

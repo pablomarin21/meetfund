@@ -66,6 +66,7 @@ PREFIX = re.compile(r'^(the |existing investors? |new investors? |investors? |le
 MEDIA = ('linkedin', 'lnkd.in', 'twitter', 'x.com', 'youtube', 'gov.uk', 'europa.eu', 'oecd', 'dealroom', 'crunchbase', 'techcrunch',
          'sifted', 'bloomberg', 'reuters', 'ft.com', 'nvidia', 'bcg.com', 'investeurope', 'esa.int', 'wikipedia', 'chatgpt', 'google',
          'alleywatch', 'latamlist', 'techcabal', 'disrupt-africa', 'inc42', 'betakit', 'startupdaily', 'wamda', 'pandaily', 'entrackr',
+         'elreferente', 'maddyness', 'startupticker',
          'facebook', 'instagram', 'apple.com', 'wsj.com', 'cnbc', 'forbes', 'businessinsider', 'axios', 'pitchbook')
 
 def clean_inv(n):

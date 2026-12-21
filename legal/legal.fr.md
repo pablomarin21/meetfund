@@ -29,7 +29,7 @@ Les contacts et accords entre utilisateurs relèvent de leur seule responsabilit
 
 ## La base de données des levées
 
-Chaque levée est compilée à partir d’articles d’EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda et Entrackr, et renvoie à sa source. Les montants sont convertis en euros au taux de la Banque centrale européenne du jour ; ils sont donc approximatifs. Les données sont extraites automatiquement et peuvent contenir des erreurs : vérifiez toujours l’article.
+Chaque levée est compilée à partir d’articles d’EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness et Startupticker, et renvoie à sa source. Les montants sont convertis en euros au taux de la Banque centrale européenne du jour ; ils sont donc approximatifs. Les données sont extraites automatiquement et peuvent contenir des erreurs : vérifiez toujours l’article.
 
 Pour faire corriger ou supprimer une levée, par exemple parce que vous y figurez, écrivez à [{{email}}](mailto:{{email}}) ; la politique de confidentialité couvre les données personnelles. Si vous réutilisez la liste téléchargeable (rounds.json), vous devez le faire dans le respect de la loi, notamment en matière de protection des données.
 

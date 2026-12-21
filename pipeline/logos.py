@@ -18,6 +18,7 @@ LOGOS = D("docs", "logos")
 MEDIA = ('linkedin', 'lnkd.in', 'twitter', 'x.com', 'youtube', 'gov.uk', 'europa.eu', 'oecd', 'dealroom', 'crunchbase', 'techcrunch',
          'sifted', 'bloomberg', 'reuters', 'ft.com', 'nvidia', 'bcg.com', 'investeurope', 'esa.int', 'wikipedia', 'chatgpt', 'google',
          'alleywatch', 'latamlist', 'techcabal', 'disrupt-africa', 'inc42', 'betakit', 'startupdaily', 'wamda', 'pandaily', 'entrackr',
+         'elreferente', 'maddyness', 'startupticker',
          'facebook', 'instagram', 'apple.com', 'wsj.com', 'cnbc', 'forbes', 'businessinsider', 'axios', 'pitchbook',
          'play.google', 'apps.apple', 'github', 'medium.com', 'notion.', 'linktr.ee', 'substack', 'f6s', 'wellfound', 'producthunt',
          'eu-startups', 'tech.eu', 'bit.ly', 't.co', 'tiktok', 'vimeo', 'spotify', 'eventbrite', 'angel.co', 'tracxn', 'cbinsights',

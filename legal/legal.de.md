@@ -29,7 +29,7 @@ Kontakte und Vereinbarungen zwischen Nutzern liegen in deren eigener Verantwortu
 
 ## Die Datenbank der Finanzierungsrunden
 
-Jede Runde wird aus Artikeln von EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda und Entrackr zusammengestellt und verlinkt ihre Quelle. Beträge werden zum Kurs der Europäischen Zentralbank des jeweiligen Tages in Euro umgerechnet und sind daher Näherungswerte. Die Daten werden automatisch gewonnen und können Fehler enthalten: Prüfen Sie immer den Artikel.
+Jede Runde wird aus Artikeln von EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness und Startupticker zusammengestellt und verlinkt ihre Quelle. Beträge werden zum Kurs der Europäischen Zentralbank des jeweiligen Tages in Euro umgerechnet und sind daher Näherungswerte. Die Daten werden automatisch gewonnen und können Fehler enthalten: Prüfen Sie immer den Artikel.
 
 Um eine Runde berichtigen oder entfernen zu lassen, etwa weil Sie darin vorkommen, schreiben Sie an [{{email}}](mailto:{{email}}); für personenbezogene Daten gilt die Datenschutzerklärung. Wenn Sie die herunterladbare Liste (rounds.json) weiterverwenden, müssen Sie dies rechtmäßig tun, auch im Hinblick auf den Datenschutz.
 

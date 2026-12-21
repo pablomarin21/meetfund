@@ -29,7 +29,7 @@ Los contactos y acuerdos entre usuarios son responsabilidad suya. Compruébalo t
 
 ## La base de datos de rondas
 
-Cada ronda se recopila a partir de artículos de EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda y Entrackr, y enlaza a su fuente. Los importes se convierten a euros al tipo del Banco Central Europeo de ese día, así que son aproximados. Los datos se extraen de forma automática y pueden contener errores: consulta siempre el artículo.
+Cada ronda se recopila a partir de artículos de EU-Startups, TechCrunch, Crunchbase News, AlleyWatch, LatamList, TechCabal, Inc42, BetaKit, Startup Daily, Wamda, Entrackr, El Referente, Maddyness y Startupticker, y enlaza a su fuente. Los importes se convierten a euros al tipo del Banco Central Europeo de ese día, así que son aproximados. Los datos se extraen de forma automática y pueden contener errores: consulta siempre el artículo.
 
 Para que se corrija o se elimine una ronda, por ejemplo porque apareces en ella, escribe a [{{email}}](mailto:{{email}}); los datos personales se rigen por la política de privacidad. Si reutilizas la lista descargable (rounds.json), debes hacerlo conforme a la ley, incluida la de protección de datos.
 
