@@ -7,7 +7,7 @@ Then both are deleted and the directory must be left as it was.
 It runs against raised-staging, the test copy of the directory API (scripts/staging.sh): its own schema, and every
 email kept there instead of sent, so the checks can read them. The pages are the built ones, served on this machine:
 
-  python3 -m http.server 8772 --bind 127.0.0.1 --directory docs &
+  python3 scripts/serve.py &          # docs/ on 8772, as GitHub Pages serves it
   python3 scripts/live_flow.py
 
 Production is never written to by default. Only with both --prod and RAISED_PROD_TEST=1 does it run the part that

@@ -619,14 +619,23 @@ with sync_playwright() as p:
     chk('every inner view has its own map photo', len(maps) >= 6 and all(m.endswith(':ok') for m in maps), maps)
     hash_(pg, 'rounds', 0.8)
     chk('rounds: the header shows its map', 'map-rounds.webp' in ev(pg, "() => getComputedStyle(document.querySelector('section.view[data-v=rounds] .vh'), '::before').backgroundImage"))
-    rows = ev(pg, "() => { const r = [...document.querySelectorAll('#f-list .row')].slice(0, 30); return [r.length, r.filter(x => x.querySelector('.av')).length, r.filter(x => x.querySelector('.sub.ds')).length, r.filter(x => x.querySelector('.av.lg img')).length] }")
-    chk('rounds: every row has an avatar, most a description, some a real logo', rows[0] >= 20 and rows[1] == rows[0] and rows[2] >= rows[0] * 0.8 and rows[3] >= 3, rows)
-    pg.wait_for_timeout(1500)
-    chk('rounds: no broken images', ev(pg, "() => [...document.images].filter(i => i.complete && !i.naturalWidth).length") == 0)
-    opened = ev(pg, "() => { const r = [...document.querySelectorAll('#f-list .row')].find(x => x.querySelector('.av.lg img')); if (!r) return false; r.click(); return true }"); pg.wait_for_timeout(700)
+    rows = ev(pg, "() => [...document.querySelectorAll('#f-list .row')].map(x => [+x.dataset.r, !!x.querySelector('.av'), !!x.querySelector('.sub.ds'), !!x.querySelector('.av.lg img')])")
+    # a logo exactly where the data has one: the newest rounds can all be without, as the daily update does not fetch logos
+    hasl = {r['i'] for r in rj['rounds'] if r.get('lg') and r.get('dm')}
+    want, got = [x[0] for x in rows if x[0] in hasl], [x[0] for x in rows if x[3]]
+    chk('rounds: every row has an avatar, most a description, and a real logo exactly where the data has one',
+        len(rows) >= 20 and all(x[1] for x in rows) and sum(x[2] for x in rows) >= len(rows) * 0.8 and got == want,
+        [len(rows), sum(x[1] for x in rows), sum(x[2] for x in rows), len(got), len(want)])
+    withl = max((r for r in rj['rounds'] if r['i'] in hasl and r.get('k') == 'round'), key=lambda r: (r['d'], r['i']))
+    pg.fill('#f-q', withl['c']); pg.wait_for_timeout(500)
+    chk('rounds: a company with a logo, found with the search box, shows it in the list',
+        ev(pg, "i => !!document.querySelector('#f-list .row[data-r=\"' + i + '\"] .av.lg img')", withl['i']), withl['c'])
+    opened = ev(pg, "i => { const r = document.querySelector('#f-list .row[data-r=\"' + i + '\"]'); if (!r || !r.querySelector('.av.lg img')) return false; r.click(); return true }", withl['i']); pg.wait_for_timeout(700)
     chk('round sheet: logo, site link and description', opened and dlg(pg) and count(pg, '#dlg-c .av.xl img') == 1 and count(pg, '#dlg-c a.dsite') == 1 and len(txt(pg, '#dlg-c')) > 120)
     chk('round sheet: the site link is the company domain, opened apart', ev(pg, "() => { const a = document.querySelector('#dlg-c a.dsite'); return !!a && /^https:\\/\\/[a-z0-9.-]+\\.[a-z]{2,}$/.test(a.getAttribute('href')) && a.target == '_blank' && /noopener/.test(a.rel) }"))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    pg.fill('#f-q', ''); pg.wait_for_timeout(2000)
+    chk('rounds: no broken images', ev(pg, "() => [...document.images].filter(i => i.complete && !i.naturalWidth).length") == 0)
     sim = 0
     for k in range(8):
         ev(pg, "k => document.querySelectorAll('#f-list .row')[k].click()", k); pg.wait_for_timeout(450)

@@ -4,7 +4,7 @@ A firm with a known website and an angel: the sheet offers the claim, the invest
 profile keeps the claim, and the sheet shows it as the firm's own only when an email at that very website is confirmed
 (simulated in the API answer, since a test cannot receive email at a real firm's domain). Nothing is left on staging.
 
-  python3 -m http.server 8772 --bind 127.0.0.1 --directory docs &
+  python3 scripts/serve.py &          # docs/ on 8772, as GitHub Pages serves it
   python3 scripts/claim_flow.py"""
 import json, os, re, time, urllib.request
 from playwright.sync_api import sync_playwright
