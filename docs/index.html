@@ -36,7 +36,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomarin21.github.io/raised/#website","name":"Raised","url":"https://pablomarin21.github.io/raised/","inLanguage":"en","description":"Investors and startups find each other by sector, stage, region and ticket, on top of funding rounds from around the world, each with its source."},{"@type":"Dataset","@id":"https://pablomarin21.github.io/raised/#rounds","name":"Startup funding rounds worldwide","description":"Startup funding rounds from around the world, read automatically from public news articles: company, amount (converted to euros), stage, sector, country, investors and the article that reported each round. Figures are as reported by the press and are not independently verified.","url":"https://pablomarin21.github.io/raised/","inLanguage":"en","keywords":["startup funding","funding rounds","venture capital","startups","investors"],"isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Raised","url":"https://pablomarin21.github.io/raised/"},"spatialCoverage":"Worldwide","temporalCoverage":"2026-09-14/2026-12-20","dateModified":"2026-12-21","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://pablomarin21.github.io/raised/rounds.json"}]}]}</script>
 <link rel="preload" href="vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!/^#(r|i|s|iv|edit|iedit|in|nomail|rq|rc)-|^#i?list$|^#match-/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
+<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='vendor/horizon.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
 /* Fraunces italic latin-ext */ @font-face {font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url(vendor/fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -1603,8 +1603,10 @@ function pick(r){
  if(r==='inv'?ownIv():ownSt()){history.replaceState(null,'',prevHash);return}
  history.replaceState(null,'','#'+(r==='inv'?'ilist':'list'));r==='inv'?openIvForm():openForm();
 }
+/* the first choice: only on the clean home page (an address that points at anything opens that, not the gate), and only once */
 function gateMaybe(){
- if(MS.role||NOGATE||/^#(r|i|s|iv|edit|iedit|in|nomail|rq|rc)-|^#i?list$|^#match-/.test(location.hash))return;
+ if(MS.role||NOGATE||store.get('raised-gate')||!/^(#(home)?)?$/.test(location.hash))return;
+ store.set('raised-gate','1');
  const g=$('#gate');$('#gate-doors').innerHTML=pickH();if(!g.open)g.showModal();
 }
 function critH(){

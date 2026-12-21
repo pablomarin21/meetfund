@@ -200,6 +200,15 @@ with sync_playwright() as p:
         pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(500)
         chk(n + ' second visit: no gate', not gate(pg))
         chk(n + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    # the first choice only on the clean home page: a link to a section opens the section; and only once
+    for h in ['#investors', '#rounds', '#raising', '#companies', '#funds', '#method', '#match', '#ask', '#globe']:
+        mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/' + h)
+        chk('a first visit through a link to %s: no gate' % h, not gate(pg) and role(pg) is None, ev(pg, "() => location.hash")); ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/#home')
+    chk('a first visit to #home is the clean home page: the gate', gate(pg))
+    pg.reload(); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_timeout(500)
+    chk('the gate only once: back again without choosing, no gate', not gate(pg) and role(pg) is None)
+    chk('gate once: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/')
     pg.click('#gate-doors .door[data-gate="st"]'); pg.wait_for_timeout(700)
     chk('startup door: onboarding opens at step 1', not gate(pg) and dlg(pg) and count(pg, '#sform') == 1 and step(pg, '#sform') == '0/1' and role(pg) == 'st' and ev(pg, "() => location.hash") == '#list')
