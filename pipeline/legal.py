@@ -1,7 +1,9 @@
 """The privacy policy and the legal notice: legal/<page>.<lang>.md, filled with data/legal.json and written as plain pages.
 
-They are written only when data/legal.json names the owner (owner, id, address, email) and every text is there; otherwise
-nothing is written, any old copy is removed, and the site carries no link to them. build_legal() returns whether they are on.
+They are always written when every text is there. While data/legal.json does not name the owner (owner, id, address,
+email), each missing value shows as a clear [RELLENAR: ...] gap and the pages ask search engines not to index them:
+a draft, published so the forms link to the policy from the start. build_legal() returns 'final', 'draft' or False.
+mailer in data/legal.json names the provider that sends the emails (resend or gmail), written into the policy.
 The Markdown is a small subset: # and ## headings, paragraphs, "- " lists, **bold**, [text](https:// or mailto: link),
 and the line _..._ under the title for the date. A paragraph that is only {{registry}} goes when the registry is empty."""
 import html as H
@@ -19,6 +21,24 @@ MONTHS = {
 BACK = {'en': 'Back to Raised', 'es': 'Volver a Raised', 'fr': 'Retour à Raised', 'de': 'Zurück zu Raised',
         'it': 'Torna a Raised', 'pt': 'Voltar à Raised'}
 NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português'}
+# what shows in a draft where the owner's details go: for whoever fills them in, so in Spanish in every language
+GAP = {'owner': '[RELLENAR: titular]', 'id': '[RELLENAR: NIF/CIF]', 'address': '[RELLENAR: domicilio]', 'email': '[RELLENAR: email de contacto]',
+       'mailer': '[RELLENAR: proveedor de email (Resend o Gmail)]'}
+# the provider that sends the emails, as the privacy policy names it
+MAILER = {
+    'resend': {'en': 'Resend, Inc. (USA) sends our emails. [Privacy policy](https://resend.com/legal/privacy-policy).',
+               'es': 'Resend, Inc. (EE. UU.) envía nuestros correos. [Política de privacidad](https://resend.com/legal/privacy-policy).',
+               'fr': 'Resend, Inc. (États-Unis) envoie nos e-mails. [Politique de confidentialité](https://resend.com/legal/privacy-policy).',
+               'de': 'Resend, Inc. (USA) versendet unsere E-Mails. [Datenschutzerklärung](https://resend.com/legal/privacy-policy).',
+               'it': 'Resend, Inc. (USA) invia le nostre email. [Informativa sulla privacy](https://resend.com/legal/privacy-policy).',
+               'pt': 'A Resend, Inc. (EUA) envia os nossos emails. [Política de privacidade](https://resend.com/legal/privacy-policy).'},
+    'gmail': {'en': 'Google LLC (USA) sends our emails through Gmail. [Privacy policy](https://policies.google.com/privacy).',
+              'es': 'Google LLC (EE. UU.) envía nuestros correos a través de Gmail. [Política de privacidad](https://policies.google.com/privacy).',
+              'fr': 'Google LLC (États-Unis) envoie nos e-mails via Gmail. [Règles de confidentialité](https://policies.google.com/privacy).',
+              'de': 'Google LLC (USA) versendet unsere E-Mails über Gmail. [Datenschutzerklärung](https://policies.google.com/privacy).',
+              'it': 'Google LLC (USA) invia le nostre email tramite Gmail. [Norme sulla privacy](https://policies.google.com/privacy).',
+              'pt': 'A Google LLC (EUA) envia os nossos emails através do Gmail. [Política de privacidade](https://policies.google.com/privacy).'},
+}
 
 
 def date_of(iso, lg):
@@ -100,14 +120,16 @@ footer a{min-height:40px;display:inline-flex;align-items:center}
 
 
 def build_legal(out_dir, langs, site, cfg_path, src_dir):
-    """Write or remove the legal pages; -> True when they are on."""
+    """Write or remove the legal pages; -> 'final', 'draft' (gaps for the owner's details) or False (a text is missing)."""
     try:
         cfg = json.load(open(cfg_path))
     except Exception:
         cfg = {}
     need = ('owner', 'id', 'address', 'email')
     files = {(p, lg): os.path.join(src_dir, f'{p}.{lg}.md') for p in PAGES for lg in langs}
-    on = all(str(cfg.get(k) or '').strip() for k in need) and all(os.path.exists(f) for f in files.values())
+    on = all(os.path.exists(f) for f in files.values())
+    final = on and all(str(cfg.get(k) or '').strip() for k in need)
+    mailer = str(cfg.get('mailer') or '').strip().lower()
     for p in PAGES:
         for lg in langs:
             path = os.path.join(out_dir, '' if lg == 'en' else lg, p + '.html')
@@ -120,8 +142,11 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
     titles, bodies = {}, {}
     for (p, lg), f in files.items():
         md = open(f).read()
-        vals = {'owner': cfg['owner'], 'id': cfg['id'], 'address': cfg['address'], 'email': cfg['email'],
-                'registry': str(cfg.get('registry') or ''), 'updated': date_of(upd, lg), 'site': site}
+        vals = {k: str(cfg.get(k) or '').strip() or GAP[k] for k in need}
+        vals.update(registry=str(cfg.get('registry') or ''), updated=date_of(upd, lg), site=site,
+                    mailer=MAILER[mailer][lg] if mailer in MAILER else GAP['mailer'])
+        if vals['email'] == GAP['email']:  # no address yet: the gap as plain text, not as a link
+            md = md.replace('[{{email}}](mailto:{{email}})', '{{email}}')
         if not vals['registry']:
             md = re.sub(r'(?m)^[ \t]*\{\{registry\}\}[ \t]*\n?', '', md)
         md = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals.get(m.group(1), m.group(0))), md)
@@ -139,7 +164,7 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
 <html lang="{lg}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{'' if final else chr(10) + '<meta name="robots" content="noindex">'}
 <title>{H.escape(titles[p, lg])} · Raised</title>
 <link rel="canonical" href="{here}">{alt}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
@@ -163,7 +188,7 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
         d = os.path.join(out_dir, '' if lg == 'en' else lg)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, p + '.html'), 'w').write(page)
-    return True
+    return 'final' if final else 'draft'
 
 
 NF = {'en': ('Page not found', 'This address does not exist on Raised.', 'Go to Raised'),

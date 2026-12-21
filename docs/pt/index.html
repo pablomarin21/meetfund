@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt" data-path-lang="pt" data-root="../" data-legal="">
+<html lang="pt" data-path-lang="pt" data-root="../" data-legal="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -402,6 +402,7 @@ td .nm{font-weight:700}
 .fld.err .cgs{outline:2px solid var(--bad);outline-offset:4px;border-radius:8px}
 .consent{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15px;background:var(--soft);border-radius:10px;padding:12px}
 .consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--sea)}
+.consent .cl{display:block;margin-top:6px;font-size:14px}.consent .cl a{color:var(--sea);text-underline-offset:3px}
 .fmsg{grid-column:1/-1;font-weight:600}
 .fmsg.bad{color:var(--bad)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -823,7 +824,7 @@ footer .ft-c{font-size:12px;opacity:.6;margin-top:6px}
  <div><a class="mark" href="#home"><i></i>Raised</a><p data-t="ft.tag">O capital de risco de todo o mundo, ronda a ronda, cada uma ligada ao sítio onde foi noticiada.</p><p id="upd"></p><p class="ft-c" data-t="ft.img">Imagens da Terra: NASA (domínio público)</p></div>
  <div><div class="colh" data-t="nav.match">Conectar</div><a href="#match-inv" data-gate="inv" data-t="cta.inv">Sou investidor</a><a href="#match-st" data-gate="st" data-t="cta.st">Tenho uma startup</a><a href="#raising" data-t="st.h">Startups à procura de investimento</a><a href="#list" data-t="st.cta">Publicar a minha startup</a></div>
  <div><div class="colh" data-t="ft.db">Base de dados</div><a href="#rounds" data-t="nav.rounds">Rondas</a><a href="#investors" data-t="nav.investors">Investidores</a><a href="#companies" data-t="nav.companies">Empresas</a><a href="#funds" data-t="nav.funds">Novos fundos</a></div>
- <div><div class="colh" data-t="ft.proj">O projeto</div><a href="#method" data-t="nav.method">Método</a><a href="#ask" data-t="cta.ask">Pergunte numa frase</a><a href="#globe" data-t="nav.globe">Globo</a><div id="flangs"><a href="https://pablomarin21.github.io/raised/" hreflang="en" lang="en">English</a><a href="https://pablomarin21.github.io/raised/es/" hreflang="es" lang="es">Español</a><a href="https://pablomarin21.github.io/raised/fr/" hreflang="fr" lang="fr">Français</a><a href="https://pablomarin21.github.io/raised/de/" hreflang="de" lang="de">Deutsch</a><a href="https://pablomarin21.github.io/raised/it/" hreflang="it" lang="it">Italiano</a><a href="https://pablomarin21.github.io/raised/pt/" hreflang="pt" lang="pt">Português</a></div></div>
+ <div><div class="colh" data-t="ft.proj">O projeto</div><a href="#method" data-t="nav.method">Método</a><a href="#ask" data-t="cta.ask">Pergunte numa frase</a><a href="#globe" data-t="nav.globe">Globo</a><a href="privacy.html" data-t="ft.priv">Privacidade</a><a href="legal.html" data-t="ft.legal">Aviso legal</a><div id="flangs"><a href="https://pablomarin21.github.io/raised/" hreflang="en" lang="en">English</a><a href="https://pablomarin21.github.io/raised/es/" hreflang="es" lang="es">Español</a><a href="https://pablomarin21.github.io/raised/fr/" hreflang="fr" lang="fr">Français</a><a href="https://pablomarin21.github.io/raised/de/" hreflang="de" lang="de">Deutsch</a><a href="https://pablomarin21.github.io/raised/it/" hreflang="it" lang="it">Italiano</a><a href="https://pablomarin21.github.io/raised/pt/" hreflang="pt" lang="pt">Português</a></div></div>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-h"><div id="dlg-c"></div></dialog>
@@ -843,6 +844,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HTML=document.documentElement;
 const LEGAL=HTML.dataset.legal==='1';   // the privacy policy and legal notice are published (build.py, data/legal.json)
 const privA=()=>LEGAL?` <a href="privacy.html" target="_blank" rel="noopener">${esc(t('ft.privp'))}</a>`:'';
+const consentA=()=>LEGAL?` <span class="cl"><a href="privacy.html" target="_blank" rel="noopener">${esc(t('ft.privp'))}</a> · <a href="legal.html" target="_blank" rel="noopener">${esc(t('ft.legal'))}</a></span>`:'';
 const BASE=new URL(HTML.dataset.root||'./',location.href).href;
 const PATHLANG=HTML.dataset.pathLang||'';
 const API='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups';
@@ -1373,7 +1375,7 @@ function formHTML(s,edit){
  }).join('');
  return`<div class="dh"><div><h2 id="dlg-h">${esc(t(edit?'fm.edith':'st.cta'))}</h2><div style="margin-top:8px;font-size:16px">${esc(t('fm.p'))}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db"><form class="frm${edit?'':' wz'}" id="sform" novalidate>${edit?'':stnH([t('wz.s1'),t('wz.s2'),t('wz.s3')])}${f}
-  ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('fm.consent'))}</span></label>`}</section>
+  ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('fm.consent'))}${consentA()}</span></label>`}</section>
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   ${fnavH('fm.submit',edit,'fm.delete')}${edit?keysH():gFormH()}
@@ -1738,7 +1740,7 @@ function ivFormHTML(v,edit){
   <div class="fld" data-k="country"><label for="iv-country">${esc(t('chip.co'))}</label><select id="iv-country" name="country">${selOpts('country',v.country)}</select></div>${inp('website','url',{ph:'https://',w:1})}</section>
   <section class="stp"><h3>${esc(t('mv.crit.i'))}</h3>${grp('sectors',SECS(),sl,t('mv.anyh'))}${grp('stages',ST6,stl)}${grp('regions',I.REGIONS,g=>t('reg.'+g))}${inp('tmin','num')}${inp('tmax','num')}${inp('thesis','area',{max:300,w:1})}</section>
   <section class="stp"><h3>${esc(t('if.sec3'))}</h3><p class="mut" style="grid-column:1/-1;font-size:14px;margin-top:-6px">${esc(t('if.contacth'))} <span class="mailh"${MAILON?'':' hidden'}>${esc(t('mail.hint.i'))}</span></p>${inp('calendar','url',{ph:'https://calendly.com/…',w:1})}${inp('linkedin','url',{ph:'https://'})}${inp('email','email',{max:120})}
-  ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('if.consent'))}</span></label>`}</section>
+  ${edit?'':`<label class="consent"><input type="checkbox" name="consent" required><span>${esc(t('if.consent'))}${consentA()}</span></label>`}</section>
   <div class="hp" aria-hidden="true"><label>Company fax<input name="hp" tabindex="-1" autocomplete="off"></label></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   ${fnavH('if.submit',edit,'if.delete')}${edit?keysH():gFormH()}

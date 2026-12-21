@@ -603,13 +603,13 @@ try:
 except Exception as ex:  # never block the build on the prerender
     I18N, pre_warn = None, [f'prerender skipped: {ex}']
 from legal import build_legal, build_404  # noqa: E402
-try:  # the privacy policy and legal notice: on only once data/legal.json names the owner
+try:  # the privacy policy and legal notice: a draft with [RELLENAR] gaps until data/legal.json names the owner
     LEGAL_ON = build_legal(OUT, LANGS, SITE, os.path.join(ROOT, 'data', 'legal.json'), os.path.join(ROOT, 'legal'))
 except Exception as ex:
     LEGAL_ON = False
     print('warning: legal pages skipped:', ex)
 LEGAL_LINKS = '<a href="privacy.html" data-t="ft.priv"></a><a href="legal.html" data-t="ft.legal"></a>' if LEGAL_ON else ''
-print('legal pages', 'on' if LEGAL_ON else 'off (data/legal.json has no owner yet)')
+print('legal pages', {'final': 'on', 'draft': 'DRAFT: [RELLENAR] gaps until data/legal.json names the owner (owner, id, address, email) and the mailer'}.get(LEGAL_ON, 'off (a text in legal/ is missing)'))
 try:
     build_404(OUT, LANGS, SITE)
 except Exception as ex:

@@ -13,7 +13,7 @@ Il titolare del trattamento è {{owner}} (NIF/CIF {{id}}), {{address}}. Per qual
 - Profilo della startup: nome della startup, sito web, presentazione in una frase, descrizione, settore, paese, città, anno di fondazione, dimensione del team, fase, importo cercato e raccolto, trazione, link al deck, nome, ruolo ed email del fondatore, link al calendario, link a LinkedIn e lingua della pagina, oltre all’icona del tuo sito, che il nostro server salva come logo.
 - Profilo dell’investitore: nome, società o fondo, tipo, settori, fasi, regioni, ticket minimo e massimo, tesi, paese e sito web, più dati di contatto privati (email, link al calendario o LinkedIn; almeno uno).
 - Richieste di contatto: quale startup ha contattato quale investitore, il messaggio facoltativo, lo stato e le date.
-- Email: alla pubblicazione, l’indirizzo del profilo riceve un’email di benvenuto con il tuo link privato; aprirlo conferma l’indirizzo. Solo gli indirizzi confermati ricevono avvisi su richieste di contatto nuove o accettate, ognuno con un link per disiscriversi con un clic, e mai più di 6 email al giorno.
+- Email: alla pubblicazione, l’indirizzo del profilo riceve un’email di benvenuto con il tuo link privato; aprirlo conferma l’indirizzo. Se chiedi di recuperare il tuo link, ogni profilo con quell’indirizzo ne riceve uno nuovo, che scade dopo un’ora. Solo gli indirizzi confermati ricevono avvisi su richieste di contatto (nuove, accettate o rifiutate), ognuno con un link per disiscriversi con un clic, e mai più di 6 email al giorno. L’avviso di una richiesta accettata porta al fondatore i dati di contatto forniti dall’investitore.
 - Accesso con Google (facoltativo): Google ci comunica email, nome e ID del tuo account. Nome ed email servono solo a compilare il modulo per te. L’ID, mai mostrato, serve solo a collegare i tuoi profili a quell’account perché tu possa aprirli accedendo, compresi i profili con un’email garantita da Google, che risulta allora confermata.
 - Badge «Dominio verificato»: compare se hai confermato un’email del dominio del sito della startup o hai effettuato l’accesso con un account Google Workspace di quel dominio, che viene così collegato anche al profilo di quella startup.
 - Codice antiabuso: un hash con sale, irreversibile, del tuo indirizzo IP (per IPv6, dei suoi primi 64 bit), mai l’IP stesso. Viene salvato con i profili che la tua connessione pubblica o segnala, e in un registro di azioni (segnalazioni, email mostrate) usato per i limiti giornalieri.
@@ -41,7 +41,7 @@ Informare ogni persona singolarmente richiederebbe uno sforzo sproporzionato (ar
 
 - Chiunque: il database dei round, i profili delle startup tranne l’email e la parte pubblica dei profili degli investitori.
 - L’email del fondatore: chi clicca per vederla (un profilo alla volta, con un limite giornaliero per connessione) e gli investitori che la startup contatta.
-- I dati di contatto di un investitore: il titolare del profilo e le startup di cui ha accettato la richiesta.
+- I dati di contatto di un investitore: il titolare del profilo e le startup di cui ha accettato la richiesta (sul sito e nell’avviso via email).
 - Una richiesta di contatto: la startup e l’investitore coinvolti.
 - Tutto il resto (chiavi, ID dell’account Google, codici e registri): solo Raised e i suoi fornitori.
 
@@ -49,9 +49,11 @@ Informare ogni persona singolarmente richiederebbe uno sforzo sproporzionato (ar
 
 - GitHub, Inc. (USA) ospita il sito; per servire le pagine, tratta gli indirizzi IP dei visitatori nei log del server (nostro legittimo interesse, art. 6.1.f GDPR). [Informativa sulla privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Supabase, Inc. gestisce il database e l’API su server nell’UE (Irlanda, AWS eu-west-1). [Informativa sulla privacy](https://supabase.com/privacy).
-- Google LLC (USA) invia le nostre email tramite Gmail e fornisce «Accedi con Google», anche secondo le proprie [norme sulla privacy](https://policies.google.com/privacy).
+- {{mailer}}
+- Google LLC (USA) fornisce «Accedi con Google», secondo le proprie [norme sulla privacy](https://policies.google.com/privacy).
+- Anthropic, PBC (USA) gestisce Claude, il modello di IA che legge gli articoli di stampa della banca dati dei round; non riceve mai ciò che scrivi nei moduli. [Informativa sulla privacy](https://www.anthropic.com/legal/privacy).
 
-I trasferimenti a GitHub e Google si basano sul quadro UE-USA per la protezione dei dati (Data Privacy Framework). Ogni altro accesso da fuori dello Spazio economico europeo deve usare le garanzie del GDPR, come le clausole contrattuali standard.
+I trasferimenti a GitHub e Google si basano sul quadro UE-USA per la protezione dei dati (Data Privacy Framework); quelli verso gli altri fornitori fuori dallo Spazio economico europeo, sulle clausole contrattuali standard della Commissione europea.
 
 ## Per quanto tempo conserviamo i dati
 

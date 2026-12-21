@@ -1,9 +1,10 @@
 {
-  "_": "Who answers for the site. While owner, id, address and email are empty, the privacy policy and legal notice are not published (build.py, pipeline/legal.py). registry: the company's entry in the Registro Mercantil, if it is a company. updated: the date the texts in legal/ last changed (YYYY-MM-DD).",
+  "_": "Who answers for the site. While owner, id, address and email are empty, the privacy policy and legal notice are published as a draft, with [RELLENAR] gaps and not indexed (build.py, pipeline/legal.py). registry: the company's entry in the Registro Mercantil, if it is a company. mailer: the provider that sends the emails, resend or gmail. updated: the date the texts in legal/ last changed (YYYY-MM-DD).",
   "owner": "",
   "id": "",
   "address": "",
   "email": "",
   "registry": "",
+  "mailer": "",
   "updated": "2026-12-21"
 }

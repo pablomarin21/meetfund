@@ -13,7 +13,7 @@ Verantwortlich ist {{owner}} (Steuernummer NIF/CIF {{id}}), {{address}}. Für An
 - Startup-Profil: Name des Startups, Website, Pitch in einem Satz, Beschreibung, Branche, Land, Stadt, Gründungsjahr, Teamgröße, Phase, gesuchter und bereits eingesammelter Betrag, Traktion, Link zum Deck, Name, Rolle und E-Mail-Adresse des Gründers, Kalenderlink, LinkedIn-Link und Sprache der Seite sowie das Icon Ihrer Website, das unser Server als Logo speichert.
 - Investorenprofil: Name, Firma oder Fonds, Art, Branchen, Phasen, Regionen, minimales und maximales Ticket, Investmentthese, Land und Website sowie private Kontaktdaten (E-Mail, Kalenderlink oder LinkedIn; mindestens eines davon).
 - Kontaktanfragen: welches Startup welchen Investor angefragt hat, die optionale Nachricht, der Status und die Zeitpunkte.
-- E-Mails: Bei der Veröffentlichung erhält die Adresse des Profils eine Willkommens-E-Mail mit Ihrem privaten Link; das Öffnen des Links bestätigt die Adresse. Nur bestätigte Adressen erhalten Benachrichtigungen über neue oder angenommene Kontaktanfragen, jeweils mit einem Link zum Abbestellen per Klick, und nie mehr als 6 E-Mails pro Tag.
+- E-Mails: Bei der Veröffentlichung erhält die Adresse des Profils eine Willkommens-E-Mail mit Ihrem privaten Link; das Öffnen des Links bestätigt die Adresse. Wenn Sie Ihren Link zurückfordern, erhält jedes Profil mit dieser Adresse einen neuen, der nach einer Stunde abläuft. Nur bestätigte Adressen erhalten Benachrichtigungen über Kontaktanfragen (neue, angenommene oder abgelehnte), jeweils mit einem Link zum Abbestellen per Klick, und nie mehr als 6 E-Mails pro Tag. Die Benachrichtigung über eine angenommene Anfrage übermittelt dem Gründer die Kontaktdaten, die der Investor angegeben hat.
 - Anmeldung mit Google (freiwillig): Google übermittelt uns E-Mail-Adresse, Namen und ID Ihres Kontos. Name und E-Mail-Adresse dienen nur dazu, das Formular für Sie auszufüllen. Die ID wird nie angezeigt und verknüpft nur Ihre Profile mit diesem Konto, damit Sie sie durch Anmelden öffnen können, auch Profile mit einer E-Mail-Adresse, für die Google bürgt; diese gilt dann als bestätigt.
 - Abzeichen „Verifizierte Domain“: erscheint, wenn Sie eine E-Mail-Adresse unter der Domain der Startup-Website bestätigt oder sich mit einem Google-Workspace-Konto dieser Domain angemeldet haben; dieses Konto wird dann auch mit dem Profil des Startups verknüpft.
 - Missbrauchsschutz-Code: ein gesalzener, nicht umkehrbarer Hash Ihrer IP-Adresse (bei IPv6 ihrer ersten 64 Bit), nie die IP-Adresse selbst. Er wird bei den Profilen gespeichert, die Ihre Verbindung veröffentlicht oder meldet, sowie in einem Aktionsprotokoll (Meldungen, angezeigte E-Mail-Adressen) für Tageslimits.
@@ -41,7 +41,7 @@ Jede Person einzeln zu informieren wäre unverhältnismäßig aufwendig (Art. 14
 
 - Alle: die Datenbank der Runden, Startup-Profile außer der E-Mail-Adresse und der öffentliche Teil der Investorenprofile.
 - Die E-Mail-Adresse des Gründers: Besucher, die darauf klicken (jeweils ein Profil, mit Tageslimit pro Verbindung), und die Investoren, die das Startup kontaktiert.
-- Die Kontaktdaten eines Investors: der Inhaber des Profils und die Startups, deren Anfrage er angenommen hat.
+- Die Kontaktdaten eines Investors: der Inhaber des Profils und die Startups, deren Anfrage er angenommen hat (auf der Website und in der Benachrichtigung per E-Mail).
 - Eine Kontaktanfrage: das beteiligte Startup und der beteiligte Investor.
 - Alles andere (Schlüssel, Google-Konto-ID, Codes und Protokolle): nur Raised und seine Dienstleister.
 
@@ -49,9 +49,11 @@ Jede Person einzeln zu informieren wäre unverhältnismäßig aufwendig (Art. 14
 
 - GitHub, Inc. (USA) hostet die Website; um die Seiten auszuliefern, verarbeitet GitHub die IP-Adressen der Besucher in seinen Serverprotokollen (unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). [Datenschutzerklärung](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Supabase, Inc. betreibt die Datenbank und die API auf Servern in der EU (Irland, AWS eu-west-1). [Datenschutzerklärung](https://supabase.com/privacy).
-- Google LLC (USA) versendet unsere E-Mails über Gmail und stellt „Mit Google anmelden“ bereit, auch nach seiner eigenen [Datenschutzerklärung](https://policies.google.com/privacy).
+- {{mailer}}
+- Google LLC (USA) stellt „Mit Google anmelden“ bereit, nach seiner eigenen [Datenschutzerklärung](https://policies.google.com/privacy).
+- Anthropic, PBC (USA) betreibt Claude, das KI-Modell, das die Presseartikel der Datenbank der Finanzierungsrunden liest; es erhält nie, was Sie in die Formulare schreiben. [Datenschutzerklärung](https://www.anthropic.com/legal/privacy).
 
-Übermittlungen an GitHub und Google stützen sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework). Jeder andere Zugriff von außerhalb des Europäischen Wirtschaftsraums muss die Garantien der DSGVO nutzen, etwa Standardvertragsklauseln.
+Übermittlungen an GitHub und Google stützen sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework), solche an die anderen Anbieter außerhalb des Europäischen Wirtschaftsraums auf die Standardvertragsklauseln der Europäischen Kommission.
 
 ## Speicherdauer
 

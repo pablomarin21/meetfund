@@ -13,7 +13,7 @@ The controller is {{owner}} (tax ID {{id}}), {{address}}. For any request about 
 - Startup profile: startup name, website, one-line pitch, description, sector, country, city, year founded, team size, stage, amount sought and raised, traction, deck link, founder name, role and email, calendar link, LinkedIn link and page language, plus your website’s own icon, which our server stores as the logo.
 - Investor profile: name, firm, type, sectors, stages, regions, minimum and maximum ticket, thesis, country and website, plus private contact data (email, calendar link or LinkedIn; at least one).
 - Contact requests: which startup asked which investor, the optional message, the status and the dates.
-- Emails: on publishing, the profile’s address gets a welcome email with your private link; opening it confirms the address. Only confirmed addresses get notices of new or accepted contact requests, each with a one-click link to stop them, and never more than 6 emails a day.
+- Emails: on publishing, the profile’s address gets a welcome email with your private link; opening it confirms the address. If you ask to recover your link, every profile with that address gets a new one that expires in an hour. Only confirmed addresses get notices of contact requests (new, accepted or declined), each with a one-click link to stop them, and never more than 6 emails a day. The notice of an accepted request gives the founder the contact details the investor provided.
 - Sign in with Google (optional): Google gives us your account’s email, name and ID. The name and email only fill in the form for you. The ID, never shown, only ties your profiles to that account so you can open them by signing in, including profiles with an email Google vouches for, which then counts as confirmed.
 - “Verified domain” badge: shown if you confirmed an email at the startup website’s domain, or signed in with a Google Workspace account of that domain, which also ties that startup’s profile to the account.
 - Anti-abuse code: a salted, irreversible hash of your IP address (for IPv6, of its first 64 bits), never the IP itself. It is stored with the profiles your connection publishes or reports, and in a log of actions (reports, revealed emails) used for daily limits.
@@ -41,7 +41,7 @@ Informing each person individually would take disproportionate effort (Art. 14.5
 
 - Anyone: the round database, startup profiles except the email, and the public part of investor profiles.
 - The founder’s email: visitors who click to see it (one profile at a time, with a daily limit per connection) and the investors the startup contacts.
-- An investor’s contact data: its owner and the startups whose requests it accepted.
+- An investor’s contact data: its owner and the startups whose requests it accepted (on the site and in the email notice).
 - A contact request: the startup and the investor involved.
 - Everything else (keys, Google account ID, codes and logs): only Raised and its providers.
 
@@ -49,9 +49,11 @@ Informing each person individually would take disproportionate effort (Art. 14.5
 
 - GitHub, Inc. (USA) hosts the website; to serve the pages, it processes visitors’ IP addresses in its server logs (our legitimate interest, Art. 6.1.f GDPR). [Privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Supabase, Inc. runs the database and the API on servers in the EU (Ireland, AWS eu-west-1). [Privacy policy](https://supabase.com/privacy).
-- Google LLC (USA) sends our emails through Gmail and provides “Sign in with Google”, also under its own [privacy policy](https://policies.google.com/privacy).
+- {{mailer}}
+- Google LLC (USA) provides “Sign in with Google”, under its own [privacy policy](https://policies.google.com/privacy).
+- Anthropic, PBC (USA) runs Claude, the AI model that reads the press articles of the rounds database; it never receives what you write in the forms. [Privacy policy](https://www.anthropic.com/legal/privacy).
 
-Transfers to GitHub and Google rely on the EU-US Data Privacy Framework. Any other access from outside the European Economic Area must use GDPR safeguards, such as standard contractual clauses.
+Transfers to GitHub and Google rely on the EU-US Data Privacy Framework; to the other providers outside the European Economic Area, on the European Commission’s standard contractual clauses.
 
 ## How long we keep data
 
