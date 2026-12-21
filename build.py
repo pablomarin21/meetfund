@@ -251,7 +251,24 @@ for r in out:
 dates = [r['d'] for r in out]
 built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 srcs = collections.Counter(r['src'] for r in out)
-res = dict(since=min(dates), updated=max(dates), built=built, rounds=out, sources=dict(srcs.most_common()),
+# a face for every company: the site its article links (or one found with evidence by pipeline/logos.py), and whether we hold the logo file
+def _json(name):
+    try:
+        return json.load(open(os.path.join(D, name)))
+    except Exception:
+        return {}
+_dom, _idom = _json('domains.json'), _json('investor_domains.json')
+_has = lambda d: bool(d) and os.path.exists(os.path.join(OUT, 'logos', d + '.webp'))
+for r in out:
+    d = next((urlparse(x['u']).netloc.lower() for x in r.get('x') or [] if x['n'] == 'Company website'), '') or (_dom.get(r['c']) or {}).get('dom', '')
+    d = d[4:] if d.startswith('www.') else d
+    if d:
+        r['dm'] = d
+        if _has(d):
+            r['lg'] = 1
+il = {n: v['dom'] for n, v in _idom.items() if isinstance(v, dict) and _has(v.get('dom'))}
+print('with site', sum(1 for r in out if r.get('dm')), 'with logo', sum(1 for r in out if r.get('lg')), 'investor logos', len(il))
+res = dict(since=min(dates), updated=max(dates), built=built, rounds=out, il=il, sources=dict(srcs.most_common()),
            notes='Amounts in other currencies are converted to euros at the ECB reference rate of the day the round was reported.')
 os.makedirs(os.path.join(OUT, 'w'), exist_ok=True)
 json.dump(res, open(os.path.join(OUT, 'rounds.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

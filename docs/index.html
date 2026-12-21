@@ -263,8 +263,23 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%;min-height:64px;transition:background .12s}
 .row:hover{background:var(--soft)}
 .answer .row{border-color:#dcd3c0}.answer .row:hover{background:#f3eee2}.answer .row .sub{color:#586870}
-.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--soft);color:var(--ink);flex:none;box-shadow:inset 0 0 0 1px var(--line)}
-.answer .av{background:#f3eee2;color:#1b2930;box-shadow:inset 0 0 0 1px #dcd3c0}
+.av{position:relative;overflow:hidden;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--h,var(--mut)) 15%,var(--card));color:color-mix(in srgb,var(--h,var(--ink)) 68%,var(--ink));flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h,var(--mut)) 24%,var(--line))}
+.av.lg{background:#fff;color:transparent;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent)}
+.av .lgi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;background:#fff;border-radius:inherit}
+.av.xl{width:72px;height:72px;border-radius:18px;font-size:25px}
+.av.sm{width:26px;height:26px;border-radius:7px;font-size:10.5px}
+.av.led{outline:2px solid var(--clay);outline-offset:2px}
+.answer .av{background:color-mix(in srgb,var(--h,#888) 15%,#fffdf8);color:color-mix(in srgb,var(--h,#1b2930) 68%,#1b2930);box-shadow:inset 0 0 0 1px #dcd3c0}
+.answer .av.lg{background:#fff;color:transparent}
+.row .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--ink);opacity:.9}
+.answer .row .ds{color:#1b2930}
+.dhh{display:flex;gap:16px;align-items:flex-start;min-width:0}.dhh>div{min-width:0}
+.dsite{display:inline-flex;margin-top:10px;color:var(--cream);font-weight:600;font-size:15px;text-underline-offset:3px}
+.inm{display:flex;align-items:center;gap:10px}
+.sc-f{color:var(--mut);font-size:14px;margin:0}
+.tick .av{display:inline-grid;vertical-align:middle;margin-right:8px}
+#tm button .av{margin-bottom:auto}
+#tour-av{position:absolute;top:0;right:14px}.tcard{position:relative}.tcard b{padding-right:54px}
 .row .nm{font-weight:700;font-size:17px;line-height:1.25}
 .row .sub{color:var(--mut);font-size:14px;line-height:1.35;margin-top:2px}
 .row .amt{text-align:right;font-weight:700;font-size:17px;white-space:nowrap}
@@ -374,7 +389,7 @@ dialog::backdrop{background:rgba(15,28,35,.6);-webkit-backdrop-filter:blur(4px);
 .kv span{display:block;font-size:13px;color:var(--mut)}
 .kv b{font-size:18px}
 .inv{display:flex;gap:8px;flex-wrap:wrap}
-.inv button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 11px;font-size:15px;min-height:40px}
+.inv button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 11px;font-size:15px;min-height:40px}
 .inv button:hover{border-color:var(--sea)}
 .inv button.ld{background:var(--sand);border-color:var(--sand);color:var(--ink);font-weight:700}
 .src{display:grid;gap:8px}
@@ -513,7 +528,7 @@ button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer
 .chip.n{background:var(--soft);color:var(--mut)}
 .sc-a{align-items:center}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fff;color:#8f3a24;font:700 12px var(--sans);font-style:normal}
-.sum{display:grid;gap:10px;margin:0}.sum dt{font-size:13px;color:var(--mut);font-weight:600}.sum dd{margin:2px 0 0;font-weight:600}
+.psum{display:grid;gap:10px;margin:0}.psum dt{font-size:13px;color:var(--mut);font-weight:600}.psum dd{margin:2px 0 0;font-weight:600}
 .empty.need{border-style:solid;background:var(--tint-s);color:var(--ink)}
 @media(max-width:560px){.stn li:not(.on){flex:none}.stn li:not(.on) span{display:none}#gate[open]{place-items:start center}}
 </style>
@@ -550,7 +565,7 @@ button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer
     <div id="gl" role="img" data-ta="g.aria"><div class="glmsg" data-t="g.loading"></div></div>
     <div class="hud live" id="tour" hidden>
      <div class="hudh"><span data-t="hud.latest"></span><span id="tour-n"></span></div>
-     <button class="tcard" type="button" id="tour-card"><b id="tour-c"></b><strong id="tour-a"></strong><span id="tour-m"></span><span id="tour-w"></span></button>
+     <button class="tcard" type="button" id="tour-card"><span id="tour-av"></span><b id="tour-c"></b><strong id="tour-a"></strong><span id="tour-m"></span><span id="tour-w"></span></button>
      <div class="tbar"><i id="tour-bar"></i></div>
      <div class="tctl"><button type="button" id="tour-prev" data-ta="hud.prev">‹</button><button type="button" id="tour-play"></button><button type="button" id="tour-next" data-ta="hud.next">›</button><span data-t="hud.open"></span></div>
     </div>
@@ -761,6 +776,21 @@ const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const dfm=y=>DF[y]||(DF[y]=new Intl.DateTimeFormat(LOC(),{day:'numeric',month:LANG==='pt'?'long':'short',...(y?{year:'numeric'}:{})}));
 const fd=s=>dfm(0).format(typeof s==='string'?pd(s):s),fdy=s=>dfm(1).format(typeof s==='string'?pd(s):s);
 const ini=n=>{const w=String(n).replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/);return((w[0]||'?')[0]+(w[1]?w[1][0]:(w[0]||'')[1]||'')).toUpperCase()};
+// a face for every company: its real logo when we hold the file, else a monogram tinted from its name
+const HUES=['#1f5b78','#b84a2e','#8a6d1f','#3f7358','#7a4a6b','#4d6076'];
+const hueOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return HUES[h%HUES.length]};
+const FAV='https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=https://';
+function av(n,o){o=o||{};
+ const src=o.dom&&o.lg?BASE+'logos/'+o.dom+'.webp':o.dom&&o.ext?FAV+encodeURIComponent(o.dom):'';
+ return`<span class="av${o.cls?' '+o.cls:''}${src?' lg':''}" style="--h:${hueOf(n)}">${esc(ini(n))}${src?`<img class="lgi" src="${esc(src)}" alt="" loading="lazy" decoding="async"${o.ext?' data-ext':''}>`:''}</span>`;
+}
+const avR=(r,cls)=>av(r.c,{dom:r.dm,lg:r.lg,cls:typeof cls==='string'?cls:''}); // rounds and funds
+const avS=(s,cls)=>av(s.name,{dom:host(s.website||''),ext:1,cls});               // startups people publish: from their own site
+const avI=(n,cls)=>av(n,{dom:(D.il||{})[n],lg:1,cls});                           // investors in the rounds
+// a logo that does not load, or a favicon service answering with its tiny default, gives way to the monogram
+const noLogo=i=>{if(i.parentNode){i.parentNode.classList.remove('lg');i.remove()}};
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('lgi'))noLogo(i)},true);
+document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('lgi')&&i.hasAttribute('data-ext')&&i.naturalWidth<32)noLogo(i)},true);
 const med=a=>{const v=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!v.length)return null;const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2};
 const sum=a=>a.reduce((s,x)=>s+(x||0),0);
 const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -823,7 +853,7 @@ function home(){
  $('#week').innerHTML=`<span>${esc(t('week'))}</span><b>${esc(nr(wk.length))} · ${eur(sum(wk.map(r=>r.a)))}</b>${big?`<span>${esc(t('largest'))} <a href="#r-${big.i}">${esc(big.c)}</a> ${eur(big.a)}, ${esc(stl(big.s))}</span>`:''}`;
  $('#hstats').innerHTML=[['hr','fig.rounds'],['hc','hs.cap'],['hk','fig.ctry']].map(([k,l])=>`<div><dt>${esc(t(l))}</dt><dd id="${k}"></dd></div>`).join('');
  cu('hr',rr.length,ni);cu('hc',sum(rr.map(r=>r.a)),eur);cu('hk',cos.size,ni);
- const tk=rr.filter(r=>r.a).slice(0,40).map(r=>`<span>${esc(r.c)}<em>${eur(r.a)}</em></span>`).join('');
+ const tk=rr.filter(r=>r.a).slice(0,40).map(r=>`<span>${r.lg?avR(r,'sm'):''}${esc(r.c)}<em>${eur(r.a)}</em></span>`).join('');
  $('#tick').innerHTML=tk+tk;
  globeData();
  const nsrc=Object.keys(D.sources||{}).length;
@@ -836,7 +866,7 @@ function home(){
  $('#tmcap').textContent=t('tm.cap',{n:num(m30.length),a:eur(sum(m30.map(r=>r.a)))});
  drawTm(m30);
  const ti=INV.slice(0,10);
- $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="nm">${esc(i.n)}</span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#fhome').innerHTML=F.slice(0,6).map(fcard).join('');
  $('#ex').innerHTML=I.EX[LANG].map(e=>`<button type="button">${esc(e)}</button>`).join('');
  runAsk(I.EX[LANG][0]);
@@ -863,7 +893,7 @@ function drawTm(rows){
  const lay=()=>{const q=sum(row.map(o=>o.v));if(w>=h){const cw=q/h;let yy=y;row.forEach(o=>{const rh=o.v/cw;out.push({...o,x,y:yy,w:cw,h:rh});yy+=rh});x+=cw;w-=cw}else{const rh=q/w;let xx=x;row.forEach(o=>{const rw=o.v/rh;out.push({...o,x:xx,y,w:rw,h:rh});xx+=rw});y+=rh;h-=rh}row=[]};
  while(rest.length){const s=Math.min(w,h),q=rest[0];if(!row.length||worst(row.concat(q),s)<=worst(row,s)){row.push(q);rest.shift()}else lay()}
  if(row.length)lay();
- el.innerHTML=out.map(o=>{const c=o.w<54||o.h<40?'xs':(o.w<96||o.h<62?'s':'');const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}"><b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
+ el.innerHTML=out.map(o=>{const c=o.w<54||o.h<40?'xs':(o.w<96||o.h<62?'s':'');const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}">${!c&&o.r.lg&&o.h>96?avR(o.r,'sm'):''}<b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
 }
 
 /* ---------- small motion helpers ---------- */
@@ -928,7 +958,7 @@ function tourShow(i,ms){
  TR.i=((i%n)+n)%n;const r=TR.list[TR.i],g=GEO[r.ci+'|'+r.co];box.hidden=false;
  $('#tour-n').textContent=(TR.i+1)+' / '+n;
  const c=$('#tour-card');c.dataset.r=r.i;
- $('#tour-c').textContent=r.c;$('#tour-a').textContent=eur(r.a);
+ $('#tour-c').textContent=r.c;$('#tour-a').textContent=eur(r.a);$('#tour-av').innerHTML=avR(r);
  $('#tour-m').textContent=[stl(r.s),sl(r.se)].filter(Boolean).join(' · ');
  $('#tour-w').textContent=[r.ci,cn(r.co)].filter(Boolean).join(', ')+' · '+fd(r.d);
  c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
@@ -1084,7 +1114,7 @@ function runAsk(q){
   +`<div class="list" style="margin-top:12px">${rows.slice(0,5).map(rowH).join('')||`<p class="mut" style="padding:14px 0">${esc(t('ask.nothing'))}</p>`}</div>`
   +(rows.length?`<div class="more"><button class="btn sm" type="button" id="askopen">${esc(t('ask.open',{n:num(rows.length)}))}</button></div>`:'');
 }
-function rowH(r){return`<button class="row" type="button" data-r="${r.i}"><span class="av">${esc(ini(r.c))}</span><span><span class="nm">${esc(r.c)}</span><span class="sub" style="display:block">${esc([stl(r.s),sl(r.se),r.ci||cn(r.co)].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
+function rowH(r,cls){return`<button class="row" type="button" data-r="${r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
 
 /* ---------- rounds view ---------- */
 const FS={q:'',s:'',se:'',re:'',co:'',min:'',max:'',sort:'new',inv:'',led:false,ci:'',days:0,wk:''};let fN=60;
@@ -1127,18 +1157,18 @@ function invView(){
  if(se)rows=rows.map(i=>{const r=i.r.filter(x=>x.se===se);return{...i,c:r.length,ld:r.filter(x=>x.l.includes(i.n)).length,md:med(r.map(x=>x.a))}});
  rows=rows.slice().sort((a,b)=>iSort==='md'?(b.md||0)-(a.md||0):iSort==='ld'?b.ld-a.ld||b.c-a.c:b.c-a.c||b.ld-a.ld);
  const H=[['','th.inv'],['c','th.rounds'],['ld','th.led'],['md','th.typ'],['','th.sectors'],['','th.countries'],['','th.latest']];
- $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="nm">${esc(i.n)}</span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span></span></td><td class="n">${i.c}</td><td class="n">${i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
  $('#i-more').hidden=rows.length<=iN;
 }
 let cN=60;
 function coView(){
  const q=nrm($('#c-q').value).trim(),se=$('#c-se').value,co=$('#c-co').value;
  const rows=CO.filter(c=>(!q||nrm(c.n).includes(q))&&(!se||c.last.se===se)&&(!co||c.last.co===co)).sort((a,b)=>b.last.d.localeCompare(a.last.d));
- $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${r.i}"><span class="av">${esc(ini(c.n))}</span><span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
+ $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[r.ci,cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
  $('#c-more').hidden=rows.length<=cN;
 }
 function fundsView(){
- $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${f.i}"><span class="av" style="background:var(--pk);color:var(--pki)">${esc(ini(f.c))}</span><span><span class="nm">${esc(f.c)}</span><span class="sub" style="display:block">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([f.ci,cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
+ $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${f.i}">${avR(f)}<span><span class="nm">${esc(f.c)}</span><span class="sub" style="display:block">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([f.ci,cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
 }
 
 /* ---------- startups raising now ---------- */
@@ -1157,8 +1187,9 @@ async function api(body){
 }
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
 function scard(s,why){
- return`<article class="scard"><button class="sc-h" type="button" data-s="${esc(s.id)}"><span class="av">${esc(ini(s.name))}</span><span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
+ return`<article class="scard"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
  <p class="pitch">${esc(s.pitch)}</p>
+ <p class="sc-f">${esc([[s.founder,s.role].filter(Boolean).join(', '),s.founded?t('founded',{y:s.founded}):'',s.website?host(s.website):''].filter(Boolean).join(' · '))}</p>
  <div class="sc-k"><span class="chip">${esc(stl(s.stage))}</span>${s.target?`<span class="chip r">${esc(t('st.raising',{a:eur(s.target)}))}</span>`:''}${s.traction?`<span class="chip">${esc(s.traction)}</span>`:''}${(why||[]).map(w=>`<span class="chip y">${esc(w)}</span>`).join('')}</div>
  <div class="sc-a"><a class="btn em sm" href="${esc(s.calendar)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(t('st.book'))}</a><button class="btn ghost sm" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></article>`;
 }
@@ -1183,7 +1214,7 @@ function openStartup(id){
  const s=(SL||[]).find(x=>x.id===id);if(!s){loadSL(true).then(()=>{if((SL||[]).some(x=>x.id===id))openStartup(id)});return}
  const m=mine();
  const kv=[[t('st.raising',{a:''}).trim(),s.target?eur(s.target):'—'],[t('st.committed',{a:''}).trim(),s.raised?eur(s.raised):'—'],[t('chip.s'),stl(s.stage)],[t('d.based'),[s.city,cn(s.country)].filter(Boolean).join(', ')],[t('d.founded'),s.founded||'—'],[t('fm.team'),s.team?num(s.team):'—']];
- $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))} · ${esc(t('st.listed',{d:fdy(s.created.slice(0,10))}))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))} · ${esc(t('st.listed',{d:fdy(s.created.slice(0,10))}))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div>${s.website?`<a class="dsite" href="${esc(s.website)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(host(s.website))} ↗</a>`:''}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   ${s.about?`<div><div class="lbl">${esc(t('st.about'))}</div><p class="about">${esc(s.about)}</p></div>`:''}
@@ -1354,7 +1385,7 @@ function icard(v,why){
 // a request as the investor sees it: the startup, what it wrote, and the decision
 function rqIn(q){
  const s=q.startup;
- return`<article class="rq" data-rq="${esc(q.id)}"><button class="sc-h" type="button" data-s="${esc(s.id)}"><span class="av">${esc(ini(s.name))}</span><span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),stl(s.stage),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
+ return`<article class="rq" data-rq="${esc(q.id)}"><button class="sc-h" type="button" data-s="${esc(s.id)}">${avS(s)}<span><b>${esc(s.name)}</b><small>${esc([sl(s.sector),stl(s.stage),[s.city,cn(s.country)].filter(Boolean).join(', ')].join(' · '))}</small></span></button>
  <p class="pitch">${esc(s.pitch)}</p>${q.message?`<blockquote class="rq-m">${esc(q.message)}</blockquote>`:''}
  <div class="sc-k">${s.target?`<span class="chip r">${esc(t('st.raising',{a:eur(s.target)}))}</span>`:''}${s.traction?`<span class="chip">${esc(s.traction)}</span>`:''}<span class="chip n">${esc(fd(q.created.slice(0,10)))}</span></div>
  <div class="sc-a">${q.status==='pending'?`<button class="btn em sm" type="button" data-dec="accept" data-rid="${esc(q.id)}">${esc(t('rq.accept'))}</button><button class="btn ghost sm" type="button" data-dec="decline" data-rid="${esc(q.id)}">${esc(t('rq.decline'))}</button>`
@@ -1382,7 +1413,7 @@ function gateMaybe(){
 function critH(){
  const el=$('#mcrit'),th=MS.th,p=MS.pt;
  const all=(a,f,any)=>a.length?a.map(f).join(', '):t(any);
- const sum=(title,rows,btns)=>`<h3>${esc(title)}</h3><dl class="sum">${rows.filter(r=>r[1]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="cg">${btns}</div>`;
+ const sum=(title,rows,btns)=>`<h3>${esc(title)}</h3><dl class="psum">${rows.filter(r=>r[1]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="cg">${btns}</div>`;
  if(MS.role==='inv'){
   const own=ownIv();
   if(own)el.innerHTML=sum(t('mv.yours.i'),[[t('fm.founder'),[own.name,own.firm].filter(Boolean).join(' · ')],[t('th.sectors'),all(own.sectors,sl,'iv.anyse')],[t('if.stages'),all(own.stages,stl,'iv.anyst')],[t('if.regions'),all(own.regions,g=>t('reg.'+g),'iv.anyre')],['Ticket',tkl(own.tmin,own.tmax)]],
@@ -1429,7 +1460,7 @@ function resH(){
    :`<div class="empty"><p>${esc(t('mv.i.none'))}</p>${own?'':`<a class="btn em sm" href="#list">${esc(t('st.cta'))}</a>`}</div>`,ok&&reg.length?t('rq.note'):'');
   if(p.sector){
    const act=INV.map(i=>{let c=0,cs=0,cr=0;for(const r of i.r)if(r.se===p.sector){c++;if(p.stage&&st6(r.s)===p.stage)cs++;if(re&&I.REG[r.co]===re)cr++}return{i,c,cs,cr,sc:c+2*cs+1.5*cr}}).filter(x=>x.c).sort((a,b)=>b.sc-a.sc||b.i.last.localeCompare(a.i.last));
-   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>`<button class="row" type="button" data-i="${esc(x.i.s)}"><span class="av">${esc(ini(x.i.n))}</span><span><span class="nm">${esc(x.i.n)}</span><span class="sub" style="display:block">${esc([nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(x.i.md)}<small>${esc(t('th.typ'))}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
+   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>`<button class="row" type="button" data-i="${esc(x.i.s)}">${avI(x.i.n)}<span><span class="nm">${esc(x.i.n)}</span><span class="sub" style="display:block">${esc([nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(x.i.md)}<small>${esc(t('th.typ'))}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
   }
   if(IL.length&&!SLerr)h+=sec(t('mv.inv.all'),IL.length,`<div class="sgrid">${IL.slice(0,12).map(v=>icard(v)).join('')}</div>`);
  }
@@ -1602,21 +1633,24 @@ function openRound(id){
  const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))];
  const others=r.v.filter(n=>!r.l.includes(n));
  const prev=CO.find(c=>c.s===slug(r.c));
- $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ const sim=r.k==='round'?D.rounds.filter(x=>x.k==='round'&&x.c!==r.c&&x.se===r.se&&x.s===r.s).slice(0,4):[];
+ const ich=(n,ld)=>`<button type="button"${ld?' class="ld"':''} data-i="${esc(slug(n))}">${(D.il||{})[n]?avI(n,'sm'):''}${esc(n)}</button>`;
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${r.dm?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
-  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([r.ci,cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f||esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div></div>
-  ${r.v.length?`<div><div class="lbl">${esc(t(r.l.length?'d.ledthen':'d.took'))}</div><div class="inv">${r.l.map(n=>`<button type="button" class="ld" data-i="${esc(slug(n))}">${esc(n)}</button>`).join('')}${others.map(n=>`<button type="button" data-i="${esc(slug(n))}">${esc(n)}</button>`).join('')}</div></div>`:''}
-  ${prev&&prev.r.length>1?`<div><div class="lbl">${esc(t('d.other'))}</div><div class="list">${prev.r.filter(x=>x.i!==r.i).map(rowH).join('')}</div></div>`:''}
+  <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([r.ci,cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b></div><div><span>${esc(t('d.founded'))}</span><b>${r.f||esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
+  ${r.v.length?`<div><div class="lbl">${esc(t(r.l.length?'d.ledthen':'d.took'))}</div><div class="inv">${r.l.map(n=>ich(n,1)).join('')}${others.map(n=>ich(n)).join('')}</div></div>`:''}
+  ${prev&&prev.r.length>1?`<div><div class="lbl">${esc(t('d.other'))}</div><div class="list">${prev.r.filter(x=>x.i!==r.i).map(x=>rowH(x)).join('')}</div></div>`:''}
   <div><div class="lbl">${esc(t('d.sources'))} · ${src.length}</div><div class="src">${src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener"><small>${esc(s.n)}</small><span>${esc(s.t)}</span></a>`).join('')}</div>${r.t?`<p class="mut" style="font-size:14px;margin-top:10px" lang="en">${esc(t('d.reported'))}: “${esc(r.t)}”</p>`:''}</div>
+  ${sim.length?`<div><div class="lbl">${esc(t('d.similar',{se:sl(r.se),s:stl(r.s)}))}</div><div class="list">${sim.map(x=>rowH(x)).join('')}</div></div>`:''}
  </div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function openInv(s){
  const i=invMap.get(s);if(!i)return;const sec=top(i.r.map(r=>r.se),5);
- $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(t('th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t('th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${(D.il||{})[i.n]?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
   <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div></div>
-  <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r).replace('<span class="av">',r.l.includes(i.n)?'<span class="av" style="background:var(--pk);color:var(--pki)">':'<span class="av">')).join('')}</div></div>
+  <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r,r.l.includes(i.n)?'led':'')).join('')}</div></div>
   <div><button class="btn sm" type="button" data-openinv="${esc(i.s)}">${esc(t('d.openin'))}</button></div>
  </div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
