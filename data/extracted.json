@@ -42049,5 +42049,365 @@
 "investors": [],
 "sector": "Health & medtech",
 "what": "Develops liposomal nanoparticles for delivering neuroprotective GM1 to treat Parkinson's disease."
+},
+{
+"id": 974,
+"n": 0,
+"kind": "round",
+"company": "Petrichor",
+"city": "Belgrade",
+"country": "Serbia",
+"founded": 2026,
+"amount": 2600000,
+"currency": "EUR",
+"amount_text": "€2.6 million",
+"stage": "Pre-seed",
+"lead_investors": [
+"LAUNCHub Ventures",
+"Day One Capital"
+],
+"investors": [
+"LAUNCHub Ventures",
+"Day One Capital"
+],
+"sector": "AI & data",
+"what": "Unified AI platform that centralizes company knowledge about customers and automates sales actions."
+},
+{
+"id": 975,
+"n": 0,
+"kind": "round",
+"company": "Earendil",
+"city": "Vienna",
+"country": "Austria",
+"founded": 2025,
+"amount": 23000000,
+"currency": "EUR",
+"amount_text": "€23 million",
+"stage": "Seed",
+"lead_investors": [
+"Union Square Ventures",
+"Accel",
+"Balderton"
+],
+"investors": [
+"Union Square Ventures",
+"Accel",
+"Balderton",
+"Cal Henderson",
+"David Cramer",
+"Fernando Terrés",
+"Gustav Söderström",
+"Ivan Zhang",
+"Jan Oberhauser",
+"Karri Saarinen",
+"Peter Steinberger",
+"Tobias Lütke",
+"Vlad Yatsenko"
+],
+"sector": "AI & data",
+"what": "Open-source operating system and infrastructure for building, running and sharing AI agents."
+},
+{
+"id": 976,
+"n": 0,
+"kind": "round",
+"company": "Quantum Systems",
+"city": "Munich",
+"country": "Germany",
+"founded": 2015,
+"amount": null,
+"currency": null,
+"amount_text": null,
+"stage": "Series D+",
+"lead_investors": [
+"Hedosophia"
+],
+"investors": [
+"Hedosophia"
+],
+"sector": "Defence & security",
+"what": "Develops AI-powered unmanned systems for defense combining hardware, software and intelligence."
+},
+{
+"id": 977,
+"n": 0,
+"kind": "round",
+"company": "OASYS NOW",
+"city": "Delft",
+"country": "Netherlands",
+"founded": 2021,
+"amount": 3000000,
+"currency": "EUR",
+"amount_text": "€3 million",
+"stage": "Seed",
+"lead_investors": [
+"Royalis Investments",
+"InnovationQuarter Capital"
+],
+"investors": [
+"Royalis Investments",
+"InnovationQuarter Capital",
+"General Catalyst",
+"TenNine VC",
+"Ludo Baauw",
+"Carmen van Vilsteren",
+"Joanna Invests",
+"AtVenture",
+"Egas Holding",
+"Stephen McLean Jr.",
+"Rechtvaardig Kapitaal"
+],
+"sector": "Health & medtech",
+"what": "AI platform helping hospitals draw insights from patient data while keeping identifiable information secure on-premises."
+},
+{
+"id": 978,
+"n": 0,
+"kind": "round",
+"company": "CytaCoat",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": 2021,
+"amount": 6230000,
+"currency": "EUR",
+"amount_text": "€6.23 million",
+"stage": "Undisclosed",
+"lead_investors": [
+"Segulah Medical"
+],
+"investors": [
+"Segulah Medical"
+],
+"sector": "Health & medtech",
+"what": "Anti-biofilm coating technology for medical devices that prevents infections without using antimicrobials."
+},
+{
+"id": 979,
+"n": 0,
+"kind": "round",
+"company": "Obin",
+"city": "New York",
+"country": "United States",
+"founded": null,
+"amount": 28000000,
+"currency": "USD",
+"amount_text": "$28M",
+"stage": "Series A",
+"lead_investors": [
+"Peak XV"
+],
+"investors": [
+"Peak XV",
+"New York Life Ventures",
+"Motive Partners"
+],
+"sector": "B2B software",
+"what": "Enterprise AI platform for financial institutions to deploy agentic workflows within governance frameworks."
+},
+{
+"id": 980,
+"n": 0,
+"kind": "other",
+"company": "Quantum Champions Program",
+"city": null,
+"country": "Canada",
+"founded": null,
+"amount": null,
+"currency": null,
+"amount_text": null,
+"stage": null,
+"lead_investors": [],
+"investors": [],
+"sector": null,
+"what": null
+},
+{
+"id": 981,
+"n": 0,
+"kind": "round",
+"company": "Lorikeet Therapeutics",
+"city": "Melbourne",
+"country": "Australia",
+"founded": null,
+"amount": 2000000,
+"currency": "AUD",
+"amount_text": "$2 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"Innovation Victoria",
+"Monash Ventures",
+"BioCurate",
+"Uniseed",
+"University of Melbourne Genesis Pre-Seed Fund"
+],
+"sector": "Biotech & pharma",
+"what": "Biotech developing treatment to reduce insulin needs in type 1 diabetes by activating glucose absorption in muscles."
+},
+{
+"id": 982,
+"n": 0,
+"kind": "round",
+"company": "Byzanlink",
+"city": null,
+"country": "United Arab Emirates",
+"founded": 2024,
+"amount": 4700000,
+"currency": "USD",
+"amount_text": "$4.7 million",
+"stage": "Seed",
+"lead_investors": [],
+"investors": [
+"MH Ventures",
+"Moonhill Capital",
+"Smart IT Frame"
+],
+"sector": "AI & data",
+"what": "Blockchain infrastructure platform enabling automated portfolio management for real-world asset tokenization."
+},
+{
+"id": 983,
+"n": 0,
+"kind": "round",
+"company": "SPICE",
+"city": "Riyadh",
+"country": "Saudi Arabia",
+"founded": 2025,
+"amount": 10000000,
+"currency": "USD",
+"amount_text": "$10 million",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [
+"Sukna Ventures",
+"500 Global",
+"Palm Ventures"
+],
+"sector": "Consumer & commerce",
+"what": "Dining app offering restaurant discovery, reservations, in-app payments and AI-powered recommendations with cashback."
+},
+{
+"id": 984,
+"n": 0,
+"kind": "round",
+"company": "Metafin",
+"city": null,
+"country": "India",
+"founded": 2018,
+"amount": 1500000000,
+"currency": "INR",
+"amount_text": "Rs 150 Cr",
+"stage": "Series B",
+"lead_investors": [
+"Lightrock"
+],
+"investors": [
+"Lightrock",
+"Vertex Ventures",
+"Prime Venture Partners",
+"Varanium Capital"
+],
+"sector": "Energy & climate",
+"what": "Rural-focused financing platform enabling small businesses and households to transition from diesel to solar power."
+},
+{
+"id": 985,
+"n": 0,
+"kind": "other",
+"company": "Triton Fund II",
+"city": null,
+"country": null,
+"founded": null,
+"amount": null,
+"currency": null,
+"amount_text": null,
+"stage": null,
+"lead_investors": [],
+"investors": [],
+"sector": null,
+"what": null
+},
+{
+"id": 986,
+"n": 0,
+"kind": "round",
+"company": "Traya",
+"city": null,
+"country": "India",
+"founded": 2019,
+"amount": 54000000,
+"currency": "USD",
+"amount_text": "$54 million",
+"stage": "Series C",
+"lead_investors": [
+"Verlinvest"
+],
+"investors": [
+"Verlinvest"
+],
+"sector": "Health & medtech",
+"what": "Hair loss treatment platform combining dermatology, nutrition and Ayurveda with AI-powered personalized care."
+},
+{
+"id": 987,
+"n": 0,
+"kind": "round",
+"company": "Zoomedo",
+"city": "Jaipur",
+"country": "India",
+"founded": 2024,
+"amount": 350000,
+"currency": "USD",
+"amount_text": "$350,000",
+"stage": "Pre-seed",
+"lead_investors": [
+"Nirmal Gehlot",
+"Tarun Gehlot"
+],
+"investors": [
+"Nirmal Gehlot",
+"Tarun Gehlot"
+],
+"sector": "Health & medtech",
+"what": "Consumer healthcare platform connecting patients with surgeons and hospitals for planned elective procedures."
+},
+{
+"id": 988,
+"n": 0,
+"kind": "round",
+"company": "Kintai",
+"city": "Barcelona",
+"country": "Spain",
+"founded": 2021,
+"amount": 250000000,
+"currency": "EUR",
+"amount_text": "€250 millones",
+"stage": "Debt",
+"lead_investors": [
+"Pollen Street Capital"
+],
+"investors": [
+"Pollen Street Capital"
+],
+"sector": "Fintech",
+"what": "Spanish fintech providing flexible working capital financing for small and medium enterprises."
+},
+{
+"id": 989,
+"n": 0,
+"kind": "other",
+"company": "Pigment",
+"city": null,
+"country": null,
+"founded": null,
+"amount": null,
+"currency": null,
+"amount_text": null,
+"stage": null,
+"lead_investors": [],
+"investors": [],
+"sector": null,
+"what": null
 }
 ]

@@ -6,6 +6,13 @@
   "co": "France",
   "at": "2026-12-21"
  },
+ "4fondue.ch": {
+  "ci": "Mönchaltorf",
+  "how": "address",
+  "url": "https://4fondue.ch/policies/legal-notice",
+  "co": "Switzerland",
+  "at": "2026-12-22"
+ },
  "aidenai.com": {
   "ci": "Hyderabad",
   "how": "address",
@@ -109,6 +116,13 @@
   "co": "Brazil",
   "at": "2026-12-21"
  },
+ "bobabhai.com": {
+  "ci": "Bengaluru",
+  "how": "address",
+  "url": "https://www.bobabhai.com/",
+  "co": "India",
+  "at": "2026-12-22"
+ },
  "bold.co": {
   "none": "no address",
   "co": "Colombia",
@@ -172,6 +186,13 @@
   "co": "United States",
   "at": "2026-12-21"
  },
+ "chargze.com": {
+  "ci": "Noida",
+  "how": "address",
+  "url": "https://chargze.com/",
+  "co": "India",
+  "at": "2026-12-22"
+ },
  "chowdeck.com": {
   "none": "no address",
   "co": "Nigeria",
@@ -196,6 +217,11 @@
   "co": "Mexico",
   "at": "2026-12-21"
  },
+ "cleanslateclinic.com": {
+  "none": "no address",
+  "co": "United Kingdom",
+  "at": "2026-12-22"
+ },
  "cocos.capital": {
   "none": "unreachable",
   "co": "Argentina",
@@ -213,6 +239,11 @@
   "co": "Switzerland",
   "at": "2026-12-21"
  },
+ "countrydelight.in": {
+  "none": "no address",
+  "co": "India",
+  "at": "2026-12-22"
+ },
  "crusoe.ai": {
   "ci": "Denver",
   "how": "schema.org",
@@ -224,6 +255,11 @@
   "none": "no address",
   "co": "Colombia",
   "at": "2026-12-21"
+ },
+ "doctolib.com": {
+  "none": "unclear: Levallois-Perret, Paris",
+  "co": "France",
+  "at": "2026-12-22"
  },
  "dodsolution.com": {
   "none": "no address",
@@ -317,6 +353,13 @@
   "none": "no address",
   "co": "Chile",
   "at": "2026-12-21"
+ },
+ "gaya.earth": {
+  "ci": "Zürich",
+  "how": "address",
+  "url": "https://gaya.earth/policies/legal-notice",
+  "co": "Switzerland",
+  "at": "2026-12-22"
  },
  "giraffe.bio": {
   "ci": "Buenos Aires",
@@ -482,6 +525,11 @@
   "url": "https://manastuspace.com/privacy-policy",
   "co": "India",
   "at": "2026-12-21"
+ },
+ "margauxhq.com": {
+  "none": "no address",
+  "co": "United States",
+  "at": "2026-12-22"
  },
  "mavria.com": {
   "none": "no address",
@@ -831,6 +879,11 @@
   "co": "Germany",
   "at": "2026-12-21"
  },
+ "spacerelays.com": {
+  "none": "unclear: PTC",
+  "co": "India",
+  "at": "2026-12-22"
+ },
  "spctr.tech": {
   "none": "no address",
   "co": "Netherlands",
@@ -860,6 +913,11 @@
   "co": "Brazil",
   "at": "2026-12-21"
  },
+ "synhelion.com": {
+  "none": "unclear: Lugano, Zurich, Zürich",
+  "co": "Switzerland",
+  "at": "2026-12-22"
+ },
  "takenos.com": {
   "none": "no address",
   "co": "Argentina",
@@ -871,6 +929,13 @@
   "url": "https://theseus.bot/",
   "co": "Switzerland",
   "at": "2026-12-21"
+ },
+ "tractian.com": {
+  "ci": "São Paulo",
+  "how": "address",
+  "url": "https://tractian.com/en/contact",
+  "co": "Brazil",
+  "at": "2026-12-22"
  },
  "trame-labs.com": {
   "ci": "Boulogne-Billancourt",
@@ -896,6 +961,11 @@
   "co": "Czechia",
   "at": "2026-12-21"
  },
+ "venttup.com": {
+  "none": "unclear: Bangalore, Ernakulam, PTC",
+  "co": "India",
+  "at": "2026-12-22"
+ },
  "vesta.com": {
   "ci": "San Francisco",
   "how": "schema.org",
@@ -913,6 +983,13 @@
   "co": "India",
   "at": "2026-12-21"
  },
+ "vocca.com": {
+  "ci": "Paris",
+  "how": "schema.org",
+  "url": "https://vocca.com/en",
+  "co": "France",
+  "at": "2026-12-22"
+ },
  "volare.fi": {
   "none": "no address",
   "co": "Finland",
@@ -927,6 +1004,11 @@
   "none": "no address",
   "co": "Colombia",
   "at": "2026-12-21"
+ },
+ "wisprflow.com": {
+  "none": "no address",
+  "co": "United States",
+  "at": "2026-12-22"
  },
  "zippyapp.ai": {
   "none": "unclear: São Paulo",

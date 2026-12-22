@@ -37493,5 +37493,633 @@
 "https://gotavc.com/"
 ],
 "money": []
+},
+{
+"id": 980,
+"src": "bk",
+"title": "Feds announce $200-million top-up to Quantum Champions Program",
+"link": "https://betakit.com/feds-announce-200-million-top-up-to-quantum-champions-program/",
+"date": "2026-12-21",
+"cats": [
+"Briefs",
+"Deep Tech",
+"Government",
+"Ontario",
+"Ottawa",
+"Quantum"
+],
+"links": [
+"https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-advances-to-next-phase-of-quantum-champions-program-to-strengthen-sovereign-computing-capabilities.html",
+"https://www.canada.ca/en/innovation-science-economic-development/news/2025/12/minister-solomon-announces-major-new-quantum-initiative.html",
+"https://www.canada.ca/en/department-national-defence/corporate/reports-publications/industrial-strategy/security-sovereignty-prosperity.html",
+"https://www.darpa.mil/research/programs/quantum-benchmarking-initiative#stage-c"
+],
+"money": [
+[
+"USD",
+200000000
+],
+[
+"USD",
+92000000
+],
+[
+"USD",
+64000000
+],
+[
+"USD",
+5500000
+]
+]
+},
+{
+"id": 974,
+"src": "eus",
+"title": "AI startup Petrichor raises €2.6 million in record-breaking Western Balkan pre-Seed round",
+"link": "https://www.eu-startups.com/2026/12/ai-startup-petrichor-raises-e2-6-million-in-reportedly-record-breaking-western-balkan-pre-seed-round/",
+"date": "2026-12-22",
+"cats": [
+"Funding",
+"Belgrade",
+"Day One Capital",
+"Igor Radošević",
+"LAUNCHub ventures",
+"Outcraft AI",
+"Petrichor",
+"pre-seed",
+"Revnu",
+"Sillage",
+"Veridion",
+"Zynt"
+],
+"links": [
+"https://trypetrichor.com/"
+],
+"money": [
+[
+"EUR",
+2600000
+],
+[
+"EUR",
+2000000
+],
+[
+"EUR",
+1700000
+],
+[
+"EUR",
+424000
+],
+[
+"EUR",
+6700000
+],
+[
+"EUR",
+17500000
+]
+],
+"amts": [
+2600000.0,
+2600000.0,
+2600000.0,
+2000000.0,
+1700000.0,
+424000.0,
+6700000.0,
+17500000.0
+]
+},
+{
+"id": 975,
+"src": "eus",
+"title": "Lord of the Rings-inspired Earendil raises €23 million for open-source AI agents",
+"link": "https://www.eu-startups.com/2026/12/lord-of-the-rings-inspired-earendil-raises-e23-million-for-open-source-ai-agents/",
+"date": "2026-12-22",
+"cats": [
+"Austria-Startups",
+"Funding",
+"accel",
+"Balderton",
+"Cognee",
+"Earendil",
+"Interloom",
+"Kestra",
+"Lord of the Rings",
+"Modern Relay",
+"NVIDIA",
+"Ora Computing"
+],
+"links": [
+"https://earendil.com/"
+],
+"money": [
+[
+"EUR",
+23000000
+],
+[
+"USD",
+25000000
+],
+[
+"EUR",
+3500000
+],
+[
+"EUR",
+3000000
+],
+[
+"EUR",
+21000000
+],
+[
+"EUR",
+14200000
+],
+[
+"EUR",
+7500000
+],
+[
+"EUR",
+2500000
+],
+[
+"EUR",
+74700000
+]
+],
+"amts": [
+23000000.0,
+23000000.0,
+3500000.0,
+3000000.0,
+21000000.0,
+14200000.0,
+7500000.0,
+2500000.0,
+74700000.0
+]
+},
+{
+"id": 976,
+"src": "eus",
+"title": "Quantum Systems raises additional Series D capital with €10 billion valuation to become Germany’s fourth ‘decacorn’",
+"link": "https://www.eu-startups.com/2026/12/quantum-systems-raises-additional-series-d-capital-with-e10-billion-valuation-to-become-germanys-fourth-decacorn/",
+"date": "2026-12-22",
+"cats": [
+"Funding",
+"Germany-Startups",
+"Celonis",
+"DefenceTech",
+"hedosophia",
+"Helsing",
+"Munich",
+"quantum systems",
+"Series D",
+"Sven Kruck",
+"Trade Republic"
+],
+"links": [
+"https://quantum-systems.com/",
+"https://www.handelsblatt.com/unternehmen/industrie/ruestung-quantum-systems-ist-jetzt-elf-milliarden-dollar-wert/100279291.html?utm_source=chatgpt.com",
+"https://quantum-systems.com/us/news/quantum-systems-raises-1-2bn-series-d-to-accelerate-growth-and-scale-software-defined-autonomous-systems-across-air-land-and-sea/?trk=article-ssr-frontend-pulse_little-text-block",
+"https://quantum-systems.com/wp-content/uploads/2026/12/261207_NSPA_ENG.pdf"
+],
+"money": [
+[
+"EUR",
+10000000000
+],
+[
+"EUR",
+10200000000
+],
+[
+"USD",
+11000000000
+],
+[
+"EUR",
+63600000
+],
+[
+"EUR",
+160000000
+],
+[
+"EUR",
+180000000
+],
+[
+"EUR",
+3000000000
+],
+[
+"EUR",
+150000000
+],
+[
+"EUR",
+1000000000
+],
+[
+"EUR",
+1550000000
+],
+[
+"USD",
+1200000000
+],
+[
+"USD",
+8000000000
+]
+],
+"amts": [
+10000000000.0,
+63600000.0,
+160000000.0,
+180000000.0,
+3000000000.0,
+150000000.0,
+1000000000.0,
+1550000000.0
+]
+},
+{
+"id": 977,
+"src": "eus",
+"title": "Delft-based OASYS NOW raises €3 million to help hospitals unlock patient data without sharing identities",
+"link": "https://www.eu-startups.com/2026/12/delft-based-oasys-now-raises-e3-million-to-help-hospitals-unlock-patient-data-without-sharing-identities/",
+"date": "2026-12-22",
+"cats": [
+"Funding",
+"Netherland-Startups",
+"Carmen van Vilsteren",
+"health data intelligence",
+"InnovationQuarter Capital",
+"Joanna Invests",
+"Ludo Baauw",
+"Marnix Vermeij",
+"Nima Salami",
+"OASYS NOW",
+"Royalis Investments",
+"Sara Okhuijsen"
+],
+"links": [
+"https://www.oasysnow.com/"
+],
+"money": [
+[
+"EUR",
+3000000
+]
+],
+"amts": [
+3000000.0,
+3000000.0
+]
+},
+{
+"id": 978,
+"src": "eus",
+"title": "Stockholm’s CytaCoat raises €6.23 million to tackle device-related hospital infections with anti-biofilm coatings",
+"link": "https://www.eu-startups.com/2026/12/stockholms-cytacoat-raises-e6-23-million-to-tackle-device-related-hospital-infections-with-anti-biofilm-coatings/",
+"date": "2026-12-22",
+"cats": [
+"Funding",
+"Sweden Startups",
+"CytaCoat",
+"Graeme Brookes",
+"Healthcare-Associated Infections (HAIs)",
+"Karolinska Institutet",
+"medical devices",
+"Royal Institute of Technology (KTH)",
+"Segulah Medical"
+],
+"links": [],
+"money": [
+[
+"EUR",
+6230000
+],
+[
+"EUR",
+1780000
+],
+[
+"SEK",
+20000000
+],
+[
+"EUR",
+4450000
+],
+[
+"SEK",
+50000000
+],
+[
+"EUR",
+7000000000
+]
+],
+"amts": [
+6230000.0,
+1780000.0,
+4450000.0,
+7000000000.0
+]
+},
+{
+"id": 979,
+"src": "aw",
+"title": "Obin Raises $28M to Help Insurers and Asset Managers Do More Without Ceding Control",
+"link": "https://www.alleywatch.com/2026/12/obin-ai-ai-agents-for-banks-and-insurers-regulated-financial-services-apoorv-saxena/",
+"date": "2026-12-22",
+"cats": [
+"#NYCTech",
+"AI",
+"AlleyTalk",
+"Breaking",
+"Business",
+"Enterprise",
+"Exclusive",
+"Finance",
+"Funded in New York",
+"Funded in the Alley",
+"Funding",
+"Funding News"
+],
+"links": [
+"https://www.bankingdive.com/news/ai-supervisor-role-growing-banks-bny-citi/805469/"
+],
+"money": [
+[
+"USD",
+28000000
+],
+[
+"USD",
+35000000
+],
+[
+"USD",
+7000000
+]
+]
+},
+{
+"id": 981,
+"src": "sd",
+"title": "Monash diabetes spinout scores $2 million seed round to tackle blood sugar spikes",
+"link": "https://www.startupdaily.net/topic/funding/monash-diabetes-spinout-scores-2-million-seed-round-to-tackle-blood-sugar-spikes/",
+"date": "2026-12-22",
+"cats": [
+"Funding",
+"capital raise",
+"Diabetes",
+"Lorikeet Therapeutics",
+"monash",
+"News",
+"seed funding"
+],
+"links": [],
+"money": [
+[
+"USD",
+2000000
+],
+[
+"USD",
+500000
+],
+[
+"USD",
+750000
+]
+]
+},
+{
+"id": 982,
+"src": "wamda",
+"title": "Byzanlink secures $4.7 million to automate digital asset management",
+"link": "https://www.wamda.com/2026/12/byzanlink-secures-4-7-million-automate-digital-asset-management",
+"date": "2026-12-22",
+"cats": [],
+"links": [],
+"money": [
+[
+"USD",
+4700000
+],
+[
+"USD",
+6000000
+],
+[
+"USD",
+1000000
+]
+]
+},
+{
+"id": 983,
+"src": "wamda",
+"title": "Saudi foodtech SPICE raises $10 million with Jordan expansion in sight",
+"link": "https://www.wamda.com/2026/12/saudi-foodtech-spice-raises-10-million-jordan-expansion-sight",
+"date": "2026-12-22",
+"cats": [],
+"links": [],
+"money": [
+[
+"USD",
+10000000
+],
+[
+"SAR",
+37500000
+],
+[
+"SAR",
+17100000
+]
+]
+},
+{
+"id": 984,
+"src": "entrackr",
+"title": "Metafin raises Rs 150 Cr in Series B round led by Lightrock",
+"link": "https://entrackr.com/snippets/metafin-raises-rs-150-cr-in-series-b-round-led-by-lightrock-12936447",
+"date": "2026-12-22",
+"cats": [
+"Snippets"
+],
+"links": [],
+"money": [
+[
+"INR",
+1500000000
+]
+]
+},
+{
+"id": 985,
+"src": "entrackr",
+"title": "Triton Investment Advisors closes second fund at Rs 275 Cr",
+"link": "https://entrackr.com/snippets/triton-investment-advisors-closes-second-fund-at-rs-275-cr-12936320",
+"date": "2026-12-22",
+"cats": [
+"Snippets"
+],
+"links": [],
+"money": [
+[
+"INR",
+2750000000
+],
+[
+"INR",
+2400000000
+],
+[
+"INR",
+1200000000
+],
+[
+"INR",
+150000000
+],
+[
+"INR",
+250000000
+]
+]
+},
+{
+"id": 986,
+"src": "entrackr",
+"title": "Traya raises $54 Mn from Verlinvest in Series C round",
+"link": "https://entrackr.com/news/traya-raises-54-mn-from-verlinvest-in-series-c-round-12936072",
+"date": "2026-12-22",
+"cats": [
+"News",
+"All Stories"
+],
+"links": [],
+"money": [
+[
+"USD",
+54000000
+],
+[
+"INR",
+5000000000
+],
+[
+"USD",
+2500000000
+],
+[
+"INR",
+5850000000
+],
+[
+"INR",
+3390000000
+],
+[
+"INR",
+290000000
+],
+[
+"INR",
+235000000
+],
+[
+"INR",
+5960000000
+],
+[
+"INR",
+750000000
+]
+]
+},
+{
+"id": 987,
+"src": "entrackr",
+"title": "Healthcare startup Zoomedo raises pre-seed round led by Utkarsh Classes founders",
+"link": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429",
+"date": "2026-12-22",
+"cats": [
+"Snippets"
+],
+"links": [],
+"money": [
+[
+"USD",
+350000
+]
+]
+},
+{
+"id": 988,
+"src": "elref",
+"title": "Kintai cierra una línea de financiación de hasta 250 millones de euros con el fondo británico Pollen Street Capital",
+"link": "https://elreferente.es/actualidad/kintai-cierra-una-linea-de-financiacion-de-hasta-250-me/",
+"date": "2026-12-22",
+"cats": [
+"Actualidad",
+"Kintai"
+],
+"links": [
+"https://kintai.com/"
+],
+"money": [
+[
+"EUR",
+250000000
+],
+[
+"EUR",
+10000000
+],
+[
+"EUR",
+200000000
+]
+]
+},
+{
+"id": 989,
+"src": "mad",
+"title": "Deux mois après sa série E, la licorne Pigment en passe d’être rachetée par SAP",
+"link": "https://www.maddyness.com/2026/12/22/deux-mois-apres-sa-serie-e-la-licorne-pigment-en-passe-detre-rachetee-par-sap/",
+"date": "2026-12-22",
+"cats": [
+"Actus"
+],
+"links": [],
+"money": [
+[
+"USD",
+100000000
+],
+[
+"USD",
+250000000
+],
+[
+"USD",
+2300000000
+]
+]
 }
 ]

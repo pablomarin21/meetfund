@@ -5,7 +5,7 @@ Lo genera `build.py` en cada compilación. Los nombres de abajo comparten las mi
 - si son la misma firma: en `same`, `"Nombre que sobra": "Nombre que se queda"`;
 - si son firmas distintas: en `different`, `["Nombre A", "Nombre B"]`, y desaparecen de esta lista.
 
-Dudosos: 41 grupos. Ya unidos: 245 grafías. Separados a propósito: 24 pares.
+Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 
 - **valor**: Valor Equity Partners (8 rondas; United States) · Valor Capital Group (2 rondas; United States, Brazil) · Valor (1 ronda; United States)
 - **eic**: EIC Fund (7 rondas; Germany, Iceland) · EIC (1 ronda; Iceland) · Fonds EIC (1 ronda; France)
@@ -166,6 +166,7 @@ Dudosos: 41 grupos. Ya unidos: 245 grafías. Separados a propósito: 24 pares.
 - Lattice Capital ← Lattice
 - Launch Africa Ventures ← Launch Africa
 - Launch Capital ← LAUNCH
+- LAUNCHub Ventures ← Launchub
 - Legion VC ← Legion
 - Lightbank ← LightBank
 - Lightspeed ← Lightspeed Ventures
@@ -187,6 +188,7 @@ Dudosos: 41 grupos. Ya unidos: 245 grafías. Separados a propósito: 24 pares.
 - Mubadala Capital ← Mubadala
 - National Reconstruction Fund Corporation ← National Reconstruction Fund
 - New Enterprise Associates ← NEA · New Enterprise Associates (NEA)
+- New York Life Ventures ← New York Life
 - Newbond Holdings ← Newbond
 - Nexus Luxury Collection ← NEXUS Luxury Collection
 - noa ← Noa
@@ -254,6 +256,7 @@ Dudosos: 41 grupos. Ya unidos: 245 grafías. Separados a propósito: 24 pares.
 - TIRESIAS Angels ← Tiresias Angels
 - Titan Capital ← Titan Ventures
 - TLcom Capital Partners ← TLCOM
+- Tobias Lutke ← Tobias Lütke
 - Transition Venture Capital ← Transition VC
 - UK Sovereign AI Fund ← U.K. Sovereign AI Fund
 - Uncorrelated Ventures ← Uncorrelated
