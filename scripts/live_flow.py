@@ -14,6 +14,7 @@ Production is never written to by default. Only with both --prod and RAISED_PROD
 works without reading emails against the real directory (which allows 3 listings a day per connection)."""
 import json, os, re, sys, time, urllib.parse, urllib.request
 from playwright.sync_api import sync_playwright
+SECTOR = 'Health & medtech'  # one whose name changes with the language
 PROD_API = 'https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups'
 STAGE_API = 'https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-staging'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -105,13 +106,13 @@ with sync_playwright() as p:
         ok('investor: the first thing is the choice', pi.evaluate("() => document.querySelector('#gate').open") and N(pi, '#gate-doors .door') == 2)
         pi.click('#gate-doors .door[data-gate="inv"]'); pi.wait_for_selector('#iform')
         pi.fill('#iv-name', 'ZZ Prueba interna'); pi.fill('#iv-firm', 'ZZ Fondo de prueba'); pi.select_option('#iv-type', 'Angel'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
-        for v in ['Fintech', 'Seed', 'EU']: pi.click('#iform .tg[data-val="%s"]' % v)
+        for v in [SECTOR, 'Seed', 'EU']: pi.click('#iform .tg[data-val="%s"]' % v)
         pi.fill('#iv-tmin', '250000'); pi.fill('#iv-tmax', '2000000'); pi.fill('#iv-thesis', 'Prueba interna del formulario; se borra enseguida.'); pi.click('#iform [data-next]'); pi.wait_for_timeout(300)
         pi.fill('#iv-email', IMAIL); pi.fill('#iv-calendar', ICAL); pi.fill('#iv-linkedin', ILI)
         pi.check('#iform input[name=consent]'); pi.wait_for_timeout(4300); posting(pi, 'create', lambda: pi.click('#iform button[type=submit]'))
         inv = plink(pi, 'iedit'); ok('investor: profile published through the three steps', inv, T(pi, '#fmsg'))
         s1, i1 = directory(); mine = next((x for x in i1 if inv and x['id'] == inv[0]), None)
-        ok('investor: in the public directory with its criteria', mine and mine['sectors'] == ['Fintech'] and mine['stages'] == ['Seed'] and mine['regions'] == ['EU'] and mine['tmin'] == 250000 and mine['tmax'] == 2000000, mine)
+        ok('investor: in the public directory with its criteria', mine and mine['sectors'] == [SECTOR] and mine['stages'] == ['Seed'] and mine['regions'] == ['EU'] and mine['tmin'] == 250000 and mine['tmax'] == 2000000, mine)
         ok('investor: the public directory carries no contact details', mine and not any(k in mine for k in ('email', 'calendar', 'linkedin')) and IMAIL not in json.dumps(i1), list((mine or {}).keys()))
         if inv and not PROD:
             # ---- the welcome email: the private link, which also confirms the address (notices go only to confirmed ones)
@@ -128,7 +129,7 @@ with sync_playwright() as p:
         for step in range(3):
             for nme, tag, typ, req in ps.evaluate("() => [...document.querySelectorAll('#sform .stp:not([hidden]) [name]')].map(e => [e.name, e.tagName, e.type, e.required])"):
                 sel = '#sform [name="%s"]' % nme
-                if tag == 'SELECT': ps.select_option(sel, {'sector': 'Fintech', 'stage': 'Seed', 'country': 'Spain'}.get(nme) or ps.evaluate("s => document.querySelector(s).options[1].value", sel))
+                if tag == 'SELECT': ps.select_option(sel, {'sector': SECTOR, 'stage': 'Seed', 'country': 'Spain'}.get(nme) or ps.evaluate("s => document.querySelector(s).options[1].value", sel))
                 elif typ == 'checkbox': ps.check(sel)
                 elif nme in vals: ps.fill(sel, vals[nme])
                 elif req: ps.fill(sel, '2' if typ == 'number' else 'ZZ prueba')
@@ -175,6 +176,7 @@ with sync_playwright() as p:
                 q = mail(IMAIL, lambda m: 'quiere contactar contigo' in m['subject'])
                 acc, dec = link(q, r'#rq-i-[a-z0-9]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.a\b'), link(q, r'#rq-i-[a-z0-9]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.d\b')
                 ok('request email: to the investor, in Spanish, with Accept and Decline', q and acc and dec and 'ZZ Prueba interna' in q['subject'] and 'Aceptar' in q['html'] and 'Rechazar' in q['html'], (q or {}).get('subject'))
+                ok('request email: stage, sector and country in the language of the investor', q and '(Seed · Salud y medtech · España)' in q['text'], (q or {}).get('text', '')[:300])
                 ok('request email: no contact details in it, and a way to stop the emails', q and SMAIL not in q['text'] and SMAIL not in q['subject'] and '#nomail-i-' in q['text'], (q or {}).get('text', '')[:300])
                 # a key that is not the profile's opens nothing
                 bad = re.sub(r'^(#rq-i-[a-z0-9]+\.)[A-Za-z0-9_-]+', r'\1xxxxxxxxxxxxxxxxxxxxxx', dec or '#rq-i-x.y.zzzz.d')

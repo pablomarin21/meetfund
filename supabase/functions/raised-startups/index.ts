@@ -299,6 +299,67 @@ const MT = { // en, es, fr, de, it, pt
   'foot': ['You are receiving this because there is a profile with this address on Raised.', 'Recibes este aviso porque hay un perfil con esta dirección en Raised.', 'Vous recevez ce message parce qu’un profil utilise cette adresse sur Raised.', 'Sie erhalten diese Nachricht, weil es auf Raised ein Profil mit dieser Adresse gibt.', 'Ricevi questo avviso perché su Raised esiste un profilo con questo indirizzo.', 'Recebe este aviso porque existe um perfil com este endereço na Raised.'],
   'off': ['Stop these emails', 'No recibir más avisos', 'Ne plus recevoir ces messages', 'Keine Benachrichtigungen mehr', 'Non ricevere più avvisi', 'Deixar de receber avisos'],
 };
+// a sector, a stage and a country in the reader's language: es, fr, de, it, pt (the words of src/i18n.js)
+const WORDS = {
+  'AI & data': ['IA y datos', 'IA et données', 'KI & Daten', 'IA e dati', 'IA e dados'],
+  'B2B software': ['Software B2B', 'Logiciel B2B', 'B2B-Software', 'Software B2B', 'Software B2B'],
+  'Fintech': ['Fintech', 'Fintech', 'Fintech', 'Fintech', 'Fintech'],
+  'Health & medtech': ['Salud y medtech', 'Santé et medtech', 'Gesundheit & Medtech', 'Salute e medtech', 'Saúde e medtech'],
+  'Biotech & pharma': ['Biotecnología y farma', 'Biotech et pharma', 'Biotech & Pharma', 'Biotech e farmaceutica', 'Biotecnologia e farmacêutica'],
+  'Energy & climate': ['Energía y clima', 'Énergie et climat', 'Energie & Klima', 'Energia e clima', 'Energia e clima'],
+  'Mobility & logistics': ['Movilidad y logística', 'Mobilité et logistique', 'Mobilität & Logistik', 'Mobilità e logistica', 'Mobilidade e logística'],
+  'Defence & security': ['Defensa y seguridad', 'Défense et sécurité', 'Verteidigung & Sicherheit', 'Difesa e sicurezza', 'Defesa e segurança'],
+  'Cybersecurity': ['Ciberseguridad', 'Cybersécurité', 'Cybersicherheit', 'Cybersicurezza', 'Cibersegurança'],
+  'Space': ['Espacio', 'Spatial', 'Raumfahrt', 'Spazio', 'Espaço'],
+  'Quantum & semiconductors': ['Cuántica y semiconductores', 'Quantique et semi-conducteurs', 'Quanten & Halbleiter', 'Quantistica e semiconduttori', 'Quântica e semicondutores'],
+  'Robotics & hardware': ['Robótica y hardware', 'Robotique et matériel', 'Robotik & Hardware', 'Robotica e hardware', 'Robótica e hardware'],
+  'Agrifood': ['Agroalimentación', 'Agroalimentaire', 'Agrar & Ernährung', 'Agroalimentare', 'Agroalimentar'],
+  'Proptech & construction': ['Proptech y construcción', 'Proptech et construction', 'Proptech & Bau', 'Proptech e costruzioni', 'Proptech e construção'],
+  'Consumer & commerce': ['Consumo y comercio', 'Consommation et commerce', 'Konsum & Handel', 'Consumo e commercio', 'Consumo e comércio'],
+  'Edtech & HR': ['Edtech y RR. HH.', 'Edtech et RH', 'Edtech & HR', 'Edtech e HR', 'Edtech e RH'],
+  'Legal & govtech': ['Legal y govtech', 'Juridique et govtech', 'Recht & Govtech', 'Legale e govtech', 'Jurídico e govtech'],
+  'Industrial & materials': ['Industria y materiales', 'Industrie et matériaux', 'Industrie & Werkstoffe', 'Industria e materiali', 'Indústria e materiais'],
+  'Other': ['Otros', 'Autres', 'Sonstige', 'Altro', 'Outros'],
+  'Pre-seed': ['Pre-seed', 'Pré-amorçage', 'Pre-Seed', 'Pre-seed', 'Pre-seed'],
+  'Seed': ['Seed', 'Amorçage', 'Seed', 'Seed', 'Seed'],
+  'Series A': ['Serie A', 'Série A', 'Serie A', 'Serie A', 'Série A'],
+  'Series B': ['Serie B', 'Série B', 'Serie B', 'Serie B', 'Série B'],
+  'Series C+': ['Serie C o posterior', 'Série C et au-delà', 'Serie C oder später', 'Serie C o successiva', 'Série C ou posterior'],
+  'Bridge': ['Puente', 'Bridge', 'Brückenrunde', 'Bridge', 'Ronda ponte'],
+};
+const CISO = {
+  Afghanistan: 'AF', 'Åland Islands': 'AX', Albania: 'AL', Algeria: 'DZ', 'American Samoa': 'AS', Andorra: 'AD', Angola: 'AO', Anguilla: 'AI',
+  'Antigua and Barbuda': 'AG', Argentina: 'AR', Armenia: 'AM', Aruba: 'AW', Australia: 'AU', Austria: 'AT', Azerbaijan: 'AZ', Bahamas: 'BS', Bahrain: 'BH',
+  Bangladesh: 'BD', Barbados: 'BB', Belarus: 'BY', Belgium: 'BE', Belize: 'BZ', Benin: 'BJ', Bermuda: 'BM', Bhutan: 'BT', Bolivia: 'BO',
+  'Bosnia and Herzegovina': 'BA', Botswana: 'BW', Brazil: 'BR', 'British Virgin Islands': 'VG', Brunei: 'BN', Bulgaria: 'BG', 'Burkina Faso': 'BF',
+  Burundi: 'BI', Cambodia: 'KH', Cameroon: 'CM', Canada: 'CA', 'Cape Verde': 'CV', 'Caribbean Netherlands': 'BQ', 'Cayman Islands': 'KY',
+  'Central African Republic': 'CF', Chad: 'TD', Chile: 'CL', China: 'CN', Colombia: 'CO', Comoros: 'KM', 'Cook Islands': 'CK', 'Costa Rica': 'CR',
+  'Côte d\'Ivoire': 'CI', Croatia: 'HR', Cuba: 'CU', 'Curaçao': 'CW', Cyprus: 'CY', Czechia: 'CZ', Denmark: 'DK', Djibouti: 'DJ', Dominica: 'DM',
+  'Dominican Republic': 'DO', 'DR Congo': 'CD', Ecuador: 'EC', Egypt: 'EG', 'El Salvador': 'SV', 'Equatorial Guinea': 'GQ', Eritrea: 'ER', Estonia: 'EE',
+  Eswatini: 'SZ', Ethiopia: 'ET', 'Falkland Islands': 'FK', 'Faroe Islands': 'FO', Fiji: 'FJ', Finland: 'FI', France: 'FR', 'French Guiana': 'GF',
+  'French Polynesia': 'PF', Gabon: 'GA', Gambia: 'GM', Georgia: 'GE', Germany: 'DE', Ghana: 'GH', Gibraltar: 'GI', Greece: 'GR', Greenland: 'GL',
+  Grenada: 'GD', Guadeloupe: 'GP', Guam: 'GU', Guatemala: 'GT', Guernsey: 'GG', Guinea: 'GN', 'Guinea-Bissau': 'GW', Guyana: 'GY', Haiti: 'HT', Honduras: 'HN',
+  'Hong Kong': 'HK', Hungary: 'HU', Iceland: 'IS', India: 'IN', Indonesia: 'ID', Iran: 'IR', Iraq: 'IQ', Ireland: 'IE', 'Isle of Man': 'IM', Israel: 'IL',
+  Italy: 'IT', Jamaica: 'JM', Japan: 'JP', Jersey: 'JE', Jordan: 'JO', Kazakhstan: 'KZ', Kenya: 'KE', Kiribati: 'KI', Kosovo: 'XK', Kuwait: 'KW',
+  Kyrgyzstan: 'KG', Laos: 'LA', Latvia: 'LV', Lebanon: 'LB', Lesotho: 'LS', Liberia: 'LR', Libya: 'LY', Liechtenstein: 'LI', Lithuania: 'LT', Luxembourg: 'LU',
+  Macau: 'MO', Madagascar: 'MG', Malawi: 'MW', Malaysia: 'MY', Maldives: 'MV', Mali: 'ML', Malta: 'MT', 'Marshall Islands': 'MH', Martinique: 'MQ',
+  Mauritania: 'MR', Mauritius: 'MU', Mayotte: 'YT', Mexico: 'MX', Micronesia: 'FM', Moldova: 'MD', Monaco: 'MC', Mongolia: 'MN', Montenegro: 'ME',
+  Montserrat: 'MS', Morocco: 'MA', Mozambique: 'MZ', Myanmar: 'MM', Namibia: 'NA', Nauru: 'NR', Nepal: 'NP', Netherlands: 'NL', 'New Caledonia': 'NC',
+  'New Zealand': 'NZ', Nicaragua: 'NI', Niger: 'NE', Nigeria: 'NG', Niue: 'NU', 'Norfolk Island': 'NF', 'North Korea': 'KP', 'North Macedonia': 'MK',
+  'Northern Mariana Islands': 'MP', Norway: 'NO', Oman: 'OM', Pakistan: 'PK', Palau: 'PW', Palestine: 'PS', Panama: 'PA', 'Papua New Guinea': 'PG',
+  Paraguay: 'PY', Peru: 'PE', Philippines: 'PH', Poland: 'PL', Portugal: 'PT', 'Puerto Rico': 'PR', Qatar: 'QA', 'Republic of the Congo': 'CG',
+  'Réunion': 'RE', Romania: 'RO', Russia: 'RU', Rwanda: 'RW', 'Saint Barthélemy': 'BL', 'Saint Helena': 'SH', 'Saint Kitts and Nevis': 'KN',
+  'Saint Lucia': 'LC', 'Saint Martin': 'MF', 'Saint Pierre and Miquelon': 'PM', 'Saint Vincent and the Grenadines': 'VC', Samoa: 'WS', 'San Marino': 'SM',
+  'São Tomé and Príncipe': 'ST', 'Saudi Arabia': 'SA', Senegal: 'SN', Serbia: 'RS', Seychelles: 'SC', 'Sierra Leone': 'SL', Singapore: 'SG',
+  'Sint Maarten': 'SX', Slovakia: 'SK', Slovenia: 'SI', 'Solomon Islands': 'SB', Somalia: 'SO', 'South Africa': 'ZA', 'South Korea': 'KR', 'South Sudan': 'SS',
+  Spain: 'ES', 'Sri Lanka': 'LK', Sudan: 'SD', Suriname: 'SR', Sweden: 'SE', Switzerland: 'CH', Syria: 'SY', Taiwan: 'TW', Tajikistan: 'TJ', Tanzania: 'TZ',
+  Thailand: 'TH', 'Timor-Leste': 'TL', Togo: 'TG', Tokelau: 'TK', Tonga: 'TO', 'Trinidad and Tobago': 'TT', Tunisia: 'TN', Turkey: 'TR', Turkmenistan: 'TM',
+  'Turks and Caicos Islands': 'TC', Tuvalu: 'TV', Uganda: 'UG', Ukraine: 'UA', 'United Arab Emirates': 'AE', 'United Kingdom': 'GB', 'United States': 'US',
+  Uruguay: 'UY', 'US Virgin Islands': 'VI', Uzbekistan: 'UZ', Vanuatu: 'VU', 'Vatican City': 'VA', Venezuela: 'VE', Vietnam: 'VN', 'Wallis and Futuna': 'WF',
+  'Western Sahara': 'EH', Yemen: 'YE', Zambia: 'ZM', Zimbabwe: 'ZW',
+};
+const said = (lang, v) => lang === 'en' || !WORDS[v] ? v : WORDS[v][LI[lang] - 1] || v;
+const land = (lang, c) => { if (lang === 'en' || !CISO[c]) return c; try { return new Intl.DisplayNames([lang === 'pt' ? 'pt-PT' : lang], { type: 'region' }).of(CISO[c]) || c; } catch { return c; } };
 const mt = (lang, k, vars = {}) => (MT[k][LI[lang] ?? 0] || MT[k][0]).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
 // the email itself; a startup's note to an investor stays on the site, never in the email.
 // more: btns, the buttons ([text, url, 'p' | 's'], instead of the one button of the template); rows, lines after the text ([label, value, url]);
@@ -308,7 +369,7 @@ function compose(lang, k, vars, url, off, after, more = {}) {
   const btns = more.btns && more.btns.length ? more.btns : [[mt(lang, k + '.c'), url, 'p']], rows = more.rows || [];
   const F = 'font-family:Helvetica,Arial,sans-serif;';
   const bH = btns.map(([t, u, kind]) => `<a href="${hesc(u)}" style="display:inline-block;margin:0 8px 8px 0;${kind === 's' ? 'background:#fffdf8;color:#1b2930;border:1px solid #1b2930;padding:11px 19px;' : 'background:#b84a2e;color:#ffffff;padding:12px 20px;'}text-decoration:none;${F}font-weight:700;font-size:15px;border-radius:10px">${hesc(t)}</a>`).join('');
-  const rH = rows.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 10px">${rows.map(([l, v, u]) => `<tr><td style="${F}font-size:14px;color:#7a8286;padding:4px 14px 4px 0;vertical-align:top">${hesc(l)}</td><td style="${F}font-size:15px;padding:4px 0">${u ? `<a href="${hesc(u)}" style="color:#1f5b78">${hesc(v)}</a>` : hesc(v)}</td></tr>`).join('')}</table>` : '';
+  const rH = rows.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 10px">${rows.map(([l, v, u]) => `<tr><td style="${F}font-size:14px;color:#5f686c;padding:4px 14px 4px 0;vertical-align:top">${hesc(l)}</td><td style="${F}font-size:15px;padding:4px 0">${u ? `<a href="${hesc(u)}" style="color:#1f5b78">${hesc(v)}</a>` : hesc(v)}</td></tr>`).join('')}</table>` : '';
   const html = `<!doctype html><html lang="${hesc(lang)}"><body style="margin:0;background:#f6f2e9;color:#1b2930"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f2e9"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffdf8;border:1px solid #e3dccb;border-radius:16px"><tr><td style="padding:28px">
 <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700">Raised</div>
@@ -316,9 +377,9 @@ function compose(lang, k, vars, url, off, after, more = {}) {
 <p style="${F}font-size:15px;line-height:1.55;margin:0 0 14px;color:#3d4a50">${hesc(body)}</p>${rH}
 <p style="margin:22px 0 4px">${bH}</p>${more.link ? `
 <p style="${F}font-size:14px;margin:6px 0 0"><a href="${hesc(more.link[1])}" style="color:#1f5b78">${hesc(more.link[0])}</a></p>` : ''}${after ? `
-<p style="${F}font-size:13px;line-height:1.5;margin:18px 0 0;color:#7a8286">${hesc(after)}</p>` : ''}
+<p style="${F}font-size:13px;line-height:1.5;margin:18px 0 0;color:#5f686c">${hesc(after)}</p>` : ''}
 </td></tr></table>
-<p style="${F}font-size:12px;line-height:1.5;color:#7a8286;max-width:520px;margin:14px auto 0">${hesc(foot)}${off ? ` <a href="${hesc(off)}" style="color:#7a8286">${hesc(mt(lang, 'off'))}</a>` : ''}</p>
+<p style="${F}font-size:12px;line-height:1.5;color:#5f686c;max-width:520px;margin:14px auto 0">${hesc(foot)}${off ? ` <a href="${hesc(off)}" style="color:#5f686c">${hesc(mt(lang, 'off'))}</a>` : ''}</p>
 </td></tr></table></body></html>`;
   const text = [subject, '', body, ...rows.map(([l, v]) => l + ': ' + v), '', ...btns.map(([t, u]) => t + ': ' + u), ...(more.link ? [more.link[0] + ': ' + more.link[1]] : []),
     ...(after ? ['', after] : []), '', foot, ...(off ? [mt(lang, 'off') + ': ' + off] : [])].join('\n');
@@ -381,7 +442,7 @@ const offUrl = (lang, who, id) => page(lang, '#nomail-' + who + '-' + id + '.' +
 const why = d => d.nomail ? 'opted out' : !confirmed(d) ? 'unconfirmed' : '';
 async function noticeRequest(reqId, v, s) { // to the investor: a startup asks for contact. Accept and Decline open the site, which asks once more
   const lang = v.data.lang || 'en';
-  const meta = [s.data.stage, s.data.sector, s.data.country].filter(Boolean).join(' · ');
+  const meta = [said(lang, s.data.stage), said(lang, s.data.sector), land(lang, s.data.country)].filter(Boolean).join(' · ');
   const base = '#rq-i-' + v.id + '.' + dkey('i', v.id, v.kv) + '.' + reqId + '.';
   return await notify('request', reqId, 'i:' + v.id, v.data.email, lang,
     compose(lang, 'req', { s: s.data.name, m: meta }, '', offUrl(lang, 'i', v.id), '', {
@@ -545,7 +606,7 @@ Deno.serve(async req => {
         return new Response(l.img, { status: 200, headers: { ...CORS, 'Content-Type': l.ct, 'Cache-Control': 'public, max-age=86400',
           'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
       }
-      if (!LIST.body || Date.now() - LIST.at > 15e3 || q.has('fresh')) {
+      if (!LIST.body || Date.now() - LIST.at > (q.has('fresh') ? 1e3 : 15e3)) {
         const rows = await sql`select id, data, created, updated from raised.listings where status = 'live' order by created desc limit 500`;
         const inv = await sql`select id, data, created, updated from raised.investors where status = 'live' order by created desc limit 500`;
         LIST = { at: Date.now(), body: JSON.stringify({ updated: new Date().toISOString(), mail: mailOn(), gid: GID, startups: rows.map(r => row(r)), investors: inv.map(irow) }) };
