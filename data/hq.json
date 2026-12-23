@@ -92,6 +92,11 @@
   "co": "Brazil",
   "at": "2026-12-21"
  },
+ "avla.com": {
+  "none": "no address",
+  "co": "Chile",
+  "at": "2026-12-23"
+ },
  "banca.me": {
   "none": "robots",
   "co": "Chile",
@@ -222,6 +227,13 @@
   "co": "United Kingdom",
   "at": "2026-12-22"
  },
+ "clickhouse.com": {
+  "ci": "Redwood City",
+  "how": "address",
+  "url": "https://clickhouse.com/legal/privacy-policy",
+  "co": "United States",
+  "at": "2026-12-23"
+ },
  "cocos.capital": {
   "none": "unreachable",
   "co": "Argentina",
@@ -251,10 +263,20 @@
   "co": "United States",
   "at": "2026-12-21"
  },
+ "cyan-agro.com.br": {
+  "none": "no address",
+  "co": "Brazil",
+  "at": "2026-12-23"
+ },
  "dapta.ai": {
   "none": "no address",
   "co": "Colombia",
   "at": "2026-12-21"
+ },
+ "davant.app": {
+  "none": "unclear: Campllong, Madrid",
+  "co": "Spain",
+  "at": "2026-12-23"
  },
  "doctolib.com": {
   "none": "unclear: Levallois-Perret, Paris",
@@ -348,6 +370,11 @@
   "none": "robots",
   "co": "Brazil",
   "at": "2026-12-21"
+ },
+ "galaxieslabs.com": {
+  "none": "robots",
+  "co": "Brazil",
+  "at": "2026-12-23"
  },
  "galgo.com": {
   "none": "no address",
@@ -450,6 +477,11 @@
   "none": "no address",
   "co": "Argentina",
   "at": "2026-12-21"
+ },
+ "kapital.com": {
+  "none": "no address",
+  "co": "Mexico",
+  "at": "2026-12-23"
  },
  "khal.ai": {
   "none": "no address",

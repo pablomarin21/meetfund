@@ -42457,5 +42457,369 @@
 "investors": [],
 "sector": null,
 "what": null
+},
+{
+"id": 990,
+"n": 0,
+"kind": "round",
+"company": "Qilimanjaro Quantum Tech",
+"city": "Barcelona",
+"country": "Spain",
+"founded": 2019,
+"amount": 4500000,
+"currency": "EUR",
+"amount_text": "€4.5 million",
+"stage": "Series A",
+"lead_investors": [
+"Avançsa"
+],
+"investors": [
+"Avançsa"
+],
+"sector": "Quantum & semiconductors",
+"what": "Develops full-stack quantum computing systems and chips."
+},
+{
+"id": 991,
+"n": 0,
+"kind": "round",
+"company": "BionIT Labs",
+"city": "Soleto",
+"country": "Italy",
+"founded": 2018,
+"amount": 6700000,
+"currency": "EUR",
+"amount_text": "€6.7 million",
+"stage": "Series A",
+"lead_investors": [],
+"investors": [
+"CDP Venture Capital",
+"Simest",
+"Sefea Impact",
+"Fondo per la Ricerca e l'Innovazione",
+"Fondazione Tech and Biomedical",
+"Eureka! Venture SGR",
+"RIF-T"
+],
+"sector": "Health & medtech",
+"what": "Develops bionic hands for people with upper limb differences."
+},
+{
+"id": 992,
+"n": 0,
+"kind": "round",
+"company": "Einride",
+"city": "Stockholm",
+"country": "Sweden",
+"founded": 2016,
+"amount": 18720000,
+"currency": "EUR",
+"amount_text": "€18.72 million",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [],
+"sector": "Mobility & logistics",
+"what": "Develops electric and autonomous freight technology for last-mile delivery."
+},
+{
+"id": 993,
+"n": 0,
+"kind": "round",
+"company": "Crux",
+"city": "New York",
+"country": "United States",
+"founded": null,
+"amount": 100000000,
+"currency": "USD",
+"amount_text": "$100 million",
+"stage": "Series C",
+"lead_investors": [
+"G2 Venture Partners",
+"CalSTRS"
+],
+"investors": [
+"G2 Venture Partners",
+"CalSTRS",
+"Acrew Capital",
+"Andreessen Horowitz",
+"Ardent Venture Partners",
+"Broadhaven Ventures",
+"CIV",
+"Liberty Mutual Strategic Ventures",
+"Lowercarbon Capital",
+"MassMutual Ventures",
+"New System Ventures",
+"Three Cairns Group",
+"The Westly Group",
+"WovenEarth Ventures"
+],
+"sector": "Energy & climate",
+"what": "Provides a capital platform connecting clean energy developers with investors."
+},
+{
+"id": 994,
+"n": 0,
+"kind": "round",
+"company": "The Snow League",
+"city": "New York",
+"country": "United States",
+"founded": 2023,
+"amount": 20900000,
+"currency": "USD",
+"amount_text": "$20.9 million",
+"stage": "Undisclosed",
+"lead_investors": [],
+"investors": [],
+"sector": "Consumer & commerce",
+"what": "Stages professional winter sports competitions in snowboard and freeski."
+},
+{
+"id": 995,
+"n": 0,
+"kind": "round",
+"company": "Kapital",
+"city": null,
+"country": "Mexico",
+"founded": 2020,
+"amount": 80000000,
+"currency": "USD",
+"amount_text": "$80 million",
+"stage": "Debt",
+"lead_investors": [
+"Fasanara Capital"
+],
+"investors": [
+"Fasanara Capital"
+],
+"sector": "Fintech",
+"what": "Provides AI-powered lending and financial services to small and medium businesses."
+},
+{
+"id": 996,
+"n": 0,
+"kind": "round",
+"company": "Galaxies",
+"city": null,
+"country": "Brazil",
+"founded": null,
+"amount": 4000000,
+"currency": "USD",
+"amount_text": "$4 million",
+"stage": "Seed",
+"lead_investors": [
+"Google AI Futures Fund",
+"Gama Fund"
+],
+"investors": [
+"Google AI Futures Fund",
+"Gama Fund",
+"DGF Investimentos",
+"Mexagono",
+"Paros Ventures",
+"Mago Capital",
+"Hiker",
+"Canastra Ventures",
+"Link School of Business"
+],
+"sector": "AI & data",
+"what": "Develops AI technology to serve companies across multiple sectors."
+},
+{
+"id": 997,
+"n": 0,
+"kind": "round",
+"company": "Cyan Analytics",
+"city": null,
+"country": "Brazil",
+"founded": 2020,
+"amount": 355000,
+"currency": "USD",
+"amount_text": "$355K",
+"stage": "Seed",
+"lead_investors": [
+"BR Angels"
+],
+"investors": [
+"BR Angels"
+],
+"sector": "Energy & climate",
+"what": "Combines satellite data and weather forecasting to assess climate risks."
+},
+{
+"id": 998,
+"n": 0,
+"kind": "round",
+"company": "Avla",
+"city": null,
+"country": "Chile",
+"founded": 2013,
+"amount": 47000000,
+"currency": "USD",
+"amount_text": "$47 million",
+"stage": "Growth",
+"lead_investors": [
+"DEG"
+],
+"investors": [
+"DEG",
+"Creation Investments",
+"Altra"
+],
+"sector": "Fintech",
+"what": "Provides surety bonds and insurance to businesses across Latin America."
+},
+{
+"id": 999,
+"n": 0,
+"kind": "round",
+"company": "Levven",
+"city": "Edmonton",
+"country": "Canada",
+"founded": null,
+"amount": 6500000,
+"currency": "CAD",
+"amount_text": "$6.5 million",
+"stage": "Series A",
+"lead_investors": [
+"BDC's Climate Tech and Sustainability Venture Fund"
+],
+"investors": [
+"BDC's Climate Tech and Sustainability Venture Fund",
+"Groundbreak Ventures"
+],
+"sector": "Proptech & construction",
+"what": "Develops wireless lighting control systems to reduce home construction emissions."
+},
+{
+"id": 1000,
+"n": 0,
+"kind": "round",
+"company": "Halter",
+"city": "Auckland",
+"country": "New Zealand",
+"founded": 2016,
+"amount": 385000000,
+"currency": "AUD",
+"amount_text": "$385 million",
+"stage": "Series D+",
+"lead_investors": [
+"Blackbird"
+],
+"investors": [
+"Blackbird",
+"Iconiq",
+"DST Global",
+"Skip Capital",
+"Bond",
+"Founders Fund",
+"Icehouse Ventures"
+],
+"sector": "Agrifood",
+"what": "Develops solar-powered livestock collars for remote cattle herding."
+},
+{
+"id": 1001,
+"n": 0,
+"kind": "round",
+"company": "Bounce",
+"city": null,
+"country": "India",
+"founded": null,
+"amount": 27000000,
+"currency": "USD",
+"amount_text": "$27 million",
+"stage": "Growth",
+"lead_investors": [
+"Sofina"
+],
+"investors": [
+"Sofina",
+"Eicher Motors",
+"Razor Capital",
+"Accel",
+"B Capital"
+],
+"sector": "Mobility & logistics",
+"what": "Operates a fleet of rental electric scooters for delivery workers."
+},
+{
+"id": 1002,
+"n": 0,
+"kind": "round",
+"company": "Zouk",
+"city": null,
+"country": "India",
+"founded": 2016,
+"amount": 750000000,
+"currency": "INR",
+"amount_text": "Rs 75 crore",
+"stage": "Series C",
+"lead_investors": [
+"Tata Capital"
+],
+"investors": [
+"Tata Capital"
+],
+"sector": "Consumer & commerce",
+"what": "Creates D2C fashion accessories including bags, wallets, and satchels."
+},
+{
+"id": 1003,
+"n": 0,
+"kind": "round",
+"company": "Hocco",
+"city": null,
+"country": "India",
+"founded": 2023,
+"amount": 2900000000,
+"currency": "INR",
+"amount_text": "Rs 290 crore",
+"stage": "Series D+",
+"lead_investors": [
+"Sofina"
+],
+"investors": [
+"Sofina"
+],
+"sector": "Consumer & commerce",
+"what": "Produces ice cream and frozen desserts across multiple brands."
+},
+{
+"id": 1004,
+"n": 0,
+"kind": "round",
+"company": "Davant",
+"city": null,
+"country": "Spain",
+"founded": null,
+"amount": 205000,
+"currency": "EUR",
+"amount_text": "€205,000",
+"stage": "Pre-seed",
+"lead_investors": [],
+"investors": [],
+"sector": "Fintech",
+"what": "Develops AI-powered financial advisory service for individuals."
+},
+{
+"id": 1005,
+"n": 0,
+"kind": "round",
+"company": "Enact Intelligence",
+"city": null,
+"country": "Switzerland",
+"founded": null,
+"amount": null,
+"currency": null,
+"amount_text": null,
+"stage": "Undisclosed",
+"lead_investors": [
+"DIC D2S Ventures"
+],
+"investors": [
+"DIC D2S Ventures"
+],
+"sector": "Robotics & hardware",
+"what": "Develops robots with force and touch sensing capabilities."
 }
 ]

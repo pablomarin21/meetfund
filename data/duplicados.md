@@ -5,7 +5,7 @@ Lo genera `build.py` en cada compilación. Los nombres de abajo comparten las mi
 - si son la misma firma: en `same`, `"Nombre que sobra": "Nombre que se queda"`;
 - si son firmas distintas: en `different`, `["Nombre A", "Nombre B"]`, y desaparecen de esta lista.
 
-Dudosos: 36 grupos. Ya unidos: 274 grafías. Separados a propósito: 24 pares.
+Dudosos: 37 grupos. Ya unidos: 274 grafías. Separados a propósito: 24 pares.
 
 - **d e shaw**: D. E. Shaw & Co (4 rondas; United States) · D. E. Shaw Ventures (3 rondas; United States, United Kingdom)
 - **morgan stanley**: Morgan Stanley Investment Management (4 rondas; United States, Spain) · Morgan Stanley (3 rondas; United States, Brazil)
@@ -41,6 +41,7 @@ Dudosos: 36 grupos. Ya unidos: 274 grafías. Separados a propósito: 24 pares.
 - **meritech**: Meritech (1 ronda; France) · Meritech Capital Partners (1 ronda; United States)
 - **mirae**: Mirae Asset Capital (1 ronda; United States) · Mirae Asset Venture Investments (1 ronda; India)
 - **propel**: Propel Capital (1 ronda; Sweden) · Propel Venture Partners (1 ronda; Brazil)
+- **simest**: Simest (1 ronda; Italy) · Simest SpA (1 ronda; Italy)
 - **sprout**: Sprout Fund (1 ronda; Canada) · Sprout Venture Partners (1 ronda; India)
 - **xyz**: XYZ (1 ronda; United Kingdom) · XYZ Venture Capital (1 ronda; United States)
 

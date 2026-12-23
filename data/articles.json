@@ -38121,5 +38121,712 @@
 2300000000
 ]
 ]
+},
+{
+"id": 1000,
+"src": "sd",
+"title": "Cheque-in: 7 startups raised $424.5 million pre-Christmas",
+"link": "https://www.startupdaily.net/topic/funding/cheque-in-7-startups-raised-424-5-million-pre-christmas/",
+"date": "2026-12-19",
+"cats": [
+"Funding"
+],
+"links": [
+"https://www.smartcompany.com.au/startupsmart/kiwi-startup-halter-expands-farmers-cattle-virtual-fencing/",
+"https://www.minister.industry.gov.au/ministers/taylor/media-releases/grants-help-manufacturers-commercialise-great-ideas",
+"https://www.minister.industry.gov.au/ministers/taylor/media-releases/grants-help-manufacturers-commercialise-great-ideas",
+"https://www.smartcompany.com.au/startupsmart/australian-startup-funding-april-2026-phonely-pay-com-au/#:~:text=Clean%20Slate%20Clinic%3A%20%242.8%20million",
+"https://www.businessnewsaustralia.com/articles/uts-spin-out-phiworks-lands-us2m-pre-seed-funding-to-build-the-linux-of-quantum-computing.html",
+"https://www.smartcompany.com.au/",
+"https://www.smartcompany.com.au/startupsmart/seven-aussie-startups-raised-424-5-million-this-week/"
+],
+"money": [
+[
+"USD",
+424500000
+],
+[
+"USD",
+385000000
+],
+[
+"USD",
+700000000
+],
+[
+"USD",
+314500000
+],
+[
+"USD",
+2860000000
+],
+[
+"USD",
+255000000
+],
+[
+"USD",
+8000000000
+],
+[
+"USD",
+29000000
+],
+[
+"USD",
+79500000
+],
+[
+"USD",
+155000000
+],
+[
+"USD",
+1000000000
+],
+[
+"USD",
+10500000
+],
+[
+"USD",
+3680000
+],
+[
+"USD",
+675002
+],
+[
+"USD",
+10000000
+]
+]
+},
+{
+"id": 996,
+"src": "ll",
+"title": "Galaxies raises $4M in a seed round",
+"link": "https://latamlist.com/galaxies-raises-4m-in-a-seed-round/",
+"date": "2026-12-21",
+"cats": [
+"Startup Funding",
+"AI",
+"Brazil",
+"DGF Investimentos",
+"Galaxies",
+"Gama Fund",
+"Google AI Futures Fund",
+"Seed"
+],
+"links": [
+"https://www.galaxieslabs.com/pt/home",
+"https://labs.google/aifuturesfund",
+"https://gamafund.com/",
+"https://www.dgf.com.br/",
+"https://paros.vc/",
+"https://mago.capital/en/",
+"https://www.hiker.ventures/",
+"https://www.canastra.ventures/"
+],
+"money": [
+[
+"USD",
+4000000
+]
+]
+},
+{
+"id": 997,
+"src": "ll",
+"title": "Cyan Analytics raises $355K from BR Angels",
+"link": "https://latamlist.com/cyan-analytics-raises-355k-from-br-angels/",
+"date": "2026-12-21",
+"cats": [
+"Startup Funding",
+"BR Angels",
+"Brazil",
+"climatetech",
+"Cyan Analytics"
+],
+"links": [
+"https://www.cyan-agro.com.br/",
+"https://brangels.global/"
+],
+"money": [
+[
+"USD",
+355000
+],
+[
+"USD",
+710000
+]
+]
+},
+{
+"id": 998,
+"src": "ll",
+"title": "Avla raises $47M to expand across the US and Latin America",
+"link": "https://latamlist.com/avla-raises-47m-to-expand-across-the-us-and-latin-america/",
+"date": "2026-12-21",
+"cats": [
+"Startup Funding",
+"Avla",
+"Chile",
+"Insurance"
+],
+"links": [
+"https://www.avla.com/cl",
+"https://www.kfw.de/About-KfW/Reporting-Portal/DEG/",
+"https://www.creationinvestments.com/",
+"https://www.altravp.com/",
+"https://www.eleconomista.com.mx/empresas/avla-cierra-aumento-capital-us-47-millones-escalar-operacion-ee-uu-latinoamerica-20261218-849818.html"
+],
+"money": [
+[
+"USD",
+47000000
+],
+[
+"USD",
+280000000
+]
+]
+},
+{
+"id": 995,
+"src": "ll",
+"title": "Kapital secures $80M in debt financing from Fasanara Capital",
+"link": "https://latamlist.com/kapital-secures-80m-in-debt-financing-from-fasanara-capital/",
+"date": "2026-12-22",
+"cats": [
+"Startup Funding",
+"debt financing",
+"Fasanara Capital",
+"Fintech",
+"Kapital",
+"Mexico"
+],
+"links": [
+"https://www.kapital.com/",
+"https://www.fasanara.com/",
+"https://www.linkedin.com/in/renesaul/",
+"https://www.linkedin.com/in/eder-echeverria-3246141a7/",
+"https://www.linkedin.com/in/fernando-sandoval-oseguera-/",
+"https://www.linkedin.com/in/fernando-sandoval-oseguera-/",
+"https://startupslatam.com/kapital-la-fintech-mexicana-obtiene-una-linea-de-deuda-de-us80-millones-de-fasanara-capital-para-financiar-a-pymes-en-colombia/"
+],
+"money": [
+[
+"USD",
+80000000
+],
+[
+"USD",
+75000000
+]
+]
+},
+{
+"id": 990,
+"src": "eus",
+"title": "Catalonia backs Qilimanjaro Quantum Tech with €4.5 million as Spain builds domestic quantum capabilities",
+"link": "https://www.eu-startups.com/2026/12/catalonia-backs-qilimanjaro-quantum-tech-with-e4-5-million-as-spain-builds-domestic-quantum-capabilities/",
+"date": "2026-12-23",
+"cats": [
+"Funding",
+"Spain-Startups",
+"Avançsa",
+"barcelona",
+"Barcelona Supercomputing Centre (BSC)",
+"Catalonia",
+"multiverse computing",
+"Openchip",
+"Qilimanjaro Quantum Tech",
+"quside"
+],
+"links": [
+"https://qilimanjaro.tech/",
+"https://govern.cat/salapremsa/notes-premsa/908629/govern-aprova-lestrategia-catalunya-quantica-2030-impulsar-laplicacio-empresarial-tecnologies-quantiques"
+],
+"money": [
+[
+"EUR",
+4500000
+],
+[
+"EUR",
+19600000
+],
+[
+"EUR",
+10000000
+],
+[
+"EUR",
+9600000
+],
+[
+"EUR",
+24100000
+],
+[
+"EUR",
+115000000
+],
+[
+"EUR",
+500000000
+],
+[
+"EUR",
+634600000
+],
+[
+"EUR",
+1500000
+]
+],
+"amts": [
+4500000.0,
+4500000.0,
+19600000.0,
+10000000.0,
+9600000.0,
+24100000.0,
+115000000.0,
+500000000.0,
+634600000.0,
+1500000.0
+]
+},
+{
+"id": 991,
+"src": "eus",
+"title": "Bionic hand developer BionIT Labs raises €6.7 million to bring its technology to humanoid robots",
+"link": "https://www.eu-startups.com/2026/12/bionic-hand-developer-bionit-labs-raises-e6-7-million-to-bring-its-technology-to-humanoid-robots/",
+"date": "2026-12-23",
+"cats": [
+"Funding",
+"Italy-Startups",
+"Adaptronics",
+"BionIT Labs",
+"CDP Venture Capital",
+"EUREKA! Venture SGR",
+"Fondazione Tech and Biomedical",
+"Fondo per la Ricerca e l’Innovazione",
+"medtech",
+"RIF-T",
+"robotics",
+"Sefea Impact"
+],
+"links": [
+"https://bionitlabs.com/"
+],
+"money": [
+[
+"EUR",
+6700000
+],
+[
+"EUR",
+5000000
+],
+[
+"EUR",
+3150000
+],
+[
+"EUR",
+6000000
+],
+[
+"EUR",
+26680000
+],
+[
+"EUR",
+13800000
+],
+[
+"EUR",
+54600000
+]
+],
+"amts": [
+6700000.0,
+6700000.0,
+5000000.0,
+3150000.0,
+6000000.0,
+26680000.0,
+13800000.0,
+54600000.0
+]
+},
+{
+"id": 992,
+"src": "eus",
+"title": "Sweden’s Einride secures over €18.72 million in non-dilutive financing backed by a new customer contract",
+"link": "https://www.eu-startups.com/2026/12/swedens-einride-secures-over-e18-72-million-in-non-dilutive-financing-backed-by-a-new-customer-contract/",
+"date": "2026-12-23",
+"cats": [
+"Funding",
+"Sweden Startups",
+"autonomous freight",
+"Einride",
+"electric-trucks",
+"non-dilutive financing",
+"Roozbeh Charli"
+],
+"links": [
+"https://www.einride.tech/"
+],
+"money": [
+[
+"EUR",
+18720000
+],
+[
+"USD",
+20000000
+],
+[
+"EUR",
+8500000
+],
+[
+"EUR",
+156000000
+],
+[
+"EUR",
+89000000
+]
+],
+"amts": [
+18720000.0,
+18720000.0,
+8500000.0,
+156000000.0,
+89000000.0
+]
+},
+{
+"id": 993,
+"src": "aw",
+"title": "Crux Raises $100M to Help Get More Power Projects Funded and Built",
+"link": "https://www.alleywatch.com/2026/12/crux-clean-energy-capital-platform-energy-project-financing-transferable-tax-credits-debt-alfred-johnson/",
+"date": "2026-12-23",
+"cats": [
+"#NYCTech",
+"AI",
+"AlleyTalk",
+"Breaking",
+"Business",
+"Energy",
+"Exclusive",
+"Finance",
+"Funded in New York",
+"Funded in the Alley",
+"Funding",
+"Funding News"
+],
+"links": [],
+"money": [
+[
+"USD",
+100000000
+],
+[
+"USD",
+100000000000
+],
+[
+"USD",
+9000000000
+],
+[
+"USD",
+177000000
+]
+]
+},
+{
+"id": 994,
+"src": "aw",
+"title": "The New York Tech Daily Funding Report: 12/23/2026",
+"link": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-23-2026/",
+"date": "2026-12-23",
+"cats": [
+"#NYCTech",
+"AlleyTalk",
+"NYC Startup Funding Report",
+"Yahoo Finance Syndication",
+"Miles Nathan",
+"Shaun White",
+"The Snow League"
+],
+"links": [],
+"money": [
+[
+"USD",
+20900000
+],
+[
+"USD",
+30000000
+],
+[
+"USD",
+59700000
+]
+]
+},
+{
+"id": 999,
+"src": "bk",
+"title": "Edmonton housing tech company raises $6.5 million Series A round",
+"link": "https://betakit.com/edmonton-housing-tech-company-raises-6-5-million-series-a/",
+"date": "2026-12-23",
+"cats": [
+"Briefs",
+"Alberta",
+"Edmonton",
+"Funding",
+"Prairies",
+"Proptech",
+"VC"
+],
+"links": [
+"https://levven.com/blog/press-releases-7/levven-raises-6-56-million-series-a-33?utm_source=Taproot+Edmonton&amp;utm_campaign=48e4d02bb6-TAPROOTYEG_TECH_2026_12_22&amp;utm_medium=email&amp;utm_term=0_ef1adf0932-48e4d02bb6-438484133&amp;mc_cid=48e4d02bb6&amp;mc_eid=b3202cd8ca",
+"https://levven.com/",
+"https://www.cbc.ca/news/canada/edmonton/edmonton-wireless-technology-first-in-alberta-1.4673941",
+"https://www.canada.ca/en/prairies-economic-development/campaigns/success-stories/alberta/edmonton-company-smart-technology-saves-time-materials-money-building-homes.html",
+"https://www.prnewswire.com/news-releases/levven-announces-investment-from-pultegroup-to-accelerate-sustainable-energy-efficient-homebuilding-302465343.html",
+"https://www.prnewswire.com/news-releases/levven-and-schneider-electric-canada-partner-to-accelerate-smart-home-innovation-302557852.html",
+"https://edifyedmonton.com/urban/innovation-technology/james-keirsteads-lightbulb-moment/"
+],
+"money": [
+[
+"USD",
+6500000
+],
+[
+"USD",
+660000
+]
+]
+},
+{
+"id": 1001,
+"src": "entrackr",
+"title": "Bounce raises $27 Mn led by Sofina, Eicher Motors joins the round",
+"link": "https://entrackr.com/news/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-the-round-12940405",
+"date": "2026-12-23",
+"cats": [
+"News",
+"All Stories"
+],
+"links": [],
+"money": [
+[
+"USD",
+27000000
+],
+[
+"INR",
+2400000000
+],
+[
+"USD",
+15000000
+],
+[
+"INR",
+440500000
+],
+[
+"INR",
+357800000
+],
+[
+"INR",
+95900000
+],
+[
+"INR",
+18300000
+],
+[
+"INR",
+54800000
+]
+]
+},
+{
+"id": 1002,
+"src": "entrackr",
+"title": "Exclusive: Zouk raises Rs 75 Cr from Tata Capital at Rs 805 Cr valuation",
+"link": "https://entrackr.com/exclusive/exclusive-zouk-raises-rs-75-cr-from-tata-capital-at-rs-805-cr-valuation-12939353",
+"date": "2026-12-23",
+"cats": [
+"Exclusive",
+"D2CTRACKR",
+"All Stories"
+],
+"links": [],
+"money": [
+[
+"INR",
+750000000
+],
+[
+"INR",
+8050000000
+],
+[
+"INR",
+600000000
+],
+[
+"INR",
+295360
+],
+[
+"INR",
+6100000000
+],
+[
+"INR",
+1990000000
+],
+[
+"INR",
+1250000000
+],
+[
+"INR",
+231300000
+],
+[
+"INR",
+196300000
+],
+[
+"INR",
+1700000000
+],
+[
+"USD",
+6500000
+]
+]
+},
+{
+"id": 1003,
+"src": "entrackr",
+"title": "Ice cream brand Hocco raises Rs 460 Cr from Sofina",
+"link": "https://entrackr.com/news/ice-cream-brand-hocco-raises-rs-460-cr-from-sofina-12938683",
+"date": "2026-12-23",
+"cats": [
+"News",
+"All Stories"
+],
+"links": [],
+"money": [
+[
+"INR",
+4600000000
+],
+[
+"USD",
+49500000
+],
+[
+"INR",
+2900000000
+],
+[
+"INR",
+1700000000
+],
+[
+"INR",
+10200000000
+],
+[
+"INR",
+5300000000
+],
+[
+"INR",
+1000000000
+],
+[
+"INR",
+25000000000
+],
+[
+"INR",
+1150000000
+],
+[
+"INR",
+20000000000
+],
+[
+"INR",
+7820000000
+],
+[
+"INR",
+4297500000
+],
+[
+"INR",
+500000000000
+]
+]
+},
+{
+"id": 1004,
+"src": "elref",
+"title": "Davant capta 205.000 euros para poner un asesor financiero independiente en el bolsillo de todo el mundo",
+"link": "https://elreferente.es/inversiones/davant-capta-205-000-euros-para-poner-un-asesor-financiero-independiente-en-el-bolsillo-de-todo-el-mundo/",
+"date": "2026-12-23",
+"cats": [
+"Inversiones",
+"Davant",
+"inversiones"
+],
+"links": [
+"https://davant.app/"
+],
+"money": [
+[
+"EUR",
+205000
+]
+]
+},
+{
+"id": 1005,
+"src": "stt",
+"title": "Japanese industrial group invests in robotics startup Enact Intelligence",
+"link": "https://www.startupticker.ch/en/news/japanese-industrial-group-invests-in-robotics-startup-enact-intelligence",
+"date": "2026-12-23",
+"cats": [],
+"links": [
+"https://www.dic-global.com/",
+"https://enact-intelligence.com/"
+],
+"money": [
+[
+"USD",
+6000000000
+]
+]
 }
 ]

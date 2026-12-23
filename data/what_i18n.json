@@ -12745,5 +12745,117 @@
 "de": "Spanische Fintech bietet flexible Betriebsmittelfinanzierung für kleine und mittlere Unternehmen.",
 "it": "Fintech spagnola che fornisce finanziamento flessibile del capitale circolante per le piccole e medie imprese.",
 "pt": "Fintech espanhola que oferece financiamento flexível de capital de giro para pequenas e médias empresas."
+},
+"990": {
+"es": "Desarrolla sistemas y chips de computación cuántica de pila completa.",
+"fr": "Développe des systèmes de calcul quantique et des puces complètes.",
+"de": "Entwickelt vollständige Quantencomputersysteme und Chips.",
+"it": "Sviluppa sistemi di calcolo quantico a stack completo e chip.",
+"pt": "Desenvolve sistemas de computação quântica full-stack e chips."
+},
+"991": {
+"es": "Desarrolla manos biónicas para personas con diferencias en extremidades superiores.",
+"fr": "Développe des mains bioniques pour les personnes atteintes de différences des membres supérieurs.",
+"de": "Entwickelt bionische Hände für Menschen mit Unterschieden in den oberen Gliedmaßen.",
+"it": "Sviluppa mani bioniche per persone con differenze degli arti superiori.",
+"pt": "Desenvolve mãos biónicas para pessoas com diferenças nos membros superiores."
+},
+"992": {
+"es": "Desarrolla tecnología de carga eléctrica y autónoma para entrega de última milla.",
+"fr": "Développe la technologie de fret électrique et autonome pour la livraison du dernier kilomètre.",
+"de": "Entwickelt elektrische und autonome Frachtfahrzeugtechnologie für die letzte Meile.",
+"it": "Sviluppa tecnologia di trasporto merci elettrico e autonomo per l'ultimo miglio.",
+"pt": "Desenvolve tecnologia de carga elétrica e autônoma para entrega da última milha."
+},
+"993": {
+"es": "Proporciona una plataforma de capital que conecta desarrolladores de energía limpia con inversores.",
+"fr": "Fournit une plateforme de capital reliant les développeurs d'énergie propre aux investisseurs.",
+"de": "Bietet eine Kapitalplattform, die saubere Energieentwickler mit Investoren verbindet.",
+"it": "Fornisce una piattaforma di capitale che collega gli sviluppatori di energia pulita agli investitori.",
+"pt": "Oferece uma plataforma de capital conectando desenvolvedores de energia limpa com investidores."
+},
+"994": {
+"es": "Organiza competiciones profesionales de deportes de invierno en snowboard y freeski.",
+"fr": "Organise des compétitions professionnelles de sports d'hiver en snowboard et freeski.",
+"de": "Organisiert professionelle Wintersportwettbewerbe in Snowboard und Freeski.",
+"it": "Organizza competizioni professionali di sport invernali in snowboard e freeski.",
+"pt": "Organiza competições profissionais de esportes de inverno em snowboard e freeski."
+},
+"995": {
+"es": "Proporciona préstamos y servicios financieros impulsados por IA a pequeñas y medianas empresas.",
+"fr": "Fournit des prêts et des services financiers alimentés par l'IA aux petites et moyennes entreprises.",
+"de": "Bietet KI-gestützte Kreditvergabe und Finanzdienstleistungen für kleine und mittlere Unternehmen.",
+"it": "Fornisce prestiti e servizi finanziari alimentati dall'IA per le piccole e medie imprese.",
+"pt": "Oferece empréstimos e serviços financeiros alimentados por IA para pequenas e médias empresas."
+},
+"996": {
+"es": "Desarrolla tecnología de IA para servir a empresas en múltiples sectores.",
+"fr": "Développe la technologie de l'IA pour servir les entreprises de plusieurs secteurs.",
+"de": "Entwickelt KI-Technologie für Unternehmen in verschiedenen Sektoren.",
+"it": "Sviluppa tecnologia di IA per servire le aziende in più settori.",
+"pt": "Desenvolve tecnologia de IA para servir empresas em vários setores."
+},
+"997": {
+"es": "Combina datos de satélite y predicciones meteorológicas para evaluar riesgos climáticos.",
+"fr": "Combine les données satellitaires et les prévisions météorologiques pour évaluer les risques climatiques.",
+"de": "Kombiniert Satellitendaten und Wettervorhersagen zur Bewertung von Klimarisiken.",
+"it": "Combina dati satellitari e previsioni meteorologiche per valutare i rischi climatici.",
+"pt": "Combina dados de satélite e previsões meteorológicas para avaliar riscos climáticos."
+},
+"998": {
+"es": "Proporciona fianzas de fidelidad y seguros a empresas en América Latina.",
+"fr": "Fournit des cautions de fidélité et des assurances aux entreprises en Amérique latine.",
+"de": "Stellt Vertrauensbürgschaften und Versicherungen für Unternehmen in Lateinamerika bereit.",
+"it": "Fornisce cauzione di fedeltà e assicurazioni alle aziende in America Latina.",
+"pt": "Fornece títulos de caução e seguros para empresas na América Latina."
+},
+"999": {
+"es": "Desarrolla sistemas de control de iluminación inalámbricos para reducir emisiones de construcción.",
+"fr": "Développe des systèmes de commande d'éclairage sans fil pour réduire les émissions de construction.",
+"de": "Entwickelt drahtlose Lichtsteuersysteme zur Reduzierung der Bauemissionen.",
+"it": "Sviluppa sistemi di controllo dell'illuminazione wireless per ridurre le emissioni di costruzione.",
+"pt": "Desenvolve sistemas de controle de iluminação sem fio para reduzir emissões de construção."
+},
+"1000": {
+"es": "Desarrolla collares solares para ganado que permiten el pastoreo remoto.",
+"fr": "Développe des colliers solaires pour le bétail permettant le pâturage à distance.",
+"de": "Entwickelt solarbetriebene Viehkragen für die Fernweidewirtschaft.",
+"it": "Sviluppa collari solari per il bestiame per la gestione del pascolo da remoto.",
+"pt": "Desenvolve colares movidos a energia solar para pastoreio remoto de gado."
+},
+"1001": {
+"es": "Gestiona una flota de scooters eléctricos de alquiler para trabajadores de entrega.",
+"fr": "Exploite une flotte de scooters électriques de location pour les livreurs.",
+"de": "Betreibt eine Flotte von Miet-E-Scootern für Lieferboten.",
+"it": "Gestisce una flotta di scooter elettrici a noleggio per i fattorini.",
+"pt": "Opera uma frota de scooters elétricos para aluguel de entregadores."
+},
+"1002": {
+"es": "Crea accesorios de moda D2C incluyendo bolsos, carteras y maletines.",
+"fr": "Crée des accessoires de mode D2C incluant des sacs, des portefeuilles et des cartables.",
+"de": "Erstellt D2C-Modeaccessoires einschließlich Taschen, Geldbörsen und Schultaschen.",
+"it": "Crea accessori moda D2C inclusi borse, portafogli e cartelle.",
+"pt": "Cria acessórios de moda D2C incluindo bolsas, carteiras e pastas."
+},
+"1003": {
+"es": "Produce helado y postres congelados bajo múltiples marcas.",
+"fr": "Produit la crème glacée et les desserts surgelés sous plusieurs marques.",
+"de": "Stellt Eiscreme und gefrorene Desserts unter mehreren Marken her.",
+"it": "Produce gelato e dessert surgelati sotto più marchi.",
+"pt": "Produz sorvete e sobremesas congeladas sob várias marcas."
+},
+"1004": {
+"es": "Desarrolla un servicio de asesoría financiera impulsado por IA para individuos.",
+"fr": "Développe un service de conseil financier alimenté par l'IA pour les particuliers.",
+"de": "Entwickelt einen KI-gesteuerten Finanzberatungsdienst für Privatpersonen.",
+"it": "Sviluppa un servizio di consulenza finanziaria basato sull'IA per i privati.",
+"pt": "Desenvolve um serviço de consultoria financeira alimentado por IA para indivíduos."
+},
+"1005": {
+"es": "Desarrolla robots con capacidades de detección de fuerza y tacto.",
+"fr": "Développe des robots dotés de capacités de détection de force et de toucher.",
+"de": "Entwickelt Roboter mit Kraft- und Tastsensorfähigkeiten.",
+"it": "Sviluppa robot con capacità di rilevamento di forza e tatto.",
+"pt": "Desenvolve robôs com recursos de sensores de força e toque."
 }
 }
