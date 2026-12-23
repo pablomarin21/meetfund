@@ -3294,5 +3294,9 @@
  "primevp.in": {
   "w": 128,
   "from": "google"
+ },
+ "accel.com": {
+  "w": 512,
+  "from": "svg of its own site"
  }
 }

@@ -5,16 +5,13 @@ Lo genera `build.py` en cada compilación. Los nombres de abajo comparten las mi
 - si son la misma firma: en `same`, `"Nombre que sobra": "Nombre que se queda"`;
 - si son firmas distintas: en `different`, `["Nombre A", "Nombre B"]`, y desaparecen de esta lista.
 
-Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
+Dudosos: 36 grupos. Ya unidos: 274 grafías. Separados a propósito: 24 pares.
 
-- **eic**: EIC Fund (7 rondas; Germany, Iceland) · Fonds EIC (1 ronda; France)
 - **d e shaw**: D. E. Shaw & Co (4 rondas; United States) · D. E. Shaw Ventures (3 rondas; United States, United Kingdom)
 - **morgan stanley**: Morgan Stanley Investment Management (4 rondas; United States, Spain) · Morgan Stanley (3 rondas; United States, Brazil)
 - **goldman sachs**: Goldman Sachs (3 rondas; Brazil, Canada) · Goldman Sachs Growth Equity (3 rondas; United States)
 - **catalyst**: Catalyst Fund (2 rondas; Nigeria, Tanzania) · Catalyst (1 ronda; Brazil) · Catalyst Investors (1 ronda; United States) · Growth Catalyst Investment Company (1 ronda; Saudi Arabia)
-- **mantis**: MANTIS Venture Capital (4 rondas; United States) · Mantis VC (1 ronda; United States)
 - **together**: Together Fund (3 rondas; United States, India) · Together Ventures (1 ronda; United Kingdom) · Ventures Together (1 ronda; United Kingdom)
-- **wing**: Wing Venture Capital (4 rondas; United States) · Wing VC (1 ronda; United States)
 - **bdc**: BDC Capital (3 rondas; Canada) · BDC (1 ronda; Canada)
 - **ebrd**: EBRD (3 rondas; Bulgaria, United Kingdom) · EBRD Venture Capital (1 ronda; Poland)
 - **kfw**: KfW (2 rondas; Germany, Switzerland) · KfW Capital (2 rondas; Germany)
@@ -36,7 +33,6 @@ Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 - **bradesco**: Bradesco (1 ronda; Uruguay) · Bradesco Venture Capital (1 ronda; Brazil)
 - **carbon**: Carbon (1 ronda; Belgium) · Carbon Equity (1 ronda; Germany)
 - **drw**: DRW (1 ronda; France) · DRW Venture Capital (1 ronda; United States)
-- **future energy**: Future Energy Ventures (1 ronda; United States) · Future Energy Ventures (FEV) (1 ronda; Italy)
 - **golub**: Golub Capital (1 ronda; United States) · Golub Growth (1 ronda; Canada)
 - **haufe**: Haufe (1 ronda; Germany) · Haufe Group Ventures (1 ronda; Germany)
 - **itau**: Itaú Asset (1 ronda; Brazil) · Itaú Ventures (1 ronda; Colombia)
@@ -115,7 +111,7 @@ Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 - Drysdale Ventures ← Drysdale
 - e2vc ← E2VC
 - EBRD ← European Bank for Reconstruction and Development (EBRD)
-- EIC Fund ← EIC · European Innovation Council (EIC) Fund · European Innovation Council Fund (EIC Fund)
+- EIC Fund ← EIC · European Innovation Council (EIC) Fund · European Innovation Council Fund (EIC Fund) · Fonds EIC
 - elea ← Elea
 - Eniac Ventures ← ENIAC Ventures · Eniac
 - Enrission India Capital ← ENRISSION INDIA CAPITAL · Enrission India Capital Inc
@@ -137,6 +133,7 @@ Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 - Fortino ← Fortino Capital · Fortino Ventures
 - Forward One ← FORWARD.one
 - Foundry Ventures ← Foundry Group
+- Future Energy Ventures ← Future Energy Ventures (FEV)
 - Genesis Ventures ← Genesis
 - Google Ventures ← GV · Google
 - Great Wave Ventures ← Great Wave
@@ -186,6 +183,7 @@ Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 - Madrona ← Madrona Venture Group
 - Main Sequence ← Main Sequence Ventures
 - Manipal Education & Medical Group ← MEMG
+- MANTIS Venture Capital ← Mantis VC
 - Marlinspike Capital ← Marlinspike
 - Maven 11 Capital ← Maven 11
 - Maverick Ventures ← Maverick Capital
@@ -282,6 +280,7 @@ Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 - Waterbridge Ventures ← WaterBridge Ventures
 - Waves Capital ← Waves Capital Partners
 - Wellington Management ← Wellington Capital Management
+- Wing Venture Capital ← Wing VC
 - Wintermute Ventures ← Wintermute
 - Wyser VC ← Wyser
 - Zero Prime Ventures ← Zero Prime · ZeroPrime
