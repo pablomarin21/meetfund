@@ -8516,7 +8516,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "Biotech & pharma",
-"what": "Develops precision oncology therapeutics for cancer treatment."
+"what": "Develops cancer medicines, starting with multiple myeloma."
 },
 {
 "id": 397,
@@ -8555,7 +8555,7 @@
 "Eclipse"
 ],
 "sector": "AI & data",
-"what": "Builds AI infrastructure for data processing and machine learning."
+"what": "Designs and runs computing systems for AI inference."
 },
 {
 "id": 397,
@@ -8610,7 +8610,55 @@
 "lead_investors": [],
 "investors": [],
 "sector": "Robotics & hardware",
-"what": "Develops foundation model for robot learning and autonomy."
+"what": "Builds a world model that serves as the brain of robots."
+},
+{
+"id": 397,
+"n": 15,
+"kind": "round",
+"company": "OpenAI",
+"city": "San Francisco",
+"country": "United States",
+"founded": 2015,
+"amount": 11000000000,
+"currency": "USD",
+"amount_text": "$11B",
+"stage": "Growth",
+"lead_investors": [],
+"investors": [
+"SoftBank",
+"MGX",
+"Coatue Management",
+"T. Rowe Price"
+],
+"sector": "AI & data",
+"what": "Develops AI models and products, including ChatGPT."
+},
+{
+"id": 397,
+"n": 16,
+"kind": "round",
+"company": "Sierra",
+"city": "San Francisco",
+"country": "United States",
+"founded": 2023,
+"amount": 1750000000,
+"currency": "USD",
+"amount_text": "$1.75B",
+"stage": "Series D+",
+"lead_investors": [
+"Greenoaks",
+"Lightspeed Venture Partners"
+],
+"investors": [
+"Greenoaks",
+"Lightspeed Venture Partners",
+"Benchmark",
+"Sequoia Capital",
+"GV"
+],
+"sector": "AI & data",
+"what": "Platform for building AI agents that handle customer service."
 },
 {
 "id": 398,
@@ -10755,7 +10803,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "Cybersecurity",
-"what": "AI-powered cybersecurity services."
+"what": "Managed cybersecurity service run by AI agents and human experts."
 },
 {
 "id": 410,
@@ -13243,7 +13291,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "Energy & climate",
-"what": "Develops advanced nuclear reactor technology."
+"what": "Develops heavy-water nuclear reactors that run on unenriched uranium."
 },
 {
 "id": 435,
@@ -13315,7 +13363,7 @@
 "B Capital"
 ],
 "sector": "Robotics & hardware",
-"what": "Develops robot foundation models."
+"what": "Foundation model that runs on robots from different makers."
 },
 {
 "id": 435,
@@ -13332,7 +13380,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "Mobility & logistics",
-"what": "Operates in mobility and logistics."
+"what": "Runs vehicle fleets for drivers and for autonomous services in US cities."
 },
 {
 "id": 435,
@@ -13349,7 +13397,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "AI & data",
-"what": "Provides AI-powered geographic optimization."
+"what": "Measures and improves how brands appear in the answers of AI assistants."
 },
 {
 "id": 435,
@@ -13366,7 +13414,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "B2B software",
-"what": "Software platform for enterprise."
+"what": "Proves mathematically that software does what it should."
 },
 {
 "id": 435,
@@ -13383,7 +13431,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "B2B software",
-"what": "Software and technology startup."
+"what": "AI agents that take on business tasks lasting weeks or months."
 },
 {
 "id": 435,
@@ -13400,7 +13448,7 @@
 "lead_investors": [],
 "investors": [],
 "sector": "AI & data",
-"what": "Develops AI technology."
+"what": "Legal services platform focused on compliance and clients."
 },
 {
 "id": 435,
@@ -39131,7 +39179,7 @@
 "Kunal Shah"
 ],
 "sector": "AI & data",
-"what": "Develops AI applications."
+"what": "Finds the promises made by email and does the work for them."
 },
 {
 "id": 889,

@@ -15,6 +15,10 @@ English, `amount` a plain number: `2,9 millones de euros` is `2900000`, `CHF 1,5
 - An ordinary article reports one round: write one object with `"n": 0`.
 - An article with `"multi": true` lists many rounds (a daily or weekly funding report, "the week's biggest rounds"). Write one object for every
   round it lists, numbered `"n": 0, 1, 2, …` in the order they appear. Leave out rounds the list only mentions in passing without a company name.
+- A recap of a whole month ("The October 2026 US Venture Capital Funding Report") is one of those lists. Its rounds are in a ranking table
+  (`1 | OpenAI | $11B | …`) and in the text by stage: write one object for every row of the table, the largest first, and for every other
+  company the text names with an amount. `what` says what the company really does; if the recap does not say, describe only its field.
+- Write the translations with their accents (`fundación`, `für`, `modèle`): `ingest.py` asks about words that lost them.
 - An article about something else (an acquisition, an IPO, layoffs, a report, an interview, a list of trends): one object with `"n": 0` and
   `"kind": "other"`; the other fields can be `null` or `[]`.
 - If an ordinary article reports two rounds of different companies, keep the one in its title.
@@ -50,7 +54,7 @@ English, `amount` a plain number: `2,9 millones de euros` is `2900000`, `CHF 1,5
 |---|---|
 | `id` | the article's id from the batch file |
 | `n` | the round's number inside the article, from 0 (see above) |
-| `kind` | `round`: a company raised equity, convertible or debt money. `fund`: a VC or investment fund announced, closed or launched; `amount` is the fund size. `grant`: non-dilutive public money. `other`: anything else. |
+| `kind` | `round`: a private company raised equity, convertible or debt money (a company listed on a stock exchange is `other`). `fund`: a VC or investment fund announced, closed or launched; `amount` is the fund size. `grant`: non-dilutive public money. `other`: anything else. |
 | `company` | the company's name as the article writes it; for a fund, the fund or its manager |
 | `city`, `country` | the headquarters. `country` is the plain English name, as listed in `pipeline/world.json`: `United States`, `United Kingdom`, `India`, `Brazil`, `United Arab Emirates`, `South Korea`, `Czechia`. A US state is not a country: `Austin` + `United States`. Look for the city wherever the article says where the company is based: `Berlin-based`, `based in`, `headquartered in`, `out of`, `con sede en`, `afincada en`, `basée à`, `installée à`, `mit Sitz in`, `aus München`, `con sede a`, `sediada em`, a dateline (`LONDON, Dec 3 –`), or a city column in a round-up list. Write the city in English (`Munich`, `Lisbon`, `Zurich`). Not the city of an office, a new market, an investor or an event. Use `null` for the city if the article gives only a country: the build then looks for it elsewhere (another round of the company, or the company's own website) and marks it as inferred. |
 | `founded` | the year founded if the article states it, else `null` |

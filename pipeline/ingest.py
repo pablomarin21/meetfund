@@ -1,8 +1,10 @@
 """Checks work/extracted_<slot>.json (written by the extraction step, see pipeline/EXTRACT.md) against the batch work/new_<slot>.jsonl and merges it
 into data/extracted.json and data/what_i18n.json. Refuses the whole file if any object breaks the schema, and says why.
+Two doubts are asked only once, because they can be right as they are: a big row of a ranking table with no object, and a translation that
+seems to have lost its accents. Run it again with nothing changed and they are accepted.
 Run: python3 -I pipeline/ingest.py --slot 1
 """
-import json, os, re, sys, time
+import collections, json, os, re, sys, time, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D, WORK = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'work')
@@ -67,6 +69,47 @@ def problems(e, want):
     return p
 
 
+# "1 | OpenAI | $11B | Late-Stage | SoftBank, MGX": a row of a list article's ranking table
+RANK = re.compile(r'^\s*\d{1,2} \| (.{2,80}?) \| [^|\d]{0,4}([\d.,]+)\s?(B|M|bn|billion|m|mn|million)\b')
+
+
+def missing_rows(text, amounts):
+    """The rows of a ranking table worth 100 million or more whose amount no object has: a list was read too fast (OpenAI, Nov 2026)."""
+    out = []
+    for line in text.split('\n'):
+        m = RANK.match(line)
+        if not m:
+            continue
+        try:
+            v = float(m.group(2).replace(',', '')) * (1e9 if m.group(3)[0] in 'Bb' else 1e6)
+        except ValueError:
+            continue
+        if v >= 1e8 and not any(abs(a - v) / v < 0.02 for a in amounts):
+            out.append(f'{m.group(1).strip()} ({m.group(2)}{m.group(3)})')
+    return out
+
+
+_plain = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+
+
+def accents(known):
+    """{language: {word without accents: how it is written}}, for the words our own texts almost always write with an accent."""
+    out = {}
+    for l in LANGS:
+        acc, bare = collections.defaultdict(collections.Counter), collections.Counter()
+        for w in known.values():
+            for x in re.findall(r'[^\W\d_]+', (w.get(l) or '').lower()):
+                p = _plain(x)
+                (bare.update([x]) if p == x else acc[p].update([x]))
+        out[l] = {p: c.most_common(1)[0][0] for p, c in acc.items() if len(p) > 2 and sum(c.values()) >= 5 and bare[p] * 10 <= sum(c.values())}
+    return out
+
+
+def bare_words(w, dic):
+    """The words of one translation set that lost their accent: "fundacion" -> "fundación"."""
+    return [f'{l}: {x} -> {dic[l][x.lower()]}' for l in LANGS for x in re.findall(r'[^\W\d_]+', w.get(l) or '') if x.lower() in dic[l]]
+
+
 def lock():
     path = os.path.join(WORK, '.ingest.lock')
     for _ in range(240):
@@ -82,7 +125,8 @@ def main():
     slot = sys.argv[sys.argv.index('--slot') + 1] if '--slot' in sys.argv else 'new'
     src = os.path.join(WORK, f'extracted_{slot}.json')
     batch = os.path.join(WORK, f'new_{slot}.jsonl')
-    want = {json.loads(l)['id'] for l in open(batch) if l.strip()} if os.path.exists(batch) else set()
+    arts = {a['id']: a for a in (json.loads(l) for l in open(batch) if l.strip())} if os.path.exists(batch) else {}
+    want = set(arts)
     if not want:
         print('nothing to ingest'); return 0
     try:
@@ -111,6 +155,27 @@ def main():
     missing = want - set(ns)
     if missing:
         bad['missing'] = [f'no object for article {i}' for i in sorted(missing)]
+    # the two doubts, asked once
+    asked = os.path.join(WORK, f'asked_{slot}.json')
+    if not bad:
+        doubt, dic = [], accents(json.load(open(os.path.join(D, 'what_i18n.json'))))
+        for i, a in arts.items():
+            for x in missing_rows(a.get('text') or '', [e['amount'] for e in ns[i] if e.get('amount')]) if a.get('multi') else []:
+                doubt.append(f'{i}: no object for {x}, a row of its table')
+        for e in got:
+            words = bare_words(e.get('what_i18n') or {}, dic)
+            if words:
+                doubt.append(f"{e['id']}.{e['n']}: accents missing in " + '; '.join(words[:6]))
+        try:
+            before = json.load(open(asked))
+        except (OSError, ValueError):
+            before = None
+        if doubt and before != doubt:
+            json.dump(doubt, open(asked, 'w'), ensure_ascii=False)
+            print('REFUSED, fix these and run again (if one is right as it is, run again without changing it):')
+            for x in doubt:
+                print('  ' + x)
+            return 1
     if bad:
         print('REFUSED, fix these and run again:')
         for k, v in bad.items():
@@ -136,6 +201,8 @@ def main():
     finally:
         os.rmdir(lk)
     os.remove(src); os.remove(batch)
+    if os.path.exists(asked):
+        os.remove(asked)
     kinds = {}
     for e in got:
         kinds[e['kind']] = kinds.get(e['kind'], 0) + 1

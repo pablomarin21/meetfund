@@ -1,268 +1,1355 @@
 {
-"Bain Capital Ventures": {
-"dom": "baincapitalventures.com",
-"title": "Bain Capital Ventures",
-"hits": [
-"venture",
-"capital",
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Headline": {
-"dom": "headline.com",
-"title": "Headline | Global Venture Capital Helping Founders Win, Bigger",
-"hits": [
-"venture",
-"capital",
-"invest"
-],
-"how": "guess",
-"ok": true
-},
-"Khosla Ventures": {
-"dom": "khoslaventures.com",
-"title": "Khosla Ventures",
-"hits": [
-"venture",
-"capital"
-],
-"how": "guess",
-"ok": true
-},
-"NVIDIA": {
-"dom": "nvidia.com",
-"title": "Líder mundial en computación de inteligencia artificial | NVIDIA",
-"hits": [
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Index Ventures": {
-"dom": "indexventures.com",
-"title": "Index Ventures",
-"hits": [
-"venture",
-"invest"
-],
-"how": "guess",
-"ok": true
-},
-"Accel": {
-"dom": "accel.com",
-"title": "Accel",
-"hits": [
-"venture",
-"capital",
-"invest"
-],
-"how": "guess",
-"ok": true
-},
-"8VC": {
-"dom": "8vc.com",
-"title": "8VC | A different kind of VC firm.",
-"hits": [
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Kleiner Perkins": {
-"dom": "kleinerperkins.com",
-"title": "Home | Kleiner Perkins",
-"hits": [
-"venture",
-"capital",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Amplify Partners": {
-"dom": "amplifypartners.com",
-"title": "Amplify Partners",
-"hits": [
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Sapphire Ventures": {
-"dom": "sapphireventures.com",
-"title": "Sapphire Ventures | Enterprise AI VC",
-"hits": [
-"venture",
-"invest",
-"fund",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Founders Fund": {
-"dom": "foundersfund.com",
-"title": "Founders Fund",
-"hits": [
-"venture",
-"capital",
-"invest",
-"fund"
-],
-"how": "guess",
-"ok": true
-},
-"Antler": {
-"dom": "antler.co",
-"title": "Antler | Where Founders Go Further, Faster",
-"hits": [
-"capital",
-"invest",
-"fund",
-"portfolio"
-],
-"how": "guess",
-"ok": true
-},
-"Y Combinator": {
-"dom": "ycombinator.com",
-"title": "Y Combinator",
-"hits": [
-"invest",
-"fund"
-],
-"how": "guess",
-"ok": true
-},
-"Coatue": {
-"dom": "coatue.com",
-"title": "Homepage | Coatue",
-"hits": [
-"venture",
-"capital",
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Redpoint": {
-"dom": "redpoint.com",
-"title": "",
-"hits": [
-"capital",
-"invest",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Seedcamp": {
-"dom": "seedcamp.com",
-"title": "Home - Seedcamp",
-"hits": [
-"invest"
-],
-"how": "guess",
-"ok": true
-},
-"General Catalyst": {
-"dom": "generalcatalyst.com",
-"title": "General Catalyst",
-"hits": [
-"capital",
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": true
-},
-"Lightspeed": {
-"dom": "lightspeed.energy",
-"title": "Lightspeed Energy | Building a Sustainable Future",
-"hits": [
-"invest",
-"partners"
-],
-"how": "guess",
-"ok": false
-},
-"FJ Labs": {
-"dom": "fjlabs.com",
-"title": "FJ Labs",
-"hits": [
-"venture",
-"invest",
-"portfolio"
-],
-"how": "guess",
-"ok": true
-},
-"Salesforce Ventures": {
-"dom": "salesforceventures.com",
-"title": "Salesforce Ventures | For The Most Enterprising Founders",
-"hits": [
-"venture"
-],
-"how": "guess",
-"ok": true
-},
-"Plug and Play": {
-"dom": "plugandplay.com",
-"title": "Enterprise Technology Consultancy | Plug and Play",
-"hits": [
-"invest",
-"fund",
-"portfolio",
-"partners"
-],
-"how": "guess",
-"ok": false
-},
-"Benchmark": {
-"dom": "benchmark.io",
-"title": "Home | Benchmark.IO",
-"hits": [
-"partners"
-],
-"how": "guess",
-"ok": false
-},
-"Blackbird": {
-"dom": "blackbirdhealth.com",
-"title": "Child &amp; Teen Mental Health | Blackbird Health",
-"hits": [
-"portfolio"
-],
-"how": "guess",
-"ok": false
-},
-"Lux Capital": {
-"dom": "lux-capital.io",
-"title": "Lux Capital — Partner of Ideas",
-"hits": [
-"venture",
-"capital",
-"invest",
-"fund",
-"partners"
-],
-"how": "guess",
-"ok": false
-}
+ "Bain Capital Ventures": {
+  "dom": "baincapitalventures.com",
+  "title": "Bain Capital Ventures",
+  "hits": [
+   "venture",
+   "capital",
+   "invest",
+   "fund",
+   "portfolio",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Headline": {
+  "dom": "headline.com",
+  "title": "Headline | Global Venture Capital Helping Founders Win, Bigger",
+  "hits": [
+   "venture",
+   "capital",
+   "invest"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Khosla Ventures": {
+  "dom": "khoslaventures.com",
+  "title": "Khosla Ventures",
+  "hits": [
+   "venture",
+   "capital"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "NVIDIA": {
+  "dom": "nvidia.com",
+  "title": "Líder mundial en computación de inteligencia artificial | NVIDIA",
+  "hits": [
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Index Ventures": {
+  "dom": "indexventures.com",
+  "title": "Index Ventures",
+  "hits": [
+   "venture",
+   "invest"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Accel": {
+  "dom": "accel.com",
+  "title": "Accel",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "8VC": {
+  "dom": "8vc.com",
+  "title": "8VC | A different kind of VC firm.",
+  "hits": [
+   "invest",
+   "fund",
+   "portfolio",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Kleiner Perkins": {
+  "dom": "kleinerperkins.com",
+  "title": "Home | Kleiner Perkins",
+  "hits": [
+   "venture",
+   "capital",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Amplify Partners": {
+  "dom": "amplifypartners.com",
+  "title": "Amplify Partners",
+  "hits": [
+   "invest",
+   "fund",
+   "portfolio",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Sapphire Ventures": {
+  "dom": "sapphireventures.com",
+  "title": "Sapphire Ventures | Enterprise AI VC",
+  "hits": [
+   "venture",
+   "invest",
+   "fund",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Founders Fund": {
+  "dom": "foundersfund.com",
+  "title": "Founders Fund",
+  "hits": [
+   "venture",
+   "capital",
+   "invest",
+   "fund"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Antler": {
+  "dom": "antler.co",
+  "title": "Antler | Where Founders Go Further, Faster",
+  "hits": [
+   "capital",
+   "invest",
+   "fund",
+   "portfolio"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Y Combinator": {
+  "dom": "ycombinator.com",
+  "title": "Y Combinator",
+  "hits": [
+   "invest",
+   "fund"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Coatue": {
+  "dom": "coatue.com",
+  "title": "Homepage | Coatue",
+  "hits": [
+   "venture",
+   "capital",
+   "invest",
+   "fund",
+   "portfolio",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Redpoint": {
+  "dom": "redpoint.com",
+  "title": "",
+  "hits": [
+   "capital",
+   "invest",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Seedcamp": {
+  "dom": "seedcamp.com",
+  "title": "Home - Seedcamp",
+  "hits": [
+   "invest"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "General Catalyst": {
+  "dom": "generalcatalyst.com",
+  "title": "General Catalyst",
+  "hits": [
+   "capital",
+   "invest",
+   "fund",
+   "portfolio",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Lightspeed": {
+  "dom": "lightspeed.energy",
+  "title": "Lightspeed Energy | Building a Sustainable Future",
+  "hits": [
+   "invest",
+   "partners"
+  ],
+  "how": "guess",
+  "ok": false
+ },
+ "FJ Labs": {
+  "dom": "fjlabs.com",
+  "title": "FJ Labs",
+  "hits": [
+   "venture",
+   "invest",
+   "portfolio"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Salesforce Ventures": {
+  "dom": "salesforceventures.com",
+  "title": "Salesforce Ventures | For The Most Enterprising Founders",
+  "hits": [
+   "venture"
+  ],
+  "how": "guess",
+  "ok": true
+ },
+ "Plug and Play": {
+  "dom": "plugandplaytechcenter.com",
+  "title": "Plug and Play | We Drive Innovation",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Benchmark": {
+  "dom": "benchmark.com",
+  "title": "Benchmark",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Blackbird": {
+  "dom": "blackbird.vc",
+  "title": "Home Hub",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lux Capital": {
+  "dom": "luxcapital.com",
+  "title": "Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Andreessen Horowitz": {
+  "dom": "a16z.com",
+  "title": "Andreessen Horowitz | Software Is Eating the World",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "a16z speedrun": {
+  "dom": "speedrun.a16z.com",
+  "title": "speedrun",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Sequoia Capital": {
+  "dom": "sequoiacap.com",
+  "title": "Home | Sequoia Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lightspeed Venture Partners": {
+  "dom": "lsvp.com",
+  "title": "Lightspeed",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lightspeed India Partners": {
+  "dom": "lsip.com",
+  "title": "Lightspeed India and Southeast Asia",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Alumni Ventures": {
+  "dom": "av.vc",
+  "title": "Alumni Ventures | Venture Capital Access for Individuals | Invest in Startups",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Insight Partners": {
+  "dom": "insightpartners.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Peak XV Partners": {
+  "dom": "peakxv.com",
+  "title": "Peak XV Partners | Global Venture Capital Firm Investing Across Seed to Growth Stages",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Bpifrance": {
+  "dom": "bpifrance.fr",
+  "title": "Bpifrance - Servir l'Avenir",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Google Ventures": {
+  "dom": "gv.com",
+  "title": "GV (Google Ventures)",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "South Park Commons": {
+  "dom": "southparkcommons.com",
+  "title": "South Park Commons",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Bessemer Venture Partners": {
+  "dom": "bvp.com",
+  "title": "Bessemer Venture Partners",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Menlo Ventures": {
+  "dom": "menlovc.com",
+  "title": "Menlo Ventures | Early-Stage Venture Capital Firm",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "SV Angel": {
+  "dom": "svangel.com",
+  "title": "SV Angel",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "New Enterprise Associates": {
+  "dom": "nea.com",
+  "title": "NEA: New Enterprise Associates",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Thrive Capital": {
+  "dom": "thrivecap.com",
+  "title": "Thrive Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "ICONIQ Capital": {
+  "dom": "iconiqcapital.com",
+  "title": "ICONIQ | Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Blume Ventures": {
+  "dom": "blume.vc",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Tiger Global Management": {
+  "dom": "tigerglobal.com",
+  "title": "Tiger Global Management, LLC",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "DCVC": {
+  "dom": "dcvc.com",
+  "title": "DCVC | Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "European Investment Bank": {
+  "dom": "eib.org",
+  "title": "Homepage | European Investment Bank",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "3one4 Capital": {
+  "dom": "3one4capital.com",
+  "title": "Transformative Capital For the New Indian Economy",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Inflection Point Ventures": {
+  "dom": "ipventures.in",
+  "title": "India's Leading Angel Investing Platform for Startup Investment | IPV",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Felicis": {
+  "dom": "felicis.com",
+  "title": "Felicis",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Prosus Ventures": {
+  "dom": "prosus.com",
+  "title": "Prosus",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "T. Rowe Price": {
+  "dom": "troweprice.com",
+  "title": "Invest with Confidence | T. Rowe Price",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Hitachi Ventures": {
+  "dom": "hitachi-ventures.com",
+  "title": "Hitachi Ventures GmbH",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "B Capital": {
+  "dom": "b.capital",
+  "title": "B Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Premji Invest": {
+  "dom": "premjiinvest.com",
+  "title": "Premji Invest | Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Fidelity": {
+  "dom": "fidelity.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "CapitalG": {
+  "dom": "capitalg.com",
+  "title": "CapitalG is Alphabet’s independent growth fund.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Speedinvest": {
+  "dom": "speedinvest.com",
+  "title": "European & Global Pre-Seed to Growth VC Fund: Backing Tech Startups",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Citi Ventures": {
+  "dom": "citi.com",
+  "title": "Online Banking, Mortgages, Personal Loans, Investing | Citi.com",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Left Lane Capital": {
+  "dom": "leftlane.com",
+  "title": "Left Lane Capital | Accelerate with us",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "QED Investors": {
+  "dom": "qedinvestors.com",
+  "title": "Home | QED Investors",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Gradient": {
+  "dom": "gradient.com",
+  "title": "Gradient",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "GIC": {
+  "dom": "gic.com.sg",
+  "title": "Home | GIC",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Valor Equity Partners": {
+  "dom": "valorep.com",
+  "title": "Valor",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Balderton Capital": {
+  "dom": "balderton.com",
+  "title": "Europe’s leading venture firm focused exclusively on backing European-founded tech compani",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "M13": {
+  "dom": "m13.co",
+  "title": "We're brighter together | M13",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Elevation Capital": {
+  "dom": "elevationcapital.com",
+  "title": "Elevation – Elevation Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Nexus Venture Partners": {
+  "dom": "nexusvp.com",
+  "title": "Nexus Venture Partners | Investing before the world agrees",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Sauce.VC": {
+  "dom": "sauce.vc",
+  "title": "Sauce | Consumer-focused venture capital in India",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Square Peg": {
+  "dom": "squarepeg.vc",
+  "title": "Square Peg: Helping founders from our corner of the world shape the future",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Z47": {
+  "dom": "z47.com",
+  "title": "Z47 - Founders First. Developed Nation Building.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Eclipse": {
+  "dom": "eclipse.capital",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Battery Ventures": {
+  "dom": "battery.com",
+  "title": "Battery Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "First Round Capital": {
+  "dom": "firstround.com",
+  "title": "Home | First Round",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Kima Ventures": {
+  "dom": "kimaventures.com",
+  "title": "Kima Ventures - The most active Business Angel in the world",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Speciale Invest": {
+  "dom": "specialeinvest.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "CDP Venture Capital": {
+  "dom": "cdpventurecapital.it",
+  "title": "CDP Venture homepage",
+  "hits": [],
+  "how": "checked",
+  "ok": false
+ },
+ "Conviction": {
+  "dom": "conviction.com",
+  "title": "Conviction Partners",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lerer Hippeau": {
+  "dom": "lererhippeau.com",
+  "title": "Lerer Hippeau - Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "BoxGroup": {
+  "dom": "boxgroup.com",
+  "title": "BoxGroup",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Janus Henderson Investors": {
+  "dom": "janushenderson.com",
+  "title": "Janus Henderson Investors | España",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "High-Tech Gründerfonds": {
+  "dom": "htgf.de",
+  "title": "HTGF | Multi-Stage-VC-Plattform für Tech-Startups | High-Tech Gründerfonds",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "137 Ventures": {
+  "dom": "137ventures.com",
+  "title": "Home | 137 Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Baillie Gifford": {
+  "dom": "bailliegifford.com",
+  "title": "Investment Managers | Spain Professional Investors | Baillie Gifford",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Energy Impact Partners": {
+  "dom": "energyimpactpartners.com",
+  "title": "home -",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Plural": {
+  "dom": "pluralplatform.com",
+  "title": "Plural",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "In-Q-Tel": {
+  "dom": "iqt.org",
+  "title": "IQT",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Union Square Ventures": {
+  "dom": "usv.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Endeavor Catalyst": {
+  "dom": "endeavor.org",
+  "title": "Endeavor - Dream Bigger. Scale Faster. Multiply.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Rainmatter": {
+  "dom": "rainmatter.com",
+  "title": "Rainmatter by Zerodha – Indian Fintech, Climate, Health and Deeptech Fund",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Serena": {
+  "dom": "serena.vc",
+  "title": "Serena",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Greenoaks": {
+  "dom": "greenoaks.com",
+  "title": "Greenoaks",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Radical Ventures": {
+  "dom": "radical.vc",
+  "title": "Home - Radical Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Northzone": {
+  "dom": "northzone.com",
+  "title": "Northzone",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Kaszek": {
+  "dom": "kaszek.com",
+  "title": "Kaszek - Entrepreneurial Capital in Latin America",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Madrona": {
+  "dom": "madrona.com",
+  "title": "Madrona",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "EIFO": {
+  "dom": "eifo.dk",
+  "title": "Danmarks Eksport- og Investeringsfond",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Coinbase Ventures": {
+  "dom": "coinbase.com",
+  "title": "Coinbase Spain - Buy & Sell Bitcoin, Ethereum, and more with trust",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "FirstMark": {
+  "dom": "firstmark.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Cherry Ventures": {
+  "dom": "cherry.vc",
+  "title": "Cherry Ventures – Founders first. For companies that last.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "M12": {
+  "dom": "m12.vc",
+  "title": "M12 - Microsoft’s Venture Capital Fund",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Quiet Capital": {
+  "dom": "quiet.com",
+  "title": "Quiet Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Bayern Kapital": {
+  "dom": "bayernkapital.de",
+  "title": "Bayern Kapital | Bayerns Investor für die High-Tech-Branche",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "DFJ Growth": {
+  "dom": "dfjgrowth.com",
+  "title": "DFJ Growth",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Ribbit Capital": {
+  "dom": "ribbitcap.com",
+  "title": "RIBBIT",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Upfront Ventures": {
+  "dom": "upfront.com",
+  "title": "Upfront Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Inovia Capital": {
+  "dom": "inovia.vc",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Base10 Partners": {
+  "dom": "base10.vc",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Evolution Equity Partners": {
+  "dom": "evolutionequity.com",
+  "title": "Evolution",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lowercarbon Capital": {
+  "dom": "lowercarbon.com",
+  "title": "Lowercarbon Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lakestar": {
+  "dom": "lakestar.com",
+  "title": "Lakestar | Investing in Europe's Future",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Norwest": {
+  "dom": "norwest.com",
+  "title": "Norwest | Venture Capital & Growth Equity Firm",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "JPMorganChase": {
+  "dom": "jpmorganchase.com",
+  "title": "Home | JPMorganChase",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "StepStone Group": {
+  "dom": "stepstonegroup.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Info Edge Ventures": {
+  "dom": "infoedgeventures.in",
+  "title": "InfoEdge Ventures — Backing builders building at the edge",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Fireside Ventures": {
+  "dom": "firesideventures.com",
+  "title": "Fireside Ventures | Venture Capitalists in India for Brands",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Temasek": {
+  "dom": "temasek.com.sg",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Titan Capital": {
+  "dom": "titancapital.vc",
+  "title": "Titan Capital | Founder-First Venture Capital Firm in India",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "IVP": {
+  "dom": "ivp.com",
+  "title": "IVP: Venture capital for the Exceptional",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "BlackRock": {
+  "dom": "blackrock.com",
+  "title": "Gestión de activos y servicios financieros | BlackRock",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "M Ventures": {
+  "dom": "m-ventures.com",
+  "title": "M Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Tether": {
+  "dom": "tether.io",
+  "title": "Tether | The Stable Company",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Altimeter Capital": {
+  "dom": "altimeter.com",
+  "title": "Home : Altimeter",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Haatch": {
+  "dom": "haatch.com",
+  "title": "Haatch - Backing founders solving deep pains",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Greylock": {
+  "dom": "greylock.com",
+  "title": "Greylock Partners",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Creandum": {
+  "dom": "creandum.com",
+  "title": "Creandum | We back the companies of tomorrow before it’s obvious.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Entrepreneurs First": {
+  "dom": "joinef.com",
+  "title": "Found, don't follow | Entrepreneurs First",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Crane Venture Partners": {
+  "dom": "crane.vc",
+  "title": "Crane Venture Partners - Crane backs outlier founders everywhere, from inception to seed, ",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Emergence Capital": {
+  "dom": "emcap.com",
+  "title": "Emergence | Bend the Odds from Emerging to Iconic",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Wellington Management": {
+  "dom": "wellington.com",
+  "title": "Wellington Global | Wellington Management",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Goldman Sachs Alternatives": {
+  "dom": "goldmansachs.com",
+  "title": "Home | Goldman Sachs",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Goldman Sachs": {
+  "dom": "goldmansachs.com",
+  "title": "Home | Goldman Sachs",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Forbion": {
+  "dom": "forbion.com",
+  "title": "Impacting the future - Homepage",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Seedstars": {
+  "dom": "seedstars.com",
+  "title": "Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "OrbiMed": {
+  "dom": "orbimed.com",
+  "title": "Homepage - OrbiMed",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Airtree": {
+  "dom": "airtree.vc",
+  "title": "Home | Airtree",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Eli Lilly": {
+  "dom": "lilly.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "QuantumLight": {
+  "dom": "quantumlightcapital.com",
+  "title": "QuantumLight | Systematic venture capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Picus Capital": {
+  "dom": "picuscap.com",
+  "title": "PICUS CAPITAL",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Main Sequence": {
+  "dom": "mseq.vc",
+  "title": "Main Sequence | Deep tech venture capital, Australia",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Georgian": {
+  "dom": "georgian.io",
+  "title": "Georgian | Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Uncork Capital": {
+  "dom": "uncorkcapital.com",
+  "title": "Home | Uncork Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "UVC Partners": {
+  "dom": "uvcpartners.com",
+  "title": "UVC Partners",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "BBVA Spark": {
+  "dom": "bbvaspark.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Motive Partners": {
+  "dom": "motivepartners.com",
+  "title": "Motive Partners",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "CRV": {
+  "dom": "crv.com",
+  "title": "CRV | Early Stage Venture Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Toyota Ventures": {
+  "dom": "toyota.ventures",
+  "title": "Toyota Ventures | Early-Stage Venture Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Dell Technologies Capital": {
+  "dom": "delltechnologiescapital.com",
+  "title": "DTC | Leading investments in the enterprise.",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Intel Capital": {
+  "dom": "intelcapital.com",
+  "title": "Intel Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Flourish Ventures": {
+  "dom": "flourishventures.com",
+  "title": "Flourish Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Firstminute Capital": {
+  "dom": "firstminute.capital",
+  "title": "The Home of Magnetic Ambition | Early Stage Investment Fund",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Hummingbird Ventures": {
+  "dom": "hummingbird.vc",
+  "title": "Hummingbird VC",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Spark Capital": {
+  "dom": "sparkcapital.com",
+  "title": "Spark Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "pi Ventures": {
+  "dom": "piventures.in",
+  "title": "pi Ventures | Early Stage Deep Tech Venture Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Kalaari Capital": {
+  "dom": "kalaari.com",
+  "title": "Championing India's Alpha | Kalaari Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Prime Venture Partners": {
+  "dom": "primevp.in",
+  "title": "Prime Venture Partners | Early-Stage Venture Capital Firm",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Zoom": {
+  "dom": "zoom.com",
+  "title": "One platform to connect | Zoom",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Wing Venture Capital": {
+  "dom": "wing.vc",
+  "title": "Wing Venture Capital | Early-Stage AI Venture Fund",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Angelini Ventures": {
+  "dom": "angeliniventures.com",
+  "title": "Angelini Ventures partners & invests - Angelini Ventures partners & invests",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lifeline Ventures": {
+  "dom": "lifelineventures.com",
+  "title": "Lifeline Ventures | Supporting resilient founders",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Forerunner": {
+  "dom": "forerunnerventures.com",
+  "title": "Forerunner Ventures",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Robinhood Ventures": {
+  "dom": "robinhood.com",
+  "title": "Robinhood Wallet | Buy, sell, and go onchain",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Scribble Ventures": {
+  "dom": "scribble.vc",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Pace Capital": {
+  "dom": "pacecapital.com",
+  "title": "Pace Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "500 Global": {
+  "dom": "500.co",
+  "title": "500 Global | Top Early-Stage Venture Capital Firm",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "EQT Ventures": {
+  "dom": "eqtventures.com",
+  "title": "Striving to Be the Most Impactful Partner | EQT",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "645 Ventures": {
+  "dom": "645ventures.com",
+  "title": "645 Ventures — Early-Stage Venture Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Paradigm": {
+  "dom": "paradigm.xyz",
+  "title": "Paradigm",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Lockheed Martin Ventures": {
+  "dom": "lockheedmartin.com",
+  "title": "Leading Aerospace and Defense | Lockheed Martin",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "D. E. Shaw & Co": {
+  "dom": "deshaw.com",
+  "title": "The D. E. Shaw Group",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Innovation Industries": {
+  "dom": "innovationindustries.com",
+  "title": "Innovation Industries | European Impact and Deep Tech VC",
+  "hits": [],
+  "how": "checked",
+  "ok": false
+ },
+ "imec.xpand": {
+  "dom": "imecxpand.com",
+  "title": "imec.xpand",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Morgan Stanley": {
+  "dom": "morganstanley.com",
+  "title": "Global Leader in Financial Services",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Jump Trading": {
+  "dom": "jumptrading.com",
+  "title": "Jump Trading",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Blockchain Capital": {
+  "dom": "blockchaincapital.com",
+  "title": "Blockchain Capital",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "NRW.BANK": {
+  "dom": "nrwbank.de",
+  "title": "Förderbank für Nordrhein-Westfalen - NRW.BANK",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Breega": {
+  "dom": "breega.com",
+  "title": "BREEGA",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Haystack": {
+  "dom": "haystack.vc",
+  "title": "Haystack | Home",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Blackstone": {
+  "dom": "blackstone.com",
+  "title": "Blackstone - The World's Largest Alternative Asset Manager",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Clearlake Capital Group": {
+  "dom": "clearlake.com",
+  "title": "",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Vista Equity Partners": {
+  "dom": "vistaequitypartners.com",
+  "title": "Vista Equity Partners | Enterprise AI and Software Investor",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Prosperity7 Ventures": {
+  "dom": "prosperity7vc.com",
+  "title": "Prosperity7VC",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Noshaq": {
+  "dom": "noshaq.be",
+  "title": "Welcome to Noshaq",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ },
+ "Wallonie Entreprendre": {
+  "dom": "wallonie-entreprendre.be",
+  "title": "Un partenaire pour les entrepreneurs wallons | Wallonie Entreprendre",
+  "hits": [],
+  "how": "checked",
+  "ok": true
+ }
 }

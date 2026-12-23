@@ -82,7 +82,8 @@ R = json.load(open(os.path.join(ROOT, 'docs', 'rounds.json')))
 names = collections.Counter(x for r in R['rounds'] for x in dict.fromkeys((r.get('v') or []) + (r.get('l') or [])))
 left = sorted(x for x in SAME if x in names and A.resolve(x, SAME) != x)
 chk('no spelling that aliases.json merges is left in rounds.json', left == [], left[:8])
-both = [(a, b) for a, b in (('Lightspeed', 'Lightspeed Venture Partners'), ('Founders Fund', 'Founders Capital')) if a in names and b in names]
+# build.py writes a plain "Lightspeed" in full: Lightspeed India Partners in an Indian company, Lightspeed Venture Partners in any other
+both = [(a, b) for a, b in (('Lightspeed India Partners', 'Lightspeed Venture Partners'), ('Founders Fund', 'Founders Capital')) if a in names and b in names]
 chk('the firms kept apart are both still there', len(both) == 2, both)
 two = [r.get('c') for r in R['rounds'] for x in r.get('v') or [] if x in SAME]
 chk('no round lists a merged spelling', two == [], two[:5])

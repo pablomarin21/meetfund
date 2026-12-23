@@ -33,7 +33,7 @@
 <meta name="twitter:description" content="Trouvez les startups ou les investisseurs qui vous correspondent par secteur, stade, région et ticket, sur des levées du monde entier, avec leur source.">
 <meta name="twitter:image" content="https://pablomarin21.github.io/raised/og/og-fr.jpg">
 <meta name="twitter:image:alt" content="Raised: Startups et investisseurs se rencontrent, sur des levées du monde entier, chacune avec sa source.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomarin21.github.io/raised/fr/#website","name":"Raised","url":"https://pablomarin21.github.io/raised/fr/","inLanguage":"fr","description":"Trouvez les startups ou les investisseurs qui vous correspondent par secteur, stade, région et ticket, sur des levées du monde entier, avec leur source."},{"@type":"Dataset","@id":"https://pablomarin21.github.io/raised/fr/#rounds","name":"Levées de fonds des startups du monde entier","description":"Levées de fonds des startups du monde entier, lues automatiquement dans des articles de presse publics : entreprise, montant (converti en euros), stade, secteur, pays, investisseurs et l’article qui a annoncé chaque levée. Les chiffres sont ceux de la presse et ne sont pas vérifiés de façon indépendante.","url":"https://pablomarin21.github.io/raised/fr/","inLanguage":"fr","keywords":["levées de fonds","financement des startups","capital-risque","startups","investisseurs"],"isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Raised","url":"https://pablomarin21.github.io/raised/"},"spatialCoverage":"Worldwide","temporalCoverage":"2026-09-14/2026-12-22","dateModified":"2026-12-22","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://pablomarin21.github.io/raised/rounds.json"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomarin21.github.io/raised/fr/#website","name":"Raised","url":"https://pablomarin21.github.io/raised/fr/","inLanguage":"fr","description":"Trouvez les startups ou les investisseurs qui vous correspondent par secteur, stade, région et ticket, sur des levées du monde entier, avec leur source."},{"@type":"Dataset","@id":"https://pablomarin21.github.io/raised/fr/#rounds","name":"Levées de fonds des startups du monde entier","description":"Levées de fonds des startups du monde entier, lues automatiquement dans des articles de presse publics : entreprise, montant (converti en euros), stade, secteur, pays, investisseurs et l’article qui a annoncé chaque levée. Les chiffres sont ceux de la presse et ne sont pas vérifiés de façon indépendante.","url":"https://pablomarin21.github.io/raised/fr/","inLanguage":"fr","keywords":["levées de fonds","financement des startups","capital-risque","startups","investisseurs"],"isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Raised","url":"https://pablomarin21.github.io/raised/"},"spatialCoverage":"Worldwide","temporalCoverage":"2026-09-14/2026-12-22","dateModified":"2026-12-23","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://pablomarin21.github.io/raised/rounds.json"}]}]}</script>
 <link rel="preload" href="../vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data; low, as the choice waits for the data anyway */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='../vendor/horizon.webp';l.setAttribute('fetchpriority','low');document.head.appendChild(l)}}catch(e){}</script>
@@ -928,6 +928,7 @@ async function load(){
 async function loadW(){if(LANG==='en'){W={};return}try{W=await(await fetch(BASE+'w/'+LANG+'.json')).json()}catch(e){W={}}}
 const wd=r=>(W[r.i])||r.w||'';
 
+const cok=r=>slug(r.c)+(r.h?'~'+r.h:''); // one company: its name, and a number when another company has the same name (build.py)
 function prep(){
  ANM=null;
  R=D.rounds.filter(r=>r.k==='round'||r.k==='grant').sort((a,b)=>b.d.localeCompare(a.d)||(b.a||0)-(a.a||0));
@@ -938,7 +939,7 @@ function prep(){
  const KA=new Set((D.ia||[]).map(slug)),KN=new Set((D.in||[]).map(slug));
  INV=[...m.values()].map(o=>({...o,k:KA.has(o.s)?'a':KN.has(o.s)?'n':'',c:o.r.length,md:med(o.r.map(r=>r.a)),tot:sum(o.r.map(r=>r.a)),last:o.r[0].d,se:top(o.r.map(r=>r.se),2),co:top(o.r.map(r=>r.co),2)})).sort((a,b)=>b.c-a.c||b.ld-a.ld||b.tot-a.tot);
  invMap=new Map(INV.map(i=>[i.s,i]));
- const cm=new Map();for(const r of R){const s=slug(r.c);if(!cm.has(s))cm.set(s,{n:r.c,s,r:[]});cm.get(s).r.push(r)}
+ const cm=new Map();for(const r of R){const s=cok(r);if(!cm.has(s))cm.set(s,{n:r.c,s,r:[]});cm.get(s).r.push(r)}
  CO=[...cm.values()].map(o=>({...o,tot:sum(o.r.map(r=>r.a)),last:o.r[0]}));
 }
 function reindex(){R.forEach(r=>{r._q=nrm([r.c,r.ci,ciN(r.ci),r.co,cn(r.co),r.se,sl(r.se),r.s,stl(r.s),...r.v].join(' '))})}
@@ -1983,7 +1984,7 @@ function openRound(id){
  const r=D.rounds.find(x=>x.i==id);if(!r){notFound('r');return}
  const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))].map(x=>({...x,u:safeUrl(x.u)})).filter(x=>x.u);
  const others=r.v.filter(n=>!r.l.includes(n));
- const prev=CO.find(c=>c.s===slug(r.c));
+ const prev=CO.find(c=>c.s===cok(r));
  const sim=r.k==='round'?D.rounds.filter(x=>x.k==='round'&&x.c!==r.c&&x.se===r.se&&x.s===r.s).slice(0,4):[];
  const ich=(n,ld)=>`<button type="button"${ld?' class="ld"':''} data-i="${esc(slug(n))}">${(D.il||{})[n]?avI(n,'sm'):''}${esc(n)}</button>`;
  $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${okDom(r.dm)?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener noreferrer">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>

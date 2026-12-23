@@ -33,6 +33,7 @@ from world import WORLD, country  # noqa: E402
 from fetch_new import NAME, MULTI  # noqa: E402
 import fx  # noqa: E402
 import aliases  # noqa: E402
+import recap  # noqa: E402
 
 raw = {x['id']: x for x in json.load(open(os.path.join(D, 'articles.json')))}
 ext = json.load(open(os.path.join(D, 'extracted.json')))
@@ -127,7 +128,6 @@ OVERRIDE = {
     1051407: dict(s='Undisclosed'),  # Noeri: the article calls it initial funding, never seed
     594: dict(amount=110_000_000, currency='USD', at='$110M in equity and debt'),  # Motai: the $110M mixes equity and credit lines
     567: dict(v=[]),                 # DeepSeek: a reported, unconfirmed round; CATL and Tencent are only named as potential investors
-    285: dict(k='fund'),             # NeoFleet Capital: a credit fund that lends to fleet owners, not a startup round
     1088305: dict(l=['Transition Venture Capital']),  # Two Point O Capital: Inc42's table names only Transition VC as lead
     362: dict(co='United States'),   # Expanse: San Francisco-based (AlleyWatch; the EU-Startups headline names the US first)
     1088901: dict(co='United States'),  # Ema: Mountain View-based (AlleyWatch); Inc42 gives no location
@@ -141,6 +141,68 @@ OVERRIDE = {
     549: dict(co='Canada'),          # Mecka: Toronto- and New York-based (BetaKit), Toronto first
     1087809: dict(co='United States'),  # Curium: San Francisco-based (AlleyWatch); Inc42 gives no location
     49: dict(drop=True),             # Fractile, OLIX and Lumai: three companies in one row, and government purchase contracts, not funding
+    # second audit, 23 Dec 2026: rounds counted twice, or announced before the register starts
+    285: dict(same_as=692),          # NeoFleet Capital: EU-Startups and TechCabal report one $4M (€3.5M) pre-seed on the same day
+    929: dict(same_as=200),          # Auriga Cyber Ventures II is the second fund of Auriga Partners, the same €80M interim close
+    1041406: dict(same_as=1088102),  # Humyn Labs: AlleyWatch's $26M is the equity in the $47M Series A; the other $21M is venture debt
+    1088102: dict(co='India'),       # Humyn Labs: an Indian company in every Indian source; AlleyWatch gives its US address
+    1088906: dict(ci='San Francisco', co='United States'),  # Sol Foundry: its own release is datelined San Francisco
+    676: dict(k='round', s='Debt', ci='Lagos', co='Nigeria', l=[]),  # Shekel Mobility: debt facilities for a company, not a fund
+    136: dict(v=['Angelini Ventures', 'Invest-NL', 'European Investment Bank', 'Forbion', 'EQT Life Sciences', 'MRL Ventures', 'Insight Partners',
+                 'BioGeneration Ventures', 'Eli Lilly', 'ALS Investment Fund']),  # VectorY: this BGV is BioGeneration Ventures, not Benhamou Global
+    # AlleyWatch's September recaps list these without a day; all were announced before 14 September, when the register starts
+    443: dict(drop=True),            # Crusoe: in Crunchbase's list of 29 Aug to 4 Sep
+    1044305: dict(drop=True),        # Gimlet Labs: the same list
+    1045103: dict(drop=True),        # David: the same list
+    1044301: dict(drop=True),        # The Boring Company: in Crunchbase's list of 5 to 11 Sep
+    1044302: dict(drop=True),        # Cognition's $2B Series E: the same list (its $3B round of December is another one)
+    1044303: dict(drop=True),        # Stoke Space: the same list
+    1044304: dict(drop=True),        # Positron: the same list
+    1044306: dict(drop=True),        # Mach Industries: the same list
+    1044307: dict(drop=True),        # Harvey: the same list
+    1045107: dict(drop=True),        # Inspiren: 10 Sep
+    1045109: dict(drop=True),        # Clay: 9 Sep
+    1045110: dict(drop=True),        # Savvy Wealth: 9 Sep
+    # only in AlleyWatch's October and November recaps, which give no day: the date, and what the recap leaves out, from the announcement
+    1043514: dict(d='2026-10-08'),   # Atlas Atomics (reported by Bloomberg; the company has not confirmed the investors)
+    1043518: dict(d='2026-10-19', ci='San Francisco', l=['B Capital', 'Kindred Ventures'],
+                  v=['B Capital', 'Kindred Ventures', 'A.Capital', 'Unusual Ventures', 'SV Angel', 'Wing VC', 'Scribble Ventures']),  # Dream Labs
+    1043519: dict(d='2026-10-20', s='Undisclosed', l=['Cohen Private Ventures'],
+                  v=['Cohen Private Ventures', 'Certares', 'Knighthead Capital']),  # Oro Mobility: a strategic investment, not a seed
+    1043520: dict(d='2026-10-13', a=None, at=None, ci='Los Altos', s='Undisclosed'),  # OptimizeGEO.ai: $80M is its valuation; the amount was not disclosed
+    1043521: dict(d='2026-10-29', ci='Palo Alto'),  # &Truth
+    1043522: dict(d='2026-10-08', ci='San Francisco', l=['Benchmark', 'Index Ventures'], v=['Benchmark', 'Index Ventures', 'Elad Gil']),  # Hone
+    1043523: dict(d='2026-10-07', se='Legal & govtech'),  # Teddy AI: it calls itself a legal services platform
+    1041004: dict(d='2026-11-10', l=['Goldman Sachs Alternatives'],
+                  v=['Goldman Sachs Alternatives', 'Bain Capital Ventures', 'Craft Ventures', 'Vintage Investment Partners', 'Maple Capital']),  # Daylight
+    1039709: dict(d='2026-11-16', ci='San Carlos', v=['venBio', 'TCG Crossover', 'Janus Henderson Investors']),  # Bravera Bio
+    1039711: dict(d='2026-11-23', s='Seed', l=['Accel'], v=['Accel', 'Eclipse']),  # Marlowe: every report calls it a seed round
+    1039714: dict(d='2026-11-23', s='Seed', ci='San Francisco', l=['Andreessen Horowitz'],
+                  v=['Andreessen Horowitz', 'Khosla Ventures', 'DST Global', 'NVentures']),  # Embo
+    1052001: dict(c='Zipline'),      # Crunchbase writes its legal name, Zipline International
+    1039715: dict(d='2026-11-06'),   # OpenAI: the first close, wired on 6 November according to the recap
+    1039716: dict(d='2026-11-23'),   # Sierra
+    # articles that name no place: where another page says the company is based (23 Dec 2026)
+    742: dict(ci='Toronto', co='Canada'),                 # Thri5: uwaterloo.ca
+    573: dict(ci='San Francisco', co='United States'),    # Ambi: pulse2.com
+    572: dict(co='Israel'),                               # Pluto Security: ynetnews.com
+    571: dict(ci='Mountain View', co='United States'),    # Otter AI: its own blog
+    930: dict(ci='San Francisco', co='United States'),    # Vera Health: ycombinator.com
+    561: dict(ci='San Francisco', co='United States'),    # Trajectory: dealroom.co
+    685: dict(ci='Dubai', co='United Arab Emirates'),     # Rise of Fearless: gamesbeat.com
+    558: dict(ci='Paris', co='France'),                   # Physicl: thenextweb.com
+    699: dict(ci='Toronto', co='Canada'),                 # Oak Lab: dealroom.co
+    851: dict(co='Saudi Arabia'),                         # CareVision: jawlah.co
+    968: dict(ci='Awans', co='Belgium'),                  # SamanTree Medical: its contact page
+    907: dict(ci='Paris', co='France'),                   # Gojiberry: ycombinator.com
+    545: dict(co='United States'),                        # ClickHouse: its own site says only the San Francisco Bay Area
+    544: dict(ci='Janesville', co='United States'),       # SHINE: steil.house.gov
+    959: dict(ci='Zurich', co='Switzerland'),             # Grip: dealroom.co
+    596: dict(co='Argentina'),                            # Picante: iprofesional.com
+    902: dict(ci='Geneva', co='Switzerland'),             # Save the Children Global Ventures: nortonrosefulbright.com
+    891: dict(ci='Barcelona', co='Spain'),                # EIT Urban Mobility: eit.europa.eu
+    971: dict(drop=True),                                 # Oculis: listed on Nasdaq (OCS), a share placement and not a startup round
+    44: dict(drop=True),                                  # IQM: listed on Nasdaq since July 2026; this was a share offering on the Helsinki exchange
 }
 OV_NAMES = {'company': 'c', 'kind': 'k', 'country': 'co', 'city': 'ci', 'stage': 's', 'sector': 'se', 'date': 'd', 'founded': 'f',
             'description': 'w', 'investors': 'v', 'leads': 'l', 'amount_eur': 'a', 'amount_text': 'at'}
@@ -191,6 +253,8 @@ def fix_row(row, ov):
         row['_w'] = None
     return done
 
+START = min(x['date'] for x in raw.values())  # the first day the sources were read: the register starts here
+
 MULTI_IDS = {x['id'] for x in ext if (x.get('n') or 0) > 0}
 rows = []
 for e in ext:
@@ -232,11 +296,13 @@ for e in ext:
                 if in_article(wv, wc):
                     log.append(f"amount from its own words {e['company']}: {e['amount_text']} = {wv} {wc}")
                     a, cur = wv, wc
+        as_given = (a, cur)
         if a is not None:
             eur = fx.to_eur(a, cur, r['date'])
             if eur is None:
                 log.append(f"amount not converted {e['company']}: no euro rate for {cur}")
             a = eur
+    given = (e['amount_eur'], 'EUR') if 'amount_eur' in e and a else (as_given if 'amount_eur' not in e and a else None)
     if a is not None:
         a = round(float(a))
     st = e.get('stage') if e.get('stage') in STAGES else 'Undisclosed'
@@ -293,6 +359,8 @@ for e in ext:
                      ci=ci, co=co, f=f if isinstance(f, int) and 1950 < f <= datetime.date.today().year else None,
                      l=leads, v=inv, w=(e.get('what') or '').strip(), u=r['link'], t=t, x=xs[:2], src=NAME.get(r.get('src', 'eus'), 'EU-Startups'),
                      _w=f"{r['id']}" if not n else f"{r['id']}.{n}"))
+    rows[-1]['_mo'] = recap.month(t)  # the month a monthly recap covers
+    rows[-1]['_am'] = given if not {'amount', 'a'} & set(OVERRIDE.get(rows[-1]['i'], {})) else None
     ov = OVERRIDE.get(rows[-1]['i'])
     if ov:
         rows[-1]['_lock'] = fix_row(rows[-1], ov)
@@ -329,30 +397,54 @@ for a, b in refused:
 for r in rows:
     r['v'] = list(dict.fromkeys(canon.get(x, x) for x in r['v']))
     r['l'] = list(dict.fromkeys(canon.get(x, x) for x in r['l']))
+# "Lightspeed" is the short name of two firms: Lightspeed India Partners, and Lightspeed Venture Partners in the US and Europe
+for r in rows:
+    firm = 'Lightspeed India Partners' if r.get('co') == 'India' else 'Lightspeed Venture Partners'
+    for f in ('v', 'l'):
+        r[f] = list(dict.fromkeys(firm if x == 'Lightspeed' else x for x in r[f]))
 
-# one round reported by several sources (or twice by one): the same company, reported within 21 days of another report of the round,
-# with amounts that agree. A name that differs only by a suffix (Modal / Modal Labs, Pathos / Pathos AI) counts as the same company
-# only when both reports give an amount and the amounts agree.
+# One round reported by several sources (or twice by one) counts once, with every source. Two reports are the same round when
+#   1. the company has the same name, they came out within 21 days and the amounts agree (12 %, or one report gives none);
+#   2. the names differ only by a suffix (Modal / Modal Labs, Pathos / Pathos AI) and both amounts agree;
+#   3. one name is part of the other (Adaptive / Adaptive Real Estate, Footprint / One Footprint), the amount is the same and they
+#      share an investor: Marble, Marble Imaging and Marble Cognition stay three companies;
+#   4. the company, the amount and an investor are the same, up to 60 days apart: an interview about a round weeks later.
+# Monthly recaps come last: 'monthly recaps' below.
 rows.sort(key=lambda r: (r['d'], r['i']))
 out, by, byb, group = [], collections.defaultdict(list), collections.defaultdict(list), {}
 CO_SUF = {'labs', 'lab', 'ai', 'inc', 'ltd', 'limited', 'llc', 'plc', 'gmbh', 'ag', 'sa', 'sas', 'bv', 'ab', 'oy', 'corp', 'co',
           'technologies', 'technology', 'tech', 'hq', 'app', 'io', 'group', 'holdings', 'global', 'systems'}
+def cwords(name):
+    return re.findall(r'[a-z0-9]+', unicodedata.normalize('NFD', name).encode('ascii', 'ignore').decode().lower())
 def cbase(name):
-    w = re.findall(r'[a-z0-9]+', unicodedata.normalize('NFD', name).encode('ascii', 'ignore').decode().lower())
+    w = cwords(name)
     while len(w) > 1 and w[-1] in CO_SUF:
         w.pop()
     return ''.join(w)
 def agree(a, b):
     return a is None or b is None or abs(a - b) / max(a, b) < 0.12
-def near(o, r):
-    d = datetime.date.fromisoformat(r['d'])
-    return any(abs((d - datetime.date.fromisoformat(x)).days) <= 21 for x in o['_ds'])
+def equal(o, r):  # the same figure: as written if both give it in one currency (the euro rate of two days can differ by 4 %), else in euros
+    if o.get('_am') and r.get('_am') and o['_am'][1] == r['_am'][1]:
+        a, b = o['_am'][0], r['_am'][0]
+        return abs(a - b) / max(a, b) < 0.01
+    return bool(o['a'] and r['a']) and abs(o['a'] - r['a']) / max(o['a'], r['a']) < 0.05
+def day(x):
+    return datetime.date.fromisoformat(x)
+def gap(o, r):
+    return min(abs((day(r['d']) - day(x)).days) for x in o['_ds'])
+def inside(a, b):  # every word of one name is in the other
+    a, b = set(cwords(a)), set(cwords(b))
+    return bool(a and b) and (a <= b or b <= a) and max(len(x) for x in a & b) >= 3
+def share(o, r):
+    return bool({slug(x) for x in o['v']} & {slug(x) for x in r['v']})
 def fold(hit, r):
     """r is another report of hit's round: hit keeps its own values, fills its gaps from r and lists r's link as a source."""
     lock = hit.get('_lock') or set()
     for s in [{'t': r['src'], 'u': r['u']}] + r.get('m', []):
         if s['u'] != hit['u'] and not any(m['u'] == s['u'] for m in hit.get('m', [])):
             hit.setdefault('m', []).append(s)
+    if hit['src'] == 'Inc42' and not hit.get('ci') and r.get('ci') and r.get('co') and hit['co'] != r['co'] and not lock & {'ci', 'co'}:
+        hit['ci'], hit['co'] = r['ci'], r['co']  # Inc42's weekly table names no place: "India" is only its default
     for f in ('a', 'at', 'ci', 'co', 'f', 'w'):
         if f == 'ci' and hit.get('co') and r.get('co') and hit['co'] != r['co']:
             continue  # a city goes with its own country: never Atlanta from one report on Brazil from another
@@ -367,26 +459,68 @@ def fold(hit, r):
     if 'l' not in lock:
         hit['l'] = list(dict.fromkeys(hit['l'] + [x for x in r['l'] if x in hit['v']]))
     hit['x'] = (hit['x'] + [x for x in r['x'] if x not in hit['x']])[:2]
-    hit['_ds'] = hit['_ds'] + r.get('_ds', [r['d']])
+    if not r.get('_mo'):  # a recap's own date says nothing about the round
+        hit['_ds'] = hit['_ds'] + r.get('_ds', [r['d']])
     hit['_ids'] = hit['_ids'] + r.get('_ids', [r['i']])
     hit['_cn'] = hit['_cn'] + [n for n in r.get('_cn', [r['c']]) if n not in hit['_cn']]  # every name the round was reported under
-for r in rows:
-    k, b = slug(r['c']), cbase(r['c'])
-    hit = next((o for o in by[k] if o['k'] == r['k'] and near(o, r) and agree(o['a'], r['a'])), None) if len(k) >= 3 else None
-    if not hit and len(b) >= 3:
-        hit = next((o for o in byb[b] if o['k'] == r['k'] and near(o, r) and o['a'] and r['a'] and agree(o['a'], r['a'])), None)
-    if hit:
-        log.append(f"same round: {r['c']} {r['d']} ({r['src']}) merged into {hit['c']} {hit['d']} ({hit['src']})")
-        fold(hit, r)
-        group[r['i']] = hit
-        if not any(o is hit for o in by[k]):
-            by[k].append(hit)
-        if not any(o is hit for o in byb[b]):
-            byb[b].append(hit)
-        continue
+def join(hit, r, why=''):
+    log.append(f"same round{why}: {r['c']} {r['d']} ({r['src']}) merged into {hit['c']} {hit['d']} ({hit['src']})")
+    fold(hit, r)
+    group[r['i']] = hit
+    for index, k in ((by, slug(r['c'])), (byb, cbase(r['c']))):
+        if not any(o is hit for o in index[k]):
+            index[k].append(hit)
+def add(r):
     r['_ds'], r['_ids'], r['_cn'] = [r['d']], [r['i']], [r['c']]
     group[r['i']] = r
-    by[k].append(r); byb[b].append(r); out.append(r)
+    by[slug(r['c'])].append(r); byb[cbase(r['c'])].append(r); out.append(r)
+for r in rows:
+    if r.get('_mo'):
+        continue
+    k, b = slug(r['c']), cbase(r['c'])
+    same = [o for o in by[k] if o['k'] == r['k']] if len(k) >= 3 else []
+    alike = [o for o in byb[b] if o['k'] == r['k']] if len(b) >= 3 else []
+    hit = (next((o for o in same if gap(o, r) <= 21 and agree(o['a'], r['a'])), None)
+           or next((o for o in alike if gap(o, r) <= 21 and o['a'] and r['a'] and agree(o['a'], r['a'])), None))
+    if hit:
+        join(hit, r)
+        continue
+    hit = next((o for o in out if o['k'] == r['k'] and equal(o, r) and gap(o, r) <= 21 and inside(o['c'], r['c']) and share(o, r)), None)
+    if hit:
+        join(hit, r, ' (longer name)')
+        continue
+    hit = next((o for o in same + alike if equal(o, r) and gap(o, r) <= 60 and share(o, r)), None)
+    if hit:
+        join(hit, r, f' ({gap(hit, r)} days later)')
+        continue
+    add(r)
+
+# monthly recaps: a round in the recap of a month is one the company announced in that month, whenever the recap came out. It joins the
+# company's round reported from a week before the month to three weeks after the recap; if the amounts differ (a recap leaves out the
+# debt in a mixed round) it joins only a round reported in the month itself. A month over before the register starts is out.
+for r in [r for r in rows if r.get('_mo')]:
+    first, last = r['_mo']
+    if last < day(START):
+        log.append(f"left out, announced before the register starts: {r['c']} ({r['t']})")
+        continue
+    k, b = slug(r['c']), cbase(r['c'])
+    during = lambda o, a, z: any(a <= day(x) <= z for x in o['_ds'])
+    week = datetime.timedelta(days=7)
+    named = [o for o in dict((id(o), o) for o in by[k] + (byb[b] if len(b) >= 3 else [])).values() if o['k'] == r['k']]
+    wide = [o for o in named if during(o, first - week, day(r['d']) + 3 * week)]
+    month = [o for o in named if during(o, first, last + week)]
+    hit = (next((o for o in wide if equal(o, r)), None) or next((o for o in wide if agree(o['a'], r['a'])), None)
+           or next((o for o in out if o['k'] == r['k'] and equal(o, r) and during(o, first - week, last + 2 * week) and inside(o['c'], r['c'])), None))
+    if hit:
+        join(hit, r, ' (monthly recap)')
+    elif len(month) == 1:
+        log.append(f"monthly recap, amounts differ: {r['c']} {r['at']} in the recap, {month[0]['at']} on {month[0]['d']}")
+        join(month[0], r, ' (monthly recap)')
+    else:
+        if 'd' not in (r.get('_lock') or ()):
+            r['d'] = min(r['d'], last.isoformat())
+        log.append(f"only in a monthly recap: {r['c']} {r['at']}, dated {r['d']}")
+        add(r)
 # merges a person asked for (same_as in OVERRIDE): the whole group of the row goes into the group of the row it names
 for i in sorted(OVERRIDE):
     to = OVERRIDE[i].get('same_as')
@@ -403,6 +537,8 @@ for i in sorted(OVERRIDE):
     for j in src['_ids']:
         group[j] = dst
     out = [o for o in out if o is not src]
+
+out.sort(key=lambda r: (r['d'], r['i']))  # the recaps' rounds came last
 
 # within one row, two spellings of the same firm (K8 / K8 Capital, TrueBridge / TrueBridge Capital Partners) become the longer one
 def root(s):
@@ -426,7 +562,7 @@ for r in out:
     r['v'] = list(dict.fromkeys(same[x] for x in r['v']))
     r['l'] = list(dict.fromkeys(same[x] for x in r['l']))
 for r in out:
-    for f in ('_lock', '_same', '_ds', '_ids'):
+    for f in ('_lock', '_same', '_ds', '_ids', '_mo'):
         r.pop(f, None)
 
 # names that may still be one firm, for a person to decide: data/duplicados.md (in Spanish, for the owner)
@@ -436,9 +572,27 @@ for r in out:
         nrounds[x] += 1
         if r.get('co'):
             ncountry[x][r['co']] += 1
+def maybe_same(o, r):
+    days = abs((day(r['d']) - day(o['d'])).days)
+    if o['k'] != r['k'] or days > 45:
+        return False
+    if inside(o['c'], r['c']):
+        return agree(o['a'], r['a'])
+    both = {slug(x) for x in o['v']} & {slug(x) for x in r['v']}
+    return days <= 21 and equal(o, r) and len(both) >= 3
+APART = [{328, 159}]  # looked at, two companies: Marble (France, compliance software) and Marble Imaging (Germany, satellites)
+pairs = [(o, r) for i, o in enumerate(out) for r in out[i + 1:] if maybe_same(o, r) and {o['i'], r['i']} not in APART]
 with open(os.path.join(ROOT, 'data', 'duplicados.md'), 'w') as f:
     f.write(aliases.report(nrounds, ncountry, canon, SAME, DIFFERENT))
+    f.write('\n## Rondas que podrían ser la misma\n\nEl mismo nombre (o uno dentro del otro) con un importe parecido, o el mismo importe y tres inversores en común, '
+            'a menos de 45 días. Si son la misma, se anota en `OVERRIDE` de build.py: `<id>: dict(same_as=<id>)`.\n\n')
+    f.write('\n'.join(f"- {o['c']} ({o['at'] or 'sin importe'}, {o['d']}, id {o['i']}) y {r['c']} ({r['at'] or 'sin importe'}, {r['d']}, id {r['i']})"
+                      for o, r in pairs) + '\n' if pairs else 'Ninguna.\n')
+if pairs:
+    print('rounds that may be the same (data/duplicados.md):', '; '.join(f"{o['c']} {o['i']} / {r['c']} {r['i']}" for o, r in pairs))
 
+for r in out:
+    r.pop('_am', None)
 wi = json.load(open(os.path.join(D, 'what_i18n.json')))
 wkeys = {}
 for r in out:
@@ -498,6 +652,41 @@ for r in out:
         r['ci'], r['co'], r['cf'] = CITY_SAME.get(h['ci'], h['ci']), r['co'] or h.get('co'), 'web'
         _inf["the company's website"] += 1
 print('cities inferred:', dict(_inf), '| still without a city:', sum(1 for r in out if not r['ci']), 'of', len(out))
+
+# different companies that share a name (Marble in France, Marble in New York): 'h' numbers the 2nd, 3rd... so the page keeps their rounds
+# apart. Two rounds are of one company when the website is the same, or, if one has none, the country and either the sector or an investor
+_name = collections.defaultdict(list)
+for r in out:
+    if r['k'] != 'fund':
+        _name[slug(r['c'])].append(r)
+def one_company(a, b):
+    if a.get('dm') and b.get('dm'):
+        return a['dm'] == b['dm']
+    if a['co'] and b['co'] and a['co'] != b['co']:
+        return False
+    return a['se'] == b['se'] or share(a, b)
+_homonyms = []
+for name, rr in _name.items():
+    firms = []
+    for r in rr:
+        hit = next((f for f in firms if any(one_company(x, r) for x in f)), None)
+        if hit is None:
+            firms.append([r])
+        else:
+            hit.append(r)
+    for n, f in enumerate(firms[1:], 2):
+        for r in f:
+            r['h'] = n
+    for f in firms:  # a round whose article links no website takes the one of the company's other rounds, and its logo
+        site = {r['dm'] for r in f if r.get('dm')}
+        for r in f:
+            if len(site) == 1 and not r.get('dm'):
+                r['dm'] = next(iter(site))
+                if _has(r['dm']):
+                    r['lg'] = 1
+    if len(firms) > 1:
+        _homonyms.append(f"{rr[0]['c']} ({len(firms)})")
+print('names shared by different companies:', ', '.join(_homonyms) or 'none')
 
 # coordinates for the globe (new cities are looked up, at most --geo a run)
 from geocode import fill  # noqa: E402

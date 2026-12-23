@@ -2746,5 +2746,553 @@
  "fusionality.com": {
   "w": 128,
   "from": "google"
+ },
+ "blockchaincapital.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "645ventures.com": {
+  "w": 513,
+  "from": "icon"
+ },
+ "a16z.com": {
+  "w": 270,
+  "from": "apple-touch-icon"
+ },
+ "battery.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "boxgroup.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "blackbird.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "airtree.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "blume.vc": {
+  "w": 128,
+  "from": "google"
+ },
+ "3one4capital.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "breega.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "blackstone.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "angeliniventures.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "cherry.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "bayernkapital.de": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "137ventures.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "clearlake.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "av.vc": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "500.co": {
+  "w": 128,
+  "from": "google"
+ },
+ "coinbase.com": {
+  "w": 512,
+  "from": "apple-touch-icon"
+ },
+ "capitalg.com": {
+  "w": 57,
+  "from": "apple-touch-icon"
+ },
+ "eifo.dk": {
+  "w": 1024,
+  "from": "apple-touch-icon"
+ },
+ "creandum.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "dfjgrowth.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "endeavor.org": {
+  "w": 200,
+  "from": "apple-touch-icon"
+ },
+ "b.capital": {
+  "w": 128,
+  "from": "google"
+ },
+ "crv.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "balderton.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "dcvc.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "emcap.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "evolutionequity.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "eib.org": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "earendil.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "fidelity.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "flourishventures.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "firstmark.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "delltechnologiescapital.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "firstminute.capital": {
+  "w": 512,
+  "from": "apple-touch-icon"
+ },
+ "blackrock.com": {
+  "w": 80,
+  "from": "google"
+ },
+ "forerunnerventures.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "elevationcapital.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "haatch.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "goldmansachs.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "eqtventures.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "eclipse.capital": {
+  "w": 128,
+  "from": "google"
+ },
+ "felicis.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "georgian.io": {
+  "w": 128,
+  "from": "google"
+ },
+ "greenoaks.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "imecxpand.com": {
+  "w": 140,
+  "from": "icon"
+ },
+ "greylock.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "firstround.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "iconiqcapital.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "hummingbird.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "gradient.com": {
+  "w": 88,
+  "from": "google"
+ },
+ "gv.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "insightpartners.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "forbion.com": {
+  "w": 144,
+  "from": "apple-touch-icon"
+ },
+ "kalaari.com": {
+  "w": 192,
+  "from": "icon"
+ },
+ "ipventures.in": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "ivp.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "citi.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "leftlane.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "energyimpactpartners.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "joinef.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "lsip.com": {
+  "w": 558,
+  "from": "apple-touch-icon"
+ },
+ "hitachi-ventures.com": {
+  "w": 300,
+  "from": "apple-touch-icon"
+ },
+ "htgf.de": {
+  "w": 128,
+  "from": "google"
+ },
+ "lilly.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "iqt.org": {
+  "w": 128,
+  "from": "google"
+ },
+ "bvp.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "lakestar.com": {
+  "w": 48,
+  "from": "apple-touch-icon"
+ },
+ "jpmorganchase.com": {
+  "w": 57,
+  "from": "apple-touch-icon"
+ },
+ "lererhippeau.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "jumptrading.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "m12.vc": {
+  "w": 128,
+  "from": "google"
+ },
+ "menlovc.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "m13.co": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "motivepartners.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "lowercarbon.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "m-ventures.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "morganstanley.com": {
+  "w": 196,
+  "from": "icon"
+ },
+ "lsvp.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "kintai.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "northzone.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "madrona.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "lifelineventures.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "mseq.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "nexusvp.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "norwest.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "luxcapital.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "pacecapital.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "paradigm.xyz": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "plugandplaytechcenter.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "quantumlightcapital.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "oasysnow.com": {
+  "w": 2000,
+  "from": "apple-touch-icon"
+ },
+ "plushmiles.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "noshaq.be": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "quantum-systems.com": {
+  "w": 300,
+  "from": "apple-touch-icon"
+ },
+ "premjiinvest.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "quiet.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "peakxv.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "picuscap.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "piventures.in": {
+  "w": 128,
+  "from": "google"
+ },
+ "rainmatter.com": {
+  "w": 55,
+  "from": "google"
+ },
+ "seedstars.com": {
+  "w": 152,
+  "from": "apple-touch-icon"
+ },
+ "ribbitcap.com": {
+  "w": 256,
+  "from": "icon"
+ },
+ "southparkcommons.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "sparkcapital.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "serena.vc": {
+  "w": 80,
+  "from": "google"
+ },
+ "speedinvest.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "tether.io": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "robinhood.com": {
+  "w": 60,
+  "from": "apple-touch-icon"
+ },
+ "squarepeg.vc": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "temasek.com.sg": {
+  "w": 128,
+  "from": "google"
+ },
+ "specialeinvest.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "uncorkcapital.com": {
+  "w": 360,
+  "from": "apple-touch-icon"
+ },
+ "thrivecap.com": {
+  "w": 1200,
+  "from": "apple-touch-icon"
+ },
+ "nrwbank.de": {
+  "w": 128,
+  "from": "google"
+ },
+ "titancapital.vc": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "speedrun.a16z.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "uvcpartners.com": {
+  "w": 256,
+  "from": "apple-touch-icon"
+ },
+ "upfront.com": {
+  "w": 48,
+  "from": "google"
+ },
+ "vistaequitypartners.com": {
+  "w": 270,
+  "from": "apple-touch-icon"
+ },
+ "scribble.vc": {
+  "w": 192,
+  "from": "icon"
+ },
+ "troweprice.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "wing.vc": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "trypetrichor.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "janushenderson.com": {
+  "w": 96,
+  "from": "google"
+ },
+ "usv.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "tigerglobal.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "wallonie-entreprendre.be": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "zoom.com": {
+  "w": 72,
+  "from": "apple-touch-icon"
+ },
+ "sauce.vc": {
+  "w": 128,
+  "from": "google"
+ },
+ "stepstonegroup.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "z47.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "prosperity7vc.com": {
+  "w": 128,
+  "from": "google"
+ },
+ "altimeter.com": {
+  "w": 180,
+  "from": "apple-touch-icon"
+ },
+ "primevp.in": {
+  "w": 128,
+  "from": "google"
  }
 }

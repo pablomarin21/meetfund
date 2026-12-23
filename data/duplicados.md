@@ -5,16 +5,16 @@ Lo genera `build.py` en cada compilación. Los nombres de abajo comparten las mi
 - si son la misma firma: en `same`, `"Nombre que sobra": "Nombre que se queda"`;
 - si son firmas distintas: en `different`, `["Nombre A", "Nombre B"]`, y desaparecen de esta lista.
 
-Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
+Dudosos: 40 grupos. Ya unidos: 270 grafías. Separados a propósito: 24 pares.
 
-- **valor**: Valor Equity Partners (8 rondas; United States) · Valor Capital Group (2 rondas; United States, Brazil) · Valor (1 ronda; United States)
-- **eic**: EIC Fund (7 rondas; Germany, Iceland) · EIC (1 ronda; Iceland) · Fonds EIC (1 ronda; France)
+- **eic**: EIC Fund (7 rondas; Germany, Iceland) · Fonds EIC (1 ronda; France)
 - **d e shaw**: D. E. Shaw & Co (4 rondas; United States) · D. E. Shaw Ventures (3 rondas; United States, United Kingdom)
-- **goldman sachs**: Goldman Sachs Growth Equity (4 rondas; United States) · Goldman Sachs (3 rondas; Brazil, Canada)
 - **morgan stanley**: Morgan Stanley Investment Management (4 rondas; United States, Spain) · Morgan Stanley (3 rondas; United States, Brazil)
+- **goldman sachs**: Goldman Sachs (3 rondas; Brazil, Canada) · Goldman Sachs Growth Equity (3 rondas; United States)
 - **catalyst**: Catalyst Fund (2 rondas; Nigeria, Tanzania) · Catalyst (1 ronda; Brazil) · Catalyst Investors (1 ronda; United States) · Growth Catalyst Investment Company (1 ronda; Saudi Arabia)
-- **mantis**: MANTIS Venture Capital (4 rondas; United States) · Mantis VC (1 ronda; ?)
+- **mantis**: MANTIS Venture Capital (4 rondas; United States) · Mantis VC (1 ronda; United States)
 - **together**: Together Fund (3 rondas; United States, India) · Together Ventures (1 ronda; United Kingdom) · Ventures Together (1 ronda; United Kingdom)
+- **wing**: Wing Venture Capital (4 rondas; United States) · Wing VC (1 ronda; United States)
 - **bdc**: BDC Capital (3 rondas; Canada) · BDC (1 ronda; Canada)
 - **ebrd**: EBRD (3 rondas; Bulgaria, United Kingdom) · EBRD Venture Capital (1 ronda; Poland)
 - **kfw**: KfW (2 rondas; Germany, Switzerland) · KfW Capital (2 rondas; Germany)
@@ -22,9 +22,9 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - **sands**: Sands Capital Ventures (3 rondas; United States, Austria) · Sands Capital (1 ronda; Sweden)
 - **superangel**: SuperAngel (2 rondas; Estonia, United States) · SuperAngel.Fund (2 rondas; United States)
 - **vista**: Vista Equity Partners (3 rondas; United States) · Vista (1 ronda; United States)
+- **a**: A* (1 ronda; United States) · A+ Ventures (1 ronda; United Kingdom) · A.Capital (1 ronda; United States)
 - **diffusion**: Diffusion (2 rondas; United States) · Diffusion Capital Partners (1 ronda; Germany)
 - **hanwha**: Hanwha Asset Management (2 rondas; United States) · Hanwha (1 ronda; United States)
-- **innovation x**: Innovation X (2 rondas; United States) · Innovation X Advisors (1 ronda; United States)
 - **j p morgan**: J.P. Morgan Growth Equity Partners (2 rondas; United States) · J.P. Morgan Asset Management (1 ronda; United States)
 - **keen**: Keen Venture Partners (2 rondas; Germany, France) · Keen (1 ronda; Germany)
 - **stargazer**: Stargazer Fund (2 rondas; India) · Stargazer (1 ronda; India)
@@ -34,7 +34,7 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - **axian**: Axian (1 ronda; ?) · Axian Investment Partners (1 ronda; United States)
 - **blue lion**: Blue Lion (1 ronda; United States) · Blue Lion Global (1 ronda; United Kingdom)
 - **bradesco**: Bradesco (1 ronda; Uruguay) · Bradesco Venture Capital (1 ronda; Brazil)
-- **carbon**: Carbon (1 ronda; ?) · Carbon Equity (1 ronda; Germany)
+- **carbon**: Carbon (1 ronda; Belgium) · Carbon Equity (1 ronda; Germany)
 - **drw**: DRW (1 ronda; France) · DRW Venture Capital (1 ronda; United States)
 - **future energy**: Future Energy Ventures (1 ronda; United States) · Future Energy Ventures (FEV) (1 ronda; Italy)
 - **golub**: Golub Capital (1 ronda; United States) · Golub Growth (1 ronda; Canada)
@@ -45,7 +45,6 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - **meritech**: Meritech (1 ronda; France) · Meritech Capital Partners (1 ronda; United States)
 - **mirae**: Mirae Asset Capital (1 ronda; United States) · Mirae Asset Venture Investments (1 ronda; India)
 - **propel**: Propel Capital (1 ronda; Sweden) · Propel Venture Partners (1 ronda; Brazil)
-- **research**: Capital Research (1 ronda; Sweden) · Capital Research Global Investors (1 ronda; United States)
 - **sprout**: Sprout Fund (1 ronda; Canada) · Sprout Venture Partners (1 ronda; India)
 - **xyz**: XYZ (1 ronda; United Kingdom) · XYZ Venture Capital (1 ronda; United States)
 
@@ -55,7 +54,7 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - 20VC ← Twenty Minute VC
 - 2100 Ventures ← 2100
 - 3i Partners ← VC 3i Partners
-- a16z speedrun ← a16z Speedrun
+- a16z speedrun ← Andreessen Horowitz Speedrun · a16z Speedrun
 - Abstract ← Abstract Ventures
 - Abu Dhabi Investment Authority (ADIA) ← ADIA
 - Accion Ventures ← Accion
@@ -68,6 +67,7 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Alpha Wave Global ← Alpha Wave
 - Altimeter Capital ← Altimeter
 - Amplify Partners ← Amplify · Amplify Capital
+- Andreessen Horowitz ← a16z
 - ARCH Venture Partners ← Arch Venture Partners
 - Archangel ← Archangel Ventures
 - ARCHIV ← Archiv
@@ -78,7 +78,7 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Avenir ← Avenir Growth Capital
 - BAI capital ← BAI Capital
 - Balderton Capital ← Balderton
-- BDC Thrive Venture Fund ← BDC Capital Thrive Fund
+- BDC Thrive Venture Fund ← BDC Capital Thrive Fund · Business Development Bank of Canada Thrive Fund
 - Benchmark ← Benchmark Capital
 - Berkeley SkyDeck Fund ← Berkeley SkyDeck
 - Beyond Seed ← BeyondSeed
@@ -88,17 +88,21 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - BluStone Capital ← BluStone
 - Bond ← BOND
 - Boost VC ← Boost
+- Bosch Ventures ← Robert Bosch Venture Capital GmbH
 - Bpifrance ← BPI France · BPIFrance
 - Breega ← BREEGA
 - Bright Pixel Capital ← Bright Pixel
 - Bynd Venture Capital ← Bynd
 - Cambium Capital Partners ← Cambium Capital
+- Capital Research Global Investors ← Capital Research
 - CapitalG ← Capital G
 - Capnamic Ventures ← Capnamic
 - CDP Venture Capital ← CDP Venture Capital SGR · CDP Venture Capital Sgr
+- CIBC ← Canadian Imperial Bank of Commerce
 - Citi Ventures ← Citi
 - Clearlake Capital Group ← Clearlake · Clearlake Capital
 - Cloudberry Ventures ← Cloudberry VC
+- Coatue ← Coatue Management
 - Costanoa Ventures ← Costanoa
 - Council ← Council Capital
 - Crane Venture Partners ← Crane Ventures
@@ -111,17 +115,18 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Drysdale Ventures ← Drysdale
 - e2vc ← E2VC
 - EBRD ← European Bank for Reconstruction and Development (EBRD)
-- EIC Fund ← European Innovation Council (EIC) Fund · European Innovation Council Fund (EIC Fund)
+- EIC Fund ← EIC · European Innovation Council (EIC) Fund · European Innovation Council Fund (EIC Fund)
 - elea ← Elea
-- Eli Lilly ← Eli Lilly and Company
 - Eniac Ventures ← ENIAC Ventures · Eniac
 - Enrission India Capital ← ENRISSION INDIA CAPITAL · Enrission India Capital Inc
 - Entree Capital ← Entrée Capital
+- Entrepreneurs First ← Entrepreneur First
 - Essence VC ← Essence
+- European Investment Bank ← EIB
 - European Investment Fund ← EIF · European Investment Fund (EIF)
 - f7 Ventures ← F7 Ventures
 - FEN Ventures ← Fen Ventures
-- Fidelity ← Fidelity Management
+- Fidelity ← Fidelity Management · Fidelity Management & Research Company
 - FirstMark ← FirstMark Capital
 - Firstminute Capital ← firstminute capital
 - FIRSTPICK VC ← FirstPick
@@ -133,7 +138,7 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Forward One ← FORWARD.one
 - Foundry Ventures ← Foundry Group
 - Genesis Ventures ← Genesis
-- Google Ventures ← Google
+- Google Ventures ← GV · Google
 - Great Wave Ventures ← Great Wave
 - Greylock ← Greylock Partners
 - Haatch ← Haatch Ventures
@@ -143,24 +148,27 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - High-Tech Gründerfonds ← HTGF · High-Tech Gründerfonds (HTGF)
 - Hitachi Ventures ← Hitachi
 - Hummingbird Ventures ← Hummingbird
-- HV ← HV Capital
+- HV Capital ← HV
 - Hyderabad Angels ← Hyderabad Angels Fund
 - IAG Capital Partners ← IAG Capital
 - ICONIQ Capital ← ICONIQ · ICONIQ Growth · Iconiq
 - ifMagic Ventures ← IfMagic Ventures
+- In-Q-Tel ← IQT
 - Index Ventures ← Index
+- Inflection Point Ventures ← IPV
 - Info Edge Ventures ← Info Edge · Info Edge Group · InfoEdge Ventures
-- Innovation X ← Innovation X Capital
+- Innovation X ← Innovation X Advisors · Innovation X Capital
 - Inovo VC ← Inovo.vc
 - Insight Partners ← Insight Venture Partners
 - Intel Capital ← Intel
 - Interlagos Capital ← Interlagos
 - International Finance Corporation ← International Finance Corporation (IFC)
 - ISAI ← Isai
-- ISV Capital ← ISV
+- ISV Capital ← ISV · Indian Silicon Valley Capital
 - Janus Henderson Investors ← Janus Henderson
+- JPMorganChase ← JP Morgan · JPMorgan Chase & Co
 - Jump Trading ← Jump Trading LLC
-- Kindred ← Kindred Ventures
+- Kindred Ventures ← Kindred
 - King River Capital ← King River
 - Labcorp Venture Fund ← LabCorp Venture Fund
 - Lattice Capital ← Lattice
@@ -174,8 +182,10 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Long Journey Ventures ← Long Journey
 - Long View Ventures ← Longview Ventures
 - Lux Capital ← Lux Capital Management, LLC
+- M12 ← M12 – Microsoft's Venture Fund
 - Madrona ← Madrona Venture Group
 - Main Sequence ← Main Sequence Ventures
+- Manipal Education & Medical Group ← MEMG
 - Marlinspike Capital ← Marlinspike
 - Maven 11 Capital ← Maven 11
 - Maverick Ventures ← Maverick Capital
@@ -250,9 +260,12 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Streamlined Ventures ← Streamlined
 - SuperAngel ← Superangel
 - Sure Valley Ventures ← Sure Valley Ventures (SVV)
+- SV Angel ← SV Angels
 - SWEN Blue Ocean 2 ← Swen Blue Ocean 2
+- T. Rowe Price ← T. Rowe Price Associates
 - Tether ← Tether Capital · Tether Ventures
 - Tiger Global Management ← Tiger Global
+- Tiny Supercomputer Investment Company ← TSIC
 - TIRESIAS Angels ← Tiresias Angels
 - Titan Capital ← Titan Ventures
 - TLcom Capital Partners ← TLCOM
@@ -300,3 +313,9 @@ Dudosos: 41 grupos. Ya unidos: 248 grafías. Separados a propósito: 24 pares.
 - Tribe Capital ≠ Tribe Global Ventures
 - Valor Capital Group ≠ Valor Equity Partners
 - Virta Equity ≠ Virta Ventures
+
+## Rondas que podrían ser la misma
+
+El mismo nombre (o uno dentro del otro) con un importe parecido, o el mismo importe y tres inversores en común, a menos de 45 días. Si son la misma, se anota en `OVERRIDE` de build.py: `<id>: dict(same_as=<id>)`.
+
+Ninguna.

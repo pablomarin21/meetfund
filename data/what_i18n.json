@@ -2590,11 +2590,11 @@
 "pt": "Marca de calçados projetando sapatos confortáveis para mulheres em tamanhos estendidos."
 },
 "395": {
-"es": "Automatiza flujos de trabajo de atencion medica usando IA de agentes.",
-"fr": "Automatise les flux de travail des soins de sante en utilisant l'IA agentic.",
-"de": "Automatisiert Gesundheitsarbeitsablaufe mit agentenbasierter KI.",
+"es": "Automatiza flujos de trabajo sanitarios con agentes de IA.",
+"fr": "Automatise les flux de travail de santé avec des agents d'IA.",
+"de": "Automatisiert Arbeitsabläufe im Gesundheitswesen mit KI-Agenten.",
 "it": "Automatizza i flussi di lavoro sanitari utilizzando IA agentiva.",
-"pt": "Automatiza fluxos de trabalho de assistencia medica usando IA agentic."
+"pt": "Automatiza fluxos de trabalho de saúde com agentes de IA."
 },
 "396": {
 "es": "Plataforma de gestión de infraestructura que sirve como sistema de registro para redes y centros de datos.",
@@ -2632,109 +2632,123 @@
 "pt": "Plataforma K-12 de segurança e frequência que usa toques de ID de aluno para automatizar presença e permissões de corredor."
 },
 "397": {
-"es": "Laboratorio de IA que construye agentes para investigacion y analisis.",
-"fr": "Laboratoire d'IA construisant des agents pour la recherche et l'analyse.",
-"de": "KI-Labor, das Agenten fur Forschung und Analyse entwickelt.",
+"es": "Laboratorio de IA que crea agentes para investigación y análisis.",
+"fr": "Laboratoire d'IA qui conçoit des agents pour la recherche et l'analyse.",
+"de": "KI-Labor, das Agenten für Forschung und Analyse entwickelt.",
 "it": "Laboratorio di IA che costruisce agenti per la ricerca e l'analisi.",
-"pt": "Laboratorio de IA construindo agentes para pesquisa e analise."
+"pt": "Laboratório de IA que cria agentes para investigação e análise."
 },
 "397.1": {
-"es": "Servicio de entrega autonoma por drones para logistica rapida.",
+"es": "Servicio de entrega autónoma con drones para logística rápida.",
 "fr": "Service de livraison autonome par drones pour la logistique rapide.",
-"de": "Autonomer Drohnenlieferdienst fur schnelle Logistik.",
+"de": "Autonomer Drohnenlieferdienst für schnelle Logistik.",
 "it": "Servizio di consegna autonoma con droni per logistica rapida.",
-"pt": "Servico de entrega autonoma por drones para logistica rapida."
+"pt": "Serviço de entrega autónoma por drones para logística rápida."
 },
 "397.2": {
-"es": "Desarrolla sistemas autonomos impulsados por IA para defensa.",
-"fr": "Developpe des systemes autonomes alimentes par l'IA pour la defense.",
-"de": "Entwickelt KI-gesteuerte autonome Systeme fur Verteidigung.",
+"es": "Desarrolla sistemas autónomos con IA para defensa.",
+"fr": "Développe des systèmes autonomes fondés sur l'IA pour la défense.",
+"de": "Entwickelt KI-gesteuerte autonome Systeme für die Verteidigung.",
 "it": "Sviluppa sistemi autonomi alimentati da IA per la difesa.",
-"pt": "Desenvolve sistemas autonomos alimentados por IA para defesa."
+"pt": "Desenvolve sistemas autónomos com IA para defesa."
 },
 "397.3": {
-"es": "Desarrolla tecnologia satelital para espacio y comunicaciones.",
-"fr": "Developpe la technologie satellitaire pour l'espace et les communications.",
-"de": "Entwickelt Satellitentechnologie fur Weltraum und Kommunikation.",
+"es": "Desarrolla tecnología de satélites para el espacio y las comunicaciones.",
+"fr": "Développe des technologies satellitaires pour l'espace et les communications.",
+"de": "Entwickelt Satellitentechnologie für Raumfahrt und Kommunikation.",
 "it": "Sviluppa tecnologia satellitare per lo spazio e le comunicazioni.",
-"pt": "Desenvolve tecnologia satelital para espaco e comunicacoes."
+"pt": "Desenvolve tecnologia de satélites para o espaço e as comunicações."
 },
 "397.4": {
-"es": "Desarrolla sistemas de automatizacion industrial y robotica.",
-"fr": "Developpe l'automatisation industrielle et les systemes robotiques.",
+"es": "Desarrolla sistemas de automatización industrial y robótica.",
+"fr": "Développe des systèmes d'automatisation industrielle et de robotique.",
 "de": "Entwickelt industrielle Automatisierung und Robotersysteme.",
 "it": "Sviluppa sistemi di automazione industriale e robotica.",
-"pt": "Desenvolve automacao industrial e sistemas roboticos."
+"pt": "Desenvolve automação industrial e sistemas robóticos."
 },
 "397.5": {
-"es": "Desarrolla modelos de aprendizaje automatico e infraestructura de IA.",
-"fr": "Developpe des modeles d'apprentissage automatique et une infrastructure d'IA.",
+"es": "Desarrolla modelos de aprendizaje automático e infraestructura de IA.",
+"fr": "Développe des modèles d'apprentissage automatique et une infrastructure d'IA.",
 "de": "Entwickelt Machine-Learning-Modelle und KI-Infrastruktur.",
 "it": "Sviluppa modelli di apprendimento automatico e infrastruttura IA.",
-"pt": "Desenvolve modelos de aprendizado de maquina e infraestrutura de IA."
+"pt": "Desenvolve modelos de aprendizagem automática e infraestrutura de IA."
 },
 "397.6": {
-"es": "Desarrolla computacion resistente al espacio para operaciones satelitales.",
-"fr": "Developpe l'informatique resiliente a l'espace pour les operations spatiales.",
-"de": "Entwickelt raumresistente Datenverarbeitung fur Satellitenbetrieb.",
-"it": "Sviluppa computazione resiliente allo spazio per operazioni satellitari.",
-"pt": "Desenvolve computacao resiliente ao espaco para operacoes satelitais."
+"es": "Desarrolla computación resistente al espacio para operar satélites.",
+"fr": "Développe une informatique résistante à l'espace pour les opérations satellitaires.",
+"de": "Entwickelt weltraumtaugliche Rechentechnik für den Satellitenbetrieb.",
+"it": "Sviluppa sistemi di calcolo resistenti all'ambiente spaziale per i satelliti.",
+"pt": "Desenvolve computação resistente ao espaço para operações de satélites."
 },
 "397.7": {
-"es": "Desarrolla soluciones de software para operaciones comerciales.",
-"fr": "Developpe des solutions logicielles pour les operations commerciales.",
-"de": "Entwickelt Softwarelosungen fur Geschaftsablaufe.",
+"es": "Desarrolla soluciones de software para operaciones de negocio.",
+"fr": "Développe des solutions logicielles pour les opérations des entreprises.",
+"de": "Entwickelt Softwarelösungen für Geschäftsabläufe.",
 "it": "Sviluppa soluzioni software per le operazioni aziendali.",
-"pt": "Desenvolve solucoes de software para operacoes comerciais."
+"pt": "Desenvolve soluções de software para operações empresariais."
 },
 "397.8": {
-"es": "Proporciona agentes de ventas con IA para automatizacion empresarial.",
+"es": "Ofrece agentes de ventas con IA para automatizar empresas.",
 "fr": "Fournit des agents de vente IA pour l'automatisation commerciale.",
-"de": "Bietet KI-Verkaufsagenten fur Geschaftsautomation.",
+"de": "Bietet KI-Verkaufsagenten für die Automatisierung im Vertrieb.",
 "it": "Fornisce agenti di vendita IA per l'automazione aziendale.",
-"pt": "Fornece agentes de vendas com IA para automacao empresarial."
+"pt": "Fornece agentes de vendas com IA para automação empresarial."
 },
 "397.9": {
-"es": "Desarrolla terapeuticas de oncologia de precision para el cancer.",
-"fr": "Developpe des therapeutiques oncologiques de precision.",
-"de": "Entwickelt prazisions-onkologische Therapeutika.",
-"it": "Sviluppa terapeutiche oncologiche di precisione.",
-"pt": "Desenvolve terapeuticas oncologicas de precisao."
+"es": "Desarrolla medicamentos contra el cáncer, empezando por el mieloma múltiple.",
+"fr": "Développe des médicaments contre le cancer, en commençant par le myélome multiple.",
+"de": "Entwickelt Krebsmedikamente, zunächst gegen das multiple Myelom.",
+"it": "Sviluppa farmaci contro il cancro, a partire dal mieloma multiplo.",
+"pt": "Desenvolve medicamentos contra o cancro, a começar pelo mieloma múltiplo."
 },
 "397.10": {
-"es": "Desarrolla proceso para convertir oxidos de metales en metales criticos.",
-"fr": "Developpe un procede pour convertir les oxydes metalliques en metaux critiques.",
+"es": "Desarrolla un proceso para convertir óxidos metálicos en metales críticos.",
+"fr": "Développe un procédé pour convertir les oxydes métalliques en métaux critiques.",
 "de": "Entwickelt Verfahren zur Umwandlung von Metalloxiden in kritische Metalle.",
 "it": "Sviluppa processo per convertire ossidi metallici in metalli critici.",
-"pt": "Desenvolve processo para converter oxidos de metais em metais criticos."
+"pt": "Desenvolve um processo para converter óxidos metálicos em metais críticos."
 },
 "397.11": {
-"es": "Construye infraestructura de IA para procesamiento de datos y aprendizaje automatico.",
-"fr": "Construit une infrastructure d'IA pour le traitement des donnees et l'apprentissage automatique.",
-"de": "Baut KI-Infrastruktur fur Datenverarbeitung und maschinelles Lernen.",
-"it": "Costruisce infrastruttura IA per l'elaborazione dei dati e il machine learning.",
-"pt": "Constroi infraestrutura de IA para processamento de dados e aprendizado de maquina."
+"es": "Diseña y opera sistemas de computación para la inferencia de IA.",
+"fr": "Conçoit et exploite des systèmes de calcul pour l'inférence IA.",
+"de": "Entwirft und betreibt Rechensysteme für KI-Inferenz.",
+"it": "Progetta e gestisce sistemi di calcolo per l'inferenza IA.",
+"pt": "Concebe e opera sistemas de computação para inferência de IA."
 },
 "397.12": {
-"es": "Proporciona capacidad de computo e infraestructura para cargas de trabajo de IA.",
-"fr": "Fournit une capacite de calcul et une infrastructure pour les charges de travail IA.",
-"de": "Bietet Rechenkapazitat und Infrastruktur fur KI-Workloads.",
-"it": "Fornisce capacita di calcolo e infrastruttura per carichi di lavoro IA.",
-"pt": "Fornece capacidade de computacao e infraestrutura para cargas de trabalho de IA."
+"es": "Ofrece capacidad de cómputo e infraestructura para cargas de trabajo de IA.",
+"fr": "Fournit une capacité de calcul et une infrastructure pour les charges de travail IA.",
+"de": "Bietet Rechenkapazität und Infrastruktur für KI-Workloads.",
+"it": "Fornisce capacità di calcolo e infrastruttura per carichi di lavoro IA.",
+"pt": "Fornece capacidade de computação e infraestrutura para cargas de trabalho de IA."
 },
 "397.13": {
-"es": "Proporciona plataforma de IA para construir agentes autonomos especializados.",
-"fr": "Fournit une plateforme d'IA pour construire des agents autonomes specialises.",
+"es": "Plataforma de IA para crear agentes autónomos especializados.",
+"fr": "Plateforme d'IA pour créer des agents autonomes spécialisés.",
 "de": "Bietet KI-Plattform zur Erstellung spezialisierter autonomer Agenten.",
 "it": "Fornisce piattaforma IA per costruire agenti autonomi specializzati.",
-"pt": "Fornece plataforma de IA para construir agentes autonomos especializados."
+"pt": "Plataforma de IA para criar agentes autónomos especializados."
 },
 "397.14": {
-"es": "Desarrolla modelo de fundacion para aprendizaje y autonomia de robots.",
-"fr": "Developpe un modele de fondation pour l'apprentissage et l'autonomie des robots.",
-"de": "Entwickelt Grundmodell fur Roboter-Lernen und Autonomie.",
-"it": "Sviluppa modello di fondazione per l'apprendimento e l'autonomia dei robot.",
-"pt": "Desenvolve modelo de fundacao para aprendizado e autonomia de robos."
+"es": "Crea un modelo del mundo que hace de cerebro para robots.",
+"fr": "Développe un modèle du monde qui sert de cerveau aux robots.",
+"de": "Entwickelt ein Weltmodell, das Robotern als Gehirn dient.",
+"it": "Sviluppa un modello del mondo che fa da cervello ai robot.",
+"pt": "Desenvolve um modelo do mundo que serve de cérebro a robôs."
+},
+"397.15": {
+"es": "Desarrolla modelos y productos de IA, entre ellos ChatGPT.",
+"fr": "Développe des modèles et des produits d'IA, dont ChatGPT.",
+"de": "Entwickelt KI-Modelle und -Produkte, darunter ChatGPT.",
+"it": "Sviluppa modelli e prodotti di IA, tra cui ChatGPT.",
+"pt": "Desenvolve modelos e produtos de IA, entre eles o ChatGPT."
+},
+"397.16": {
+"es": "Plataforma para crear agentes de IA que atienden a los clientes.",
+"fr": "Plateforme pour créer des agents d'IA dédiés au service client.",
+"de": "Plattform für den Bau von KI-Agenten im Kundenservice.",
+"it": "Piattaforma per creare agenti di IA per il servizio clienti.",
+"pt": "Plataforma para criar agentes de IA de atendimento ao cliente."
 },
 "398": {
 "es": "Plataforma de telecomunicaciones con IA que proporciona APIs de teléfono, SMS y voz para agentes.",
@@ -3332,11 +3346,11 @@
 "pt": "Plataforma de monitoramento e resolução de incidentes alimentada por IA."
 },
 "410.4": {
-"es": "Servicios de ciberseguridad impulsados por IA.",
-"fr": "Services de cybersécurité alimentés par l'IA.",
-"de": "KI-gestützte Cybersicherheitsdienste.",
-"it": "Servizi di sicurezza informatica basati su IA.",
-"pt": "Serviços de cibersegurança alimentados por IA."
+"es": "Servicio gestionado de ciberseguridad con agentes de IA y expertos.",
+"fr": "Service managé de cybersécurité mêlant agents d'IA et experts.",
+"de": "Verwalteter Cybersicherheitsdienst mit KI-Agenten und Fachleuten.",
+"it": "Servizio gestito di cybersicurezza con agenti di IA ed esperti.",
+"pt": "Serviço gerido de cibersegurança com agentes de IA e especialistas."
 },
 "410.5": {
 "es": "Plataforma de IA para suscripción de seguros comerciales.",
@@ -4074,11 +4088,11 @@
 "pt": "Desenvolve modelos de IA e infraestrutura."
 },
 "435.14": {
-"es": "Desarrolla tecnología avanzada de reactores nucleares.",
-"fr": "Développe la technologie avancée des réacteurs nucléaires.",
-"de": "Entwickelt fortschrittliche Kernreaktortechnologie.",
-"it": "Sviluppa tecnologia avanzata di reattori nucleari.",
-"pt": "Desenvolve tecnologia avançada de reatores nucleares."
+"es": "Desarrolla reactores nucleares de agua pesada que usan uranio sin enriquecer.",
+"fr": "Développe des réacteurs nucléaires à eau lourde alimentés à l'uranium non enrichi.",
+"de": "Entwickelt Schwerwasserreaktoren, die mit nicht angereichertem Uran laufen.",
+"it": "Sviluppa reattori nucleari ad acqua pesante alimentati con uranio non arricchito.",
+"pt": "Desenvolve reatores nucleares de água pesada que usam urânio não enriquecido."
 },
 "435.15": {
 "es": "Desarrolla tecnología de salud y medicina.",
@@ -4102,46 +4116,46 @@
 "pt": "Desenvolve tecnologia robótica."
 },
 "435.18": {
-"es": "Desarrolla modelos de base de robots.",
-"fr": "Développe des modèles de base de robots.",
-"de": "Entwickelt Robot-Grundmodelle.",
-"it": "Sviluppa modelli di base per robot.",
-"pt": "Desenvolve modelos de base de robôs."
+"es": "Modelo fundacional que funciona en robots de distintos fabricantes.",
+"fr": "Modèle de fondation qui fonctionne sur les robots de différents fabricants.",
+"de": "Basismodell, das auf Robotern verschiedener Hersteller läuft.",
+"it": "Modello di base che funziona su robot di produttori diversi.",
+"pt": "Modelo de base que funciona em robôs de diferentes fabricantes."
 },
 "435.19": {
-"es": "Opera en movilidad y logística.",
-"fr": "Opère dans la mobilité et la logistique.",
-"de": "Ist in Mobilität und Logistik tätig.",
-"it": "Opera nella mobilità e nella logistica.",
-"pt": "Atua em mobilidade e logística."
+"es": "Gestiona flotas de vehículos para conductores y servicios autónomos en ciudades de EE. UU.",
+"fr": "Gère des flottes de véhicules pour chauffeurs et services autonomes dans des villes américaines.",
+"de": "Betreibt Fahrzeugflotten für Fahrer und autonome Dienste in US-Städten.",
+"it": "Gestisce flotte di veicoli per autisti e servizi autonomi in città statunitensi.",
+"pt": "Gere frotas de veículos para condutores e serviços autónomos em cidades dos EUA."
 },
 "435.20": {
-"es": "Proporciona optimización geográfica impulsada por IA.",
-"fr": "Fournit une optimisation géographique alimentée par l'IA.",
-"de": "Bietet KI-gestützte geografische Optimierung.",
-"it": "Fornisce ottimizzazione geografica basata su IA.",
-"pt": "Fornece otimização geográfica impulsionada por IA."
+"es": "Mide y mejora cómo aparecen las marcas en las respuestas de los asistentes de IA.",
+"fr": "Mesure et améliore la présence des marques dans les réponses des assistants IA.",
+"de": "Misst und verbessert, wie Marken in den Antworten von KI-Assistenten erscheinen.",
+"it": "Misura e migliora la presenza dei marchi nelle risposte degli assistenti IA.",
+"pt": "Mede e melhora a forma como as marcas surgem nas respostas dos assistentes de IA."
 },
 "435.21": {
-"es": "Plataforma de software para empresas.",
-"fr": "Plateforme logicielle pour les entreprises.",
-"de": "Softwareplattform für Unternehmen.",
-"it": "Piattaforma software per imprese.",
-"pt": "Plataforma de software para empresas."
+"es": "Demuestra matemáticamente que un programa hace lo que debe.",
+"fr": "Prouve mathématiquement qu'un logiciel fait ce qu'il doit faire.",
+"de": "Beweist mathematisch, dass Software tut, was sie soll.",
+"it": "Dimostra matematicamente che un software fa ciò che deve.",
+"pt": "Prova matematicamente que um programa faz o que deve."
 },
 "435.22": {
-"es": "Startup de software y tecnología.",
-"fr": "Startup logiciel et technologie.",
-"de": "Software- und Technologie-Startup.",
-"it": "Startup di software e tecnologia.",
-"pt": "Startup de software e tecnologia."
+"es": "Agentes de IA que asumen tareas de empresa de semanas o meses.",
+"fr": "Agents d'IA qui prennent en charge des tâches d'entreprise durant des semaines ou des mois.",
+"de": "KI-Agenten für Geschäftsaufgaben, die Wochen oder Monate dauern.",
+"it": "Agenti di IA che svolgono compiti aziendali lunghi settimane o mesi.",
+"pt": "Agentes de IA que assumem tarefas empresariais de semanas ou meses."
 },
 "435.23": {
-"es": "Desarrolla tecnología de IA.",
-"fr": "Développe la technologie de l'IA.",
-"de": "Entwickelt KI-Technologie.",
-"it": "Sviluppa tecnologia di IA.",
-"pt": "Desenvolve tecnologia de IA."
+"es": "Plataforma de servicios jurídicos centrada en el cumplimiento y los clientes.",
+"fr": "Plateforme de services juridiques axée sur la conformité et les clients.",
+"de": "Plattform für Rechtsdienstleistungen mit Fokus auf Compliance und Mandanten.",
+"it": "Piattaforma di servizi legali incentrata su conformità e clienti.",
+"pt": "Plataforma de serviços jurídicos centrada na conformidade e nos clientes."
 },
 "435.24": {
 "es": "Desarrolla tecnología de salud.",
@@ -7617,17 +7631,17 @@
 },
 "545": {
 "es": "Proporciona base de datos e infraestructura de datos para agentes de IA.",
-"fr": "Fournit une base de donnees et une infrastructure de donnees pour les agents d'IA.",
-"de": "Bietet Datenbank und Dateninfrastruktur fur KI-Agenten.",
+"fr": "Fournit une base de données et une infrastructure de données pour les agents d'IA.",
+"de": "Bietet Datenbank und Dateninfrastruktur für KI-Agenten.",
 "it": "Fornisce database e infrastruttura di dati per agenti IA.",
 "pt": "Fornece banco de dados e infraestrutura de dados para agentes de IA."
 },
 "546": {
-"es": "Desarrolla pequenos reactores nucleares modulares para generacion de electricidad.",
-"fr": "Developpe de petits reacteurs nucleaires modulaires pour la generation d'electricite.",
+"es": "Desarrolla pequeños reactores nucleares modulares para generar electricidad.",
+"fr": "Développe de petits réacteurs nucléaires modulaires pour produire de l'électricité.",
 "de": "Entwickelt kleine modulare Kernreaktoren zur Stromerzeugung.",
-"it": "Sviluppa piccoli reattori nucleari modulari per la generazione di elettricita.",
-"pt": "Desenvolve pequenos reatores nucleares modulares para geracao de eletricidade."
+"it": "Sviluppa piccoli reattori nucleari modulari per produrre elettricità.",
+"pt": "Desenvolve pequenos reatores nucleares modulares para gerar eletricidade."
 },
 "547": {
 "es": "Startup de seguridad de agentes de IA empresariales con seguridad y gobernanza de IA.",
@@ -8001,11 +8015,11 @@
 "pt": "Plataforma de financiamento da cadeia de suprimentos fornecendo capital de giro através de factoring e crédito."
 },
 "601": {
-"es": "Conecta instituciones financieras con infraestructura de recibos de tarjetas.",
-"fr": "Connecte les institutions financieres avec une infrastructure de creances de cartes.",
+"es": "Conecta entidades financieras con la infraestructura de cobros de tarjetas.",
+"fr": "Connecte les institutions financières à une infrastructure de créances de cartes.",
 "de": "Verbindet Finanzinstitute mit einer Kartenforderungsinfrastruktur.",
 "it": "Collega le istituzioni finanziarie con l'infrastruttura dei crediti su carte.",
-"pt": "Conecta instituicoes financeiras com infraestrutura de recebiveis de cartoes."
+"pt": "Liga instituições financeiras a uma infraestrutura de recebíveis de cartões."
 },
 "602": {
 "es": "Plataforma de IA que entrena estudiantes en habilidades prácticas mediante retroalimentación y detección de errores.",
@@ -8694,8 +8708,8 @@
 "pt": "Desenvolve tecnologia de conclusão para poços geotérmicos em temperaturas extremas."
 },
 "697": {
-"es": "Plataforma impulsada por IA para predecir picos de demanda energetica y reducir costos.",
-"fr": "Plateforme pilotee par l'IA pour predire les pics d'energie et reduire les couts.",
+"es": "Plataforma con IA para predecir los picos de demanda energética y reducir costes.",
+"fr": "Plateforme pilotée par l'IA pour prédire les pics d'énergie et réduire les coûts.",
 "de": "KI-gesteuerte Plattform zur Vorhersage von Energiespitzen und Kostensenkung.",
 "it": "Piattaforma basata sull'IA per prevedere i picchi energetici e ridurre i costi.",
 "pt": "Plataforma orientada por IA para prever picos de energia e reduzir custos."
@@ -8876,11 +8890,11 @@
 "pt": "Desenvolve capacidades anti-drone e tecnologia de defesa aérea."
 },
 "724": {
-"es": "Plataforma de automatización miniaturizada para edición de genes usando microfluidica digital.",
+"es": "Plataforma de automatización miniaturizada para edición de genes con microfluídica digital.",
 "fr": "Plateforme d'automatisation miniaturisée pour l'édition de gènes utilisant la microfluidique numérique.",
 "de": "Miniaturisierte Automatisierungsplattform für Genbearbeitung mit digitaler Mikrofluidik.",
 "it": "Piattaforma di automazione miniaturizzata per l'editing genetico utilizzando microfluidica digitale.",
-"pt": "Plataforma de automação miniaturizada para edição de genes usando microfluidica digital."
+"pt": "Plataforma de automação miniaturizada para edição de genes com microfluídica digital."
 },
 "725": {
 "es": "Facilidad de crédito para cuentas por cobrar de tarjetas de crédito a través de asociación con cooperativas de crédito.",
@@ -9702,11 +9716,11 @@
 "pt": "Infraestrutura bancária nativa em nuvem com integração de IA para instituições financeiras."
 },
 "844": {
-"es": "Construye productos de inversion conformes a la Sharia para inversores minoristas.",
-"fr": "Construit des produits d'investissement conformes a la Charia pour les investisseurs.",
-"de": "Entwickelt Scharia-konforme Anlageprodukte fur Einzelinvestoren.",
+"es": "Crea productos de inversión conformes a la sharía para minoristas y pymes.",
+"fr": "Crée des produits d'investissement conformes à la charia pour particuliers et PME.",
+"de": "Entwickelt schariakonforme Anlageprodukte für Privatanleger und KMU.",
 "it": "Costruisce prodotti di investimento conformi alla Sharia per investitori al dettaglio.",
-"pt": "Constroi produtos de investimento conforme a Sharia para investidores de varejo."
+"pt": "Cria produtos de investimento conformes à Sharia para particulares e PME."
 },
 "845": {
 "es": "Plataforma tecnológica que integra alojamiento y servicios para trabajadores de cuello azul.",
@@ -9731,10 +9745,10 @@
 },
 "848": {
 "es": "Infraestructura de datos con IA para acceder y consultar datos de la industria alimentaria.",
-"fr": "Infrastructure de donnees alimentee par l'IA pour acceder aux donnees alimentaires.",
-"de": "KI-gestutzte Dateninfrastruktur fur den Zugriff auf Lebensmitteldaten.",
+"fr": "Infrastructure de données fondée sur l'IA pour accéder aux données du secteur alimentaire.",
+"de": "KI-gestützte Dateninfrastruktur für den Zugriff auf Daten der Lebensmittelbranche.",
 "it": "Infrastruttura di dati basata su IA per accedere ai dati dell'industria alimentare.",
-"pt": "Infraestrutura de dados com IA para acessar dados da industria alimentar."
+"pt": "Infraestrutura de dados com IA para consultar dados da indústria alimentar."
 },
 "849": {
 "es": "Empresa de tecnología profunda que desarrolla soluciones de IA, robótica y sistemas autónomos.",
@@ -9926,11 +9940,11 @@
 "pt": "Marca de padaria e bolos de celebração operando dark stores e cozinhas compartilhadas."
 },
 "876": {
-"es": "Opera estudios de fitness estilo libre basados en vecindarios con clases dirigidas.",
-"fr": "Exploite des studios de fitness freestyle bases sur les quartiers avec des cours guides.",
+"es": "Gestiona estudios de fitness de barrio con clases guiadas de estilo libre.",
+"fr": "Exploite des studios de fitness freestyle de quartier avec des cours guidés.",
 "de": "Betreibt nachbarschaftsbasierte Freestyle-Fitnessstudios mit angeleiteten Kursen.",
 "it": "Gestisce studi di fitness freestyle basati nel quartiere con lezioni guidate.",
-"pt": "Opera estudios de fitness freestyle baseados em vizinhancas com aulas orientadas."
+"pt": "Gere estúdios de fitness freestyle de bairro com aulas orientadas."
 },
 "877": {
 "es": "Fabrica juguetes educativos y productos de aprendizaje para niños.",
@@ -11739,11 +11753,11 @@
 "pt": "Opera um serviço de comércio rápido para saúde."
 },
 "889.6": {
-"es": "Desarrolla aplicaciones de IA.",
-"fr": "Développe des applications d'IA.",
-"de": "Entwickelt KI-Anwendungen.",
-"it": "Sviluppa applicazioni di IA.",
-"pt": "Desenvolve aplicações de IA."
+"es": "Encuentra los compromisos adquiridos por correo y hace el trabajo.",
+"fr": "Repère les engagements pris par e-mail et fait le travail.",
+"de": "Findet Zusagen in E-Mails und erledigt die Arbeit.",
+"it": "Trova gli impegni presi via email e svolge il lavoro.",
+"pt": "Encontra os compromissos assumidos por email e faz o trabalho."
 },
 "889.7": {
 "es": "Proporciona tecnología de inversión para traders.",
