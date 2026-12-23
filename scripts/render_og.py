@@ -54,7 +54,7 @@ html,body{{width:1200px;height:630px;overflow:hidden;background:#15303d}}
              linear-gradient(90deg,rgba(21,48,61,.55),rgba(21,48,61,0) 70%),
              url({photo}) center 0/1500px auto no-repeat,#15303d}}
 .in{{position:absolute;left:84px;right:84px;bottom:66px;display:flex;flex-direction:column;gap:26px}}
-.name{{display:flex;align-items:center;gap:26px;font-family:'Fraunces',serif;font-weight:650;font-variation-settings:"SOFT" 80,"opsz" 144;
+.name{{display:flex;align-items:center;gap:26px;font-family:'Fraunces',serif;font-weight:650;font-variation-settings:"opsz" 144;
   font-size:150px;line-height:.9;letter-spacing:-.03em}}
 .ball{{position:relative;width:92px;height:92px;border-radius:50%;flex:none;margin-top:16px;
   background:radial-gradient(circle at 32% 28%,#bfe0ee,#3f86a8 46%,#17465d);box-shadow:inset -10px -14px 24px rgba(8,30,42,.45)}}
