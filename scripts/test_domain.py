@@ -44,6 +44,10 @@ with tempfile.TemporaryDirectory() as tmp:
     chk('canonical and hreflang follow the domain', f'<link rel="canonical" href="https://{NEW}/es/">' in idx and
         f'hreflang="x-default" href="https://{NEW}/"' in idx, re.findall(r'<link rel="canonical"[^>]*>', idx))
     chk("the page's own address follows the domain", f"const SITE='https://{NEW}/'" in idx)
+    # the page knows its own host: it is the site, not a preview of it (which loads the globe from elsewhere and links to the live one)
+    m = re.search(r'^const PREVIEW=!\((.*)\);$', idx, flags=re.M)
+    chk('on its domain the page is not a preview, and it goes to the reader\'s language', m is not None and "location.hostname===SITE.split('/')[2]" in m.group(1) and
+        re.search(r'OWN=[^;]*' + re.escape(NEW), idx) is not None, [m and m.group(0)[:200], re.findall(r'.{0,20}OWN=[^;]*', idx)[:2]])
     chk('Open Graph follows the domain', re.search(rf'<meta property="og:url" content="https://{re.escape(NEW)}/es/"', idx) is not None)
     chk('sitemap and robots follow the domain', f'<loc>https://{NEW}/</loc>' in site.get('sitemap.xml', '') and
         f'Sitemap: https://{NEW}/sitemap.xml' in site.get('robots.txt', ''))

@@ -4,6 +4,7 @@ JavaScript see real text in the right language. It does at build time what apply
   [data-tp]  its placeholder         = t(key)
   [data-ta]  its aria-label          = t(key)
   #flangs    the links to the six languages, #method-body the method text (I18N.METHOD, I18N.METHOD_COV)
+  #lang, #gate-lang   the menus of languages, with the page's own one chosen
 The script still sets all of them again when it runs, so nothing changes for readers with JavaScript.
 src/i18n.js is read with a small parser for JavaScript literals (strings in any quotes, escapes, comments, trailing commas).
 Anything it cannot read, or a key it cannot find, leaves that element as it was and adds a warning: it never stops the build.
@@ -296,7 +297,7 @@ class _Tags(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if any(k in a for k in self.WANT) or a.get('id') in ('flangs', 'method-body'):
+        if any(k in a for k in self.WANT) or a.get('id') in ('flangs', 'method-body', 'lang', 'gate-lang'):
             ln, col = self.getpos()
             self.found.append((self.lines[ln - 1] + col, self.get_starttag_text(), tag, a))
 
@@ -353,6 +354,12 @@ def prerender(page, lang, I, site):
                                 for l in langs)
             else:
                 warn.append(f'prerender {lang}: no language names for #flangs')
+        elif a.get('id') in ('lang', 'gate-lang'):
+            langs, names = I.get('LANGS'), I.get('LNAME')
+            if isinstance(langs, list) and isinstance(names, dict) and all(isinstance(names.get(l), str) for l in langs):
+                inner = ''.join(f'<option value="{l}"{" selected" if l == lang else ""}>{html.escape(names[l])}</option>' for l in langs)
+            else:
+                warn.append(f'prerender {lang}: no language names for #{a["id"]}')
         elif a.get('id') == 'method-body':
             M, cov = (I.get('METHOD') or {}).get(lang) if isinstance(I.get('METHOD'), dict) else None, I.get('METHOD_COV')
             langs = I.get('LANGS') if isinstance(I.get('LANGS'), list) else []

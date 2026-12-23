@@ -154,13 +154,32 @@ window.RaisedGlobe = (() => {
     el.style.cursor = 'grab';
     new ResizeObserver(() => {
       if (!el.clientWidth) return;
+      wake(600);
       g.width(el.clientWidth).height(el.clientHeight);
       const a = fit(); if (Math.abs(a - alt) > 0.02) { alt = a; const p = g.pointOfView(); g.pointOfView({ lat: p.lat, lng: p.lng, altitude: alt }, 0); }
     }).observe(el);
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && paused) { g.resumeAnimation(); paused = false; }
+      if (e.isIntersecting && paused) { g.resumeAnimation(); paused = false; wake(600); }
       else if (!e.isIntersecting && !paused) { g.pauseAnimation(); paused = true; }
     })).observe(el);
+    // a machine that cannot keep up: first the small luxuries go (double pixels, clouds, pulses); if it still crawls, the globe is only
+    // drawn while something moves it. Measured on its own frames, once it has settled and only while it is on screen
+    let low = 0, rest = 0;
+    const wake = ms => { if (low < 2 || paused) return; g.resumeAnimation(); clearTimeout(rest); rest = setTimeout(() => { if (!paused) g.pauseAnimation(); }, ms); };
+    const pace = () => new Promise(ok => { const a = []; let last = 0, sum = 0; const f = now => { if (paused || document.hidden) last = 0; else { if (last) { a.push(now - last); sum += now - last; } last = now; } if (a.length < 24 && (a.length < 5 || sum < 1200)) requestAnimationFrame(f); else ok(a.sort((x, y) => x - y)[a.length >> 1]); }; requestAnimationFrame(f); });
+    const lighter = () => {
+      low = 1; el.dataset.low = 1;
+      try { g.renderer().setPixelRatio(1); const c = g.postProcessingComposer(); if (c && c.setPixelRatio) c.setPixelRatio(1); } catch (e) { /* the resolution stays */ }
+      if (clouds) { clouds.parent.remove(clouds); clouds = null; }
+      g.ringsData([]); g.arcDashAnimateTime(0).arcDashGap(0);
+    };
+    if (!o.reduced) setTimeout(async () => {
+      if (await pace() < 45) return;
+      lighter(); await new Promise(ok => setTimeout(ok, 800));
+      if (await pace() < 80) return;
+      low = 2; el.dataset.low = 2; ctr.autoRotate = false; wake(300);
+      for (const ev of ['pointerdown', 'pointermove']) el.addEventListener(ev, () => wake(1500), { passive: true });
+    }, 2000);
     let trail = [];
     function mark(x) {
       if (!x) { marked = null; g.htmlElementsData([]); return; }
@@ -172,13 +191,13 @@ window.RaisedGlobe = (() => {
       g.htmlElementsData([{ lat: x.lat, lng: x.lng }]);
     }
     return {
-      set(m, k) { mode = m; metric = k; apply(); },
-      relabel(fn) { o.label = fn; apply(); },
-      fly(x, ms) { ctr.autoRotate = false; mark(x); g.pointOfView({ lat: Math.max(-70, x.lat - 7), lng: x.lng + (small() ? 16 : -5), altitude: alt }, o.reduced ? 0 : ms == null ? 1500 : ms); },
-      mark,
-      spin(on) { ctr.autoRotate = !!on && !o.reduced; },
+      set(m, k) { mode = m; metric = k; apply(); wake(1200); },
+      relabel(fn) { o.label = fn; apply(); wake(600); },
+      fly(x, ms) { ctr.autoRotate = false; wake((ms == null ? 1500 : ms) + 400); mark(x); g.pointOfView({ lat: Math.max(-70, x.lat - 7), lng: x.lng + (small() ? 16 : -5), altitude: alt }, o.reduced ? 0 : ms == null ? 1500 : ms); },
+      mark(x) { wake(600); mark(x); },
+      spin(on) { ctr.autoRotate = !!on && !o.reduced && low < 2; },
       pause() { g.pauseAnimation(); paused = true; },
-      resume() { g.resumeAnimation(); paused = false; },
+      resume() { g.resumeAnimation(); paused = false; wake(600); },
     };
   }
   return { mount, webgl, preload: (base, cdn) => webgl() ? libsOnce(base, cdn).then(() => true, () => false) : Promise.resolve(false) };

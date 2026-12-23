@@ -36,8 +36,22 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomarin21.github.io/raised/es/#website","name":"Raised","url":"https://pablomarin21.github.io/raised/es/","inLanguage":"es","description":"Encuentra startups o inversores que encajan contigo por sector, fase, región y ticket, sobre rondas de todo el mundo, cada una con su fuente."},{"@type":"Dataset","@id":"https://pablomarin21.github.io/raised/es/#rounds","name":"Rondas de financiación de startups de todo el mundo","description":"Rondas de financiación de startups de todo el mundo, leídas automáticamente de artículos de prensa públicos: empresa, importe (convertido a euros), fase, sector, país, inversores y el artículo que publicó cada ronda. Las cifras son las que publica la prensa y no se verifican de forma independiente.","url":"https://pablomarin21.github.io/raised/es/","inLanguage":"es","keywords":["financiación de startups","rondas de financiación","capital riesgo","startups","inversores"],"isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Raised","url":"https://pablomarin21.github.io/raised/"},"spatialCoverage":"Worldwide","temporalCoverage":"2026-09-14/2026-12-22","dateModified":"2026-12-23","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://pablomarin21.github.io/raised/rounds.json"}]}]}</script>
 <link rel="preload" href="../vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* a first visit opens on the photo of the first choice: ask for it now, before the scripts and data; low, as the choice waits for the data anyway */try{if(!localStorage.getItem('raised-role')&&!localStorage.getItem('raised-gate')&&/^(#(home)?)?$/.test(location.hash)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='../vendor/horizon.webp';l.setAttribute('fetchpriority','low');document.head.appendChild(l)}}catch(e){}</script>
-<script>/* the data starts with the page, not after the scripts: the home asks for its light file (home.json: the first screen, a few KB) and leaves the whole base to its scripts, so that the base does not slow the fonts and scripts the first screen needs on a slow line; any other address asks for the whole base at once */try{(function(){var b=document.documentElement.getAttribute('data-root')||'',P=window.PF={},h=/^(#home|#globe|#ask)?$/.test(location.hash);if(h){P.h=fetch(b+'home.json').then(function(r){if(!r.ok)throw r.status;return r.json()});P.h.catch(function(){})}else{P.r=fetch(b+'rounds.json');P.r.catch(function(){})}})()}catch(e){}</script>
+<script>/* before anything is painted. The bare address goes to the page in the reader's language: the one chosen here before, else the browser's (not in the preview, where there is only this page). data-b says what to show until the scripts are in: the view the address belongs to (VW), or nothing while the language is still another. The data starts with the page, not after the scripts: the home asks for its light file (home.json, the first screen in a few KB) and leaves the whole base to its scripts, so that the base does not slow the fonts and scripts the first screen needs on a slow line; any other address asks for the whole base at once. G0: a first visit, which opens on the first choice and its photo */
+try{(function(){
+var H=document.documentElement,b=H.getAttribute('data-root')||'',h=location.hash,ls=function(k){try{return localStorage.getItem(k)}catch(e){return null}},P=window.PF={},w=false,L,s,a,i,x;
+window.VW=function(h){return /^(#(home|globe|ask)?)?$|^#r-/.test(h)?'home':/^#(match(-inv|-st)?|ilist)$|^#(iv|iedit|in|rq-i|rc)-/.test(h)?'match':/^#list$|^#(s|edit)-/.test(h)?'raising':/^#i-/.test(h)?'investors':(/^#(rounds|raising|investors|companies|funds|method)$/.exec(h)||[0,'home'])[1]};
+window.OWN=location.hostname==='https://pablomarin21.github.io/raised/'.split('/')[2]||/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+H.classList.add('nod');
+if(!H.getAttribute('data-path-lang')){
+ L=['en','es','fr','de','it','pt'];s=ls('raised-lang');a=navigator.languages||[navigator.language||'en'];
+ if(L.indexOf(s)<0)for(s='en',i=0;i<a.length;i++){x=String(a[i]).slice(0,2).toLowerCase();if(L.indexOf(x)>=0){s=x;break}}
+ if(s!=='en'){w=true;H.setAttribute('data-b','lang');if(window.OWN){location.replace((b||'./')+s+'/'+location.search+h);return}}
+}
+if(!w)H.setAttribute('data-b',window.VW(h));
+if(/^(#(home|globe|ask))?$/.test(h)){P.h=fetch(b+'home.json').then(function(r){if(!r.ok)throw r.status;return r.json()});P.h.catch(function(){})}else{P.r=fetch(b+'rounds.json');P.r.catch(function(){})}
+if(!w&&/^(#(home)?)?$/.test(h)&&!ls('raised-role')&&!ls('raised-gate')){window.G0=1;H.style.setProperty('--horizon','url('+new URL(b+'vendor/horizon.webp',location.href).href+')');
+ x=document.createElement('link');x.rel='preload';x.as='image';x.href=b+'vendor/horizon.webp';document.head.appendChild(x)}
+})()}catch(e){}</script>
 <link rel="preload" href="../i18n.js" as="script">
 <style>
 /* the two fonts, served from this site (SIL Open Font License, see vendor/fonts) */
@@ -72,7 +86,7 @@ html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{line-height:1.08;margin:0}
-h1,h2,.sf{font-family:var(--serif);font-weight:560;font-variation-settings:"SOFT" 70;font-optical-sizing:auto;font-feature-settings:"lnum" 1;letter-spacing:-.018em}
+h1,h2,.sf{font-family:var(--serif);font-weight:560;font-optical-sizing:auto;font-feature-settings:"lnum" 1;letter-spacing:-.018em}
 h1{font-size:clamp(38px,4.1vw,62px);line-height:1.02;letter-spacing:-.025em}
 h2{font-size:clamp(30px,3.5vw,46px)}
 h3{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
@@ -95,7 +109,7 @@ button{cursor:pointer}
 /* nav */
 nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:6px;min-height:62px;padding-inline:max(3vw,16px);max-width:1480px}
-.mark{font-family:var(--serif);font-weight:650;font-variation-settings:"SOFT" 80;font-size:25px;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:14px;flex:none;color:var(--ink);letter-spacing:-.02em}
+.mark{font-family:var(--serif);font-weight:650;font-size:25px;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:14px;flex:none;color:var(--ink);letter-spacing:-.02em}
 .mark i{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bfe0ee,#3f86a8 46%,#17465d);box-shadow:inset -3px -4px 7px rgba(8,30,42,.45);display:inline-block}
 .mark i::after{content:"";position:absolute;right:1px;top:2px;width:8px;height:8px;border-radius:50%;background:#d9603f;box-shadow:0 0 0 2px var(--bg)}
 nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
@@ -120,6 +134,8 @@ nav .go{flex:none;gap:8px}nav .go .gi{display:none}
 .btn.em:hover{background:var(--cta-h);border-color:var(--cta-h)}
 .btn.glass{background:color-mix(in srgb,var(--card) 70%,transparent);border-color:var(--n-line,var(--line));color:var(--n-ink,var(--ink))}
 .btn.glass:hover{border-color:var(--n-ink,var(--ink))}
+.deep .btn.glass{background:rgba(246,242,233,.1);border-color:rgba(246,242,233,.5);color:var(--cream)}
+.deep .btn.glass:hover{background:rgba(246,242,233,.2);border-color:var(--cream)}
 .btn.sm{min-height:40px;padding:0 14px;font-size:15px;border-radius:10px}
 .btn[disabled]{opacity:.55;cursor:progress}
 .linkbtn{background:none;border:0;padding:6px 0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:40px}
@@ -137,8 +153,10 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .hstats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px clamp(12px,1.5vw,24px);margin:4px 0 0}
 .hstats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-left:1px solid var(--n-line);padding-left:clamp(14px,1.6vw,22px)}
 .hstats div:first-child{border:0;padding-left:0}
+/* the figures come with the data: their place is kept, so nothing moves when they do */
+.hstats:not([data-l])>div{visibility:hidden}#week:empty{min-height:53px}#grank:empty{min-height:449px}#tick:empty{height:53px;padding:0}
 .hstats dt{max-width:9.5em;font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--n-mut);margin-top:8px}
-.hstats dd{margin:0;font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:clamp(23px,2.1vw,31px);white-space:nowrap;font-weight:560;letter-spacing:-.02em;line-height:1;color:var(--n-ink)}
+.hstats dd{margin:0;font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:clamp(23px,2.1vw,31px);white-space:nowrap;font-weight:560;letter-spacing:-.02em;line-height:1;color:var(--n-ink)}
 .week{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--n-mut)}
 .week b{background:var(--sand);color:var(--ink);padding:2px 9px;border-radius:6px}
 .week a{color:var(--n-ink)}
@@ -160,10 +178,10 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .live{position:absolute;left:0;bottom:6px;width:min(300px,92%);z-index:3;overflow:hidden}
 .tcard{display:grid;gap:3px;width:100%;text-align:left;background:none;border:0;padding:2px 15px 12px;color:var(--n-ink)}
 .tcard b{font-size:19px;line-height:1.15;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tcard strong{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:34px;font-weight:560;letter-spacing:-.02em;line-height:1.05;justify-self:start;color:var(--clay)}
+.tcard strong{font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:34px;font-weight:560;letter-spacing:-.02em;line-height:1.05;justify-self:start;color:var(--clay)}
 .tcard span{font-size:14px;color:var(--n-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tcard.sw>*{animation:swap .45s both}.tcard.sw>:nth-child(2){animation-delay:.05s}.tcard.sw>:nth-child(3){animation-delay:.1s}.tcard.sw>:nth-child(4){animation-delay:.14s}
-@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+@keyframes swap{from{transform:translateY(8px)}}/* it slides but never turns transparent: on a slow machine the card would show empty between two rounds */
 .tbar{height:2px;background:var(--n-line)}
 .tbar i{display:block;height:100%;width:0;background:var(--clay)}
 .tbar i.run{animation:tb var(--hop,5.2s) linear forwards}
@@ -174,15 +192,15 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .tctl span{margin-left:auto;font-size:13px;color:var(--n-mut)}
 .rankp{z-index:2;padding-bottom:10px}
 .rank{list-style:none;margin:0;padding:0 8px;display:grid;gap:2px}
-.rank button{width:100%;display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:6px 10px;color:var(--n-ink);min-height:44px;position:relative;overflow:hidden;font-size:15px}
+.rank button{width:100%;display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;align-content:center;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:6px 10px 8px;color:var(--n-ink);min-height:48px;position:relative;overflow:hidden;font-size:15px}
 .rank button:hover{background:var(--soft)}
 .rank i{position:absolute;left:0;bottom:0;height:2px;background:var(--clay);opacity:.75}
 .rank em{font:600 12px var(--sans);font-style:normal;color:var(--n-mut)}
 .rank b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
-.rank small{display:block;color:var(--n-mut);font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank small{grid-column:2/-1;color:var(--n-mut);font-size:12.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank strong{font-size:14px;white-space:nowrap}
 #answer .who{margin:14px 0 0;font-size:16px;line-height:1.55}#answer .who a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.rank small.g1{color:var(--clay);font-weight:600;white-space:normal}
+.rank .g1{color:var(--clay);font-weight:600}
 .glnote{margin:10px 15px 2px;font-size:13px;color:var(--n-mut);display:flex;gap:8px;align-items:center}
 .glnote::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--clay);flex:none}
 .hcap{max-width:1480px;margin:0 auto;padding:0 max(4vw,16px) 16px;font-size:14px;color:var(--n-mut)}
@@ -209,7 +227,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .door.ds{background:var(--tint-c)}.door.ds:hover{border-color:var(--clay)}
 .door .k{font:600 12.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .door.di .k{color:var(--sea)}.door.ds .k{color:#a03f25;color:light-dark(#a03f25,#ec8f72)}@media (prefers-color-scheme:dark){.door.ds .k{color:#ec8f72}}/* 5.3:1 on the startup door's tint*/
-.door h3{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-weight:560;font-size:clamp(24px,2.5vw,33px);line-height:1.1;letter-spacing:-.018em;max-width:16em}
+.door h3{font-family:var(--serif);font-weight:560;font-size:clamp(24px,2.5vw,33px);line-height:1.1;letter-spacing:-.018em;max-width:16em}
 .door p{color:var(--mut);font-size:17px;max-width:32em;flex:1}
 .crit{display:flex;gap:6px;flex-wrap:wrap}
 .crit i{font-style:normal;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
@@ -222,7 +240,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .figs .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .fig{padding:8px 22px;border-left:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .fig:first-child{border-left:0;padding-left:0}
-.fig strong{display:block;font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:clamp(34px,4.2vw,58px);font-weight:540;line-height:1;letter-spacing:-.025em}
+.fig strong{display:block;font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:clamp(34px,4.2vw,58px);font-weight:540;line-height:1;letter-spacing:-.025em}
 .fig span{display:block;margin-top:10px;font-size:15px}
 .figs .sh{margin-bottom:30px}.figs .sh p{color:color-mix(in srgb,var(--ink) 78%,transparent)}
 .figs>.wrap>p{margin-top:24px;font-size:15px}
@@ -256,7 +274,7 @@ h1 em{display:block;font-style:italic;font-weight:460;color:var(--clay);font-siz
 .sk-side{display:grid;gap:12px}
 .skv{display:grid;gap:4px;padding:2px 15px 12px}
 .skv b{font-size:19px;line-height:1.2}
-.skv strong{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:36px;font-weight:560;letter-spacing:-.02em;line-height:1.05;justify-self:start;color:var(--clay)}
+.skv strong{font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:36px;font-weight:560;letter-spacing:-.02em;line-height:1.05;justify-self:start;color:var(--clay)}
 .skv span{font-size:14px;color:var(--n-mut)}
 .skb{padding:0 15px 15px}
 .sklist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
@@ -282,7 +300,7 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #tm button:hover,#tm button:focus-visible{background:#ead9b6;color:#1b2930}
 #tm b{font-size:clamp(13px,1.2vw,17px);line-height:1.15;overflow:hidden;text-overflow:ellipsis}
 #tm small{font-size:13px;font-weight:600}
-#tm button.xs b,#tm button.xs small{display:none}
+#tm button.xs b,#tm button.xs small{display:none}#tm button.xs{padding:0;align-items:center;justify-content:center}#tm button.xs .av{margin:0}
 #tm button.s small{display:none}
 /* ask */
 .ask{background:linear-gradient(150deg,var(--deep),var(--deep2));color:var(--cream);position:relative;isolation:isolate;overflow:hidden;overflow:clip}
@@ -300,7 +318,7 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .ask .chip{background:#ead9b6;color:#1b2930}
 .chip small{font-weight:500;opacity:.75;font-size:13px}
 .answer{background:#fffdf9;color:#1b2930;border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 30px 60px -34px rgba(0,0,0,.55);color-scheme:light}
-.answer .big{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-size:clamp(26px,3vw,36px);font-weight:560;line-height:1.1}
+.answer .big{font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:560;line-height:1.1}
 /* lists */
 .list{display:grid;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%;min-height:64px;transition:background .12s}
@@ -312,13 +330,16 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .av .lgi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;background:#fff;border-radius:inherit}
 .av.xl{width:72px;height:72px;border-radius:18px;font-size:25px}
 .av.sm{width:26px;height:26px;border-radius:7px;font-size:12px}
-.av.led{outline:2px solid var(--clay);outline-offset:2px}
 .answer .av{background:color-mix(in srgb,var(--h,#888) 15%,#fffdf8);color:color-mix(in srgb,var(--h,#1b2930) 68%,#1b2930);box-shadow:inset 0 0 0 1px #dcd3c0}
 .answer .av.lg{background:#fff;color:transparent}
-.row .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.row .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+:lang(de) .row .ds{hyphens:auto} /* "Gesundheitstechnologieunternehmen" is wider than a phone's column */
 .answer .row .ds{color:#1b2930}
-.dhh{display:flex;gap:16px;align-items:flex-start;min-width:0}.dhh>div{min-width:0}
-.dsite{display:inline-flex;margin-top:10px;color:var(--cream);font-weight:600;font-size:15px;text-underline-offset:3px}
+.dhh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start;min-width:0;flex:1}
+.dhd{grid-column:2;margin-top:8px;font-size:17px}
+.dsite{display:inline-flex;align-items:center;gap:7px;color:var(--cream);font-weight:600;font-size:15px;text-underline-offset:3px}
+.dlinks{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px}.dlinks .dsite{min-height:40px}
+button.dsite{background:none;border:0;padding:0;text-decoration:underline}
 .inm{display:flex;align-items:center;gap:10px}
 .sc-f{color:var(--mut);font-size:14px;margin:0}
 .tick .av{display:inline-grid;vertical-align:middle;margin-right:8px}
@@ -327,15 +348,21 @@ html.anim .bar .t i{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .row .nm{font-weight:700;font-size:17px;line-height:1.25}
 .row .sub{color:var(--mut);font-size:14px;line-height:1.35;margin-top:2px}
 .row .amt{text-align:right;font-weight:700;font-size:17px;white-space:nowrap}
-.row .amt small{display:block;font-weight:500;color:var(--mut);font-size:13px}
-.answer .row .amt small{color:#4f5f67}
+.row .amt small{display:block;font-weight:500;color:var(--mut);font-size:13px}.row .amt small i{font-style:normal}
+.row .amt.un{font-weight:600;font-size:14.5px;color:var(--mut)} /* no amount made public: words, not a figure */
+.answer .row .amt small,.answer .row .amt.un{color:#4f5f67}
 .more{margin-top:16px}
+/* the latest rounds of the home: two columns, read down */
+#ltlist:empty{min-height:440px}
+.lt{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:clamp(24px,3.4vw,48px)}
 /* filters */
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+input:placeholder-shown{text-overflow:ellipsis}
+.filters.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.filters.three{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}.filters.sel{grid-template-columns:repeat(3,minmax(0,1fr))}
 .filters input,.filters select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px;width:100%}
 .filters input:hover,.filters select:hover{border-color:var(--sea)}
 .sum{display:flex;gap:clamp(18px,4vw,48px);flex-wrap:wrap;padding:16px 0 18px;align-items:baseline}
-.sum div strong{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:clamp(28px,3.2vw,38px);font-weight:560;display:block;line-height:1.05;letter-spacing:-.02em}
+.sum div strong{font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:clamp(28px,3.2vw,38px);font-weight:560;display:block;line-height:1.05;letter-spacing:-.02em}
 .sum div span{font-size:14px;color:var(--mut)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tags button{background:var(--sand);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;min-height:40px}
@@ -348,7 +375,7 @@ th button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-und
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
-td .nm{font-weight:700}
+td .nm{font-weight:700}td a.nm{color:inherit;text-decoration:none}tr:hover a.nm{text-decoration:underline;text-underline-offset:3px}
 /* startups raising and investor profiles */
 .raise{background:var(--soft)}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -379,7 +406,7 @@ td .nm{font-weight:700}
 /* match */
 .mgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .mcrit{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:18px;max-height:calc(100vh - 96px);overflow:auto}
-.mcrit h3{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-weight:560;font-size:24px}
+.mcrit h3{font-family:var(--serif);font-weight:560;font-size:24px}
 .mcrit .btn{width:100%}
 .mcrit small{color:var(--mut);font-size:13px;display:block}
 .mjump{display:none}
@@ -397,8 +424,8 @@ td .nm{font-weight:700}
 #i-none{padding:18px 0}
 .mres{display:grid;gap:38px}
 .msec{display:grid;gap:14px}
-.msec h3{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-weight:560;font-size:clamp(22px,2.2vw,28px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.msec h3 span{font:700 14px var(--sans);background:var(--sand);color:var(--ink);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.msec h3{font-family:var(--serif);font-weight:560;font-size:clamp(22px,2.2vw,28px)}
+.msec h3 span{display:inline-block;vertical-align:.18em;margin-inline-start:4px;font:700 14px var(--sans);background:var(--sand);color:var(--ink);border-radius:999px;padding:3px 11px;letter-spacing:0}
 .msec .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .empty{border:1px dashed var(--line);border-radius:16px;padding:20px;color:var(--mut);display:grid;gap:12px;justify-items:start}
 /* form */
@@ -432,15 +459,24 @@ td .nm{font-weight:700}
 .plink input{flex:1 1 260px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft);font-size:14px}
 /* views */
 [data-v]{display:none}[data-v].on{display:block}
+/* until the scripts are in (data-b, set in the head): the view the address belongs to, with its texts; nothing while the page is still in another language */
+html[data-b=home] [data-v=home],html[data-b=match] [data-v=match],html[data-b=rounds] [data-v=rounds],html[data-b=raising] [data-v=raising],html[data-b=investors] [data-v=investors],html[data-b=companies] [data-v=companies],html[data-b=funds] [data-v=funds],html[data-b=method] [data-v=method]{display:block}html[data-b=lang] body{visibility:hidden}
+/* until the base is in: a view shows its title and the shape of its rows, never "no results" */
+html.nod .view:not([data-v=method]) .band>.wrap{position:relative;min-height:62vh}html.nod .view:not([data-v=method]) .band>.wrap>*{visibility:hidden}
+html.nod .view:not([data-v=method]) .band>.wrap::before{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(180deg,var(--soft) 0 66px,transparent 66px 78px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+/* a side chosen before the base is in: it goes on by itself as soon as it is */
+[data-gate][aria-busy=true]{cursor:progress}
+a.btn[aria-busy=true]::after,[data-gate][aria-busy=true] .btn::after{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
 .view{min-height:70vh}
 .vh{background:var(--soft);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,54px) max(5vw,16px,env(safe-area-inset-left,0px))}
 .vh .sh{margin:0}
-.vh+.band{padding-top:clamp(22px,3vw,36px)}
+.vh+.band{padding-top:clamp(22px,3vw,36px)}#latest{padding-top:0}
 /* dialog */
 dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(15,28,35,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .25s cubic-bezier(.2,.8,.2,1)}}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes pop{from{transform:translateY(16px)}}
 .dh{background:linear-gradient(150deg,var(--deep),var(--deep2));color:var(--cream);padding:22px 24px;display:flex;gap:16px;align-items:start;justify-content:space-between}
 .dh .x{background:rgba(246,242,233,.16);border:0;color:var(--cream);border-radius:10px;min-width:44px;min-height:44px;font-size:22px;line-height:1;flex:none}
 .db{padding:20px 24px 26px;display:grid;gap:20px}
@@ -456,7 +492,7 @@ dialog::backdrop{background:rgba(15,28,35,.6);-webkit-backdrop-filter:blur(4px);
 .src a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
 .src a:hover{border-color:var(--sea)}
 .src a small{font-size:13px;color:var(--sea);font-weight:700;white-space:nowrap}
-.src a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src a span{overflow-wrap:anywhere}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:8px}
 .about{white-space:pre-line;font-size:16px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -466,7 +502,7 @@ dialog::backdrop{background:rgba(15,28,35,.6);-webkit-backdrop-filter:blur(4px);
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .fcard{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;border:0;text-align:left;display:grid;gap:8px;align-content:start;min-height:150px;transition:transform .2s,box-shadow .2s}
 .fcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.fcard strong{font-family:var(--serif);font-variation-settings:"SOFT" 70;font-feature-settings:"lnum" 1;font-size:30px;font-weight:560;line-height:1;letter-spacing:-.02em}
+.fcard strong{font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:30px;font-weight:560;line-height:1;letter-spacing:-.02em}
 .fcard span{font-size:14px;color:var(--mut)}
 .fcard b{font-size:17px;line-height:1.25}
 /* how it works */
@@ -498,25 +534,30 @@ footer a{color:var(--cream);text-decoration:none;display:block;padding:4px 0}
 footer a:hover{color:var(--sun)}
 footer p{color:#a9b9bf;font-size:15px;margin-top:10px;max-width:34em}
 footer .colh{color:#a9b9bf}
-.loading{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font:600 13px var(--sans);box-shadow:0 14px 40px rgba(0,0,0,.3);white-space:nowrap}
-.prose{max-width:46em;display:grid;gap:14px;font-size:17px}
+footer .flangs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 22px;border-top:1px solid rgba(246,242,233,.18);padding-top:14px}footer .flangs a{min-height:40px;display:flex;align-items:center}footer .flangs a[aria-current]{color:var(--sun)}
+.loading{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 18px;font:600 13px var(--sans);box-shadow:0 14px 40px rgba(0,0,0,.3);width:max-content;max-width:calc(100vw - 32px);text-align:center;animation:late 0s 1.6s both} /* a quick load needs no notice */
+@keyframes late{from{visibility:hidden}}
+.prose{display:grid;gap:14px;font-size:17px}.prose>*{max-width:46em}
 .prose h3{margin-top:14px}
-/* reveal on scroll */
+/* reveal on scroll: a section slides into place but is never transparent, so a slow phone never shows an empty page */
 @media (prefers-reduced-motion:no-preference){
- html.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
- html.anim .rv.in{opacity:1;transform:none}
+ html.anim .rv{transform:translateY(22px);transition:transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+ html.anim .rv.in{transform:none}
  html.anim .door.rv.in:hover{transform:translateY(-3px)}
  .hero .l>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
  .hero .l>:nth-child(2){animation-delay:.06s}.hero .l>:nth-child(3){animation-delay:.12s}.hero .l>:nth-child(4){animation-delay:.18s}.hero .l>:nth-child(5){animation-delay:.24s}.hero .l>:nth-child(6){animation-delay:.3s}
  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
- .hero .l>.lead{animation-name:riseT} /* the largest text of the first screen: it slides in but is never transparent, so the browser counts it as painted at once (largest contentful paint) */
+ .hero .l>h1,.hero .l>.lead{animation-name:riseT} /* the largest texts of the first screen: they slide in but are never transparent, so the browser counts them as painted at once (largest contentful paint) */
  @keyframes riseT{from{transform:translateY(18px)}}
 }
-@media (prefers-reduced-motion:reduce){.tick div,.dot,.gmk,.glmsg::before,.tcard.sw>*,.tbar i.run{animation:none}.sk-b{transition:none}.btn,.door,.scard,.fcard{transition:none}}
+/* no pulses on the globe (less motion asked for, or a machine that cannot keep up): no note about them */
+.hgrid:has(#gl[data-low]) .glnote{display:none}
+@media (prefers-reduced-motion:reduce){.glnote{display:none}.btn::after,.tick div,.dot,.gmk,.glmsg::before,.tcard.sw>*,.tbar i.run{animation:none}.sk-b{transition:none}.btn,.door,.scard,.fcard{transition:none}}
 @media(max-width:1180px){
+ .filters:not(.two,.three,.sel){grid-template-columns:repeat(6,minmax(0,1fr))}.filters:not(.two,.three,.sel) input{grid-column:1/-1}
  .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  .rankp{grid-column:1/-1}
- .rank{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rank{grid-template-columns:repeat(2,minmax(0,1fr))}#grank:empty{min-height:223px}
  .skyg{grid-template-columns:minmax(0,1fr)}
  .sklist{grid-template-columns:repeat(2,minmax(0,1fr))}
  nav .go{display:none}
@@ -525,31 +566,49 @@ footer .colh{color:#a9b9bf}
 @media(max-width:900px){
  .hgrid{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px}
  .stage{min-height:0;display:flex;flex-direction:column;gap:12px}
- .stage::after{display:none}
+ .stage::after{display:none}#week:empty{min-height:26px}
  #gl{position:relative;inset:auto;height:min(96vw,470px);margin-inline:-16px}
  .stage .seg{position:static;transform:none;width:auto}
- .live{position:static;width:100%}
+ .live{position:static;width:100%}html.nod #tour[hidden]{display:block!important;visibility:hidden;height:221px} /* its place, until the data is in */
  .figs .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
  .fig:nth-child(odd){border-left:0;padding-left:0}
  .cols3,.fgrid,.steps,.dgrid,.mgrid{grid-template-columns:minmax(0,1fr)}
  .dmid{display:none}
  .mcrit{position:static;max-height:none}
- .mjump{display:flex;position:sticky;bottom:12px;z-index:3;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--ink) 55%,transparent)}
+ .mjump{display:flex;position:sticky;bottom:12px;z-index:3;box-shadow:0 10px 26px -10px rgba(23,35,43,.55);box-shadow:0 10px 26px -10px light-dark(rgba(23,35,43,.55),rgba(0,0,0,.75))}@media (prefers-color-scheme:dark){.mjump{box-shadow:0 10px 26px -10px rgba(0,0,0,.75)}}
  #mres{scroll-margin-top:84px}
  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
- .filters input{grid-column:1/-1}
+ .filters:not(.two,.three,.sel),.filters.sel{grid-template-columns:repeat(3,minmax(0,1fr))}.filters.two,.filters.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters input,.filters.two select{grid-column:1/-1}
+ .lt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.lt .row:nth-child(n+7){display:none}
  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer .wrap>div:first-child{grid-column:1/-1}
 }
+@media(min-width:680px) and (max-width:900px){.dgrid,.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.door{padding:22px}}
 @media(max-width:600px){
  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sgrid,.msec .sgrid,.frm,.rank,.sklist{grid-template-columns:minmax(0,1fr)}
- .lang{max-width:96px}
+ .lang{max-width:112px}#week:empty{min-height:53px}#grank:empty{min-height:449px}
  .sk-stage{height:400px}
- .ctas .btn,.seg.big,.seg.big div,.seg.big button{flex:1 1 100%}
- .seg.big div{flex-direction:column;border-radius:16px}
- table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}
+ .ctas .btn{flex:1 1 100%}.figs .ctas{flex:1 1 100%}.figs .ctas .btn{flex:1 1 auto;white-space:nowrap}
+ .seg.big,.seg.big div,.seg.big button{flex:1 1 0}.seg.big button{padding-inline:8px}
+ .filters{gap:8px}.filters select{padding-inline:10px 4px;font-size:15px}
+ .row .amt{font-size:16px}.row .amt .st{display:block}.row .amt .st i{display:none} /* stage over date: side by side they take half the row */.row .amt.un{white-space:normal;max-width:86px;font-size:13.5px;line-height:1.25}.row{gap:12px;padding-inline:0}.hm{display:none}
+ /* the first screens say it all: what follows shows its first items and leads to the whole list */
+ .door .crit,.bar:nth-child(n+7),#fhome .fcard:nth-child(n+4),.srcs span:nth-child(n+9),.sklist li:nth-child(n+4),.answer .row:nth-child(n+4){display:none}
+ /* one line that slides, instead of eight lines of examples */
+ .ex{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-overflow-scrolling:touch}.ex::-webkit-scrollbar{display:none}.ex button{flex:none}
+ .askbox{flex-wrap:nowrap}.askbox input{flex:1 1 0;font-size:16px;padding:0 14px}.askbox .btn{padding:0 16px}
+ /* a sheet: the description takes the whole width, under the logo and the name */
+ .dh{padding:18px 18px 20px;position:relative}.dh .x{position:absolute;top:14px;right:14px}.dhh>div:nth-child(2){padding-right:48px}.dh>div:not(.dhh)>:is(h2,:first-child){padding-right:52px}.dh h2{font-size:26px}.dh>div:not(.dhh)>h2:first-child{min-height:44px}.dhd,.dlinks{grid-column:1/-1}.dhd{margin-top:14px;font-size:16px}.db{padding:18px 18px 24px}
+ .av.xl{width:60px;height:60px;border-radius:15px;font-size:21px}
+ /* investors: name and rounds on one line, what they invest in and their typical round under it; the rest is in their sheet */
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+ .stack td{display:none;border:0;padding:0;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stack td:nth-child(1){display:block;color:var(--ink);font-size:16px}.stack .inm .av.sm{width:34px;height:34px;border-radius:9px}.stack .inm .nm{overflow:hidden;text-overflow:ellipsis}
+ .stack td:nth-child(2){display:block;color:var(--ink);font-weight:700}.stack td:nth-child(2)::after{content:" " attr(data-u);font-weight:500;color:var(--mut)}
+ .stack td:nth-child(4){display:block;order:4}.stack td:nth-child(4)::before{content:attr(data-u) " "}
+ .stack td:nth-child(5){display:block;order:3;padding-inline-start:44px;margin-top:-4px}.stack td:nth-child(4){margin-top:-4px}
 }
 /* the first question, before anything else: which side are you on */
 #gate{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;box-shadow:none;overflow:auto;background:linear-gradient(180deg,var(--sky1),var(--bg) 60%)}
@@ -559,7 +618,7 @@ footer .colh{color:#a9b9bf}
 .gate-top .mark{pointer-events:none}
 .gate-top select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-weight:600}
 #gate h2{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.022em;margin-top:clamp(4px,2vh,22px)}
-#gate h2:focus{outline:none}
+#gate h2:focus,#dlg-h:focus{outline:none}
 #gate .gp{color:var(--mut);font-size:clamp(17px,1.5vw,19px);max-width:36em}
 .gate-foot{display:flex;justify-content:center}
 button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer}
@@ -567,8 +626,8 @@ button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer
 .mgrid.own .mjump{display:none}
 /* phones: the sections get a row of their own, the whole width, under the name and the language */
 @media(max-width:600px){nav .wrap{flex-wrap:wrap;min-height:0;padding-block:6px 2px;row-gap:0}nav .mark{margin-right:auto}nav .lw{order:3;flex:1 0 100%}html{scroll-padding-top:118px}#mres{scroll-margin-top:118px}}
-@media(max-width:480px){nav .go.has~.lang{display:none}} /* room for the menu; languages stay in the footer */
-@media(max-width:900px){.mgrid.own .mcrit{order:2}}
+@media(max-width:480px){nav .go.has~.lang{display:none}:lang(pt) .eyebrow{min-height:34px}} /* room for the menu; languages stay in the footer */
+@media(max-width:900px){.mgrid.own .mcrit{order:2}#rq-need{display:none}}
 /* forms in steps */
 .stn{grid-column:1/-1;list-style:none;display:flex;gap:8px;margin:0 0 6px;padding:0}
 .stn li{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--mut);font-size:14px;font-weight:600}
@@ -592,7 +651,7 @@ button.door{text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer
 .chip.y{background:var(--tint-s);color:var(--sea2)}.chip.y::before{content:"✓";font-weight:800}
 .chip.w{background:var(--tint-c);color:var(--ink)}
 .chip.n{background:var(--soft);color:var(--mut)}
-.sc-a{align-items:center}
+.sc-a{align-items:center}.sc-a .btn{white-space:nowrap}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fff;color:#8f3a24;font:700 12px var(--sans);font-style:normal}
 .psum{display:grid;gap:10px;margin:0}.psum dt{font-size:13px;color:var(--mut);font-weight:600}.psum dd{margin:2px 0 0;font-weight:600}
 .empty.need{border-style:solid;background:var(--tint-s);color:var(--ink)}
@@ -608,7 +667,7 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 #gate .gate-ph .gp{color:#ece6d8;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .ph-c{position:absolute;top:12px;right:16px;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .end .ph-c{top:auto;bottom:12px}
-.mock{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 34px -22px color-mix(in srgb,var(--ink) 65%,transparent);max-width:430px;transform:rotate(-1.1deg);margin:6px 0 8px;color:var(--ink)}
+.mock{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 34px -22px rgba(23,35,43,.65);box-shadow:0 18px 34px -22px light-dark(rgba(23,35,43,.65),rgba(0,0,0,.8));max-width:430px;transform:rotate(-1.1deg);margin:6px 0 8px;color:var(--ink)}@media (prefers-color-scheme:dark){.mock{box-shadow:0 18px 34px -22px rgba(0,0,0,.8)}}
 .door.ds .mock{transform:rotate(1.1deg)}
 .mk-t{font:600 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
 .mk-h{display:flex;align-items:center;gap:10px}.mk-h>span:last-child{display:grid;gap:1px;min-width:0}.mk-h b{font-size:16px;line-height:1.2}.mk-h small{color:var(--mut);font-size:13px}
@@ -628,10 +687,12 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 .lwall .av{width:56px;height:56px;border-radius:14px}
 .fcard{position:relative}.fcard>.av{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:10px}
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr);gap:12px}}
-@media(max-width:640px){.lwall .av{width:46px;height:46px;border-radius:12px}.lwall button:nth-child(n+25){display:none}}
+@media(max-width:640px){.lwall .av{width:46px;height:46px;border-radius:12px}.lwall button:nth-child(n+19){display:none}
+ /* the first choice fits on one phone screen: the photo, both sides and the way to the data */
+ .gate-in{padding:12px 16px 8px;gap:12px}.gate-ph{min-height:0;padding:58px 18px 16px;border-radius:20px;gap:6px}#gate h2{font-size:29px;margin:0}#gate .gate-ph .gp{font-size:15.5px;line-height:1.4}
+ #gate .dgrid{gap:10px}#gate .door{padding:16px 18px;gap:6px;border-radius:20px}#gate .door .k{display:none}#gate .door h3{font-size:23px}#gate .door p{font-size:15.5px;line-height:1.4}#gate .door .btn{min-height:42px;margin-top:6px;font-size:15.5px}}
 @media (prefers-reduced-motion:reduce){.lwall button{transition:none}.mock{transform:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <noscript><div style="max-width:760px;margin:0 auto;padding:24px 20px"><h2>Raised · Donde startups e inversores se encuentran</h2><p>Inversores y startups se encuentran por sector, fase, región y ticket, sobre una base de datos de rondas de startups de todo el mundo, cada una enlazada al artículo que la publicó.</p><p>El directorio y sus filtros necesitan JavaScript. Sin él, tienes las rondas en formato de datos: <a href="https://pablomarin21.github.io/raised/rounds.json">rounds.json</a></p></div></noscript>
@@ -640,23 +701,23 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
  <div class="lw"><button class="nar l" type="button" tabindex="-1" aria-hidden="true" data-nar="-1">‹</button><div class="links">
   <a href="#home" data-t="nav.home">Inicio</a><a href="#match" class="hot" data-t="nav.match">Conecta</a><a href="#rounds" data-t="nav.rounds">Rondas</a><a href="#investors" data-t="nav.investors">Inversores</a><a href="#companies" data-t="nav.companies">Empresas</a><a href="#funds" data-t="nav.funds">Fondos nuevos</a><a href="#method" data-t="nav.method">Método</a>
  </div><button class="nar r" type="button" tabindex="-1" aria-hidden="true" data-nar="1">›</button></div>
- <a class="btn em sm go" id="nav-go" href="#list"></a>
- <select class="lang" id="lang" data-ta="lang" aria-label="Idioma"></select>
+ <a class="btn em sm go" id="nav-go" href="#list"><span class="gl" data-t="st.cta">Publica tu startup</span></a>
+ <select class="lang" id="lang" data-ta="lang" aria-label="Idioma"><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option></select>
 </div></nav>
 
 <main>
-<div id="boot" class="loading" role="status"><span data-t="loading">Cargando rondas…</span> <span id="prog"></span></div>
+<div id="boot" class="loading" role="status" data-n="928261"><span data-t="loading">Cargando rondas…</span> <span id="prog"></span></div>
 
 <!-- LANDING -->
 <section data-v="home">
  <div class="hero nite" id="globe">
   <div class="hgrid">
    <div class="l">
-    <p class="eyebrow"><i class="dot"></i><span id="live"></span></p>
+    <p class="eyebrow"><i class="dot"></i><span id="live">&nbsp;</span></p>
     <h1><span data-t="h1a">Donde startups e inversores se encuentran.</span> <em data-t="h1b">Con las rondas de todo el planeta, cada una con su fuente.</em></h1>
-    <p class="lead" data-t="lead">Di qué buscas como inversor (sector, fase, región y ticket mínimo) o publica tu startup, y mira quién encaja. Detrás, una base de datos de rondas de todo el mundo, cada una asociada al artículo que la publicó. Se actualiza cada día.</p>
+    <p class="lead" data-t="lead">Di qué buscas como inversor, o publica tu startup, y mira quién encaja. Gratis y sin cuenta.</p>
     <div class="ctas"><a class="btn em" href="#match-inv" data-gate="inv" data-t="cta.inv">Soy inversor</a><a class="btn" href="#match-st" data-gate="st" data-t="cta.st">Tengo una startup</a><a class="tlink" href="#rounds" data-t="cta.data">o explora las rondas →</a></div>
-    <dl class="hstats" id="hstats"></dl>
+    <dl class="hstats" id="hstats"><div><dt data-t="fig.rounds">rondas registradas</dt><dd id="hr">&nbsp;</dd></div><div><dt data-t="hs.cap">levantados</dt><dd id="hc">&nbsp;</dd></div><div><dt data-t="fig.ctry">países</dt><dd id="hk">&nbsp;</dd></div></dl>
     <p class="week" id="week"></p>
    </div>
    <div class="stage">
@@ -675,7 +736,7 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
     <p class="glnote" data-t="g.pulse">Los pulsos marcan las rondas de los últimos 7 días.</p>
    </aside>
   </div>
-  <p class="hcap" data-t="g.p">Arrastra el globo para girarlo. Cada torre es una ciudad donde han levantado dinero startups, más alta cuanto más capital; cambia a países para compararlos. El recorrido vuela por las últimas rondas, y al pulsar una ciudad o un país se abren sus rondas.</p>
+  <p class="hcap" data-t="g.p">Cada torre es una ciudad: cuanto más capital levantado, más alta. Arrastra para girar el globo y pulsa una ciudad para abrir sus rondas.</p>
   <div class="tick" aria-hidden="true"><div id="tick"></div></div>
  </div>
 
@@ -687,6 +748,11 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
    <a class="door ds rv" data-io style="--d:.08s" href="#match-st" data-gate="st"><span class="k" data-t="for.1k">Para fundadores</span><h3 data-t="door.sh">Publica tu startup y mira qué inversores encajan</h3><p data-t="door.sp">Pide contacto a los inversores registrados con cuyos filtros encajas; si aceptan, recibes sus datos de contacto. Además, ves a los inversores que han entrado en empresas como la tuya.</p><span class="mock" aria-hidden="true"><span class="mk-t" data-t="mock.eg">Ejemplo</span><span class="mk-h"><span class="av p" style="--h:#1f5b78">I</span><span><b data-t="mock.inv">Un inversor que encaja contigo</b><small>VC · Seed</small></span></span><span class="mk-a"><i class="ck">Fintech</i><i class="ck">Seed</i><i class="ck" data-t="reg.EU">Europa</i></span><span class="mk-a"><i class="b1" data-t="rq.ask">Solicitar contacto</i><i class="ar">→</i><i class="ck" data-t="rq.accepted">Aceptada</i></span></span><span class="crit"><i data-t="chip.se">Sector</i><i data-t="chip.s">Fase</i><i data-t="chip.co">País</i><i data-t="door.amt">Importe</i></span><span class="dn" id="dn-s"></span><span class="btn" data-t="cta.st">Tengo una startup</span></a>
   </div>
   <ol class="flow rv" data-io><li><b>1</b><span data-t="flow.1">Elige tu lado y crea tu perfil en dos minutos.</span></li><li><b>2</b><span data-t="flow.2">La startup solo puede pedir contacto donde encaja con los filtros del inversor.</span></li><li><b>3</b><span data-t="flow.3">El inversor acepta o rechaza. Solo entonces se comparten los datos de contacto.</span></li></ol>
+ </div></div>
+
+ <div class="band" id="latest"><div class="wrap">
+  <div class="sh rv" data-io><div><h2 data-t="lt.h">Las últimas rondas</h2><p data-t="lt.p">Recién anunciadas y con su fuente. Abre una para ver quién ha invertido.</p></div><a class="btn ghost sm" href="#rounds" data-t="lt.all">Todas las rondas</a></div>
+  <div class="list lt" id="ltlist"></div>
  </div></div>
 
  <div class="band figs"><div class="wrap">
@@ -797,7 +863,7 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 <section data-v="raising" class="view">
 <div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="st.h">Startups que buscan inversión</h2><p data-t="st.p">Los fundadores publican aquí su startup para que los inversores los encuentren: qué construyen, cuánto buscan y un enlace a su calendario para reservar una llamada. Publicar es gratis.</p></div><div class="ctas"><a class="btn ghost" href="#match-st" data-t="fm.seeinv">Ver los inversores que encajan</a><a class="btn em" href="#list" data-t="st.cta">Publica tu startup</a></div></div></div></div>
 <div class="band"><div class="wrap">
- <div class="filters" style="grid-template-columns:repeat(3,minmax(0,1fr))"><select id="s-se" data-ta="chip.se" aria-label="Sector"></select><select id="s-co" data-ta="chip.co" aria-label="País"></select><select id="s-st" data-ta="chip.s" aria-label="Fase"></select></div>
+ <div class="filters sel"><select id="s-se" data-ta="chip.se" aria-label="Sector"></select><select id="s-co" data-ta="chip.co" aria-label="País"></select><select id="s-st" data-ta="chip.s" aria-label="Fase"></select></div>
  <div id="s-mine"></div>
  <div class="sum" id="s-sum"></div>
  <div class="sgrid" id="s-list"></div>
@@ -808,7 +874,7 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 <section data-v="investors" class="view">
 <div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="nav.investors">Inversores</h2><p data-t="iv.p">Todos los inversores citados en una ronda registrada, de fondos y empresas a business angels: en cuántas de esas rondas han entrado, cuántas han liderado y el tamaño de su ronda típica.</p></div></div></div></div>
 <div class="band"><div class="wrap">
- <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><input id="i-q" type="search" data-tp="iv.q" data-ta="iv.q" placeholder="Busca un inversor" aria-label="Busca un inversor"><select id="i-se" data-ta="chip.se" aria-label="Sector"></select></div>
+ <div class="filters two"><input id="i-q" type="search" data-tp="iv.q" data-ta="iv.q" placeholder="Busca un inversor" aria-label="Busca un inversor"><select id="i-se" data-ta="chip.se" aria-label="Sector"></select></div>
  <div class="cgs ikind" id="i-kind" role="group" data-ta="if.type" hidden aria-label="Tipo de inversor"></div>
  <div class="scroll"><table class="stack" id="itab"></table></div>
  <p class="mut" id="i-none" data-t="ik.none" hidden>Ningún inversor de este tipo encaja con la búsqueda.</p>
@@ -819,7 +885,7 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 <section data-v="companies" class="view">
 <div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="nav.companies">Empresas</h2><p data-t="cv.p">Todas las startups con una ronda registrada: qué hacen, dónde están y cuánto han levantado.</p></div></div></div></div>
 <div class="band"><div class="wrap">
- <div class="filters" style="grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))"><input id="c-q" type="search" data-tp="cv.q" data-ta="cv.q" placeholder="Busca una empresa" aria-label="Busca una empresa"><select id="c-se" data-ta="chip.se" aria-label="Sector"></select><select id="c-co" data-ta="chip.co" aria-label="País"></select></div>
+ <div class="filters three"><input id="c-q" type="search" data-tp="cv.q" data-ta="cv.q" placeholder="Busca una empresa" aria-label="Busca una empresa"><select id="c-se" data-ta="chip.se" aria-label="Sector"></select><select id="c-co" data-ta="chip.co" aria-label="País"></select></div>
  <div class="list" id="clist"></div>
  <div class="more"><button class="btn ghost sm" id="c-more" type="button" data-t="more">Ver más</button></div>
 </div></div></section>
@@ -834,24 +900,38 @@ footer .ft-c{font-size:12px;opacity:.8;margin-top:6px}
 <!-- METHOD -->
 <section data-v="method" class="view">
 <div class="vh nite"><div class="wrap"><div class="sh"><div><h2 data-t="m.h">Cómo se construyen los datos</h2><p id="m-intro"></p></div></div></div></div>
-<div class="band"><div class="wrap prose" id="method-body"><h3>Qué cuenta como ronda</h3><p>Una ronda es dinero que una startup ha anunciado que ha levantado: capital, notas convertibles, deuda venture o una mezcla. Las ayudas y los contratos públicos se guardan, pero marcados como ayudas. Los fondos nuevos van en su propia lista y nunca suman al capital levantado por startups.</p><h3>Importes</h3><p>Los importes se muestran en euros. Una ronda anunciada en otra divisa se convierte al tipo de referencia del Banco Central Europeo del día en que se publicó; la cifra original sigue en la ficha de la ronda. «Sin desvelar» significa que no se hizo público el importe: esas rondas cuentan en el número de rondas, pero no en el capital.</p><h3>Fases y sectores</h3><p>La fase es la que anunció la empresa (pre-seed, seed, Serie A, B, C, D y posteriores, crecimiento, deuda). Si no se indicó, queda como «sin desvelar» en vez de suponerla. Cada empresa va en uno de diecinueve sectores; un producto de IA para un sector concreto va a ese sector.</p><h3>Inversores</h3><p>Los inversores son los que cita el anuncio. Los líderes son solo los citados como líderes o colíderes. Los nombres se limpian de descripciones («el VC sueco EQT Ventures» pasa a EQT Ventures) y se unen cuando la misma firma aparece escrita de dos maneras. Cada inversor se marca además como firma, business angel (una persona) o red de business angels. Lo decide un modelo de IA solo a partir del nombre, así que alguna etiqueta puede estar equivocada.</p><h3>Fuentes y actualización</h3><p>Cada ronda enlaza al artículo de prensa en el que se encontró y, cuando el artículo lo da, a la web o al comunicado de la propia empresa. Las fuentes se leen cada día en busca de rondas nuevas.</p><h3>Startups que buscan inversión</h3><p>Esa lista la escriben los propios fundadores, que guardan un enlace privado para editar o borrar su ficha. Raised no verifica esas fichas; cualquiera puede denunciar una, y la que recibe varias denuncias se oculta.</p><h3>Idiomas</h3><p>La interfaz y las descripciones de las empresas están traducidas; los nombres de empresas e inversores y los titulares originales se mantienen tal como se publicaron.</p><h3>Lugares</h3><p>La ciudad y el país son la sede de la empresa, tal como los da la noticia. Si la noticia no dice la ciudad, se toma de otra ronda de la misma empresa o de su propia web (su dirección o su aviso legal), y la ficha de la ronda la marca como deducida. Las rondas sin ciudad cuentan igualmente en su país; solo no se sitúan en una ciudad del globo.</p><h3>Cobertura</h3><p id="m-cov"></p></div></div></section>
+<div class="band"><div class="wrap prose" id="method-body"><h3>Qué cuenta como ronda</h3><p>Una ronda es dinero que una startup ha anunciado que ha levantado: capital, notas convertibles, deuda venture o una mezcla. Las ayudas y los contratos públicos se guardan, pero marcados como ayudas. Los fondos nuevos van en su propia lista y nunca suman al capital levantado por startups. Las empresas que ya cotizan en bolsa quedan fuera.</p><h3>Importes</h3><p>Los importes se muestran en euros. Una ronda anunciada en otra divisa se convierte al tipo de referencia del Banco Central Europeo del día en que se publicó; la cifra original sigue en la ficha de la ronda. «Sin desvelar» significa que no se hizo público el importe: esas rondas cuentan en el número de rondas, pero no en el capital.</p><h3>Fases y sectores</h3><p>La fase es la que anunció la empresa (pre-seed, seed, Serie A, B, C, D y posteriores, crecimiento, deuda). Si no se indicó, queda como «sin desvelar» en vez de suponerla. Cada empresa va en uno de diecinueve sectores; un producto de IA para un sector concreto va a ese sector.</p><h3>Inversores</h3><p>Los inversores son los que cita el anuncio. Los líderes son solo los citados como líderes o colíderes. Los nombres se limpian de descripciones («el VC sueco EQT Ventures» pasa a EQT Ventures) y se unen cuando la misma firma aparece escrita de dos maneras. Cada inversor se marca además como firma, business angel (una persona) o red de business angels. Lo decide un modelo de IA solo a partir del nombre, así que alguna etiqueta puede estar equivocada.</p><h3>Fuentes y actualización</h3><p>Cada ronda enlaza al artículo de prensa en el que se encontró y, cuando el artículo lo da, a la web o al comunicado de la propia empresa. Las fuentes se leen cada día en busca de rondas nuevas. Si varios medios publican la misma ronda, cuenta una sola vez, con todas sus fuentes. Si solo aparece en un resumen mensual, lleva la fecha del último día de ese mes.</p><h3>Startups que buscan inversión</h3><p>Esa lista la escriben los propios fundadores, que guardan un enlace privado para editar o borrar su ficha. Raised no verifica esas fichas; cualquiera puede denunciar una, y la que recibe varias denuncias se oculta.</p><h3>Idiomas</h3><p>La interfaz y las descripciones de las empresas están traducidas; los nombres de empresas e inversores y los titulares originales se mantienen tal como se publicaron.</p><h3>Lugares</h3><p>La ciudad y el país son la sede de la empresa, tal como los da la noticia. Si la noticia no dice la ciudad, se toma de otra ronda de la misma empresa, de su propia web (su dirección o su aviso legal) o de otra fuente pública, y la ficha de la ronda la marca como deducida. Las rondas sin ciudad cuentan igualmente en su país; solo no se sitúan en una ciudad del globo.</p><h3>Cobertura</h3><p id="m-cov"></p></div></div></section>
 </main>
 
 <footer class="band"><div class="wrap">
  <div><a class="mark" href="#home"><i></i>Raised</a><p data-t="ft.tag">El capital riesgo de todo el mundo, ronda a ronda, cada una enlazada a donde se publicó.</p><p id="upd"></p><p class="ft-c" data-t="ft.img">Imágenes de la Tierra: NASA (dominio público)</p></div>
  <div><div class="colh" data-t="nav.match">Conecta</div><a href="#match-inv" data-gate="inv" data-t="cta.inv">Soy inversor</a><a href="#match-st" data-gate="st" data-t="cta.st">Tengo una startup</a><a href="#raising" data-t="st.h">Startups que buscan inversión</a><a href="#list" data-t="st.cta">Publica tu startup</a></div>
  <div><div class="colh" data-t="ft.db">Base de datos</div><a href="#rounds" data-t="nav.rounds">Rondas</a><a href="#investors" data-t="nav.investors">Inversores</a><a href="#companies" data-t="nav.companies">Empresas</a><a href="#funds" data-t="nav.funds">Fondos nuevos</a></div>
- <div><div class="colh" data-t="ft.proj">El proyecto</div><a href="#method" data-t="nav.method">Método</a><a href="#ask" data-t="cta.ask">Pregunta con una frase</a><a href="#globe" data-t="nav.globe">Globo</a><a href="privacy.html" data-t="ft.priv">Privacidad</a><a href="legal.html" data-t="ft.legal">Aviso legal</a><div id="flangs"><a href="https://pablomarin21.github.io/raised/" hreflang="en" lang="en">English</a><a href="https://pablomarin21.github.io/raised/es/" hreflang="es" lang="es">Español</a><a href="https://pablomarin21.github.io/raised/fr/" hreflang="fr" lang="fr">Français</a><a href="https://pablomarin21.github.io/raised/de/" hreflang="de" lang="de">Deutsch</a><a href="https://pablomarin21.github.io/raised/it/" hreflang="it" lang="it">Italiano</a><a href="https://pablomarin21.github.io/raised/pt/" hreflang="pt" lang="pt">Português</a></div></div>
+ <div><div class="colh" data-t="ft.proj">El proyecto</div><a href="#method" data-t="nav.method">Método</a><a href="#ask" data-t="cta.ask">Pregunta con una frase</a><a href="#globe" data-t="nav.globe">Globo</a><a href="privacy.html" data-t="ft.priv">Privacidad</a><a href="legal.html" data-t="ft.legal">Aviso legal</a></div>
+ <div class="flangs" id="flangs" role="group" data-ta="lang" aria-label="Idioma"><a href="https://pablomarin21.github.io/raised/" hreflang="en" lang="en">English</a><a href="https://pablomarin21.github.io/raised/es/" hreflang="es" lang="es">Español</a><a href="https://pablomarin21.github.io/raised/fr/" hreflang="fr" lang="fr">Français</a><a href="https://pablomarin21.github.io/raised/de/" hreflang="de" lang="de">Deutsch</a><a href="https://pablomarin21.github.io/raised/it/" hreflang="it" lang="it">Italiano</a><a href="https://pablomarin21.github.io/raised/pt/" hreflang="pt" lang="pt">Português</a></div>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-h"><div id="dlg-c"></div></dialog>
 <dialog id="gate" aria-labelledby="gate-h"><div class="gate-in">
- <div class="gate-top"><span class="mark"><i></i>Raised</span><select id="gate-lang" data-ta="lang" aria-label="Idioma"></select></div>
+ <div class="gate-top"><span class="mark"><i></i>Raised</span><select id="gate-lang" data-ta="lang" aria-label="Idioma"><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option></select></div>
  <div class="gate-ph"><small class="ph-c">NASA · ISS</small><h2 id="gate-h" data-t="gate.h" tabindex="-1" autofocus>Primero, ¿quién eres?</h2><p class="gp" data-t="gate.p">Raised junta a inversores y startups. Elige tu lado y tu perfil queda listo en dos minutos.</p></div>
- <div id="gate-doors"></div>
+ <div id="gate-doors"><div class="dgrid"><button class="door di" type="button" data-gate="inv"><span class="k" data-t="for.2k">Para inversores</span><h3 data-t="cta.inv">Soy inversor</h3><p data-t="gate.ip">Fondo o business angel: solo te escriben las startups que encajan, y tú aceptas o rechazas.</p><span class="btn em" data-t="gate.go.i">Crear mi perfil de inversor</span></button><button class="door ds" type="button" data-gate="st"><span class="k" data-t="for.1k">Para fundadores</span><h3 data-t="cta.st">Tengo una startup</h3><p data-t="gate.sp">Mira con qué inversores encajas y pídeles contacto. Si aceptan, recibes sus datos.</p><span class="btn" data-t="gate.go.s">Publicar mi startup</span></button></div></div>
  <p class="hv" hidden><span data-t="gs.have">¿Ya tienes un perfil?</span> <button class="linkbtn gsi" type="button" data-gsi data-t="gs.in" hidden>Entrar con Google</button> <button class="linkbtn mailh" type="button" data-rc data-t="rc.ask" hidden>¿Perdiste tu enlace? Recupéralo por email</button></p>
  <div class="gate-foot"><button class="linkbtn" type="button" data-gate="look" data-t="gate.look">Solo quiero ver los datos</button></div>
 </div></dialog>
+<script>/* a first visit opens on the choice with the page, not when the scripts and the data are in. What is chosen before they are is kept: a side in Q0, only looking in R0, another language goes to its page */
+try{(function(){
+var g=document.getElementById('gate'),put=function(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+document.addEventListener('click',window.E0=function(e){
+ var c=e.target.closest&&e.target.closest('[data-gate]'),v=c&&c.getAttribute('data-gate');if(!v)return;e.preventDefault();
+ if(v==='look'){window.R0=v;window.Q0='';put('raised-role',v);if(g.open)g.close();return}
+ window.Q0=v;[].forEach.call(document.querySelectorAll('[data-gate]'),function(n){if(n.getAttribute('data-gate')===v)n.setAttribute('aria-busy','true');else n.removeAttribute('aria-busy')})});
+document.addEventListener('change',window.E1=function(e){
+ var n=e.target;if(!window.OWN||(n.id!=='lang'&&n.id!=='gate-lang'))return;
+ put('raised-lang',n.value);if(g.open)put('raised-gate',null);
+ location.href=(document.documentElement.getAttribute('data-root')||'./')+(n.value==='en'?'':n.value+'/')+location.hash});
+if(window.G0&&g.showModal){g.showModal();put('raised-gate','1')}
+})()}catch(e){}</script>
 
 <!-- the texts of every language: here, not in the head, so the page above paints without waiting for them -->
 <script src="../i18n.js"></script>
@@ -868,7 +948,7 @@ const BASE=new URL(HTML.dataset.root||'./',location.href).href;
 const PATHLANG=HTML.dataset.pathLang||'';
 const API='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups';
 const SITE='https://pablomarin21.github.io/raised/'; /* build.py: SITE */
-const PREVIEW=!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const PREVIEW=!(location.hostname===SITE.split('/')[2]||/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
 const liveLink=()=>PREVIEW?` <a href="${SITE}${LANG==='en'?'':LANG+'/'}" target="_blank" rel="noopener">${esc(t('prev.live'))}</a>`:'';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -881,7 +961,7 @@ const stl=s=>LANG==='en'||!I.ST[s]?s:I.ST[s][LI()-1];
 const ciN=c=>{const e=c&&I.CIN[c];return e&&e[LI()]||c};
 let DN=null;const cn=c=>{if(!c)return c;const k=I.ISO[c];if(!k||LANG==='en')return c;try{return(DN||(DN=new Intl.DisplayNames([LOC()],{type:'region'}))).of(k[0])||c}catch(e){return c}};
 let NF={},DF={};
-const eur=a=>{if(a==null)return t('undisclosed');if(a>=1e9&&(LANG==='es'||LANG==='pt')){const k='b'+LANG;const f=NF[k]||(NF[k]=LANG==='es'?new Intl.NumberFormat(LOC(),{maximumFractionDigits:0,useGrouping:'always'}):new Intl.NumberFormat(LOC(),{maximumFractionDigits:a>=1e10?0:2}));return LANG==='es'?f.format(a/1e6)+'\u00a0M€':f.format(a/1e9)+'\u00a0mil M€'}const d=a>=1e10?0:a>=1e9?2:a>=1e8?0:a>=1e6?1:0;const f=NF[d]||(NF[d]=new Intl.NumberFormat(LOC(),{style:'currency',currency:'EUR',notation:'compact',minimumFractionDigits:0,maximumFractionDigits:d}));return f.format(a)};
+const eur=a=>{if(a==null)return t('undisclosed');if(a>=1e9&&(LANG==='es'||LANG==='pt')){const k='b'+LANG+(a>=1e10?0:2);const f=NF[k]||(NF[k]=LANG==='es'?new Intl.NumberFormat(LOC(),{maximumFractionDigits:0,useGrouping:'always'}):new Intl.NumberFormat(LOC(),{maximumFractionDigits:a>=1e10?0:2}));return LANG==='es'?f.format(a/1e6)+'\u00a0M€':f.format(a/1e9)+'\u00a0mil\u00a0M\u00a0€'}const d=a>=1e10?0:a>=1e9?2:a>=1e8?0:a>=1e6?1:0;const f=NF[d]||(NF[d]=new Intl.NumberFormat(LOC(),{style:'currency',currency:'EUR',notation:'compact',minimumFractionDigits:0,maximumFractionDigits:d}));return f.format(a)};
 const num=n=>Number(n).toLocaleString(LOC());
 const nr=n=>{const v=typeof n==='number'?n:Number(String(n).replace(/\D/g,''));return v===1?t('n.round1'):t('n.rounds',{n:typeof n==='number'?num(n):n})};
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -921,11 +1001,11 @@ async function load(){
  const p=window.PF&&PF.r;if(p)PF.r=null; // asked for in the head, with the page
  const res=await(p||fetch(BASE+'rounds.json'));const rd=res.body?.getReader();
  if(!rd)return res.json();
- let got=0,ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#prog').textContent=Math.round(got/1024)+' KB'}
+ let got=0,ch=[];const all=+$('#boot').dataset.n||0,pct=x=>new Intl.NumberFormat(LOC(),{style:'percent'}).format(x);for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(all)$('#prog').textContent=pct(Math.min(.99,got/all))}
  const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}
  return JSON.parse(new TextDecoder().decode(b));
 }
-async function loadW(){if(LANG==='en'){W={};return}try{W=await(await fetch(BASE+'w/'+LANG+'.json')).json()}catch(e){W={}}}
+async function loadW(){const l=LANG;let w={};if(l!=='en')try{w=await(await fetch(BASE+'w/'+l+'.json')).json()}catch(e){}if(l===LANG)W=w} // the last language asked for wins
 const wd=r=>(W[r.i])||r.w||'';
 
 const cok=r=>slug(r.c)+(r.h?'~'+r.h:''); // one company: its name, and a number when another company has the same name (build.py)
@@ -946,6 +1026,7 @@ function reindex(){R.forEach(r=>{r._q=nrm([r.c,r.ci,ciN(r.ci),r.co,cn(r.co),r.se
 function top(arr,n){const c={};arr.forEach(x=>{if(x)c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0])}
 
 /* ---------- language ---------- */
+const exs=()=>[...(innerWidth<=600?[I.EXS[LANG]]:[]),...I.EX[LANG]]; // example questions: a phone starts with one that fits its box
 function applyStatic(){
  HTML.lang=LANG;document.title=t('doc.title');
  $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -953,8 +1034,8 @@ function applyStatic(){
  $$('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
  $('#lang').innerHTML=I.LANGS.map(l=>`<option value="${l}"${l===LANG?' selected':''}>${I.LNAME[l]}</option>`).join('');$('#gate-lang').innerHTML=$('#lang').innerHTML;
  $('#f-sort').options[0].textContent=t('sort.new');$('#f-sort').options[1].textContent=t('sort.big');
- $('#askq').placeholder=I.EX[LANG][0];
- $('#flangs').innerHTML=I.LANGS.map(l=>`<a href="${BASE}${l==='en'?'':l+'/'}" hreflang="${l}" lang="${l}">${I.LNAME[l]}</a>`).join('');
+ $('#askq').placeholder=exs()[0];
+ $('#flangs').innerHTML=I.LANGS.map(l=>`<a href="${BASE}${l==='en'?'':l+'/'}" hreflang="${l}" lang="${l}"${l===LANG?' aria-current="true"':''}>${I.LNAME[l]}</a>`).join('');
  const M=I.METHOD[LANG];
  $('#method-body').innerHTML=M.map(([h,p])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')+`<h3>${esc(I.METHOD_COV[LI()])}</h3><p id="m-cov"></p>`;
 }
@@ -968,13 +1049,14 @@ async function setLang(l){
 /* ---------- overview ---------- */
 /* the first screen: from the whole base (home) or, while it is still on its way, from home.json (lite): the same figures */
 function heroH(u,n,a,nc,wn,wa,big,tk){
- $('#live').textContent=t('hero.live',{u:fdy(u)});
+ $('#live').textContent=t('hero.live',{u:fd(u)});
  $('#week').innerHTML=`<span>${esc(t('week'))}</span><b>${esc(nr(wn))} · ${eur(wa)}</b>${big?`<span>${esc(t('largest'))} <a href="#r-${big.i}">${esc(big.c)}</a> ${eur(big.a)}, ${esc(stl(big.s))}</span>`:''}`;
- const hs=$('#hstats');if(hs.dataset.l!==LANG){hs.innerHTML=[['hr','fig.rounds'],['hc','hs.cap'],['hk','fig.ctry']].map(([k,l])=>`<div><dt>${esc(t(l))}</dt><dd id="${k}"></dd></div>`).join('');hs.dataset.l=LANG}
+ $('#hstats').dataset.l='1';
  cu('hr',n,ni);cu('hc',a,eur);cu('hk',nc,ni);
  const h=tk.map(r=>`<span>${r.lg?avR(r,'sm'):''}${esc(r.c)}<em>${eur(r.a)}</em></span>`).join('');$('#tick').innerHTML=h+h;
 }
-function lite(h){if(D||!h||!h.u||!$('[data-v="home"].on'))return;heroH(h.u,h.n,h.a,h.k,h.wn,h.wa,h.wb,h.t);GA={co:h.gc,ci:h.gi,recent:[]};rank()}
+let LH=null;
+function lite(h){LH=h;if(D||!h||!h.u||!$('[data-v="home"].on'))return;heroH(h.u,h.n,h.a,h.k,h.wn,h.wa,h.wb,h.t);GA={co:h.gc,ci:h.gi,recent:[]};rank()}
 function home(){
  const L=pd(D.updated);const ago=n=>{const d=new Date(L);d.setDate(d.getDate()-n);return isoD(d)};
  const rr=R.filter(r=>r.k==='round');const cos=new Set(rr.map(r=>r.co).filter(Boolean));
@@ -993,17 +1075,20 @@ function home(){
  const m30=tmRows();
  $('#tmcap').textContent=t('tm.cap',{n:num(m30.length),a:eur(sum(m30.map(r=>r.a)))});
  drawTm(m30);
+ $('#ltlist').innerHTML=rr.slice(0,10).map(r=>rowH(r)).join('');
  const ti=INV.slice(0,10);
- $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span>${kdH(i)}</span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#topinv').innerHTML=`<thead><tr><th>${t('th.inv')}</th><th class="n">${t('th.rounds')}</th><th class="n">${t('th.led')}</th><th class="n">${t('th.typ')}</th><th>${t('th.mostly')}</th><th>${t('th.latest')}</th></tr></thead><tbody>${ti.map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<a class="nm" href="#i-${esc(i.s)}">${esc(i.n)}</a>${kdH(i)}</span></td><td class="n" data-u="${esc(unit(i.c))}">${+i.c}</td><td class="n">${+i.ld}</td><td class="n" data-u="${esc(t('th.typs'))}">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.r[0].c)}, <span style="white-space:nowrap">${fd(i.last)}</span></td></tr>`).join('')}</tbody>`;
  $('#fhome').innerHTML=F.slice(0,6).map(fcard).join('');
  const exd=[];{const d=pd(D.updated);d.setDate(d.getDate()-30);const since=isoD(d),big=R.filter(r=>r.k==='round'&&r.d>since&&r.a&&r.v.length).sort((a,b)=>b.a-a.a)[0];if(big)exd.push(t('ask.exwho',{c:big.c}));if(INV[0])exd.push(t('ask.exwhat',{i:INV[0].n}))}
- $('#ex').innerHTML=[...I.EX[LANG],...exd].map(e=>`<button type="button">${esc(e)}</button>`).join('');
- runAsk(I.EX[LANG][0]);
+ $('#ex').innerHTML=[...exs(),...exd].map(e=>`<button type="button">${esc(e)}</button>`).join('');
+ runAsk(exs()[0]);
  $('#how1').textContent=t('how.1h',{n:nsrc});
  $('#srcs').innerHTML=Object.entries(D.sources||{}).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<span>${esc(n)}<em>${num(c)}</em></span>`).join('');
  tourData();tourShow(TR.i,0);tourPlay(TR.play);
  startupsHome();
 }
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const unit=n=>nr(n).replace(/^[\d\s.,]+/,''); // "53 rondas" -> "rondas"
 function fcard(f){return`<button class="fcard" type="button" data-r="${+f.i}">${f.lg?avR(f):''}<span>${fdy(f.d)}${f.co?' · '+esc(cn(f.co)):''}</span><strong>${eur(f.a)}</strong><b>${esc(f.c)}</b><span>${esc(wd(f))}</span></button>`}
 function label(key,k){return key==='re'?t('reg.'+k):key==='co'?cn(k):key==='ci'?ciN(k):key==='se'?sl(k):key==='s'?stl(k):k}
 function bars(sel,rr,key,n){
@@ -1015,14 +1100,15 @@ function bars(sel,rr,key,n){
 function tmRows(){const L=pd(D.updated);L.setDate(L.getDate()-30);const s=isoD(L);return R.filter(r=>r.k==='round'&&r.a&&r.d>s)}
 function drawTm(rows){
  const el=$('#tm');const Wd=el.clientWidth,H=el.clientHeight;if(!Wd||!H)return;
- const items=rows.slice().sort((a,b)=>b.a-a.a).slice(0,Wd<600?16:36);const tot=sum(items.map(r=>r.a));
+ const items=rows.slice().sort((a,b)=>b.a-a.a).slice(0,Wd<600?12:28);const tot=sum(items.map(r=>r.a));
  const it=items.map(r=>({r,v:r.a/tot*Wd*H}));const out=[];
  const worst=(row,s)=>{const q=sum(row.map(x=>x.v)),mx=Math.max(...row.map(x=>x.v)),mn=Math.min(...row.map(x=>x.v));return Math.max(s*s*mx/(q*q),q*q/(s*s*mn))};
  let x=0,y=0,w=Wd,h=H,row=[],rest=it.slice();
  const lay=()=>{const q=sum(row.map(o=>o.v));if(w>=h){const cw=q/h;let yy=y;row.forEach(o=>{const rh=o.v/cw;out.push({...o,x,y:yy,w:cw,h:rh});yy+=rh});x+=cw;w-=cw}else{const rh=q/w;let xx=x;row.forEach(o=>{const rw=o.v/rh;out.push({...o,x:xx,y,w:rw,h:rh});xx+=rw});y+=rh;h-=rh}row=[]};
  while(rest.length){const s=Math.min(w,h),q=rest[0];if(!row.length||worst(row.concat(q),s)<=worst(row,s)){row.push(q);rest.shift()}else lay()}
  if(row.length)lay();
- el.innerHTML=out.map(o=>{const c=o.w<54||o.h<40?'xs':(o.w<96||o.h<62?'s':'');const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${+o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}">${!c&&o.r.lg&&o.h>96?avR(o.r,'sm'):''}<b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
+ const fs=Math.max(13,Math.min(17,innerWidth*.012)),room=(n,w,h)=>{let ln=1,x=0;for(const p of String(n).split(/\s+/)){const pw=p.length*fs*.6;if(pw>w)return false;if(x&&x+fs*.3+pw>w){ln++;x=pw}else x+=(x?fs*.3:0)+pw}return ln*fs*1.15<=h};
+ el.innerHTML=out.map(o=>{const c=!room(o.r.c,o.w-24,o.h-20)?'xs':(o.w<84||!room(o.r.c,o.w-24,o.h-42)?'s':''),lg=c==='xs'?o.w>=34&&o.h>=34:o.r.lg&&!c&&o.h>96;const k=Math.sqrt(o.r.a/items[0].a),tc='rgb('+[74-49*k,132-60*k,160-64*k].map(Math.round).join(',')+')';return`<button type="button" role="listitem" class="${c}" data-r="${+o.r.i}" style="--tc:${tc};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px" title="${esc(o.r.c)} · ${eur(o.r.a)} · ${esc(stl(o.r.s))}" aria-label="${esc(o.r.c)}, ${eur(o.r.a)}">${lg?avR(o.r,'sm'):''}<b>${esc(o.r.c)}</b><small>${eur(o.r.a)}</small></button>`}).join('');
 }
 
 /* ---------- small motion helpers ---------- */
@@ -1064,7 +1150,9 @@ function rank(){
  const arr=(GS.mode==='co'?GA.co:GA.ci).slice().sort((a,b)=>GS.metric==='a'?b.a-a.a||b.n-a.n:b.n-a.n||b.a-a.a).slice(0,8);
  const mx=arr[0]?(GS.metric==='a'?arr[0].a:arr[0].n):1;
  $('#rk-h').textContent=t(GS.mode==='co'?'g.countries':'g.cities')+' · '+t(GS.metric==='a'?'g.capital':'g.rounds');
- $('#grank').innerHTML=arr.map((x,i)=>`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(GS.mode==='co'?x.name:x.name+'|'+x.co)}"><em>${String(i+1).padStart(2,'0')}</em><span><b>${esc(GS.mode==='co'?cn(x.name):ciN(x.name))}</b><small>${esc(GS.mode==='co'?nr(x.n):nr(x.n)+' · '+cn(x.co))}</small>${one(x)?`<small class="g1">${esc(t('g.one',{p:Math.round(x.top/x.a*100),c:x.tc}))}</small>`:''}</span><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`).join('');
+ $('#grank').innerHTML=arr.map((x,i)=>{const co=GS.mode==='co',big=one(x),v={p:Math.round(x.top/x.a*100),c:x.tc},place=co?cn(x.name):ciN(x.name)+', '+cn(x.co);
+  // one line under the name: how many rounds and where; a place that owes more than half its capital to one round names that round instead
+  return`<li><button type="button" data-gp="${GS.mode}" data-gv="${esc(co?x.name:x.name+'|'+x.co)}" title="${esc(place+' · '+nr(x.n)+(big?' · '+t('g.one',v):''))}"><em>${String(i+1).padStart(2,'0')}</em><b>${esc(co?cn(x.name):ciN(x.name))}</b><strong>${GS.metric==='a'?eur(x.a):num(x.n)}</strong><small>${esc(nr(x.n))}${big?` · <span class="g1">${esc(x.n>1?t('g.ones',v):x.tc)}</span>`:co?'':esc(' · '+cn(x.co))}</small><i style="width:${Math.max(3,(GS.metric==='a'?x.a:x.n)/mx*100)}%"></i></button></li>`}).join('');
 }
 function resetF(x){Object.assign(FS,{q:'',s:'',se:'',re:'',co:'',min:'',max:'',inv:'',led:false,ci:'',days:0,wk:''},x||{});syncF();fN=60}
 function pickGeo(kind,v){
@@ -1294,6 +1382,7 @@ function whoH(f,rows){
  return`<p class="who"><b>${esc(f.c?t('ask.who',{c:f.c}):t('ask.whon'))}</b> ${n.length?n.slice(0,12).map(x=>invMap.has(slug(x))?`<a href="#i-${esc(slug(x))}">${esc(x)}</a>`:esc(x)).join(', ')+(n.length>12?' '+esc(t('ask.more',{n:num(n.length-12)})):''):esc(t('ask.noinv'))}</p>`;
 }
 function runAsk(q){
+ if(!D)return;
  $('#askq').value=q;const f=parse(q);lastAsk=f;const rows=f.nf?[]:apply(f);
  const c=chips(f);
  $('#parsed').innerHTML=c?c+`<span style="font-size:15px">${esc(t(rows.length===1?'ask.n1':'ask.n',{n:num(rows.length)}))}</span>`:`<span style="font-size:15px">${esc(f.nf||t('ask.none'))}</span>`;
@@ -1302,19 +1391,19 @@ function runAsk(q){
   +`<div class="list" style="margin-top:12px">${rows.slice(0,5).map(rowH).join('')||`<p class="mut" style="padding:14px 0">${esc(t('ask.nothing'))}</p>`}</div>`
   +(rows.length?`<div class="more"><button class="btn sm" type="button" id="askopen">${esc(t('ask.open',{n:num(rows.length)}))}</button></div>`:'');
 }
-function rowH(r,cls){return`<button class="row" type="button" data-r="${+r.i}">${avR(r,cls)}<span><span class="nm">${esc(r.c)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
+function rowH(r,cls){return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(r.c)}</span>${cls==='led'?`<span class="kd">${esc(t('d.lead'))}</span>`:''}<span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([r.k==='fund'?'':stl(r.s),sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="amt${r.a==null?' un':''}">${eur(r.a)}<small>${fd(r.d)}</small></span></button>`}
 
 /* ---------- rounds view ---------- */
 const FS={q:'',s:'',se:'',re:'',co:'',min:'',max:'',sort:'new',inv:'',led:false,ci:'',days:0,wk:''};let fN=60;
 function opts(sel,label,vals,fmt){const el=$(sel),cur=el.value;el.innerHTML=`<option value="">${esc(label)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(fmt?fmt(v):v)}</option>`).join('');el.value=cur}
 const coll=()=>new Intl.Collator(LOC());
 function fillFilters(){
- const rr=R;opts('#f-st',t('all.st'),STAGES.filter(s=>rr.some(r=>r.s===s)),stl);
- const secs=top(rr.map(r=>r.se),99).sort((a,b)=>coll().compare(sl(a),sl(b)));['#f-se','#i-se','#c-se','#s-se'].forEach(s=>opts(s,t('all.se'),secs,sl));
- const cs=top(rr.map(r=>r.co),99).sort((a,b)=>coll().compare(cn(a),cn(b)));opts('#f-co',t('all.co'),cs,cn);opts('#c-co',t('all.co'),cs,cn);opts('#f-re',t('all.re'),I.REGIONS.filter(g=>rr.some(r=>I.REG[r.co]===g)),g=>t('reg.'+g));
- opts('#s-co',t('all.co'),I.COUNTRIES.slice().sort((a,b)=>coll().compare(cn(a),cn(b))),cn);
- opts('#s-st',t('all.st'),['Pre-seed','Seed','Series A','Series B','Series C+','Bridge'],stl);
- const fm=$('#f-min'),cur=fm.value;fm.innerHTML=`<option value="">${esc(t('any.amt'))}</option>`+[1e6,5e6,1e7,2.5e7,5e7,1e8].map(v=>`<option value="${v}">${eur(v)}+</option>`).join('');fm.value=cur;
+ const rr=R;opts('#f-st',t('chip.s'),STAGES.filter(s=>rr.some(r=>r.s===s)),stl);
+ const secs=top(rr.map(r=>r.se),99).sort((a,b)=>coll().compare(sl(a),sl(b)));['#f-se','#i-se','#c-se','#s-se'].forEach(s=>opts(s,t('chip.se'),secs,sl));
+ const cs=top(rr.map(r=>r.co),99).sort((a,b)=>coll().compare(cn(a),cn(b)));opts('#f-co',t('chip.co'),cs,cn);opts('#c-co',t('chip.co'),cs,cn);opts('#f-re',t('chip.re'),I.REGIONS.filter(g=>rr.some(r=>I.REG[r.co]===g)),g=>t('reg.'+g));
+ opts('#s-co',t('chip.co'),I.COUNTRIES.slice().sort((a,b)=>coll().compare(cn(a),cn(b))),cn);
+ opts('#s-st',t('chip.s'),['Pre-seed','Seed','Series A','Series B','Series C+','Bridge'],stl);
+ const fm=$('#f-min'),cur=fm.value;fm.innerHTML=`<option value="">${esc(t('door.amt'))}</option>`+[1e6,5e6,1e7,2.5e7,5e7,1e8].map(v=>`<option value="${v}">${eur(v)}+</option>`).join('');fm.value=cur;
  syncF();
 }
 function initFilters(){
@@ -1323,7 +1412,11 @@ function initFilters(){
  $('#f-more').onclick=()=>{fN+=60;roundsView()};
  $('#f-tags').addEventListener('click',e=>{const k=e.target.dataset?.k;if(!k)return;FS[k]=k==='days'?0:'';if(k==='inv')FS.led=false;syncF();fN=60;roundsView()});
 }
-function syncF(){$('#f-q').value=FS.q;$('#f-st').value=FS.s;$('#f-se').value=FS.se;$('#f-re').value=FS.re;$('#f-co').value=FS.co;const fm=$('#f-min');if(FS.min&&![...fm.options].some(o=>o.value===String(FS.min))){const o=document.createElement('option');o.value=String(FS.min);o.textContent=eur(+FS.min)+'+';fm.appendChild(o)}fm.value=FS.min;$('#f-sort').value=FS.sort}
+// a filter shows its own name while nothing is chosen ("Stage") and, once something is, the way back ("All stages")
+const OPT0=[['f-st','chip.s','all.st'],['s-st','chip.s','all.st'],...['f-se','i-se','c-se','s-se'].map(i=>[i,'chip.se','all.se']),...['f-co','c-co','s-co'].map(i=>[i,'chip.co','all.co']),['f-re','chip.re','all.re'],['f-min','door.amt','any.amt']];
+function opt0(){for(const[i,a,b]of OPT0){const el=$('#'+i);if(el.options[0])el.options[0].textContent=t(el.value?b:a)}}
+document.addEventListener('change',e=>{if(e.target.closest('.filters'))opt0()});
+function syncF(){$('#f-q').value=FS.q;$('#f-st').value=FS.s;$('#f-se').value=FS.se;$('#f-re').value=FS.re;$('#f-co').value=FS.co;const fm=$('#f-min');if(FS.min&&![...fm.options].some(o=>o.value===String(FS.min))){const o=document.createElement('option');o.value=String(FS.min);o.textContent=eur(+FS.min)+'+';fm.appendChild(o)}fm.value=FS.min;$('#f-sort').value=FS.sort;opt0()}
 let curRows=[];
 function roundsView(){
  const f={s:FS.s,se:FS.se,re:FS.re,co:FS.co,ci:FS.ci,min:+FS.min||0,max:+FS.max||0,inv:FS.inv,led:FS.led,days:FS.days,wk:FS.wk,q:nrm(FS.q).trim()};
@@ -1349,18 +1442,18 @@ function invView(){
  if(se)rows=rows.map(i=>{const r=i.r.filter(x=>x.se===se);return{...i,c:r.length,ld:r.filter(x=>x.l.includes(i.n)).length,md:med(r.map(x=>x.a))}});
  rows=rows.slice().sort((a,b)=>iSort==='md'?(b.md||0)-(a.md||0):iSort==='ld'?b.ld-a.ld||b.c-a.c:b.c-a.c||b.ld-a.ld);
  const H=[['','th.inv'],['c','th.rounds'],['ld','th.led'],['md','th.typ'],['','th.sectors'],['','th.countries'],['','th.latest']];
- $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<span class="nm">${esc(i.n)}</span>${kdH(i)}</span></td><td class="n">${+i.c}</td><td class="n">${+i.ld}</td><td class="n">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, ${fd(i.last)}</td></tr>`).join('')}</tbody>`;
+ $('#itab').innerHTML=`<thead><tr>${H.map(([k,l])=>k?`<th class="n"><button type="button" data-sort="${k}" aria-pressed="${iSort===k}">${esc(t(l))}</button></th>`:`<th>${esc(t(l))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,iN).map(i=>`<tr data-i="${esc(i.s)}"><td><span class="inm">${avI(i.n,'sm')}<a class="nm" href="#i-${esc(i.s)}">${esc(i.n)}</a>${kdH(i)}</span></td><td class="n" data-u="${esc(unit(i.c))}">${+i.c}</td><td class="n">${+i.ld}</td><td class="n" data-u="${esc(t('th.typs'))}">${eur(i.md)}</td><td>${esc(i.se.map(sl).join(', '))}</td><td>${esc(i.co.map(cn).join(', '))}</td><td>${esc(i.r[0].c)}, <span style="white-space:nowrap">${fd(i.last)}</span></td></tr>`).join('')}</tbody>`;
  $('#i-more').hidden=rows.length<=iN;
 }
 let cN=60;
 function coView(){
  const q=nrm($('#c-q').value).trim(),se=$('#c-se').value,co=$('#c-co').value;
  const rows=CO.filter(c=>(!q||nrm(c.n).includes(q))&&(!se||c.last.se===se)&&(!co||c.last.co===co)).sort((a,b)=>b.last.d.localeCompare(a.last.d));
- $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub" style="display:block">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', '),r.f?t('founded',{y:r.f}):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(c.tot)}<small>${esc(stl(r.s))} · ${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
+ $('#clist').innerHTML=rows.slice(0,cN).map(c=>{const r=c.last;return`<button class="row" type="button" data-r="${+r.i}">${avR(r)}<span><span class="nm">${esc(c.n)}</span><span class="sub ds">${esc(wd(r))}</span><span class="sub" style="display:block">${esc([sl(r.se),[ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}${r.f?`<span class="hm"> · ${esc(t('founded',{y:r.f}))}</span>`:''}</span></span><span class="amt${c.tot==null?' un':''}">${eur(c.tot)}<small><span class="st">${esc(stl(r.s))}<i> · </i></span>${fd(r.d)}</small></span></button>`}).join('')||`<p class="mut" style="padding:20px 0">${esc(t('cv.none'))}</p>`;
  $('#c-more').hidden=rows.length<=cN;
 }
 function fundsView(){
- $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${+f.i}">${avR(f)}<span><span class="nm">${esc(f.c)}</span><span class="sub" style="display:block">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([f.ci,cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
+ $('#flist').innerHTML=F.map(f=>`<button class="row" type="button" data-r="${+f.i}">${avR(f)}<span><span class="nm">${esc(f.c)}</span><span class="sub ds">${esc(wd(f))}</span><span class="sub" style="display:block">${esc([ciN(f.ci),cn(f.co)].filter(Boolean).join(', '))}</span></span><span class="amt${f.a==null?' un':''}">${eur(f.a)}<small>${fd(f.d)}</small></span></button>`).join('');
 }
 
 /* ---------- startups raising now ---------- */
@@ -1405,7 +1498,7 @@ const NFV={r:'rounds',i:'investors',s:'raising',iv:'match'};
 function notFound(k){
  const v=NFV[k]||'home';NOGATE=true;history.replaceState(null,'','#'+v);route(); // came through a link: no first choice on top
  $('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('nf.h'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t('nf.'+(NFV[k]?k:'x')))}</p><p><a class="btn em" href="#${v}" data-close>${esc(t('nf.go.'+v))}</a></p></div>`;
- if(!dlg.open)dlg.showModal();
+ showDlg();
 }
 const day=x=>x?String(x).slice(0,10):'';
 function scard(s,why){
@@ -1422,7 +1515,7 @@ async function startupsHome(){
  const el=$('#s-home');await loadSL();
  el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.slice(0,2).map(s=>scard(s)).join('')+ctaCard();
  $('#raise-band').hidden=!SL.length;
- $('#dn-i').innerHTML=SL.length?`${esc(t('door.ns'))}: <b>${num(SL.length)}</b>`:esc(t('mt.new'));
+ $('#dn-i').innerHTML=SL.length?`${esc(t('door.ns'))}: <b>${num(SL.length)}</b>`:SLerr?'':esc(t('mt.new')); // no answer from the directory is not an empty directory
  $('#dn-s').innerHTML=(IL.length?`${esc(t('door.ni'))}: <b>${num(IL.length)}</b> · `:'')+`${esc(t('door.nd'))}: <b>${num(INV.length)}</b>`;
 }
 async function raisingView(){
@@ -1431,14 +1524,14 @@ async function raisingView(){
  const rows=SL.filter(s=>(!se||s.sector===se)&&(!co||s.country===co)&&(!st||s.stage===st));
  const m=mine();const own=SL.filter(s=>m[s.id]);
  $('#s-mine').innerHTML=own.map(s=>`<div class="mine"><b>${esc(t('st.yours'))}:</b> ${esc(s.name)} <a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a></div>`).join('');
- $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t(rows.length===1?'st.n1':'st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.raising',{a:''}).trim())}</span></div>`:'';
+ $('#s-sum').innerHTML=SL.length?`<div><strong>${num(rows.length)}</strong><span>${esc(t(rows.length===1?'st.n1':'st.n',{n:''}).trim())}</span></div><div><strong>${eur(sum(rows.map(s=>s.target)))}</strong><span>${esc(t('st.sum'))}</span></div>`:'';
  el.innerHTML=SLerr?`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>${ctaCard()}`:SL.length<5?firstH()+rows.map(s=>scard(s)).join(''):(rows.map(s=>scard(s)).join('')+(!rows.length?`<p class="mut">${esc(t('st.nomatch'))}</p>`:'')+ctaCard());
 }
 function openStartup(id){
  const s=(SL||[]).find(x=>x.id===id);if(!s){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if((SL||[]).some(x=>x.id===id))openStartup(id);else gone('s')});return}
  const m=mine();
- const kv=[[t('st.raising',{a:''}).trim(),s.target?eur(s.target):'—'],[t('st.committed',{a:''}).trim(),s.raised?eur(s.raised):'—'],[t('chip.s'),stl(s.stage)],[t('d.based'),[s.city,cn(s.country)].filter(Boolean).join(', ')],[t('d.founded'),s.founded||'—'],[t('fm.team'),s.team?num(s.team):'—']];
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))}${s.created?' · '+esc(t('st.listed',{d:fdy(day(s.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}${dvB(s)}</h2><div style="margin-top:8px;font-size:17px">${esc(s.pitch)}</div>${safeUrl(s.website)?`<a class="dsite" href="${esc(safeUrl(s.website))}" ${REL}>${esc(host(s.website))} ↗</a>`:''}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ const kv=[[t('st.raising',{a:''}).trim(),s.target?eur(s.target):'—'],[cap1(t('st.committed',{a:''}).trim()),s.raised?eur(s.raised):'—'],[t('chip.s'),stl(s.stage)],[t('d.based'),[s.city,cn(s.country)].filter(Boolean).join(', ')],[t('d.founded'),s.founded||'—'],[t('fm.team'),s.team?num(s.team):'—']];
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avS(s,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(sl(s.sector))}${s.created?' · '+esc(t('st.listed',{d:fdy(day(s.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}${dvB(s)}</h2></div><div class="dhd">${esc(s.pitch)}</div><div class="dlinks">${safeUrl(s.website)?`<a class="dsite" href="${esc(safeUrl(s.website))}" ${REL}>${esc(host(s.website))} ↗</a>`:''}${shareH()}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   ${s.about?`<div><div class="lbl">${esc(t('st.about'))}</div><p class="about">${esc(s.about)}</p></div>`:''}
@@ -1450,7 +1543,7 @@ function openStartup(id){
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">${m[s.id]?`<a class="btn sm" href="#edit-${esc(s.id)}.${esc(m[s.id])}">${esc(t('st.edit'))}</a>`:'<span></span>'}<button class="linkbtn" type="button" data-report="${esc(s.id)}">${esc(t('st.report'))}</button></div>
   <p class="mut" style="font-size:13px">${esc(t('st.note'))}</p>
  </div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
 }
 const FF=[['sec','fm.sec1'],['name','fm.name','text',1,80],['website','fm.website','url',1],['pitch','fm.pitch','text',1,160,'w'],['about','fm.about','area',0,700,'w'],['sector','chip.se','sel',1],['country','chip.co','sel',1],['city','chip.ci','text',0,60],['founded','fm.founded','num',0],['team','fm.team','num',0],
  ['sec','fm.sec2'],['stage','fm.stage','sel',1],['target','fm.target','num',0],['raised','fm.raised','num',0],['traction','fm.traction','text',0,160],['deck','fm.deck','url',0],
@@ -1503,7 +1596,7 @@ async function openForm(){
  if(Object.keys(mine()).length){const h=location.hash;await loadSL();if(location.hash!==h)return;
   const o=ownSt(),id=o?o.id:SLerr?Object.keys(mine())[0]:null;
   if(id){const k=mine()[id];history.replaceState(null,'','#edit-'+id+'.'+k);openEdit(id,k);return}}
- $('#dlg-c').innerHTML=formHTML({sector:MS.pt.sector,stage:MS.pt.stage,country:MS.pt.country,target:MS.pt.target||'',...gPre(0)},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ $('#dlg-c').innerHTML=formHTML({sector:MS.pt.sector,stage:MS.pt.stage,country:MS.pt.country,target:MS.pt.target||'',...gPre(0)},false);showDlg();
  const fm=$('#sform');wizard(fm,formVals,checkLocal,formErr);
  fm.addEventListener('submit',async e=>{
   e.preventDefault();if(!fm._w.last()){fm._w.next();return}
@@ -1523,7 +1616,7 @@ async function openEdit(id,token){
  let s;try{s=(await api({op:'get',id,token})).listing}catch(e){if(location.hash!==h)return;if(e.error==='not_found')setMine(id,null);$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('fm.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p>${MAILON&&e.error==='not_found'?`<p style="margin-top:14px"><button class="btn ghost sm" type="button" data-rc>${esc(t('rc.ask'))}</button></p>`:''}</div>`;if(!dlg.open)dlg.showModal();return}
  if(location.hash!==h)return;
  setMine(id,token);if(MS.role!=='st'){setRole('st');if($('[data-v="match"].on'))matchView()}
- $('#dlg-c').innerHTML=formHTML(s,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#sform')._init=fmSnap($('#sform'));
+ $('#dlg-c').innerHTML=formHTML(s,true);showDlg();$('#sform')._init=fmSnap($('#sform'));
  $('#sform').addEventListener('submit',async e=>{
   e.preventDefault();const v=formVals();const bad=checkLocal(v,false);if(bad){formErr(bad);return}
   const btn=e.submitter||$('#sform button[type=submit]');btn.disabled=true;
@@ -1544,7 +1637,7 @@ const jget=(k,d)=>{try{const o=JSON.parse(store.get(k)||'null');return o&&typeof
 const imine=()=>{try{return JSON.parse(store.get('raised-imine')||'{}')}catch(e){return{}}};
 function setIMine(id,tok){const m=imine();if(tok)m[id]=tok;else delete m[id];store.set('raised-imine',JSON.stringify(m))}
 // which side this visitor is on: investor, startup, or only looking. Empty until they say so.
-const MS={role:(r=>r==='inv'||r==='st'||r==='look'?r:'')(store.get('raised-role')),
+const MS={role:(r=>r==='inv'||r==='st'||r==='look'?r:'')(store.get('raised-role')||window.R0),
  th:jget('raised-thesis',{sectors:[],stages:[],regions:[],tmin:0}),
  pt:jget('raised-pitch',{sector:'',stage:'',country:'',target:0})};
 ['sectors','stages','regions'].forEach(k=>{if(!Array.isArray(MS.th[k]))MS.th[k]=[]});
@@ -1570,7 +1663,7 @@ async function decAsk(dq){
  $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(t(acc?'rq.dq.ah':'rq.dq.dh'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(s.name)}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db" id="dq"><p class="about">${esc(t(acc?'rq.dq.a':'rq.dq.d'))}</p>${q.message?`<blockquote class="rq-m">${esc(q.message)}</blockquote>`:''}
   <div class="sc-a"><button class="btn${acc?' em':''}" type="button" data-dec="${acc?'accept':'decline'}" data-rid="${esc(q.id)}">${esc(t(acc?'rq.accept':'rq.decline'))}</button><button class="btn ghost" type="button" data-close>${esc(t('rq.dq.no'))}</button><button class="btn ghost" type="button" data-s="${esc(s.id)}">${esc(t('st.about'))}</button></div></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
 }
 // a link from the recovery email: this device gets the profile's key, as the one that made it did
 async function recoverIn(who,id,exp,sig){
@@ -1588,7 +1681,7 @@ function openRec(){
   <div class="fld w"><label for="rc-mail">${esc(t('rc.mail'))}</label><input id="rc-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   <div class="fnav"><button class="btn em" type="submit">${esc(t('rc.go'))}</button></div></form></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#rc-mail').focus();
+ showDlg();$('#rc-mail').focus();
  $('#rcform').addEventListener('submit',async e=>{
   e.preventDefault();const a=$('#rc-mail').value.trim(),m=$('#fmsg'),btn=$('#rcform button[type=submit]');
   if(!EMR.test(a)){m.className='fmsg bad';m.textContent=t('err.invalid',{f:t('rc.mail')});$('#rc-mail').focus();return}
@@ -1682,8 +1775,12 @@ function rqOut(q){
 }
 // the two doors: the first thing anyone chooses
 const pickH=()=>`<div class="dgrid">${[['inv','di','for.2k','cta.inv','gate.ip','gate.go.i'],['st','ds','for.1k','cta.st','gate.sp','gate.go.s']].map(([r,c,k,h,p,b])=>`<button class="door ${c}" type="button" data-gate="${r}"><span class="k">${esc(t(k))}</span><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p><span class="btn${r==='inv'?' em':''}">${esc(t(b))}</span></button>`).join('')}</div>`;
+// chosen before the base is in: the button shows it is on its way, and the choice is taken up as soon as the base is
+let Q='',LERR=false;
+const busy=r=>$$('[data-gate]').forEach(x=>{if(r&&x.dataset.gate===r)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy')});
 function pick(r){
- setRole(r);const g=$('#gate');if(g.open)g.close();
+ if(!D&&r!=='look'){if(LERR){location.reload();return}Q=r;busy(r);return}
+ Q='';busy('');setRole(r);const g=$('#gate');if(g.open)g.close();
  if(r==='look'){if($('[data-v="match"].on'))matchView();setTimeout(()=>{if(TR.vis)mountGlobe()},120);return} // the page shows first, then the globe loads
  prevHash='#match-'+r;show('match');matchView();window.scrollTo(0,0);
  if(r==='inv'?ownIv():ownSt()){history.replaceState(null,'',prevHash);return}
@@ -1691,9 +1788,9 @@ function pick(r){
 }
 /* the first choice: only on the clean home page (an address that points at anything opens that, not the gate), and only once */
 function gateMaybe(){
- if(MS.role||NOGATE||store.get('raised-gate')||!/^(#(home)?)?$/.test(location.hash))return;
+ if($('#gate').open||MS.role||NOGATE||store.get('raised-gate')||!/^(#(home)?)?$/.test(location.hash))return;
  store.set('raised-gate','1');
- const g=$('#gate');$('#gate-doors').innerHTML=pickH();if(!g.open)g.showModal();
+ $('#gate').showModal();
 }
 function critH(){
  const el=$('#mcrit'),th=MS.th,p=MS.pt;
@@ -1719,9 +1816,10 @@ function critH(){
  }
  el.insertAdjacentHTML('beforeend',`<button class="btn mjump" type="button" data-mjump>${esc(t('mv.jump'))} ↓</button>`);
 }
+const invRow=(i,sub)=>`<button class="row" type="button" data-i="${esc(i.s)}">${avI(i.n)}<span><span class="nm">${esc(i.n)}</span>${kdH(i)}<span class="sub" style="display:block">${esc(sub)}</span></span><span class="amt${i.md==null?' un':''}">${eur(i.md)}<small>${esc(t('th.typ'))}</small></span></button>`;
 function resH(){
  const el=$('#mres');let h='';
- const sec=(title,n,body,sub,id)=>`<section class="msec"${id?` id="${id}"`:''}><h3>${esc(title)}${n==null?'':` <span>${num(n)}</span>`}</h3>${sub?`<p class="mut">${esc(sub)}</p>`:''}${body}</section>`;
+ const sec=(title,n,body,sub,id)=>`<section class="msec"${id?` id="${id}"`:''}><h3>${esc(title)}${n==null?'':`&nbsp;<span>${num(n)}</span>`}</h3>${sub?`<p class="mut">${esc(sub)}</p>`:''}${body}</section>`;
  const off=`<p class="mut">${esc(t('st.offline'))}${liveLink()}</p>`;
  if(MS.role==='inv'){
   const own=ownIv(),th=own?thOf(own):MS.th;
@@ -1733,7 +1831,7 @@ function resH(){
   }else if(!SLerr)h+=`<div class="empty need" id="rq-need"><p>${esc(t('rq.inbox.need'))}</p><a class="btn em sm" href="#ilist">${esc(t('mv.save.i'))}</a></div>`;
   const fit=(SL||[]).map(s=>({s,why:fits(th,s)})).filter(x=>x.why).sort((a,b)=>b.why.length-a.why.length);
   h+=sec(t('mv.s.fit'),SLerr?null:fit.length,SLerr?off:fit.length?`<div class="sgrid">${fit.map(x=>scard(x.s,x.why)).join('')}</div>${SL.length>fit.length?`<div><a class="btn ghost sm" href="#raising">${esc(t('st.all'))} · ${num(SL.length)}</a></div>`:''}`
-   :`<div class="empty"><p>${esc(t('mv.s.none'))}</p>${own?'':`<a class="btn em sm" href="#ilist">${esc(t('mv.save.i'))}</a>`}${SL&&SL.length?`<a class="btn ghost sm" href="#raising">${esc(t('st.all'))} · ${num(SL.length)}</a>`:''}</div>`);
+   :`<div class="empty"><p>${esc(t('mv.s.none'))}</p>${SL&&SL.length?`<a class="btn ghost sm" href="#raising">${esc(t('st.all'))} · ${num(SL.length)}</a>`:''}</div>`);
   const rr=R.filter(r=>r.k==='round'&&(!th.sectors.length||th.sectors.includes(r.se))&&(!th.stages.length||th.stages.includes(st6(r.s)))&&(!th.regions.length||th.regions.includes(I.REG[r.co]))&&(!th.tmin||(r.a!=null&&r.a>=th.tmin)));
   const simple=!own&&th.sectors.length<2&&th.regions.length<2&&!th.stages.length;
   h+=sec(t('mv.r.fit'),rr.length,rr.length?`<div class="list">${rr.slice(0,8).map(rowH).join('')}</div>${simple?`<div><button class="btn ghost sm" type="button" data-mopen>${esc(t('d.openin'))}</button></div>`:''}`:`<div class="empty"><p>${esc(t('mv.r.none'))}</p></div>`,t('mv.r.p'));
@@ -1741,19 +1839,22 @@ function resH(){
   const own=ownSt(),p=own?{sector:own.sector,stage:own.stage,country:own.country,target:own.target||0}:MS.pt,ok=p.sector&&p.stage,re=p.country?I.REG[p.country]:'';
   if(own&&RQ.sent.length)h+=sec(t('rq.mine'),RQ.sent.length,`<div class="rql">${RQ.sent.map(rqOut).join('')}</div>`,RQ.left==null?'':t('rq.left',{n:RQ.left}),'rq-sent');
   const reg=ok?IL.map(v=>({v,why:fits(thOf(v),p)})).filter(x=>x.why).sort((a,b)=>b.why.length-a.why.length):[];
-  h+=sec(t('mv.i.fit'),ok&&!SLerr?reg.length:null,SLerr?off:!ok?`<div class="empty"><p>${esc(t('mv.i.pick'))}</p></div>`:reg.length?`<div class="sgrid">${reg.map(x=>icard(x.v,x.why.length?x.why:null)).join('')}</div>`
+  // the registered investors are the only ones a founder can write to: they always come before the database
+  const all=sub=>sec(t('mv.inv.all'),IL.length,`<div class="sgrid">${IL.slice(0,12).map(v=>icard(v)).join('')}</div>`,sub),any=IL.length&&!SLerr;
+  h+=!ok&&any?all(t('mv.i.pick')):sec(t('mv.i.fit'),ok&&!SLerr?reg.length:null,SLerr?off:!ok?`<div class="empty"><p>${esc(t('mv.i.pick'))}</p></div>`:reg.length?`<div class="sgrid">${reg.map(x=>icard(x.v,x.why.length?x.why:null)).join('')}</div>`
    :`<div class="empty"><p>${esc(t('mv.i.none'))}</p>${own?'':`<a class="btn em sm" href="#list">${esc(t('st.cta'))}</a>`}</div>`,ok&&reg.length?t('rq.note'):'');
   if(p.sector){
    const act=INV.map(i=>{let c=0,cs=0,cr=0;for(const r of i.r)if(r.se===p.sector){c++;if(p.stage&&st6(r.s)===p.stage)cs++;if(re&&I.REG[r.co]===re)cr++}return{i,c,cs,cr,sc:c+2*cs+1.5*cr}}).filter(x=>x.c).sort((a,b)=>b.sc-a.sc||b.i.last.localeCompare(a.i.last));
-   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>`<button class="row" type="button" data-i="${esc(x.i.s)}">${avI(x.i.n)}<span><span class="nm">${esc(x.i.n)}</span>${kdH(x.i)}<span class="sub" style="display:block">${esc([nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))}</span></span><span class="amt">${eur(x.i.md)}<small>${esc(t('th.typ'))}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
-  }
-  if(IL.length&&!SLerr)h+=sec(t('mv.inv.all'),IL.length,`<div class="sgrid">${IL.slice(0,12).map(v=>icard(v)).join('')}</div>`);
+   h+=sec(t('mv.d.fit'),act.length,act.length?`<div class="list">${act.slice(0,12).map(x=>invRow(x.i,[nr(x.c)+' · '+sl(p.sector),x.cs?x.cs+' × '+stl(p.stage):'',x.cr?x.cr+' × '+t('reg.'+re):''].filter(Boolean).join(' · '))).join('')}</div>`:`<div class="empty"><p>${esc(t('mv.d.none'))}</p></div>`,t('mv.d.p',{se:sl(p.sector)}));
+  }else h+=sec(t('inv.h'),INV.length,`<div class="list">${INV.slice(0,12).map(i=>invRow(i,[nr(i.c),...i.se.map(sl)].join(' · '))).join('')}</div>`,t('mv.d.any'));
+  if(ok&&any)h+=all();
  }
  el.innerHTML=h;
 }
 async function matchView(){
  const two=MS.role==='inv'||MS.role==='st';
  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',two&&b.dataset.role===MS.role));
+ if(!D)return; // its rows come with the base
  $('.mgrid').classList.toggle('pick',!two);
  if(!two){$('.mgrid').classList.remove('own');$('#mcrit').innerHTML='';$('#mres').innerHTML=`<section class="msec"><h3>${esc(t('gate.h'))}</h3>${pickH()}</section>`;return}
  if(!SL){$('#mcrit').innerHTML='';$('#mres').innerHTML=`<p class="mut" role="status">${esc(t('mv.loading'))}</p>`} // the first visit waits for the directory: say so
@@ -1776,7 +1877,7 @@ function openReq(id){
   <div class="fld w"><label for="rq-msg">${esc(t('rq.msg'))}</label><textarea id="rq-msg" maxlength="300" placeholder="${esc(t('rq.msgph'))}"></textarea></div>
   <p class="fmsg" id="fmsg" role="alert"></p>
   <div class="fnav"><button class="btn em" type="submit">${esc(t('rq.send'))}</button><span style="flex:1"></span>${RQ.left==null?'':`<small class="mut">${esc(t('rq.left',{n:RQ.left}))}</small>`}</div></form></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
  $('#rform').addEventListener('submit',async e=>{
   e.preventDefault();const btn=$('#rform button[type=submit]');btn.disabled=true;
   try{await api({kind:'request',op:'send',startup:so.id,token:mine()[so.id],investor:id,message:$('#rq-msg').value.trim()});
@@ -1817,7 +1918,7 @@ function openIv(id){
  const v=IL.find(x=>x.id===id);if(!v){const h=location.hash;loadSL(true).then(()=>{if(location.hash!==h)return;if(IL.some(x=>x.id===id))openIv(id);else gone('iv')});return}
  const m=imine(),all=(a,f,any)=>a.length?a.map(f).join(', '):t(any),ci=v.claim&&invMap.get(v.claim),cv=ci&&claimOf(ci)===v;
  const kv=[['Ticket',tkl(v.tmin,v.tmax)||'—'],[t('th.sectors'),all(v.sectors,sl,'iv.anyse')],[t('if.stages'),all(v.stages,stl,'iv.anyst')],[t('if.regions'),all(v.regions,g=>t('reg.'+g),'iv.anyre')],[t('if.type'),tyl(v.type)],[t('d.based'),v.country?cn(v.country):'—']];
- $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))}${v.created?' · '+esc(t('iv.listed',{d:fdy(day(v.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}${dvB(v)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}</div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div><div style="font-size:15px;opacity:.9">${esc(tyl(v.type))}${v.created?' · '+esc(t('iv.listed',{d:fdy(day(v.created))})):''}</div><h2 id="dlg-h" style="margin-top:6px">${esc(v.name)}${dvB(v)}</h2>${v.firm?`<div style="margin-top:8px;font-size:17px">${esc(v.firm)}</div>`:''}<div class="dlinks">${shareH()}</div></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div>
  <div class="db">
   <div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b style="font-size:16px">${esc(b)}</b></div>`).join('')}</div>
   ${v.thesis?`<div><div class="lbl">${esc(t('iv.thesis'))}</div><p class="about">${esc(v.thesis)}</p></div>`:''}
@@ -1827,7 +1928,7 @@ function openIv(id){
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">${m[v.id]?`<a class="btn sm" href="#iedit-${esc(v.id)}.${esc(m[v.id])}">${esc(t('st.edit'))}</a>`:'<span></span>'}<button class="linkbtn" type="button" data-report="${esc(v.id)}" data-rk="investor">${esc(t('st.report'))}</button></div>
   <p class="mut" style="font-size:13px">${esc(t('iv.note'))}</p>
  </div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
 }
 const IVL={name:'fm.founder',firm:'if.firm',type:'if.type',country:'chip.co',sectors:'th.sectors',stages:'if.stages',regions:'if.regions',tmin:'if.tmin',tmax:'if.tmax',thesis:'if.thesis',calendar:'fm.calendar',linkedin:'fm.linkedin',email:'if.email',website:'fm.website'};
 function ivFormHTML(v,edit){
@@ -1879,7 +1980,7 @@ async function openIvForm(){
   const own=IL.find(v=>m[v.id]),id=own?own.id:SLerr?Object.keys(m)[0]:null;
   if(id){history.replaceState(null,'','#iedit-'+id+'.'+m[id]);openIvEdit(id,m[id]);return}}
  const cl=CLAIM;CLAIM=null;
- $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||'',...gPre(1),...(cl?cl.v:{})},false);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ $('#dlg-c').innerHTML=ivFormHTML({...MS.th,tmin:MS.th.tmin||'',...gPre(1),...(cl?cl.v:{})},false);showDlg();
  if(cl)$('#iform').insertAdjacentHTML('afterbegin',`<p class="kx clh" style="grid-column:1/-1">${esc(t('cl.note',{n:cl.n}))}</p>`);
  const fm=$('#iform');wizard(fm,ivVals,ivCheck,ivErr);
  fm.addEventListener('submit',async e=>{
@@ -1899,7 +2000,7 @@ async function openIvEdit(id,token){
  let v;try{v=(await api({kind:'investor',op:'get',id,token})).investor}catch(e){if(location.hash!==h)return;$('#dlg-c').innerHTML=`<div class="dh"><div><h2 id="dlg-h">${esc(t('if.edith'))}</h2></div><button class="x" type="button" data-close aria-label="${esc(t('d.close'))}">×</button></div><div class="db"><p>${esc(t(e.error==='not_found'?'err.not_found':'err.generic'))}</p>${MAILON&&e.error==='not_found'?`<p style="margin-top:14px"><button class="btn ghost sm" type="button" data-rc>${esc(t('rc.ask'))}</button></p>`:''}</div>`;if(e.error==='not_found')setIMine(id,null);if(!dlg.open)dlg.showModal();return}
  if(location.hash!==h)return;
  setIMine(id,token);if(MS.role!=='inv'){setRole('inv');if($('[data-v="match"].on'))matchView()}
- $('#dlg-c').innerHTML=ivFormHTML(v,true);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#iform')._init=fmSnap($('#iform'));
+ $('#dlg-c').innerHTML=ivFormHTML(v,true);showDlg();$('#iform')._init=fmSnap($('#iform'));
  $('#iform').addEventListener('submit',async e=>{
   e.preventDefault();const x=ivVals(),bad=ivCheck(x,false);if(bad){ivErr(bad);return}
   const btn=e.submitter||$('#iform button[type=submit]');btn.disabled=true;
@@ -1980,14 +2081,26 @@ async function gDone(resp){
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg');
+// a sheet opens at its top with the focus on its title, so a screen reader starts there and no button lights up on its own
+function showDlg(){if(!dlg.open)dlg.showModal();dlg.scrollTop=0;const h=$('#dlg-h');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+const shareH=()=>`<button class="dsite" type="button" data-share><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.5l3.2 3.1M3.2 7.4v6.4h9.6V7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(t('d.share'))}</span></button>`;
+// the public address of the open sheet: the phone's own share panel, or the clipboard
+async function shareIt(b){
+ const url=new URL((LANG==='en'?'':LANG+'/')+location.hash,PREVIEW?SITE:BASE).href,title=($('#dlg-h')||{}).textContent||'Raised',sp=b.querySelector('span');
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:title+' · Raised',url})}catch(e){}return}
+ try{await navigator.clipboard.writeText(url)}catch(e){const i=document.createElement('input');i.value=url;i.className='srt';b.after(i);i.select();document.execCommand('copy');i.remove();b.focus()}
+ sp.textContent=t('d.shared');setTimeout(()=>{if(sp.isConnected)sp.textContent=t('d.share')},2200);
+}
+dlg.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(b)shareIt(b)});
 function openRound(id){
  const r=D.rounds.find(x=>x.i==id);if(!r){notFound('r');return}
  const src=[{n:t('src.news'),u:r.u,t:r.src||'EU-Startups'},...(r.m||[]).map(m=>({n:t('src.more'),u:m.u,t:m.t})),...(r.x||[]).map(x=>({n:t('src.'+x.n),u:x.u,t:host(x.u)}))].map(x=>({...x,u:safeUrl(x.u)})).filter(x=>x.u);
+ const seen={};src.forEach(x=>{const n=seen[x.t]=(seen[x.t]||0)+1;if(n>1)x.t+=` (${n})`}); // two articles of one outlet: AlleyWatch, AlleyWatch (2)
  const others=r.v.filter(n=>!r.l.includes(n));
  const prev=CO.find(c=>c.s===cok(r));
  const sim=r.k==='round'?D.rounds.filter(x=>x.k==='round'&&x.c!==r.c&&x.se===r.se&&x.s===r.s).slice(0,4):[];
  const ich=(n,ld)=>`<button type="button"${ld?' class="ld"':''} data-i="${esc(slug(n))}">${(D.il||{})[n]?avI(n,'sm'):''}${esc(n)}</button>`;
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2><div style="margin-top:8px;font-size:17px">${esc(wd(r))}</div>${okDom(r.dm)?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener noreferrer">${esc(r.dm)} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avR(r,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(r.k==='fund'?t('d.fund'):stl(r.s))} · ${fdy(r.d)}</div><h2 id="dlg-h" style="margin-top:6px">${esc(r.c)}</h2></div><div class="dhd">${esc(wd(r))}</div><div class="dlinks">${okDom(r.dm)?`<a class="dsite" href="https://${esc(r.dm)}" target="_blank" rel="noopener noreferrer">${esc(r.dm)} ↗</a>`:''}${shareH()}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
   <div class="kv"><div><span>${esc(t('d.amount'))}</span><b>${eur(r.a)}</b>${r.at&&!/^€/.test(r.at)?`<span>${esc(t('d.asann',{x:r.at}))}</span>`:''}</div><div><span>${esc(t('chip.s'))}</span><b>${esc(stl(r.s))}</b></div><div><span>${esc(t('chip.se'))}</span><b>${esc(sl(r.se||'Other'))}</b></div><div><span>${esc(t('d.based'))}</span><b>${esc([ciN(r.ci),cn(r.co)].filter(Boolean).join(', ')||t('notstated'))}</b>${r.cf?`<span class="inf">${esc(t('d.cf.'+r.cf))}</span>`:''}</div><div><span>${esc(t('d.founded'))}</span><b>${r.f?+r.f:esc(t('notstated'))}</b></div><div><span>${esc(t(r.k==='fund'?'d.backers':'d.invn'))}</span><b>${r.v.length}</b></div>${prev&&prev.r.length>1?`<div><span>${esc(t('d.total'))}</span><b>${eur(prev.tot)}</b><span>${esc(nr(prev.r.length))}</span></div>`:''}</div>
   ${r.v.length?`<div><div class="lbl">${esc(t(r.l.length?'d.ledthen':'d.took'))}</div><div class="inv">${r.l.map(n=>ich(n,1)).join('')}${others.map(n=>ich(n)).join('')}</div></div>`:''}
@@ -1995,18 +2108,18 @@ function openRound(id){
   <div><div class="lbl">${esc(t('d.sources'))} · ${src.length}</div><div class="src">${src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer"><small>${esc(s.n)}</small><span>${esc(s.t)}</span></a>`).join('')}</div>${r.t?`<p class="mut" style="font-size:14px;margin-top:10px" lang="en">${esc(t('d.reported'))}: “${esc(r.t)}”</p>`:''}</div>
   ${sim.length?`<div><div class="lbl">${esc(t('d.similar',{se:sl(r.se),s:stl(r.s)}))}</div><div class="list">${sim.map(x=>rowH(x)).join('')}</div></div>`:''}
  </div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
 }
 function openInv(s){
  const i=invMap.get(s);if(!i){notFound('i');return}const sec=top(i.r.map(r=>r.se),5),stg=top(i.r.map(r=>st6(r.s)),3);
- $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t(i.k==='a'?'ity.Angel':i.k==='n'?'ik.net':'th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2>${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
+ $('#dlg-c').innerHTML=`<div class="dh"><div class="dhh">${avI(i.n,'xl')}<div><div style="font-size:15px;opacity:.9">${esc(t(i.k==='a'?'ity.Angel':i.k==='n'?'ik.net':'th.inv'))}</div><h2 id="dlg-h" style="margin-top:6px">${esc(i.n)}</h2></div><div class="dlinks">${okDom((D.il||{})[i.n])?`<a class="dsite" href="https://${esc(D.il[i.n])}" target="_blank" rel="noopener noreferrer">${esc(D.il[i.n])} ↗</a>`:''}${shareH()}</div></div><button class="x" type="button" aria-label="${esc(t('d.close'))}" data-close>×</button></div>
  <div class="db">
   <div class="kv"><div><span>${esc(t('th.rounds'))}</span><b>${+i.c}</b></div><div><span>${esc(t('th.led'))}</span><b>${+i.ld}</b></div><div><span>${esc(t('th.typ'))}</span><b>${eur(i.md)}</b></div><div><span>${esc(t('d.capin'))}</span><b>${eur(i.tot)}</b></div><div><span>${esc(t('th.sectors'))}</span><b>${esc(sec.slice(0,2).map(sl).join(', '))}</b></div><div><span>${esc(t('th.countries'))}</span><b>${esc(i.co.map(cn).join(', '))}</b></div>${stg.length?`<div><span>${esc(t('if.stages'))}</span><b>${esc(stg.map(stl).join(', '))}</b></div>`:''}</div>
   <div><div class="lbl">${esc(t('d.itsrounds'))}</div><div class="list">${i.r.map(r=>rowH(r,r.l.includes(i.n)?'led':'')).join('')}</div></div>
   <div><button class="btn sm" type="button" data-openinv="${esc(i.s)}">${esc(t('d.openin'))}</button></div>
   ${claimH(i)}
  </div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ showDlg();
  // a verified claim needs the directory, which this view may not have asked for yet: its block is redrawn when it comes
  if(!SL&&invDom(i)){const h=location.hash;loadSL().then(()=>{const c=$('#dlg-c .claim');if(location.hash===h&&c&&claimOf(i))c.outerHTML=claimH(i)}).catch(()=>{})}
 }
@@ -2044,10 +2157,19 @@ const NL=$('nav .links');
 function navFade(){const r=NL.scrollWidth-NL.clientWidth-NL.scrollLeft,w=NL.parentNode;for(const x of[NL,w]){x.classList.toggle('mr',r>4);x.classList.toggle('ml',NL.scrollLeft>4)}}
 function navSee(a){if(a){const r=a.getBoundingClientRect(),p=NL.getBoundingClientRect();if(r.left<p.left+30||r.right>p.right-30)NL.scrollLeft+=r.left-p.left-(p.width-r.width)/2}navFade()}
 NL.addEventListener('scroll',navFade,{passive:true});addEventListener('resize',navFade);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navFade);
-function show(v){$$('[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));$$('nav .links a').forEach(a=>a.removeAttribute('aria-current'));const a=document.querySelector(`nav .links a[href="#${v==='raising'?'match':v}"]`);if(a)a.setAttribute('aria-current','page');navSee(a)}
+function show(v){delete HTML.dataset.b;$$('[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));$$('nav .links a').forEach(a=>a.removeAttribute('aria-current'));const a=document.querySelector(`nav .links a[href="#${v==='raising'?'match':v}"]`);if(a)a.setAttribute('aria-current','page');navSee(a)}
 function ensureView(v){if(!document.querySelector('[data-v].on'))show(v)}
-function route(){
+/* the base is still on its way: the page changes at once, with its title and the shape of its rows; route() does the rest when the base is in */
+function early(e){
+ const v=window.VW?window.VW(location.hash):'home';
+ if(e&&Q){Q='';busy('')}
+ show(v);prevHash='#'+v;if(e)window.scrollTo(0,0);
+}
+let FIRST=true;const toTop=()=>{if(!FIRST)window.scrollTo(0,0)}; // the base may come while someone is already reading: that does not move the page
+function route(e){
+ if(!D){early(e);return}
  const h=location.hash||'#home';let m;
+ if(dlg.open&&h===prevHash){dlg.close();return} // Back from a sheet: the page under it stays where it was
  if(m=h.match(/^#r-(\d+)$/)){ensureView('home');openRound(+m[1]);return}
  if(m=h.match(/^#i-([a-z0-9-]+)$/)){if(!document.querySelector('[data-v].on')){show('investors');invView();prevHash='#investors'}openInv(m[1]);return}
  if(m=h.match(/^#s-([a-z0-9]+)$/)){if(!document.querySelector('[data-v].on')){show('raising');raisingView();prevHash='#raising'}openStartup(m[1]);return}
@@ -2061,13 +2183,13 @@ function route(){
  if(m=h.match(/^#rc-([is])-([a-z0-9]+)\.(\d{6,10})\.([A-Za-z0-9_-]{22})$/)){recoverIn(m[1],m[2],+m[3],m[4]);return}
  if(m=h.match(/^#nomail-([is])-([a-z0-9]+)\.([a-f0-9]{32})$/)){NOGATE=true;history.replaceState(null,'','#home');api({kind:'mail',op:'off',who:m[1],id:m[2],sig:m[3]}).then(()=>toast(t('mail.off')),()=>toast(t('in.bad')));route();return}
  prevHash=h;if(dlg.open)dlg.close();
- if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();window.scrollTo(0,0);return}
+ if(m=h.match(/^#match-(inv|st)$/)){setRole(m[1]);show('match');matchView();toTop();return}
  if(h==='#ask'||h==='#globe'){show('home');const a=$$('nav .links a').find(a=>a.getAttribute('href')===h);if(a)a.setAttribute('aria-current','page');requestAnimationFrame(()=>{$(h).scrollIntoView();drawTm(tmRows());skyFit()});if(h==='#globe')mountGlobe();return}
  if(!VIEWS.includes(h.slice(1))){notFound(({r:'r',i:'i',s:'s',iv:'iv'})[(h.match(/^#(r|i|s|iv)-/)||[])[1]]||'');return}
  const v=h.slice(1);
  show(v);if(v==='rounds')roundsView();if(v==='investors')invView();if(v==='companies')coView();if(v==='funds')fundsView();if(v==='raising')raisingView();if(v==='match')matchView();
  if(v==='home')requestAnimationFrame(()=>{drawTm(tmRows());skyFit()});
- window.scrollTo(0,0);
+ toTop();
 }
 document.addEventListener('click',e=>{
  const na=e.target.closest('[data-nar]');if(na){NL.scrollBy({left:+na.dataset.nar*NL.clientWidth*.7,behavior:RM?'auto':'smooth'});return}
@@ -2119,7 +2241,8 @@ addEventListener('claude:export',e=>{
  e.detail.setRows(on?'#f-list':'#tm',rows);
 });
 function renderAll(){
- applyStatic();reindex();CPAT=null;fillFilters();
+ applyStatic();if(!D){navBadge();if(LH)lite(LH);return}
+ reindex();CPAT=null;fillFilters();
  $('#upd').textContent=t('upd',{u:fdy(D.updated),s:fdy(D.since)});
  $('#m-intro').textContent=t('m.intro',{r:num(R.filter(r=>r.k==='round').length),f:num(F.length),s:fdy(D.since),u:fdy(D.updated)});
  $('#m-cov').textContent=t('m.cov',{s:fdy(D.since),u:fdy(D.updated),src:(()=>{const l=Object.keys(D.sources||{'EU-Startups':1});try{return new Intl.ListFormat(LOC(),{type:'conjunction'}).format(l)}catch(e){return l.join(', ')}})()});
@@ -2127,16 +2250,19 @@ function renderAll(){
  const on=document.querySelector('[data-v].on')?.dataset.v;
  if(on==='rounds')roundsView();if(on==='investors')invView();if(on==='companies')coView();if(on==='funds')fundsView();if(on==='raising')raisingView();if(on==='match')matchView();
  if(dlg.open)route();
- navBadge();if($('#gate').open)$('#gate-doors').innerHTML=pickH();
+ navBadge();
 }
-applyStatic();
+applyStatic();navBadge();document.removeEventListener('click',window.E0);document.removeEventListener('change',window.E1);
+early();gateMaybe();if(window.Q0)pick(window.Q0);
 if(window.PF&&PF.h)PF.h.then(lite).catch(()=>{}); // the first screen from the light file, if it comes before the whole base
-if(/^(#home|#globe|#ask)?$/.test(location.hash)){show('home');if(MS.role)loadJS(BASE+'globe.js').then(()=>window.RaisedGlobe.preload&&window.RaisedGlobe.preload(BASE,PREVIEW)).catch(()=>{})} // a first visit opens on the choice: the globe's 0.5 MB waits until it closes
+if(/^(#(home|globe|ask))?$/.test(location.hash)){if(MS.role)loadJS(BASE+'globe.js').then(()=>window.RaisedGlobe.preload&&window.RaisedGlobe.preload(BASE,PREVIEW)).catch(()=>{})} // a first visit opens on the choice: the globe's 0.5 MB waits until it closes
 Promise.all([load(),loadW(),fetch(BASE+'geo.json').then(r=>r.json()).catch(()=>({}))]).then(([d,,g])=>{
- D=d;GEO=g;prep();
- initFilters();renderAll();$('#boot').remove();route();gateMaybe();if(TR.vis)mountGlobe();
+ D=d;GEO=g;HTML.classList.remove('nod');prep();
+ initFilters();renderAll();$('#boot').remove();if(Q)pick(Q);else route();FIRST=false;if(TR.vis)mountGlobe();
  if(Object.keys(mine()).length||Object.keys(imine()).length)loadSL().then(()=>loadRQ()).catch(()=>{});
-}).catch(err=>{console.error(err);const b=$('#boot');if(b)b.textContent=t('err.load')});
+}).catch(err=>{console.error(err);const b=$('#boot'),g=$('#gate');if(b){b.style.animation='none';b.textContent=t('err.load')}
+ if(!D){LERR=true;Q='';busy('');if(g.open){g.close();try{localStorage.removeItem('raised-gate')}catch(e){}}} // the choice waits for a load that works
+});
 }
 </script>
 </body>

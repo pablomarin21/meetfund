@@ -182,31 +182,31 @@ OVERRIDE = {
     1052001: dict(c='Zipline'),      # Crunchbase writes its legal name, Zipline International
     1039715: dict(d='2026-11-06'),   # OpenAI: the first close, wired on 6 November according to the recap
     1039716: dict(d='2026-11-23'),   # Sierra
-    # articles that name no place: where another page says the company is based (23 Dec 2026)
-    742: dict(ci='Toronto', co='Canada'),                 # Thri5: uwaterloo.ca
-    573: dict(ci='San Francisco', co='United States'),    # Ambi: pulse2.com
-    572: dict(co='Israel'),                               # Pluto Security: ynetnews.com
-    571: dict(ci='Mountain View', co='United States'),    # Otter AI: its own blog
-    930: dict(ci='San Francisco', co='United States'),    # Vera Health: ycombinator.com
-    561: dict(ci='San Francisco', co='United States'),    # Trajectory: dealroom.co
-    685: dict(ci='Dubai', co='United Arab Emirates'),     # Rise of Fearless: gamesbeat.com
-    558: dict(ci='Paris', co='France'),                   # Physicl: thenextweb.com
-    699: dict(ci='Toronto', co='Canada'),                 # Oak Lab: dealroom.co
-    851: dict(co='Saudi Arabia'),                         # CareVision: jawlah.co
-    968: dict(ci='Awans', co='Belgium'),                  # SamanTree Medical: its contact page
-    907: dict(ci='Paris', co='France'),                   # Gojiberry: ycombinator.com
-    545: dict(co='United States'),                        # ClickHouse: its own site says only the San Francisco Bay Area
-    544: dict(ci='Janesville', co='United States'),       # SHINE: steil.house.gov
-    959: dict(ci='Zurich', co='Switzerland'),             # Grip: dealroom.co
-    596: dict(co='Argentina'),                            # Picante: iprofesional.com
-    902: dict(ci='Geneva', co='Switzerland'),             # Save the Children Global Ventures: nortonrosefulbright.com
-    891: dict(ci='Barcelona', co='Spain'),                # EIT Urban Mobility: eit.europa.eu
+    # articles that name no place: where another page says the company is based (23 Dec 2026); 'cf' marks it on the round's page
+    742: dict(ci='Toronto', co='Canada', cf='pub'),               # Thri5: uwaterloo.ca
+    573: dict(ci='San Francisco', co='United States', cf='pub'),  # Ambi: pulse2.com
+    572: dict(co='Israel', cf='pub'),                             # Pluto Security: ynetnews.com
+    571: dict(ci='Mountain View', co='United States', cf='pub'),  # Otter AI: its own blog
+    930: dict(ci='San Francisco', co='United States', cf='pub'),  # Vera Health: ycombinator.com
+    561: dict(ci='San Francisco', co='United States', cf='pub'),  # Trajectory: dealroom.co
+    685: dict(ci='Dubai', co='United Arab Emirates', cf='pub'),   # Rise of Fearless: gamesbeat.com
+    558: dict(ci='Paris', co='France', cf='pub'),                 # Physicl: thenextweb.com
+    699: dict(ci='Toronto', co='Canada', cf='pub'),               # Oak Lab: dealroom.co
+    851: dict(co='Saudi Arabia', cf='pub'),                       # CareVision: jawlah.co
+    968: dict(ci='Awans', co='Belgium', cf='pub'),                # SamanTree Medical: its contact page
+    907: dict(ci='Paris', co='France', cf='pub'),                 # Gojiberry: ycombinator.com
+    545: dict(co='United States', cf='pub'),                      # ClickHouse: its own site says only the San Francisco Bay Area
+    544: dict(ci='Janesville', co='United States', cf='pub'),     # SHINE: steil.house.gov
+    959: dict(ci='Zurich', co='Switzerland', cf='pub'),           # Grip: dealroom.co
+    596: dict(co='Argentina', cf='pub'),                          # Picante: iprofesional.com
+    902: dict(ci='Geneva', co='Switzerland', cf='pub'),           # Save the Children Global Ventures: nortonrosefulbright.com
+    891: dict(ci='Barcelona', co='Spain', cf='pub'),              # EIT Urban Mobility: eit.europa.eu
     971: dict(drop=True),                                 # Oculis: listed on Nasdaq (OCS), a share placement and not a startup round
     44: dict(drop=True),                                  # IQM: listed on Nasdaq since July 2026; this was a share offering on the Helsinki exchange
 }
 OV_NAMES = {'company': 'c', 'kind': 'k', 'country': 'co', 'city': 'ci', 'stage': 's', 'sector': 'se', 'date': 'd', 'founded': 'f',
-            'description': 'w', 'investors': 'v', 'leads': 'l', 'amount_eur': 'a', 'amount_text': 'at'}
-OV_FIELDS = ('c', 'k', 'd', 'a', 'at', 's', 'se', 'ci', 'co', 'f', 'l', 'v', 'w')
+            'description': 'w', 'investors': 'v', 'leads': 'l', 'amount_eur': 'a', 'amount_text': 'at', 'place_from': 'cf'}
+OV_FIELDS = ('c', 'k', 'd', 'a', 'at', 's', 'se', 'ci', 'co', 'cf', 'f', 'l', 'v', 'w')
 
 
 def fix_row(row, ov):
@@ -229,7 +229,7 @@ def fix_row(row, ov):
         'c': lambda v: isinstance(v, str) and v.strip(), 'k': lambda v: v in ('round', 'fund', 'grant'),
         'd': lambda v: isinstance(v, str) and re.fullmatch(r'\d{4}-\d\d-\d\d', v), 'a': lambda v: v is None or isinstance(v, (int, float)) and v > 0,
         'at': lambda v: v is None or isinstance(v, str), 's': lambda v: v in STAGES, 'se': lambda v: v in SECTORS,
-        'ci': lambda v: v is None or isinstance(v, str), 'co': lambda v: v is None or bool(country(v)),
+        'ci': lambda v: v is None or isinstance(v, str), 'co': lambda v: v is None or bool(country(v)), 'cf': lambda v: v == 'pub',
         'f': lambda v: v is None or isinstance(v, int), 'w': lambda v: isinstance(v, str),
         'l': lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v), 'v': lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v)}
     done = set()
@@ -632,7 +632,7 @@ il = {n: v['dom'] for n, v in _idom.items() if isinstance(v, dict) and _has(v.ge
 print('with site', sum(1 for r in out if r.get('dm')), 'with logo', sum(1 for r in out if r.get('lg')), 'investor logos', len(il))
 # a city the report does not give: the one every other round of the same company gives (same country, same website when both
 # have one), else where the company's own website says it is based (data/hq.json, read by pipeline/hq.py). Either way the round
-# says so ('cf': 'co' or 'web'), and the page marks the city as inferred.
+# says so ('cf': 'co' or 'web'), and the page marks the city as inferred. A place a person looked up elsewhere is marked 'pub' in OVERRIDE.
 _hq = _json('hq.json')
 _cities = collections.defaultdict(set)
 for r in out:
@@ -903,7 +903,7 @@ for lg in LANGS:
     url = SITE + ('' if lg == 'en' else lg + '/')
     page = (tpl.replace('%LANG%', lg).replace('%PATHLANG%', '' if lg == 'en' else lg).replace('%ROOT%', '' if lg == 'en' else '../')
             .replace('%TITLE%', esc(TITLE[lg])).replace('%DESC%', esc(DESC[lg])).replace('%ALT%', alt)
-            .replace('%URL%', url).replace('%SITE%', SITE).replace('%LEGAL%', LEGAL_LINKS).replace('%LEGALON%', '1' if LEGAL_ON else '')
+            .replace('%URL%', url).replace('%SITE%', SITE).replace('%LEGAL%', LEGAL_LINKS).replace('%LEGALON%', '1' if LEGAL_ON else '').replace('%BASESIZE%', str(os.path.getsize(os.path.join(OUT, 'rounds.json'))))
             .replace('%SEO%', seo_head(lg, url) + (f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">' if GSC_TOKEN else '')).replace('%NOSCRIPT%', noscript(lg)))
     assert '%' + 'SEO%' not in page and '%' + 'NOSCRIPT%' not in page
     if I18N is not None:  # the translated strings in the static page, for crawlers and readers without JavaScript

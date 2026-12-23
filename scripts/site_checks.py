@@ -4,9 +4,13 @@ every language and view, sizes and themes. The directory API is mocked, so nothi
   python3 scripts/serve.py                                          # in another shell: docs/ on 8772, as GitHub Pages serves it
   python3 scripts/site_checks.py                                    # local build
   python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
+  ONLY=C,D python3 scripts/site_checks.py                           # only those sections, in this process
 
+Every section has its own browser and its own copy of the API, so three run at the same time (JOBS=1: one after another). One that
+fails is run again on its own at the end: on a busy machine a fixed pause can fall short, and a real fault fails twice.
 Needs Playwright with Chromium (ENGINE=webkit or ENGINE=firefox for the others). Wait with pg.wait_for_timeout, never time.sleep: sleeping blocks the mocked API."""
-import sys, json, re, os, collections
+import sys, json, re, os, collections, subprocess, threading, time
+import urllib.request as _ur, unicodedata as _ud
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8772/'
@@ -125,11 +129,13 @@ class Mock:
 
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 ENGINE = os.environ.get('ENGINE', 'chromium')   # ENGINE=webkit (Safari) or firefox runs the same checks there
-def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None):
-    """role: what the visitor already chose (None = first visit, so the gate shows). store: extra localStorage."""
+def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None, locale='en-US', globe=False):
+    """role: what the visitor already chose (None = first visit, so the gate shows). store: extra localStorage.
+    globe: load the 3D globe. Here the processor draws it, which takes half the machine, so only the pages that check it do."""
     mob = w < 500
     # an English browser in every engine (WebKit would take this Mac's Spanish, and the root page follows the browser's language)
-    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, has_touch=mob, locale='en-US', **({} if ENGINE == 'firefox' else {'is_mobile': mob}))
+    ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, has_touch=mob, locale=locale, **({} if ENGINE == 'firefox' else {'is_mobile': mob}))
+    if not globe: ctx.route('**/globe.js', lambda r: r.abort())
     ctx.route(API + '*', mock.handle); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
     seed = dict(store or {})
     if role: seed['raised-role'] = role
@@ -161,7 +167,7 @@ dlg = lambda pg: ev(pg, "() => document.querySelector('#dlg').open")
 role = lambda pg: ev(pg, "() => localStorage.getItem('raised-role')")
 def sec_names(pg, sel, inner):  # names of the cards in one results section
     return ev(pg, "([s, i]) => { const e = document.querySelector(s); return e ? [...e.querySelectorAll(i)].map(x => x.textContent) : null }", [sel, inner])
-def until(pg, js, arg=None, ms=8000):
+def until(pg, js, arg=None, ms=20000):
     """True as soon as the condition holds; False if it never does. The machine may be busy: no fixed pauses for async work."""
     try: pg.wait_for_function(js, arg=arg, timeout=ms); return True
     except Exception: return False
@@ -177,10 +183,22 @@ nxt = lambda pg, form: (pg.click(form + ' [data-next]'), pg.wait_for_timeout(250
 sub = lambda pg, form: (pg.click(form + ' button[type=submit]'), pg.wait_for_timeout(350))
 errk = lambda pg, form: ev(pg, "f => [...document.querySelectorAll(f + ' .fld.err')].map(x => x.dataset.k)", form)
 
-with sync_playwright() as p:
-    b = getattr(p, ENGINE).launch(headless=True, args=ARGS if ENGINE == 'chromium' else [])
 
-    # ---- A. the first choice
+GSTUB = """window.google={accounts:{id:{initialize(o){window.__g=o},renderButton(el,o){window.__go=o;const b=document.createElement('button');b.type='button';b.id='gbtn';b.textContent='Google';
+  b.onclick=()=>window.__g.callback({credential:'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln'});el.appendChild(b)}}}};"""
+def gstub(ctx): ctx.route('https://accounts.google.com/**', lambda r: r.fulfill(status=200, content_type='text/javascript', body=GSTUB))
+lastToast = lambda pg: ev(pg, "() => { const t = [...document.querySelectorAll('.toast')]; return t.length ? t[t.length - 1].textContent : '' }")
+def slug_(n):
+    """the address of an investor, as the page writes it"""
+    n = ''.join(c for c in _ud.normalize('NFD', n) if not _ud.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]+', '-', n).strip('-')
+def published():
+    """the rounds of the site under test, as it serves them"""
+    d = json.loads(_ur.urlopen(_ur.Request(BASE + 'rounds.json', headers={'User-Agent': 'site-check'}), timeout=40).read())
+    return [r for r in d['rounds'] if r.get('k') == 'round']
+
+def sec_A(b):
+    """the first choice"""
     print('A. the first choice')
     for L in LANGS:
         n = L or 'en/'
@@ -211,7 +229,7 @@ with sync_playwright() as p:
     chk('the gate only once: back again without choosing, no gate', not gate(pg) and role(pg) is None)
     chk('gate once: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/#foo')
-    chk('a first visit through a broken link: the not-found sheet, not the gate on top of it', until(pg, "() => document.querySelector('#dlg').open") and not gate(pg) and txt(pg, '#dlg-h') == 'No hemos encontrado esto', txt(pg, '#dlg-h'))
+    chk('a first visit through a broken link: the not-found sheet, not the gate on top of it', until(pg, "() => document.querySelector('#dlg').open") and not gate(pg) and txt(pg, '#dlg-h') == 'No hemos encontrado esto', [txt(pg, '#dlg-h'), 'sheet open: %s' % dlg(pg), 'gate open: %s' % gate(pg)])
     ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role=None); go(pg, 'es/')
     pg.click('#gate-doors .door[data-gate="st"]'); pg.wait_for_timeout(700)
@@ -239,7 +257,9 @@ with sync_playwright() as p:
     chk('hero button with a profile already: straight to the panel', until(pg, "() => location.hash == '#match-inv' && document.querySelectorAll('#rq-inbox').length == 1") and not dlg(pg))
     ctx.close()
 
-    # ---- B. every language: home, every view, no untranslated key
+
+def sec_B(b):
+    """every language: home, every view, no untranslated key"""
     print('B. languages')
     for L in LANGS:
         mock = Mock(); ctx, pg = page(b, mock); go(pg, L)
@@ -247,9 +267,13 @@ with sync_playwright() as p:
         chk(n + ' h1', len(txt(pg, 'h1')) > 20 and count(pg, 'h1 em') == 1)
         chk(n + ' nav has match link', count(pg, 'nav .links a[href="#match"]') == 1 and len(txt(pg, 'nav .links a[href="#match"]')) > 3)
         chk(n + ' two doors', count(pg, '#meet .door') == 2 and len(txt(pg, '#meet')) > 200)
-        until(pg, "() => document.querySelector('#dn-i').textContent.length > 3")
+        until(pg, "() => !!document.querySelector('#dn-i b')")
         chk(n + ' door counts', '3' in txt(pg, '#dn-i') and '2' in txt(pg, '#dn-s'), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
-        chk(n + ' globe canvas', until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000))
+        if L == 'pt/':  # billions under ten keep their decimals ("2,44 mil M€"), whatever figure the page wrote first
+            am = [float(x.replace(',', '.')) for x in re.findall(r'(\d+(?:,\d+)?)\s*mil\s*M\s*€', txt(pg, '#grank'))]; small = [x for x in am if x < 10]
+            chk(n + ' amounts in billions keep their decimals', len(am) >= 5 and len(small) >= 3 and sum(x != round(x) for x in small) >= len(small) / 2, am)
+        c2, p2 = page(b, Mock(), globe=True); go(p2, L)
+        chk(n + ' globe canvas', until(p2, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000) and not p2.errs, p2.errs[:3]); c2.close()
         chk(n + ' hero figures', count(pg, '#hstats dd') == 3)
         # cities in the page's language (src/i18n.js CIN): every name in the ranking, and New York by name
         names = ev(pg, "() => [...document.querySelectorAll('#grank button')].map(b => { const c = b.dataset.gv.split('|')[0], e = window.I18N.CIN[c], li = window.I18N.LANGS.indexOf(document.documentElement.lang.slice(0, 2)); return [b.querySelector('b').textContent, e ? e[li] : c] })")
@@ -276,7 +300,9 @@ with sync_playwright() as p:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
         chk(n + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- C. investor side without a profile: the matching rules
+
+def sec_C(b):
+    """investor side without a profile: the matching rules"""
     print('C. investor matching')
     mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
     first = lambda: sec_names(pg, fit_sec(pg), '.scard .sc-h b')
@@ -316,11 +342,14 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('C no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- D. startup side without a listing
+
+def sec_D(b):
+    """startup side without a listing"""
     print('D. startup matching')
     mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-st')
     reg = lambda: sec_names(pg, fit_sec(pg), '.icard .sc-h b')
-    chk('nothing chosen: asks for sector and stage', count(pg, '#mres .msec:not([id]) .empty') >= 1 and badge(pg, 0) is None)
+    chk('nothing chosen: asks for sector and stage, and shows the registered investors before the database', sorted(reg()) == ['ZZ Alba Ruiz', 'ZZ Ben Large'] and 'sector' in txt(pg, '#mres .msec:not([id]) > p')
+        and ev(pg, "() => { const m = [...document.querySelectorAll('#mres .msec')]; return m.length == 2 && m[1].querySelectorAll('.row[data-i]').length == 12 }"))
     pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'Spain'); pg.fill('#m-tg', '1500000'); pg.wait_for_timeout(300)
     chk('Fintech seed Spain 1.5 M: Alba fits, Ben (min 5 M) does not', reg() == ['ZZ Alba Ruiz'], reg())
     chk('four reasons on the card', fcount(pg, '.icard .chip.y') == 4)
@@ -342,7 +371,9 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('D no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- E. investor onboarding: three steps, publish, edit, delete
+
+def sec_E(b):
+    """investor onboarding: three steps, publish, edit, delete"""
     print('E. investor onboarding')
     mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
     pg.click('#mcrit .tg[data-val="Fintech"]'); pg.click('#mcrit .tg[data-val="EU"]'); pg.select_option('#m-tmin', '250000'); pg.wait_for_timeout(200)
@@ -390,7 +421,9 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('E no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- F. startup onboarding: three steps, publish
+
+def sec_F(b):
+    """startup onboarding: three steps, publish"""
     print('F. startup onboarding')
     mock = Mock(); ctx, pg = page(b, mock); go(pg, 'es/#match-st')
     pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.select_option('#m-co', 'Spain'); pg.fill('#m-tg', '1500000'); pg.wait_for_timeout(200)
@@ -419,7 +452,9 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     chk('F no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- G. contact requests: the startup asks, the investor decides
+
+def sec_G(b):
+    """contact requests: the startup asks, the investor decides"""
     print('G. contact requests')
     mock = Mock(); mock.I.append({'id': 'ic', 'name': 'ZZ Cora Open', 'firm': '', 'type': 'Angel', 'sectors': [], 'stages': [], 'regions': [], 'tmin': None, 'tmax': None, 'thesis': '', 'country': '', 'website': '', 'linkedin': '', 'calendar': '', 'email': 'cora@prueba.example', 'created': NOW, 'updated': NOW}); mock.tok['ic'] = 'tokC'
     cs, ps = page(b, mock, role='st', store={'raised-mine': json.dumps({'sfin': 'tokS'})}); go(ps, 'es/#match-st')
@@ -480,28 +515,33 @@ with sync_playwright() as p:
     mock = Mock(); ctx, pg = page(b, mock, 390, 844, role='inv', store={'raised-imine': json.dumps({'ia': 'tokA'})}); go(pg, 'es/'); pg.wait_for_timeout(600)
     chk('phone: nothing waiting, no extra button', not vis(pg, '#nav-go') and count(pg, '#nav-go .nb') == 0); ctx.close()
 
-    # ---- H. empty directory and API down
+
+def sec_H(b):
+    """empty directory and API down"""
     print('H. empty and offline')
     mock = Mock(); mock.S = []; mock.I = []; ctx, pg = page(b, mock); go(pg, 'es/')
     until(pg, "() => document.querySelector('#dn-i').textContent.length > 3")
     chk('empty: no invented counts', 'primeros' in txt(pg, '#dn-i') and not re.search(r'registrad\w+:\s*\d', txt(pg, '#dn-s')), txt(pg, '#dn-i') + ' | ' + txt(pg, '#dn-s'))
     chk('empty: startups band hidden on home', ev(pg, "() => document.querySelector('#raise-band').hidden"))
     hash_(pg, 'match-inv', 0.6)
-    chk('empty: investor side explains, rounds still listed', fcount(pg, '.empty a[href="#ilist"]') == 1 and badge(pg, 0) == '0' and count(pg, '#mres .row') == 8)
+    chk('empty: investor side explains, one way to the profile beside the criteria and one on top, rounds still listed', len(txt(pg, '#mres .msec .empty')) > 40 and fcount(pg, '.empty a') == 0
+        and count(pg, '#mcrit a[href="#ilist"]') == 1 and count(pg, '#rq-need a[href="#ilist"]') == 1 and badge(pg, 0) == '0' and count(pg, '#mres .row') == 8)
     hash_(pg, 'match-st', 0.5); pg.select_option('#m-se', 'Fintech'); pg.select_option('#m-st', 'Seed'); pg.wait_for_timeout(300)
     chk('empty: startup side offers to publish, still shows active investors', fcount(pg, '.empty a[href="#list"]') == 1 and count(pg, '#mres .row[data-i]') > 3)
     chk('H empty no page errors', not pg.errs, pg.errs[:4]); ctx.close()
-    mock = Mock(); mock.down = True; ctx, pg = page(b, mock); go(pg, 'es/#match-inv')
+    mock = Mock(); mock.down = True; ctx, pg = page(b, mock, globe=True); go(pg, 'es/#match-inv')
     chk('offline: says so, rounds still work', len(txt(pg, fit_sec(pg))) > 30 and badge(pg, 0) is None and count(pg, '#mres .row') == 8, txt(pg, fit_sec(pg))[:120])
     hash_(pg, 'home', 0.5)
+    chk('offline: no answer from the directory is not called a new directory', until(pg, "() => /\\d/.test(document.querySelector('#dn-s').textContent)") and txt(pg, '#dn-i') == '', txt(pg, '#dn-i'))
     chk('offline: home still renders', len(txt(pg, 'h1')) > 20 and until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000))
     chk('H offline no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- I. the rest of the site still works
+
+def sec_I(b):
+    """the rest of the site still works"""
     print('I. rest of the site')
-    mock = Mock(); ctx, pg = page(b, mock, 1440, 900); go(pg, 'es/')
-    pg.wait_for_timeout(2500)
-    chk('globe: tour card filled', len(txt(pg, '#tour-c')) > 2 and len(txt(pg, '#tour-a')) > 2)
+    mock = Mock(); ctx, pg = page(b, mock, 1440, 900, globe=True); go(pg, 'es/')
+    chk('globe: tour card filled', until(pg, "() => document.querySelector('#tour-c').textContent.length > 2 && document.querySelector('#tour-a').textContent.length > 2", ms=30000))
     chk('ticker filled', count(pg, '#tick span') > 5)
     chk('figures band', count(pg, '#figs .fig') == 4)
     ev(pg, "() => document.querySelector('#market').scrollIntoView()"); pg.wait_for_timeout(1200)
@@ -534,7 +574,9 @@ with sync_playwright() as p:
     chk('language switch keeps the view', ev(pg, "() => document.documentElement.lang") == 'en' and ev(pg, "() => location.hash") == '#method')
     chk('I no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- J. sizes and themes
+
+def sec_J(b):
+    """sizes and themes"""
     print('J. sizes and themes')
     CON = """sel => { const lum = c => { const m = c.match(/[\\d.]+/g).map(Number).slice(0,3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2] };
       const b = document.querySelector(sel), s = getComputedStyle(b), a = lum(s.color), c = lum(s.backgroundColor); return (Math.max(a, c) + .05) / (Math.min(a, c) + .05) }"""
@@ -564,7 +606,9 @@ with sync_playwright() as p:
             chk(tag + ' step marker contrast', ev(pg, CON, '#iform .stn li.on') >= 4.5, round(ev(pg, CON, '#iform .stn li.on'), 2))
             chk(tag + ' no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- K. visuals and logos
+
+def sec_K(b):
+    """visuals and logos"""
     print('K. visuals and logos')
     FETCH = """async v => { const m = getComputedStyle(document.documentElement).getPropertyValue(v).match(/url\\(["']?(.*?)["']?\\)/); if (!m) return 'no var';
       const r = await fetch(m[1].replace(/\\\\(.)/g, '$1')); const b = await r.blob(); return r.ok && b.size > 5000 && /image/.test(b.type) ? 'ok' : r.status + ' ' + b.size }"""
@@ -591,7 +635,7 @@ with sync_playwright() as p:
         if r.get('k') == 'round' and r.get('ci') and r.get('co'):
             k = r['ci'] + '|' + r['co']; tot[k] += r.get('a') or 0
             if (r.get('a') or 0) > top[k][0]: top[k] = (r.get('a') or 0, r['c'])
-    got = ev(pg, "() => [...document.querySelectorAll('#grank button')].map(b => [b.dataset.gv, (b.querySelector('small.g1') || {}).textContent || ''])")
+    got = ev(pg, "() => [...document.querySelectorAll('#grank button')].map(b => [b.dataset.gv, (b.querySelector('small .g1') || {}).textContent || ''])")
     wrong = [(k, g) for k, g in got if bool(g) != (top[k][0] > tot[k] / 2) or (g and top[k][1] not in g)]
     chk('capital ranking: a city where one round is over half its capital names that round, and only there', len(got) == 8 and not wrong, [got[:2], wrong[:3]])
     doms = []
@@ -658,7 +702,9 @@ with sync_playwright() as p:
     chk('phone: example cards stay inside their door', ev(pg, "() => [...document.querySelectorAll('main .door')].every(d => { const m = d.querySelector('.mock').getBoundingClientRect(), r = d.getBoundingClientRect(); return m.left >= r.left - 1 && m.right <= r.right + 1 })"))
     chk('K phone: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
 
-    # ---- L. links from the email notices
+
+def sec_L(b):
+    """links from the email notices"""
     print('L. links from email notices')
     mock = Mock(); mock.Q.append({'id': 'rq9', 'investor': 'ia', 'startup': 'sfin', 'message': 'Hola, encajamos.', 'status': 'pending', 'created': NOW, 'decided': None})
     ctx, pg = page(b, mock, 1280, 860, 'light', role=None); go(pg, 'es/#in-i-ia.tokA')
@@ -686,12 +732,10 @@ with sync_playwright() as p:
         chk('forms promise an email only when notices are on (%s)' % ('on' if on else 'off'), a == on and c == on, [a, c])
         chk('L hints %s: no raw keys, no page errors' % on, not rawkeys(pg) and not pg.errs, [rawkeys(pg)[:3], pg.errs[:3]]); ctx.close()
 
-    # ---- M. what the directory keeps private, links people type, keys, Google
+
+def sec_M(b):
+    """what the directory keeps private, links people type, keys, Google"""
     print('M. privacy, links, keys, Google')
-    GSTUB = """window.google={accounts:{id:{initialize(o){window.__g=o},renderButton(el,o){window.__go=o;const b=document.createElement('button');b.type='button';b.id='gbtn';b.textContent='Google';
-      b.onclick=()=>window.__g.callback({credential:'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln'});el.appendChild(b)}}}};"""
-    def gstub(ctx): ctx.route('https://accounts.google.com/**', lambda r: r.fulfill(status=200, content_type='text/javascript', body=GSTUB))
-    lastToast = lambda pg: ev(pg, "() => { const t = [...document.querySelectorAll('.toast')]; return t.length ? t[t.length - 1].textContent : '' }")
     mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#s-sfin'); until(pg, "() => !!document.querySelector('#dlg-c [data-reveal]')")
     chk('startup sheet: the email is not in the page until asked for', count(pg, '#dlg-c [data-reveal="sfin"]') == 1 and 'zz1@prueba.example' not in ev(pg, "() => document.documentElement.outerHTML"))
     pg.click('#dlg-c [data-reveal="sfin"]')
@@ -730,7 +774,7 @@ with sync_playwright() as p:
     def pslug(x):  # the page's slug()
         x = _ud.normalize('NFD', str(x).lower()); x = ''.join(ch for ch in x if not _ud.combining(ch))
         return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', x))
-    rq = [r for r in json.loads(_ur.urlopen(_ur.Request(BASE + 'rounds.json', headers={'User-Agent': 'site-check'}), timeout=40).read())['rounds'] if r.get('k') == 'round']
+    rq = published()
     byc = collections.Counter(pslug(r['c']) for r in rq)
     comp = 'Ramp' if byc.get('ramp') else max(rq, key=lambda r: (byc[pslug(r['c'])], len(r.get('v') or [])))['c']
     cinv = collections.Counter(n for r in rq if pslug(r['c']) == pslug(comp) for n in set((r.get('l') or []) + (r.get('v') or [])))
@@ -752,6 +796,11 @@ with sync_playwright() as p:
         a = ask(pg, WHAT[lg] % inv)
         chk('question box %s: what %s invested in' % (lg or 'en', inv), len(a['chips']) == 1 and a['chips'][0][1] == inv and a['n'] == str(byi[inv]), a)
         chk('question box %s: no page errors' % (lg or 'en'), not pg.errs, pg.errs[:3]); ctx.close()
+    for lg in WHO:  # the example a phone starts with fits in its box and has an answer
+        mock = Mock(); ctx, pg = page(b, mock, w=360, h=760, role='look'); go(pg, lg + ('/' if lg else '') + '#ask')
+        a = ev(pg, """() => { const q = document.querySelector('#askq'), s = getComputedStyle(q), c = document.createElement('canvas').getContext('2d'); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+          return {q: q.value, ph: q.placeholder, w: Math.ceil(c.measureText(q.value).width), room: q.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), chips: document.querySelectorAll('#parsed .chip').length, rows: document.querySelectorAll('#answer .row').length} }""")
+        chk('question box %s: the example on a phone fits and has an answer' % (lg or 'en'), a['q'] and a['q'] == a['ph'] and a['w'] <= a['room'] and a['chips'] == 2 and a['rows'] >= 1, a); ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#ask')
     a = ask(pg, comp)
     one = next((r['c'] for r in rq if byc[pslug(r['c'])] == 1 and r['c'].isalpha() and len(r['c']) > 5), None)
@@ -779,16 +828,22 @@ with sync_playwright() as p:
     chk('question box: opening the answer shows those rounds in Rounds', ev(pg, "() => location.hash") == '#rounds' and ev(pg, "() => document.querySelector('#f-q').value") != '', ev(pg, "() => [location.hash, document.querySelector('#f-q').value]"))
     chk('question box: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
 
+
+def sec_N(b):
+    """the section pills on a phone; images and contrast"""
+    print('N. the section pills on a phone; images and contrast')
+    rq = published()
     # phones: the section pills that do not fit say so, with an arrow on the faded side that scrolls them
     NAVST = "() => { const l = document.querySelector('nav .links'), v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' }; return [Math.round(l.scrollLeft), l.scrollWidth > l.clientWidth + 4, v('nav .nar.r'), v('nav .nar.l')] }"
     for lg in ['es/', 'de/']:
         mock = Mock(); ctx, pg = page(b, mock, w=390, h=844, role='look'); go(pg, lg)
         a = ev(pg, NAVST)
         chk('phone nav %s: more sections than fit, and an arrow says so (on the right only, at the start)' % lg, a[1] and a[2] and not a[3], a)
-        pg.click('nav .nar.r'); pg.wait_for_timeout(800)
+        LEFT = "x => document.querySelector('nav .links').scrollLeft"   # the scroll is animated: wait for it, not for a fixed time
+        pg.click('nav .nar.r'); until(pg, LEFT + " > x + 60 && getComputedStyle(document.querySelector('nav .nar.l')).display !== 'none'", a[0]); pg.wait_for_timeout(500)
         a2 = ev(pg, NAVST)
         chk('phone nav %s: the arrow scrolls the sections, and the left one appears' % lg, a2[0] > a[0] + 60 and a2[3], a2)
-        pg.click('nav .nar.l'); pg.wait_for_timeout(800)
+        pg.click('nav .nar.l'); until(pg, LEFT + " < x", a2[0]); pg.wait_for_timeout(200)
         chk('phone nav %s: and back' % lg, ev(pg, NAVST)[0] < a2[0], ev(pg, NAVST))
         chk('phone nav %s: the arrows stay out of the tab order and of screen readers (the links are reachable as they were)' % lg,
             ev(pg, "() => [...document.querySelectorAll('nav .nar')].every(b => b.tabIndex === -1 && b.getAttribute('aria-hidden') === 'true') && document.querySelectorAll('nav .links a').length >= 7"))
@@ -837,6 +892,11 @@ with sync_playwright() as p:
             na = ev(pg, NOALT); chk('images in a round sheet: alt or beside the name', not na, na[:3])
         chk('accessibility %s: no page errors' % scheme, not pg.errs, pg.errs[:3]); ctx.close()
 
+
+def sec_O(b):
+    """inferred cities; the weight of the home"""
+    print('O. inferred cities; the weight of the home')
+    rq = published()
     # a city the article did not give, taken from another round of the company or from its website, is marked as inferred
     mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/')
     for cf, said in [('web', 'deducida de la web de la empresa'), ('co', 'deducida de otra de sus rondas')]:
@@ -864,11 +924,15 @@ with sync_playwright() as p:
              "document.querySelector('#week').innerText, document.querySelector('#tick').children.length, "
              "[...document.querySelectorAll('#grank li')].map(l => l.innerText.replace(/\\s+/g, ' ')).join(' | '), document.querySelector('#live').textContent]")
     for w, h in [(390, 844), (1280, 860)]:
-        mock = Mock(); ctx, pg = page(b, mock, w=w, h=h, role='look'); held = []
+        mock = Mock(); ctx, pg = page(b, mock, w=w, h=h, role='look', globe=w < 500); held = []
         pg.route('**/rounds.json', lambda r: held.append(r))  # the whole base waits until we let it go
         pg.goto(BASE + 'es/', wait_until='domcontentloaded')
-        until(pg, "() => document.querySelector('#week').textContent.length > 10", ms=30000); pg.wait_for_timeout(1800)  # the count-ups end
+        until(pg, "n => document.querySelector('#week').textContent.length > 10 && document.querySelector('#hr').textContent.replace(/\\D/g, '') == n", str(hj['n']), ms=30000)
         a = ev(pg, FIRST)
+        for _ in range(40):  # the count-ups end: two looks alike
+            pg.wait_for_timeout(300); z = ev(pg, FIRST)
+            if z == a: break
+            a = z
         chk('%d px: the first screen paints from home.json while rounds.json is still coming' % w,
             a[0] and len(held) == 1 and a[5] == 2 * len(hj['t']) and a[6].count(' | ') == 7 and all(a[1:4]), a[:5])
         for r in held:
@@ -878,8 +942,11 @@ with sync_playwright() as p:
         chk('%d px: the whole base shows the same first screen' % w, a[1:] == z[1:], [x for x in zip(a[1:], z[1:]) if x[0] != x[1]][:3])
         chk('%d px: light first screen, no page errors' % w, not pg.errs, pg.errs[:3])
         if w < 500:  # a phone gets the 2k Earth
-            until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000); pg.wait_for_timeout(1500)
-            tex = [u.rsplit('/', 1)[-1] for u in pg.reqs if '/vendor/earth-' in u and 'k.jpg' in u]
+            until(pg, "() => document.querySelectorAll('#gl canvas').length >= 1", ms=30000)
+            for _ in range(100):  # the texture is asked for a moment after the canvas appears
+                tex = [u.rsplit('/', 1)[-1] for u in pg.reqs if '/vendor/earth-' in u and 'k.jpg' in u]
+                if tex: break
+                pg.wait_for_timeout(200)
             chk('a phone gets the 2k Earth, not the 4k', tex and all(u == 'earth-2k.jpg' for u in tex), tex)
         ctx.close()
     mock = Mock(); ctx, pg = page(b, mock, role='look'); go(pg, 'es/#r-%d' % rq[0]['i'])
@@ -890,6 +957,10 @@ with sync_playwright() as p:
     chk('then the home from the whole base, no second download', len(txt(pg, '#week')) > 10 and sum(u.endswith('/rounds.json') for u in pg.reqs) == 1, txt(pg, '#week')[:80])
     chk('weight checks: no page errors', not pg.errs, pg.errs[:3]); ctx.close()
 
+
+def sec_P(b):
+    """links people type, keys, unsaved forms, Google"""
+    print('P. links people type, keys, unsaved forms, Google')
     # links people type: only http(s) ever becomes a link
     mock = Mock(); sbad = {'about': 'x', 'traction': '', 'created': NOW, 'updated': NOW, 'id': 'sbad', 'name': 'ZZ Malo', 'pitch': 'Una prueba de enlaces raros.', 'sector': 'Fintech', 'stage': 'Seed',
         'country': 'Spain', 'city': 'Madrid', 'target': 900000, 'calendar': 'javascript:alert(1)', 'website': 'javascript:alert(2)', 'linkedin': 'data:text/html,hola', 'deck': 'vbscript:x', 'email': 'x@prueba.example', 'founder': 'ZZ', 'role': 'CEO'}
@@ -981,7 +1052,205 @@ with sync_playwright() as p:
     until(pg, "() => !!document.querySelector('#mcrit [data-gsi], #mres [data-gsi]')"); pg.click('[data-gsi]'); until(pg, "() => !!document.querySelector('#gbtn')"); pg.click('#gbtn')
     chk('Google refused: said in words, nothing stored', until(pg, "() => document.querySelectorAll('.toast').length > 0") and ev(pg, "() => localStorage.getItem('raised-imine')") in (None, '{}'), lastToast(pg))
     chk('M google errors: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
-    b.close()
 
-print('\n%d checks, %d passed, %d failed' % (ok + bad, ok, bad))
-for f in fails: print(' -', f)
+
+def sec_Q(b):
+    """the review of 23 December 2026: the home on a phone, the latest rounds, sharing, focus, filters"""
+    print('Q. review of the home and the sheets')
+    rq = sorted(published(), key=lambda r: r['d'], reverse=True)
+    mock = Mock(); ctx, pg = page(b, mock, 1440, 900); go(pg, 'es/')
+    until(pg, "() => document.querySelectorAll('#ltlist .row').length == 10 && document.querySelectorAll('#tm button').length > 5")
+    got = ev(pg, "() => [...document.querySelectorAll('#ltlist .row')].map(r => +r.dataset.r)")
+    day = {r['i']: r['d'] for r in rq}
+    chk('home: the 10 latest rounds, newest first', len(got) == 10 and [day.get(i) for i in got] == [r['d'] for r in rq[:10]], got)
+    chk('home: a section further down is in its place, never transparent, before it is reached', ev(pg, "() => [...document.querySelectorAll('.rv')].every(e => getComputedStyle(e).opacity == '1')"))
+    chk('treemap: every tile says whose it is (name or logo), and no name is cut', ev(pg, """() => [...document.querySelectorAll('#tm button')].filter(t => { const n = t.querySelector('b'), on = n && getComputedStyle(n).display != 'none', a = t.querySelector('.av');
+        return on ? n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().bottom > t.getBoundingClientRect().bottom : !a }).map(t => t.title)""") == [])
+    chk('the button on the dark band can be read in the light theme', ev(pg, "() => { const c = getComputedStyle(document.querySelector('.how .btn.glass, .deep .btn.glass')).color.match(/\\d+/g).map(Number); return Math.min(...c.slice(0, 3)) > 200 }"))
+    chk('footer: the six languages in a row of their own, the current one marked', ev(pg, """() => { const a = [...document.querySelectorAll('#flangs a')], y = new Set(a.map(x => Math.round(x.getBoundingClientRect().top)));
+        return a.length == 6 && y.size == 1 && a.filter(x => x.getAttribute('aria-current')).map(x => x.lang).join() == 'es' }"""))
+    # the ranking: one line of detail under every name, all rows the same height
+    chk('ranking: every row has the same height and keeps its whole sentence in the tooltip', ev(pg, "() => { const b = [...document.querySelectorAll('#grank button')], h = b.map(x => Math.round(x.offsetHeight)); return b.length == 8 && Math.max(...h) - Math.min(...h) <= 1 && b.every(x => x.title.length > 10) }"))
+    # sharing a sheet copies its public address
+    ev(pg, "() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__copied = t; return Promise.resolve() } } })")
+    two = next((x for x in rq if x.get('src') and any(m.get('t') == x['src'] for m in x.get('m') or [])), None)
+    hash_(pg, 'r-%d' % two['i'], 0.7)
+    chk('a sheet opens with the focus on its title', ev(pg, "() => document.activeElement && document.activeElement.id == 'dlg-h'"))
+    pg.click('#dlg-c [data-share]'); pg.wait_for_timeout(300)
+    chk('share: copies the address of the sheet and says so', ev(pg, "() => window.__copied") == BASE + 'es/#r-%d' % two['i'] and ev(pg, "() => document.querySelector('#dlg-c [data-share]').innerText.trim()") != 'Compartir', ev(pg, "() => window.__copied"))
+    pg.wait_for_timeout(2300); chk('share: the button goes back to its name', ev(pg, "() => document.querySelector('#dlg-c [data-share]').innerText.trim()") == 'Compartir')
+    src = ev(pg, "() => [...document.querySelectorAll('#dlg-c .src a span')].map(x => x.textContent)")
+    chk('sources: two articles of one outlet are told apart', len(src) >= 2 and len(set(src)) == len(src), src)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    # an investor's sheet marks the rounds it led
+    lead = collections.Counter(n for x in rq for n in x['l']); all_ = collections.Counter(n for x in rq for n in x['v'])
+    name = next(n for n, c in lead.most_common() if 3 <= c < all_[n])
+    hash_(pg, 'investors', 0.6); pg.fill('#i-q', name); pg.wait_for_timeout(400)
+    chk('investors: the name is a real link, for the keyboard', ev(pg, "n => [...document.querySelectorAll('#itab tbody a.nm')].some(a => a.textContent == n && /^#i-/.test(a.getAttribute('href')))", name))
+    ev(pg, "n => [...document.querySelectorAll('#itab tbody a.nm')].find(a => a.textContent == n).click()", name); pg.wait_for_timeout(600)
+    chk('investor sheet: the rounds it led are marked', dlg(pg) and ev(pg, "() => [...document.querySelectorAll('#dlg-c .list .row .kd')].length") == lead[name] and count(pg, '#dlg-c .list .row') == all_[name], [name, lead[name], all_[name]])
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    # a filter shows its own name, and the way back once something is chosen
+    hash_(pg, 'rounds', 0.6); o0 = lambda: ev(pg, "() => document.querySelector('#f-st').options[0].textContent")
+    was = o0(); pg.select_option('#f-st', 'Seed'); pg.wait_for_timeout(200); then = o0(); pg.select_option('#f-st', ''); pg.wait_for_timeout(200)
+    chk('filters: "Fase", then "Todas las fases" once one is chosen, then "Fase" again', [was, then, o0()] == ['Fase', 'Todas las fases', 'Fase'], [was, then, o0()])
+    hash_(pg, 'method', 0.5); m = txt(pg, '#method-body')
+    chk('method: says what happens with monthly recaps and with listed companies', 'resumen mensual' in m and 'cotizan en bolsa' in m)
+    chk('Q no page errors (desktop)', not pg.errs, pg.errs[:4]); ctx.close()
+    # a phone
+    for w, h in [(390, 844), (360, 740)]:
+        mock = Mock(); ctx, pg = page(b, mock, w, h, role=None); go(pg, 'es/'); until(pg, "() => document.querySelector('#gate').open")
+        chk('%dx%d: the first choice fits on one screen, with the way to the data' % (w, h), ev(pg, "() => [...document.querySelectorAll('#gate-doors .btn, #gate [data-gate=\"look\"]')].every(e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight })"),
+            ev(pg, "() => [...document.querySelectorAll('#gate-doors .btn, #gate [data-gate=\"look\"]')].map(e => Math.round(e.getBoundingClientRect().bottom))"))
+        ctx.close()
+    mock = Mock(); ctx, pg = page(b, mock, 390, 844); go(pg, 'es/#investors'); pg.wait_for_timeout(500)
+    chk('phone: an investor is two short lines: name, rounds, sectors, typical round', ev(pg, """() => { const r = [...document.querySelectorAll('#itab tbody tr')].slice(0, 10); return r.length == 10 && r.every(t => t.offsetHeight < 96 && [...t.cells].filter(c => c.offsetWidth).length == 4) }""") and overflow(pg) == 0)
+    pg.click('#itab tbody a.nm'); pg.wait_for_timeout(600)
+    X = "() => { const x = document.querySelector('#dlg-c .x').getBoundingClientRect(), g = document.createRange(); return [...document.querySelectorAll('#dlg-c .dh *')].filter(e => !e.closest('.x') && [...e.childNodes].some(n => n.nodeType == 3 && n.textContent.trim())).filter(e => { g.selectNodeContents(e); return [...g.getClientRects()].some(r => r.right > x.left && r.left < x.right && r.bottom > x.top && r.top < x.bottom) }).map(e => e.textContent.slice(0, 40)) }"
+    for h in ['i-' + slug_(name), 'r-%d' % two['i'], 's-sfin', 'iv-ia', 'list', 'ilist']:
+        hash_(pg, h, 0.7)
+        chk('phone, #%s: nothing runs under the close button' % h.split('-')[0], dlg(pg) and ev(pg, X) == [], ev(pg, X))
+    chk('Q no page errors (phone)', not pg.errs, pg.errs[:4]); ctx.close()
+
+
+def sec_R(b):
+    """the first moments on a slow line: what is on screen before the scripts and the data are in, and what is clicked meanwhile"""
+    print('R. the first moments on a slow line')
+    def slow(path, hold, role=None, w=390, h=844, **kw):
+        """a page whose files in hold do not arrive until free(name) lets them"""
+        mock = Mock(); ctx, pg = page(b, mock, w, h, role=role, **kw); held, stop = [], set(hold)
+        ctx.route('**/globe.js', lambda r: r.abort())
+        def keep(name): return lambda r: held.append((name, r)) if name in stop else r.continue_()
+        for x in hold: ctx.route('**/' + x, keep(x))
+        def free(*names):
+            for x in names or list(stop): stop.discard(x)
+            for x, r in [y for y in held if y[0] not in stop]: held.remove((x, r)); r.continue_()
+        pg.goto(BASE + path, wait_until='commit'); return ctx, pg, free
+    ready = lambda pg: until(pg, "() => !document.querySelector('#boot')")
+    scripts = lambda pg: until(pg, "() => document.querySelector('[data-v].on')")   # show() has run
+    onscreen = "s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(e).visibility === 'visible' }"
+    BOTH = ('i18n.js', 'rounds.json')
+    # a first visit: the choice is there before the scripts, and what is chosen then is taken up when they are in
+    ctx, pg, free = slow('es/', BOTH)
+    chk('first visit, no scripts yet: the choice is open, in Spanish, with both sides', until(pg, "() => document.querySelector('#gate').open") and count(pg, '#gate-doors .door') == 2
+        and txt(pg, '#gate-h') == 'Primero, ¿quién eres?' and 'Soy inversor' in txt(pg, '#gate-doors') and ev(pg, "() => document.querySelector('#gate-lang').value") == 'es', txt(pg, '#gate')[:200])
+    chk('first visit: the photo is asked for at once', any('horizon.webp' in u for u in pg.reqs))
+    pg.click('#gate-doors .door[data-gate="inv"]')
+    chk('a side chosen before the scripts: the button says it is on its way', ev(pg, "() => [...document.querySelectorAll('#gate-doors [aria-busy=true]')].map(e => e.dataset.gate)") == ['inv'])
+    free('i18n.js'); scripts(pg); pg.wait_for_timeout(200)
+    chk('the scripts are in, the data is not: still open, still on its way, no form yet', gate(pg) and ev(pg, "() => document.querySelector('#gate-doors [data-gate=inv]').getAttribute('aria-busy')") == 'true' and not dlg(pg))
+    free(); ready(pg)
+    chk('the data is in: the investor form opens by itself', until(pg, "() => !!document.querySelector('#iform')") and not gate(pg) and role(pg) == 'inv' and count(pg, '[aria-busy=true]') == 0)
+    chk('R first visit: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    ctx, pg, free = slow('es/', BOTH); until(pg, "() => document.querySelector('#gate').open"); pg.click('#gate [data-gate="look"]')
+    chk('only looking, before the scripts: the landing at once', not gate(pg) and ev(pg, onscreen, 'h1'))
+    free(); ready(pg); pg.wait_for_timeout(300)
+    chk('only looking: remembered, and the choice does not come back', role(pg) == 'look' and not gate(pg) and not pg.errs, pg.errs[:4]); ctx.close()
+    # someone who has been here: the landing, whole, and nothing moves when the figures come
+    PLACE = "() => ['h1', '.lead', '.hero .ctas', '.stage', '.rankp'].map(s => Math.round(document.querySelector(s).getBoundingClientRect().top + scrollY))"
+    for w, h in [(390, 844), (1440, 900)]:
+        ctx, pg, free = slow('es/', BOTH + ('home.json',), role='look', w=w, h=h); until(pg, "() => document.querySelector('footer')"); pg.wait_for_timeout(1400)
+        chk('%d px, no scripts yet: the title, what it is and both buttons; not the footer' % w, all(ev(pg, onscreen, x) for x in ('h1', '.lead', '.hero .ctas .btn')) and ev(pg, "() => document.querySelector('footer').getBoundingClientRect().top > innerHeight"))
+        chk('%d px, no scripts yet: the language menu says Español' % w, ev(pg, "() => { const s = document.querySelector('#lang'); return s.options[s.selectedIndex].textContent }") == 'Español')
+        ev(pg, "() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))])"); a = ev(pg, PLACE)   # WebKit: not ready while the page is loading
+        free('i18n.js', 'home.json'); until(pg, "() => /\\d/.test(document.querySelector('#week').textContent)"); m = ev(pg, PLACE)
+        free(); ready(pg); pg.wait_for_timeout(300); z = ev(pg, PLACE)
+        chk('%d px: nothing in the first screen moves when the figures and the data come' % w, all(abs(x[i] - a[i]) <= (2, 2, 2, 2, 6)[i] for x in (m, z) for i in range(5)), [a, m, z])   # the ranking: its rows are a hair shorter in Safari
+        chk('R %d px: no page errors' % w, not pg.errs, pg.errs[:4]); ctx.close()
+    # reading on while the data comes
+    ctx, pg, free = slow('es/', ('rounds.json',), role='look'); scripts(pg); pg.wait_for_timeout(300)
+    ev(pg, "() => scrollTo(0, 700)"); pg.wait_for_timeout(200); y = ev(pg, 'scrollY'); free(); ready(pg); pg.wait_for_timeout(400)
+    chk('the data comes while someone reads further down: they stay there', y > 500 and abs(ev(pg, 'scrollY') - y) < 60, [y, ev(pg, 'scrollY')]); ctx.close()
+    # a link to a view, and a click on the menu, before the data
+    ctx, pg, free = slow('es/#rounds', BOTH, role='look'); until(pg, "() => document.querySelector('footer')")
+    chk('a link to the rounds, no scripts yet: its title', ev(pg, onscreen, '[data-v=rounds] h2') and not ev(pg, onscreen, 'h1'))
+    free('i18n.js'); scripts(pg)
+    chk('its data on the way: the shape of the rows, never "0 rounds" or "no results"', not vis(pg, '#f-list .row') and ev(pg, "() => getComputedStyle(document.querySelector('#f-list')).visibility") == 'hidden' and not re.search(r'\b0\b', txt(pg, '[data-v=rounds]')), txt(pg, '[data-v=rounds]')[:200])
+    pg.evaluate("() => document.querySelector('nav a[href=\"#investors\"]').click()"); pg.wait_for_timeout(300)
+    chk('the menu answers before the data: the title of the investors', ev(pg, onscreen, '[data-v=investors] h2') and ev(pg, "() => document.querySelector('nav a[aria-current=page]').getAttribute('href')") == '#investors')
+    free(); ready(pg)
+    chk('the data is in: the investors are listed', until(pg, "() => document.querySelectorAll('#itab tbody tr').length > 20") and vis(pg, '#itab') and not pg.errs, pg.errs[:4]); ctx.close()
+    # another language, before the scripts and before the data
+    ctx, pg, free = slow('es/', BOTH); until(pg, "() => document.querySelector('#gate').open")
+    pg.select_option('#gate-lang', 'fr'); free()
+    chk('another language before the scripts: its page, with the choice open in it', until(pg, "() => /\\/fr\\/$/.test(location.pathname) && document.querySelector('#gate').open") and ready(pg) and txt(pg, '#gate-h').startswith('D’abord'), [ev(pg, 'location.pathname'), txt(pg, '#gate-h')]); ctx.close()
+    ctx, pg, free = slow('es/', ('rounds.json',), role='look'); scripts(pg); pg.wait_for_timeout(200); pg.select_option('#lang', 'it')
+    chk('another language before the data: the texts change at once', until(pg, "() => document.documentElement.lang === 'it' && document.querySelector('.hero .btn').textContent === 'Sono un investitore'"), txt(pg, '.hero .btn'))
+    free(); ready(pg); pg.wait_for_timeout(300)
+    chk('another language before the data: and the data comes in it', 'round' in txt(pg, '#week') and txt(pg, '#ltlist') and not pg.errs, [txt(pg, '#week'), pg.errs[:4]]); ctx.close()
+    # the bare address opens in the reader's language
+    for loc, store, want in [('es-ES', {}, 'es/'), ('pt-BR', {}, 'pt/'), ('en-GB', {}, ''), ('ja-JP', {}, ''), ('es-ES', {'raised-lang': 'en'}, ''), ('en-US', {'raised-lang': 'de'}, 'de/')]:
+        mock = Mock(); ctx, pg = page(b, mock, 390, 844, store=store, locale=loc); ctx.route('**/globe.js', lambda r: r.abort()); pg.goto(BASE + '?x=1#rounds'); ready(pg)
+        chk('the bare address, browser in %s%s: /%s, and the rest of the address stays' % (loc, ', %s chosen here before' % store['raised-lang'] if store else '', want),
+            pg.url == BASE + want + '?x=1#rounds' and ev(pg, 'document.documentElement.lang') == (want.strip('/') or 'en') and not pg.errs, [pg.url, pg.errs[:3]]); ctx.close()
+    # the data does not come
+    mock = Mock(); ctx, pg = page(b, mock, 390, 844, role=None); broken = [True]
+    ctx.route('**/rounds.json', lambda r: r.abort() if broken[0] else r.continue_()); pg.goto(BASE + 'es/')
+    chk('the data fails: said on screen, whole, and not under the choice', until(pg, "() => /Recarga/.test(document.querySelector('#boot').textContent)") and ev(pg, onscreen, '#boot') and ev(pg, "() => { const r = document.querySelector('#boot').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth }") and not gate(pg), txt(pg, '#boot'))
+    broken[0] = False; pg.click('.hero [data-gate="st"]')
+    chk('a side chosen after that loads the page again, with the choice', until(pg, "() => !document.querySelector('#boot') && document.querySelector('#gate').open"), [gate(pg)]); ctx.close()
+    # Back from a sheet: the list stays where it was
+    mock = Mock(); ctx, pg = page(b, mock, 390, 844); ctx.route('**/globe.js', lambda r: r.abort()); go(pg, 'es/#rounds')
+    for how in ('Back', 'the close button'):
+        ev(pg, "() => scrollTo(0, 2600)"); pg.wait_for_timeout(200); y = ev(pg, 'scrollY')
+        ev(pg, "() => [...document.querySelectorAll('#f-list [data-r]')].find(e => { const r = e.getBoundingClientRect(); return r.top > 150 && r.bottom < 800 }).click()")
+        was = until(pg, "() => document.querySelector('#dlg').open")
+        pg.go_back() if how == 'Back' else pg.click('#dlg .x'); shut = until(pg, "() => !document.querySelector('#dlg').open"); pg.wait_for_timeout(300)
+        chk('a round opened from far down the list, closed with %s: the list is where it was' % how, was and shut and y > 2000 and abs(ev(pg, 'scrollY') - y) < 4 and ev(pg, 'location.hash') == '#rounds', [y, ev(pg, 'scrollY'), ev(pg, 'location.hash')])
+    chk('R back: no page errors', not pg.errs, pg.errs[:4]); ctx.close()
+    # nothing jumps while the page loads (what Google calls layout shift; only Chromium measures it)
+    if ENGINE == 'chromium':
+        for path, role_, w, h in [('es/', None, 390, 844), ('pt/', 'look', 390, 844), ('es/', 'look', 1440, 900), ('de/#rounds', 'look', 390, 844), ('es/#investors', 'look', 1440, 900)]:
+            mock = Mock(); ctx, pg = page(b, mock, w, h, role=role_); ctx.route('**/globe.js', lambda r: r.abort())
+            pg.add_init_script("window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value }).observe({type: 'layout-shift', buffered: true})")
+            cdp = ctx.new_cdp_session(pg); cdp.send('Network.enable'); cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 60, 'downloadThroughput': 700000, 'uploadThroughput': 300000})
+            pg.goto(BASE + path); ready(pg); pg.wait_for_timeout(600); v = ev(pg, 'window.__cls')
+            chk('/%s at %d px%s: nothing jumps while it loads (under 0.05; 0.1 is the limit of a good page)' % (path, w, '' if role_ else ', first visit'), v < 0.05, round(v, 3)); ctx.close()
+
+
+SECS = {n[4:]: f for n, f in list(globals().items()) if re.fullmatch('sec_[A-Z]', n)}
+ORDER = 'MOBPRNAKJEGCIQFDLH'   # the long ones first, so that no process waits for one of them at the end
+
+
+def here(names):
+    with sync_playwright() as p:
+        for n in names:
+            b = getattr(p, ENGINE).launch(headless=True, args=ARGS if ENGINE == 'chromium' else [])
+            SECS[n](b)
+            b.close()
+    print('\n%d checks, %d passed, %d failed' % (ok + bad, ok, bad))
+    for f in fails: print(' -', f)
+
+
+def child(n):
+    """One section in its own process: (its output, checks, failures). A section that breaks halfway counts as a failure."""
+    t = time.time()
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), *sys.argv[1:]], env={**os.environ, 'ONLY': n}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+    m = re.findall(r'^(\d+) checks, (\d+) passed, (\d+) failed$', p.stdout, re.M)
+    c, f = (int(m[-1][0]), int(m[-1][2])) if m else (1, 1)
+    print('%s  %3d checks%s  %ds' % (n, c, ', %d FAILED' % f if f else '', time.time() - t), flush=True)
+    return p.stdout, c, f
+
+
+if __name__ == '__main__':
+    if os.environ.get('ONLY'):
+        here(os.environ['ONLY'].split(',')); sys.exit(bool(bad))
+    assert sorted(ORDER) == sorted(SECS), 'ORDER does not name every section'
+    todo, res, lock = list(ORDER), {}, threading.Lock()
+
+    def worker():
+        while True:
+            with lock:
+                if not todo: return
+                n = todo.pop(0)
+            res[n] = child(n)
+    ts = [threading.Thread(target=worker) for _ in range(int(os.environ.get('JOBS', '3')))]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    first = [n for n in ORDER if res[n][2]]
+    for n in first:
+        print('\n--- %s, first try\n%s\n--- %s again, on its own' % (n, res[n][0][-3000:], n), flush=True)
+        res[n] = child(n)
+        if res[n][2]: print(res[n][0][-3000:])
+    n, f = sum(r[1] for r in res.values()), sum(r[2] for r in res.values())
+    print('\n%s: %d checks, %d passed, %d failed%s' % (ENGINE, n, n - f, f, ' (sections run twice: %s)' % ', '.join(first) if first else ''))
+    sys.exit(bool(f))
