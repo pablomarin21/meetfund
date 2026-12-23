@@ -30,6 +30,18 @@ EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (S
 - The "startups raising now" listings live behind a small API (`supabase/functions/raised-startups`).
 - It updates every day: see `ROUTINE.md`.
 
+## Checks
+
+`python3 scripts/serve.py &` serves `docs/` on port 8772 the way GitHub Pages does; the checks below read it there.
+
+- `python3 scripts/site_checks.py`: the whole site in a headless browser, about 690 checks (`ENGINE=webkit` for Safari's engine, `ONLY=C,D` for
+  some sections, `JOBS=3` for how many run at once). The directory API is answered by the script: nothing is written anywhere.
+- `python3 scripts/live_flow.py` and `python3 scripts/claim_flow.py`: a startup and an investor sign up, meet and get their emails, against
+  the test copy of the API (`scripts/staging.sh` deploys it: its own tables, and no email leaves it). One after the other.
+- `python3 -I scripts/test_rounds.py`, `test_aliases.py`, `test_words.py`, `test_domain.py`: the data and the build, without a browser.
+- `python3 scripts/perf_home.py`: how fast the home opens on a phone over 4G.
+- `python3 scripts/smoke.py`: the last look of the daily update before it goes online.
+
 ## A domain of its own
 
 One setting: `DOMAIN` in `build.py` (for example `DOMAIN = 'raised.vc'`, without https or a slash). The build then writes every

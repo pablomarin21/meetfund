@@ -11,6 +11,9 @@
    Then `python3 -I pipeline/investor_kinds.py` asks Claude (Haiku) whether each investor name not seen before is a business angel (one person),
    a network of angels or a firm, keeps the answer in `data/investor_kinds.json`, and the build runs again (`--geo 0`) if any name was new.
    The Investors view uses it for its Business angels filter and tag.
-4. `git status` should show changes only under `data/` and `docs/`. Commit them and push to `main`. GitHub Pages publishes `docs/` within a few minutes.
+4. `python3 scripts/smoke.py` opens the built site in a headless browser before anything goes online: no script error, the rounds of the data
+   on the page, none missing against the published version. If it does not pass, nothing is published: the day's files wait in `git stash`,
+   the site stays as it was, and `work/daily.log` says why.
+5. `git status` should show changes only under `data/` and `docs/`. Commit them and push to `main`. GitHub Pages publishes `docs/` within a few minutes.
 
 Never commit anything from `work/`: it holds article text, which is not ours to publish.
