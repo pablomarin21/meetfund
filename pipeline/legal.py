@@ -18,8 +18,8 @@ MONTHS = {
     'it': 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
     'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro',
 }
-BACK = {'en': 'Back to Raised', 'es': 'Volver a Raised', 'fr': 'Retour à Raised', 'de': 'Zurück zu Raised',
-        'it': 'Torna a Raised', 'pt': 'Voltar à Raised'}
+BACK = {'en': 'Back to MeetFund', 'es': 'Volver a MeetFund', 'fr': 'Retour à MeetFund', 'de': 'Zurück zu MeetFund',
+        'it': 'Torna a MeetFund', 'pt': 'Voltar à MeetFund'}
 NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português'}
 # what shows in a draft where the owner's details go: for whoever fills them in, so in Spanish in every language
 GAP = {'owner': '[RELLENAR: titular]', 'id': '[RELLENAR: NIF/CIF]', 'address': '[RELLENAR: domicilio]', 'email': '[RELLENAR: email de contacto]',
@@ -165,7 +165,7 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">{'' if final else chr(10) + '<meta name="robots" content="noindex">'}
-<title>{H.escape(titles[p, lg])} · Raised</title>
+<title>{H.escape(titles[p, lg])} · MeetFund</title>
 <link rel="canonical" href="{here}">{alt}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
@@ -176,7 +176,7 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
 </head>
 <body>
 <div class="wrap">
-<header><a class="mark" href="./"><i></i>Raised</a><nav aria-label="{H.escape(NAMES[lg])}">{nav}</nav></header>
+<header><a class="mark" href="./"><i></i>MeetFund</a><nav aria-label="{H.escape(NAMES[lg])}">{nav}</nav></header>
 <main><h1>{H.escape(titles[p, lg])}</h1>
 {body}
 </main>
@@ -191,12 +191,12 @@ def build_legal(out_dir, langs, site, cfg_path, src_dir):
     return 'final' if final else 'draft'
 
 
-NF = {'en': ('Page not found', 'This address does not exist on Raised.', 'Go to Raised'),
-      'es': ('Página no encontrada', 'Esta dirección no existe en Raised.', 'Ir a Raised'),
-      'fr': ('Page introuvable', 'Cette adresse n’existe pas sur Raised.', 'Aller sur Raised'),
-      'de': ('Seite nicht gefunden', 'Diese Adresse gibt es auf Raised nicht.', 'Zu Raised'),
-      'it': ('Pagina non trovata', 'Questo indirizzo non esiste su Raised.', 'Vai a Raised'),
-      'pt': ('Página não encontrada', 'Este endereço não existe na Raised.', 'Ir para a Raised')}
+NF = {'en': ('Page not found', 'This address does not exist on MeetFund.', 'Go to MeetFund'),
+      'es': ('Página no encontrada', 'Esta dirección no existe en MeetFund.', 'Ir a MeetFund'),
+      'fr': ('Page introuvable', 'Cette adresse n’existe pas sur MeetFund.', 'Aller sur MeetFund'),
+      'de': ('Seite nicht gefunden', 'Diese Adresse gibt es auf MeetFund nicht.', 'Zu MeetFund'),
+      'it': ('Pagina non trovata', 'Questo indirizzo non esiste su MeetFund.', 'Vai a MeetFund'),
+      'pt': ('Página não encontrada', 'Este endereço não existe na MeetFund.', 'Ir para a MeetFund')}
 
 
 def build_404(out_dir, langs, site):
@@ -210,7 +210,7 @@ def build_404(out_dir, langs, site):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{H.escape(NF['en'][0])} · Raised</title>
+<title>{H.escape(NF['en'][0])} · MeetFund</title>
 <link rel="icon" href="{site}favicon.svg" type="image/svg+xml">
 <style>{fonts(site)}
 {CSS}
@@ -218,7 +218,7 @@ main p{{margin:0 0 18px}}</style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="mark" href="{site}"><i></i>Raised</a></header>
+<header><a class="mark" href="{site}"><i></i>MeetFund</a></header>
 <main><h1>404</h1>
 {rows}
 </main>

@@ -2,11 +2,11 @@
 
 _Last updated: {{updated}}_
 
-These terms govern the use of {{site}} (“Raised”). By using Raised, you accept them.
+These terms govern the use of {{site}} (“MeetFund”). By using MeetFund, you accept them.
 
 ## Owner of the website
 
-Under Article 10 of Spain’s Law 34/2002 on information society services (LSSI-CE), the owner of Raised is:
+Under Article 10 of Spain’s Law 34/2002 on information society services (LSSI-CE), the owner of MeetFund is:
 
 - Owner: {{owner}}
 - Tax ID (NIF/CIF): {{id}}
@@ -15,15 +15,15 @@ Under Article 10 of Spain’s Law 34/2002 on information society services (LSSI-
 
 {{registry}}
 
-## What Raised is
+## What MeetFund is
 
-Raised is a free website with two parts: a worldwide database of startup funding rounds, compiled from news articles and updated daily; and Connect, where startups and investors publish free profiles, see who fits and request contact.
+MeetFund is a free website with two parts: a worldwide database of startup funding rounds, compiled from news articles and updated daily; and Connect, where startups and investors publish free profiles, see who fits and request contact.
 
 ## Not advice, not an intermediary
 
-**Raised does not give investment advice and is not an intermediary.** Nothing on it is an investment recommendation. Raised takes no part in any investment or transaction, charges nothing and takes no commission. It is not a crowdfunding platform or an investment service; Connect only compares the criteria that users enter.
+**MeetFund does not give investment advice and is not an intermediary.** Nothing on it is an investment recommendation. MeetFund takes no part in any investment or transaction, charges nothing and takes no commission. It is not an investment fund, a crowdfunding platform or an investment service; Connect only compares the criteria that users enter.
 
-Raised does not verify users’ identity or whether profiles are true. The “Verified domain” badge only means that someone confirmed an email at the website’s domain, or signed in with a Google Workspace account of that domain. It says nothing about the company, its figures or its people.
+MeetFund does not verify users’ identity or whether profiles are true. The “Verified domain” badge only means that someone confirmed an email at the website’s domain, or signed in with a Google Workspace account of that domain. It says nothing about the company, its figures or its people.
 
 Contacts and agreements between users are their own responsibility. Check everything yourself before you invest, share confidential information or sign anything.
 
@@ -51,17 +51,17 @@ Any visitor can report a profile as spam or false; 5 reports hide it automatical
 
 ## Intellectual property
 
-The website and its design belong to the owner of Raised; some components are open-source software used under their own licences. Company names, trademarks and logos belong to their owners and are shown only to identify them, with no relationship or endorsement implied. News articles belong to their publishers; Raised only links to them.
+The website and its design belong to the owner of MeetFund; some components are open-source software used under their own licences. Company names, trademarks and logos belong to their owners and are shown only to identify them, with no relationship or endorsement implied. News articles belong to their publishers; MeetFund only links to them.
 
-You keep the rights to what you publish, and you give Raised a free, non-exclusive, worldwide permission to show it while it is online.
+You keep the rights to what you publish, and you give MeetFund a free, non-exclusive, worldwide permission to show it while it is online.
 
 ## Liability
 
-Raised is free and provided “as is”. We do not guarantee that the information is accurate, complete or current, or that the website will always be available, and we may change or close any part of it. We are not responsible for content published by users, for decisions based on Raised, for contacts and agreements between users, or for the third-party sites we link to. Nothing in these terms limits liability that the law does not allow to be limited.
+MeetFund is free and provided “as is”. We do not guarantee that the information is accurate, complete or current, or that the website will always be available, and we may change or close any part of it. We are not responsible for content published by users, for decisions based on MeetFund, for contacts and agreements between users, or for the third-party sites we link to. Nothing in these terms limits liability that the law does not allow to be limited.
 
 ## Changes
 
-We may change these terms. The date at the top shows the current version, which applies to you if you keep using Raised after a change.
+We may change these terms. The date at the top shows the current version, which applies to you if you keep using MeetFund after a change.
 
 ## Applicable law
 

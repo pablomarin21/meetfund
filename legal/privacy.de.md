@@ -2,7 +2,7 @@
 
 _Zuletzt aktualisiert: {{updated}}_
 
-Diese Erklärung beschreibt, wie Raised ({{site}}) personenbezogene Daten verwendet. Raised nutzt keine Cookies, keine Analyse, keine Werbung und keine Tracker. Zum Surfen sind keine Daten nötig; um ein Profil zu veröffentlichen, müssen Sie die Pflichtfelder ausfüllen.
+Diese Erklärung beschreibt, wie MeetFund ({{site}}) personenbezogene Daten verwendet. MeetFund nutzt keine Cookies, keine Analyse, keine Werbung und keine Tracker. Zum Surfen sind keine Daten nötig; um ein Profil zu veröffentlichen, müssen Sie die Pflichtfelder ausfüllen.
 
 ## Verantwortlicher
 
@@ -33,7 +33,7 @@ Sie listet von der Presse gemeldete Finanzierungsrunden von Startups und deren I
 - Verarbeitung: Ein KI-Modell (Claude von Anthropic, USA) liest diese Artikel und entnimmt ihnen die Daten jeder Runde. Allein anhand des Namens unterscheidet dasselbe Modell außerdem Business Angels (Personen) von Firmen, um sie in der Ansicht Investoren zu kennzeichnen. Wir speichern nur diese Daten, nie den Text der Artikel.
 - Zweck und Rechtsgrundlage: ein kostenloses, öffentliches Verzeichnis von Finanzierungsrunden, gestützt auf unser berechtigtes Interesse und das der Öffentlichkeit an bereits veröffentlichten Informationen (Art. 6 Abs. 1 lit. f DSGVO).
 - Empfänger: alle; die vollständige Liste kann als rounds.json heruntergeladen werden.
-- Speicherdauer: solange Raised online ist, sofern der Eintrag nicht berichtigt oder entfernt wird.
+- Speicherdauer: solange MeetFund online ist, sofern der Eintrag nicht berichtigt oder entfernt wird.
 
 Jede Person einzeln zu informieren wäre unverhältnismäßig aufwendig (Art. 14 Abs. 5 lit. b DSGVO). Um Ihre Daten berichtigen zu lassen oder der Verwendung zu widersprechen, schreiben Sie an [{{email}}](mailto:{{email}}) und nennen Sie die Runde.
 
@@ -43,7 +43,7 @@ Jede Person einzeln zu informieren wäre unverhältnismäßig aufwendig (Art. 14
 - Die E-Mail-Adresse des Gründers: Besucher, die darauf klicken (jeweils ein Profil, mit Tageslimit pro Verbindung), und die Investoren, die das Startup kontaktiert.
 - Die Kontaktdaten eines Investors: der Inhaber des Profils und die Startups, deren Anfrage er angenommen hat (auf der Website und in der Benachrichtigung per E-Mail).
 - Eine Kontaktanfrage: das beteiligte Startup und der beteiligte Investor.
-- Alles andere (Schlüssel, Google-Konto-ID, Codes und Protokolle): nur Raised und seine Dienstleister.
+- Alles andere (Schlüssel, Google-Konto-ID, Codes und Protokolle): nur MeetFund und seine Dienstleister.
 
 ## Dienstleister und Übermittlungen in Drittländer
 
@@ -73,7 +73,7 @@ Wir treffen keine, die Ihnen gegenüber rechtliche Wirkung entfalten oder Sie ä
 
 ## Cookies und lokaler Speicher
 
-Raised verwendet keine Cookies. Schriften und Bilder liefert Raised selbst aus, und die öffentlichen Seiten senden nichts an Dritte; das Skript von Google wird nur geladen, wenn Sie auf „Mit Google anmelden“ klicken. Der lokale Speicher Ihres Browsers enthält:
+MeetFund verwendet keine Cookies. Schriften und Bilder liefert MeetFund selbst aus, und die öffentlichen Seiten senden nichts an Dritte; das Skript von Google wird nur geladen, wenn Sie auf „Mit Google anmelden“ klicken. Der lokale Speicher Ihres Browsers enthält:
 
 - Ihre Sprache;
 - ob Sie „Investor“ oder „Startup“ gewählt haben;
@@ -84,7 +84,7 @@ Sie können ihn in den Browsereinstellungen löschen; danach brauchen Sie Ihren 
 
 ## Minderjährige
 
-Raised ist für die berufliche Nutzung gedacht und richtet sich nicht an Personen unter 18 Jahren.
+MeetFund ist für die berufliche Nutzung gedacht und richtet sich nicht an Personen unter 18 Jahren.
 
 ## Sicherheit
 
@@ -92,4 +92,4 @@ Wir speichern nur einen Hash Ihres privaten Links, und alle Verbindungen nutzen 
 
 ## Änderungen dieser Erklärung
 
-Wir aktualisieren diese Erklärung, wenn sich Raised oder die Rechtslage ändern. Das Datum oben zeigt die aktuelle Fassung; wichtige Änderungen kündigen wir auf der Website an.
+Wir aktualisieren diese Erklärung, wenn sich MeetFund oder die Rechtslage ändern. Das Datum oben zeigt die aktuelle Fassung; wichtige Änderungen kündigen wir auf der Website an.

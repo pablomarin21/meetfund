@@ -2,11 +2,11 @@
 
 _Última atualização: {{updated}}_
 
-Estes termos regulam a utilização de {{site}} («Raised»). Ao utilizar a Raised, aceita-os.
+Estes termos regulam a utilização de {{site}} («MeetFund»). Ao utilizar a MeetFund, aceita-os.
 
 ## Titular do site
 
-Nos termos do artigo 10.º da Lei espanhola 34/2002 sobre os serviços da sociedade da informação (LSSI-CE), o titular da Raised é:
+Nos termos do artigo 10.º da Lei espanhola 34/2002 sobre os serviços da sociedade da informação (LSSI-CE), o titular da MeetFund é:
 
 - Titular: {{owner}}
 - Número fiscal (NIF/CIF): {{id}}
@@ -15,15 +15,15 @@ Nos termos do artigo 10.º da Lei espanhola 34/2002 sobre os serviços da socied
 
 {{registry}}
 
-## O que é a Raised
+## O que é a MeetFund
 
-A Raised é um site gratuito com duas partes: uma base de dados mundial de rondas de financiamento de startups, compilada a partir de artigos de imprensa e atualizada diariamente; e «Conectar», onde startups e investidores publicam perfis gratuitos, veem com quem são compatíveis e pedem contacto.
+A MeetFund é um site gratuito com duas partes: uma base de dados mundial de rondas de financiamento de startups, compilada a partir de artigos de imprensa e atualizada diariamente; e «Conectar», onde startups e investidores publicam perfis gratuitos, veem com quem são compatíveis e pedem contacto.
 
 ## Não é aconselhamento nem intermediação
 
-**A Raised não presta aconselhamento de investimento e não é um intermediário.** Nada na Raised é uma recomendação de investimento. A Raised não participa em nenhum investimento ou transação, não cobra nada e não recebe comissões. Não é uma plataforma de financiamento colaborativo nem um serviço de investimento; a secção «Conectar» limita-se a comparar os critérios introduzidos pelos utilizadores.
+**A MeetFund não presta aconselhamento de investimento e não é um intermediário.** Nada na MeetFund é uma recomendação de investimento. A MeetFund não participa em nenhum investimento ou transação, não cobra nada e não recebe comissões. Não é um fundo de investimento, nem uma plataforma de financiamento colaborativo, nem um serviço de investimento; a secção «Conectar» limita-se a comparar os critérios introduzidos pelos utilizadores.
 
-A Raised não verifica a identidade dos utilizadores nem a veracidade dos perfis. O selo «Domínio verificado» significa apenas que alguém confirmou um email do domínio do site ou iniciou sessão com uma conta Google Workspace desse domínio. Não diz nada sobre a empresa, os seus números ou as suas pessoas.
+A MeetFund não verifica a identidade dos utilizadores nem a veracidade dos perfis. O selo «Domínio verificado» significa apenas que alguém confirmou um email do domínio do site ou iniciou sessão com uma conta Google Workspace desse domínio. Não diz nada sobre a empresa, os seus números ou as suas pessoas.
 
 Os contactos e acordos entre utilizadores são da sua exclusiva responsabilidade. Verifique tudo por si antes de investir, partilhar informação confidencial ou assinar o que quer que seja.
 
@@ -51,17 +51,17 @@ Qualquer visitante pode denunciar um perfil como spam ou falso; 5 denúncias ocu
 
 ## Propriedade intelectual
 
-O site e o seu design pertencem ao titular da Raised; alguns componentes são software de código aberto utilizado ao abrigo das respetivas licenças. Os nomes de empresas, marcas e logótipos pertencem aos respetivos titulares e são mostrados apenas para os identificar, sem implicar qualquer relação ou apoio. Os artigos de imprensa pertencem aos seus editores; a Raised limita-se a remeter para eles.
+O site e o seu design pertencem ao titular da MeetFund; alguns componentes são software de código aberto utilizado ao abrigo das respetivas licenças. Os nomes de empresas, marcas e logótipos pertencem aos respetivos titulares e são mostrados apenas para os identificar, sem implicar qualquer relação ou apoio. Os artigos de imprensa pertencem aos seus editores; a MeetFund limita-se a remeter para eles.
 
-Mantém os direitos sobre o que publica e concede à Raised uma autorização gratuita, não exclusiva e mundial para o mostrar enquanto estiver online.
+Mantém os direitos sobre o que publica e concede à MeetFund uma autorização gratuita, não exclusiva e mundial para o mostrar enquanto estiver online.
 
 ## Responsabilidade
 
-A Raised é gratuita e disponibilizada «tal como está». Não garantimos que a informação seja exata, completa ou atual, nem que o site esteja sempre disponível, e podemos alterar ou encerrar qualquer parte dele. Não somos responsáveis pelo conteúdo publicado pelos utilizadores, pelas decisões baseadas na Raised, pelos contactos e acordos entre utilizadores nem pelos sites de terceiros para os quais remetemos. Nada nestes termos limita a responsabilidade que a lei não permite limitar.
+A MeetFund é gratuita e disponibilizada «tal como está». Não garantimos que a informação seja exata, completa ou atual, nem que o site esteja sempre disponível, e podemos alterar ou encerrar qualquer parte dele. Não somos responsáveis pelo conteúdo publicado pelos utilizadores, pelas decisões baseadas na MeetFund, pelos contactos e acordos entre utilizadores nem pelos sites de terceiros para os quais remetemos. Nada nestes termos limita a responsabilidade que a lei não permite limitar.
 
 ## Alterações
 
-Podemos alterar estes termos. A data no topo indica a versão em vigor, que se lhe aplica se continuar a utilizar a Raised depois de uma alteração.
+Podemos alterar estes termos. A data no topo indica a versão em vigor, que se lhe aplica se continuar a utilizar a MeetFund depois de uma alteração.
 
 ## Lei aplicável
 

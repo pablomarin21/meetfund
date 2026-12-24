@@ -1,11 +1,11 @@
-/* Raised · the globe of the landing hero: the Earth as it looks, with relief, drifting clouds and a thin blue atmosphere.
-   RaisedGlobe.mount(el, opts) -> { set(mode, metric), relabel(fn), fly(item, ms), mark(item | null), spin(on), pause(), resume() }
+/* MeetFund · the globe of the landing hero: the Earth as it looks, with relief, drifting clouds and a thin blue atmosphere.
+   EarthGlobe.mount(el, opts) -> { set(mode, metric), relabel(fn), fly(item, ms), mark(item | null), spin(on), pause(), resume() }
    opts: base (site root), cdn (bool), countries [{name, iso, n, a}], cities [{name, co, lat, lng, n, a}], recent [{lat, lng}],
          mode 'co' | 'ci', metric 'a' | 'n', label(kind, item) -> html, onPick(kind, item), onMark(item), onGrab(), reduced (bool)
    fly/mark take {lat, lng, html}: the camera travels there, a marker with that html is pinned on the city and an arc is
    drawn from the previous marked place, so a tour of rounds leaves a short trail.
    Imagery: NASA Blue Marble (public domain), resized. */
-window.RaisedGlobe = (() => {
+window.EarthGlobe = (() => {
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   let libs = null;
   // vendor/ on the public site; the same pinned files from jsDelivr where the page is a preview without them

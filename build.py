@@ -19,11 +19,11 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D, OUT, SRC = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'docs'), os.path.join(ROOT, 'src')
-# The site's address. Empty DOMAIN: the GitHub Pages address. With a domain of its own (DOMAIN = 'raised.vc': no https, no
+# The site's address. Empty DOMAIN: the GitHub Pages address. With a domain of its own (DOMAIN = 'meetfund.app': no https, no
 # slash), every canonical, hreflang, sitemap, robots and Open Graph address, the data links and the pages' own links follow, and
 # docs/CNAME tells GitHub Pages. The DNS, the Pages setting and the API's RAISED_SITE are changed by hand: README, 'A domain of its own'.
 DOMAIN = ''
-PAGES = 'https://pablomarin21.github.io/raised/'
+PAGES = 'https://pablomarin21.github.io/meetfund/'
 SITE = f'https://{DOMAIN.strip().strip("/")}/' if DOMAIN.strip() else PAGES
 LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt']
 sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
@@ -753,9 +753,9 @@ for lg in LANGS[1:]:
 
 # pages: one per language, same app; the language comes from the folder
 # title at most 60 characters and description at most 155, so that search results show them whole
-TITLE = {'en': 'Raised · Startups meet investors. Rounds worldwide, sourced', 'es': 'Raised · Startups e inversores se conocen. Rondas con fuente',
-         'fr': 'Raised · Rencontre startups-investisseurs. Levées sourcées', 'de': 'Raised · Startups treffen Investoren. Runden mit Quellen',
-         'it': 'Raised · Startup e investitori si incontrano. Round e fonti', 'pt': 'Raised · Startups conhecem investidores. Rondas com fonte'}
+TITLE = {'en': 'MeetFund · Startups meet investors. Global rounds, sourced', 'es': 'MeetFund · Startups e inversores conectan. Rondas con fuente',
+         'fr': 'MeetFund · Rencontre startups-investisseurs. Levées sourcées', 'de': 'MeetFund · Startups treffen Investoren. Runden mit Quellen',
+         'it': 'MeetFund · Startup e investitori si trovano. Round con fonti', 'pt': 'MeetFund · Startups conhecem investidores. Rondas com fonte'}
 DESC = {'en': 'Investors and startups find each other by sector, stage, region and ticket, on top of funding rounds from around the world, each with its source.',
         'es': 'Encuentra startups o inversores que encajan contigo por sector, fase, región y ticket, sobre rondas de todo el mundo, cada una con su fuente.',
         'fr': 'Trouvez les startups ou les investisseurs qui vous correspondent par secteur, stade, région et ticket, sur des levées du monde entier, avec leur source.',
@@ -800,29 +800,29 @@ DATASET = {
            'fase, setor, país, investidores e o artigo que noticiou cada ronda. Os valores são os publicados pela imprensa e não são verificados de forma independente.',
            ['financiamento de startups', 'rondas de financiamento', 'capital de risco', 'startups', 'investidores']),
 }
-# for readers and crawlers without JavaScript: what Raised is, and where the data is
+# for readers and crawlers without JavaScript: what MeetFund is, and where the data is
 NOSCRIPT = {
-    'en': ('Raised · Where startups and investors meet',
+    'en': ('MeetFund · Where startups and investors meet',
            'Investors and startups find each other by sector, stage, region and ticket, on top of a database of startup funding rounds from around the world, '
            'each linked to the article that reported it.',
            'The directory and its filters need JavaScript. Without it, the rounds are available as data:'),
-    'es': ('Raised · Donde startups e inversores se encuentran',
+    'es': ('MeetFund · Donde startups e inversores se encuentran',
            'Inversores y startups se encuentran por sector, fase, región y ticket, sobre una base de datos de rondas de startups de todo el mundo, '
            'cada una enlazada al artículo que la publicó.',
            'El directorio y sus filtros necesitan JavaScript. Sin él, tienes las rondas en formato de datos:'),
-    'fr': ('Raised · Là où startups et investisseurs se rencontrent',
+    'fr': ('MeetFund · Là où startups et investisseurs se rencontrent',
            'Investisseurs et startups se trouvent par secteur, stade, région et ticket, à partir d’une base de levées de fonds du monde entier, '
            'chacune reliée à l’article qui l’a annoncée.',
            'L’annuaire et ses filtres nécessitent JavaScript. Sans JavaScript, vous trouverez les levées sous forme de données :'),
-    'de': ('Raised · Wo Startups und Investoren zusammenfinden',
+    'de': ('MeetFund · Wo Startups und Investoren zusammenfinden',
            'Investoren und Startups finden einander nach Sektor, Phase, Region und Ticket – auf Basis einer Datenbank mit Finanzierungsrunden aus aller Welt, '
            'jede mit dem Artikel verlinkt, der darüber berichtet hat.',
            'Das Verzeichnis und seine Filter benötigen JavaScript. Ohne JavaScript finden Sie die Runden hier als Daten:'),
-    'it': ('Raised · Dove startup e investitori si incontrano',
+    'it': ('MeetFund · Dove startup e investitori si incontrano',
            'Investitori e startup si trovano per settore, fase, regione e ticket, a partire da un database di round di startup di tutto il mondo, '
            'ognuno collegato all’articolo che lo ha riportato.',
            'La directory e i suoi filtri richiedono JavaScript. Senza, trovi i round come dati:'),
-    'pt': ('Raised · Onde startups e investidores se encontram',
+    'pt': ('MeetFund · Onde startups e investidores se encontram',
            'Investidores e startups encontram-se por setor, fase, região e ticket, a partir de uma base de dados de rondas de startups de todo o mundo, '
            'cada uma ligada ao artigo que a noticiou.',
            'O diretório e os seus filtros precisam de JavaScript. Sem JavaScript, as rondas estão disponíveis como dados:'),
@@ -836,11 +836,11 @@ GSC_TOKEN = ''
 
 def seo_head(lg, url):
     """og and twitter cards, and one JSON-LD script (WebSite and Dataset), for the page of language lg"""
-    tags = [f'<meta property="og:site_name" content="Raised">', f'<meta property="og:locale" content="{LOCALE[lg]}">']
+    tags = [f'<meta property="og:site_name" content="MeetFund">', f'<meta property="og:locale" content="{LOCALE[lg]}">']
     tags += [f'<meta property="og:locale:alternate" content="{LOCALE[x]}">' for x in LANGS if x != lg]
     img = next((f'og/og-{x}.jpg' for x in (lg, 'en') if os.path.exists(os.path.join(OUT, 'og', f'og-{x}.jpg'))), None)
     if img:
-        alt_txt = esc('Raised: ' + OG_LINE[lg if img.endswith(f'-{lg}.jpg') else 'en'])
+        alt_txt = esc('MeetFund: ' + OG_LINE[lg if img.endswith(f'-{lg}.jpg') else 'en'])
         tags += [f'<meta property="og:image" content="{SITE}{img}">', '<meta property="og:image:type" content="image/jpeg">',
                  '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
                  f'<meta property="og:image:alt" content="{alt_txt}">']
@@ -852,9 +852,9 @@ def seo_head(lg, url):
         tags += [f'<meta name="twitter:image" content="{SITE}{img}">', f'<meta name="twitter:image:alt" content="{alt_txt}">']
     name, about, kw = DATASET[lg]
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebSite', '@id': url + '#website', 'name': 'Raised', 'url': url, 'inLanguage': lg, 'description': DESC[lg]},
+        {'@type': 'WebSite', '@id': url + '#website', 'name': 'MeetFund', 'url': url, 'inLanguage': lg, 'description': DESC[lg]},
         {'@type': 'Dataset', '@id': url + '#rounds', 'name': name, 'description': about, 'url': url, 'inLanguage': lg, 'keywords': kw,
-         'isAccessibleForFree': True, 'creator': {'@type': 'Organization', 'name': 'Raised', 'url': SITE},
+         'isAccessibleForFree': True, 'creator': {'@type': 'Organization', 'name': 'MeetFund', 'url': SITE},
          'spatialCoverage': 'Worldwide', 'temporalCoverage': f"{res['since']}/{res['updated']}", 'dateModified': built[:10],
          'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + 'rounds.json'}]}]}
     js = json.dumps(ld, ensure_ascii=False, separators=(',', ':'))

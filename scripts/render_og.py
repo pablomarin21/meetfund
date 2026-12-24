@@ -19,7 +19,7 @@ FONTS = DOCS / 'vendor' / 'fonts'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from siteurl import site  # noqa: E402
 ADDRESS = site().split('//', 1)[1].rstrip('/')
-# the line under the name: what Raised is, in the page's language (first part stronger); keep in step with OG_ALT in build.py
+# the line under the name: what MeetFund is, in the page's language (first part stronger); keep in step with OG_ALT in build.py
 LINE = {
     'en': ('Startups meet investors,', 'on top of funding rounds from around the world, each with its source.'),
     'es': ('Startups e inversores se encuentran,', 'sobre rondas de todo el mundo, cada una con su fuente.'),
@@ -64,7 +64,7 @@ html,body{{width:1200px;height:630px;overflow:hidden;background:#15303d}}
 .foot{{display:flex;align-items:center;gap:16px;font-size:27px;font-weight:600;letter-spacing:.01em;color:rgba(246,242,233,.9)}}
 .foot i{{width:44px;height:6px;border-radius:3px;background:#b84a2e;flex:none}}
 </style></head><body><div class="c"><div class="in">
-<div class="name"><span class="ball"></span>Raised</div>
+<div class="name"><span class="ball"></span>MeetFund</div>
 <p class="line"><b>{html.escape(strong)}</b> {html.escape(rest)}</p>
 <div class="foot"><i></i>{ADDRESS}</div>
 </div></div></body></html>"""

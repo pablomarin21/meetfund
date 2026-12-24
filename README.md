@@ -1,6 +1,6 @@
-# Raised · Startup funding rounds worldwide
+# MeetFund · Where startups and investors meet, on top of the world's funding rounds
 
-**https://pablomarin21.github.io/raised/** · English, Español, Français, Deutsch, Italiano, Português
+**https://pablomarin21.github.io/meetfund/** · English, Español, Français, Deutsch, Italiano, Português
 
 Startup funding rounds from around the world, with who raised, how much, at what stage and from whom. Each round links to the article that reported it (every article, when several outlets reported it) and, where the article links it, to the company's own site or release. You can:
 
@@ -42,9 +42,18 @@ EU-Startups (Europe), El Referente (Spain), Maddyness (France), Startupticker (S
 - `python3 scripts/perf_home.py`: how fast the home opens on a phone over 4G.
 - `python3 scripts/smoke.py`: the last look of the daily update before it goes online.
 
+## The name
+
+The site is MeetFund since 24 December 2026; before that it was called Raised. The first name is still in the places no reader sees, on
+purpose: the API's address (`raised-startups`), its database schema and settings (`RAISED_…`), the evening job
+(`com.raised-europe.daily`) and the keys a browser keeps (`raised-role`, `raised-mine`…; new ones would sign people out of their own
+profiles). `python3 -I scripts/test_words.py` checks that no page, sharing card or email shows it. The repository
+[pablomarin21/raised](https://github.com/pablomarin21/raised) holds nothing but the old address: every page there sends its reader to
+the same page here, private links included.
+
 ## A domain of its own
 
-One setting: `DOMAIN` in `build.py` (for example `DOMAIN = 'raised.vc'`, without https or a slash). The build then writes every
+One setting: `DOMAIN` in `build.py` (for example `DOMAIN = 'meetfund.app'`, without https or a slash). The build then writes every
 canonical, hreflang, sitemap, robots, Open Graph and data address with it, the pages' own links, and `docs/CNAME` for GitHub
 Pages; `scripts/indexnow.py`, `scripts/render_og.py` and `scripts/live_flow.py` read the same setting (`scripts/siteurl.py`).
 `python3 -I scripts/test_domain.py` builds a copy with a test domain and checks that nothing still names the old address.

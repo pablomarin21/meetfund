@@ -2,7 +2,7 @@
 
 _Last updated: {{updated}}_
 
-This policy explains how Raised ({{site}}) uses personal data. Raised has no cookies, analytics, ads or trackers. Browsing needs no data; to publish a profile, you must fill in the required fields.
+This policy explains how MeetFund ({{site}}) uses personal data. MeetFund has no cookies, analytics, ads or trackers. Browsing needs no data; to publish a profile, you must fill in the required fields.
 
 ## Who is responsible
 
@@ -33,7 +33,7 @@ It lists startup funding rounds reported by the press and their investors: mostl
 - Processing: an AI model (Claude, by Anthropic, USA) reads those articles and extracts the data of each round. From the name alone, the same model also tells business angels (people) apart from firms, to label them in the Investors view. We keep only those data, never the text of the articles.
 - Purpose and legal basis: a free, public record of funding rounds, under our legitimate interest, and the public’s, in information already published (Art. 6.1.f GDPR).
 - Recipients: anyone; the full list can be downloaded as rounds.json.
-- Retention: while Raised is online, unless the entry is corrected or removed.
+- Retention: while MeetFund is online, unless the entry is corrected or removed.
 
 Informing each person individually would take disproportionate effort (Art. 14.5.b GDPR). To correct your data or object to their use, write to [{{email}}](mailto:{{email}}) naming the round.
 
@@ -43,7 +43,7 @@ Informing each person individually would take disproportionate effort (Art. 14.5
 - The founder’s email: visitors who click to see it (one profile at a time, with a daily limit per connection) and the investors the startup contacts.
 - An investor’s contact data: its owner and the startups whose requests it accepted (on the site and in the email notice).
 - A contact request: the startup and the investor involved.
-- Everything else (keys, Google account ID, codes and logs): only Raised and its providers.
+- Everything else (keys, Google account ID, codes and logs): only MeetFund and its providers.
 
 ## Providers and international transfers
 
@@ -73,7 +73,7 @@ We make none with legal or similarly significant effects. Connect only suggests 
 
 ## Cookies and local storage
 
-Raised uses no cookies. Fonts and images come from Raised itself, and public pages send nothing to third parties; Google’s script loads only if you click “Sign in with Google”. Your browser’s local storage keeps:
+MeetFund uses no cookies. Fonts and images come from MeetFund itself, and public pages send nothing to third parties; Google’s script loads only if you click “Sign in with Google”. Your browser’s local storage keeps:
 
 - your language;
 - whether you chose “investor” or “startup”;
@@ -84,7 +84,7 @@ You can clear it in your browser settings; you will then need your private link 
 
 ## Minors
 
-Raised is for business use and is not intended for anyone under 18.
+MeetFund is for business use and is not intended for anyone under 18.
 
 ## Security
 
@@ -92,4 +92,4 @@ We store only a hash of your private link, and all connections use HTTPS. Your p
 
 ## Changes to this policy
 
-We will update this policy when Raised or the law changes. The date at the top shows the latest version, and important changes will be announced on the website.
+We will update this policy when MeetFund or the law changes. The date at the top shows the latest version, and important changes will be announced on the website.

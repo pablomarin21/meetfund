@@ -64,7 +64,7 @@ with sync_playwright() as p:
         c=b.new_context(viewport={'width':1280,'height':900}); c.route(re.compile('^'+re.escape(PROD)), to_stage); q=c.new_page(); q.on('pageerror',lambda e: errs.append(str(e))); return q
     pg=fresh(); pg.goto(B+'#i-'+firm[0]); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_selector('#dlg-c .claim'); pg.wait_for_timeout(1500)
     pg.evaluate("() => { location.hash = 'investors' }"); pg.evaluate("s => { location.hash = 'i-' + s }", firm[0]); pg.wait_for_selector('#dlg-c .claim')
-    ok('verified at the firm\'s domain: shown as its profile, with a link to it', 'Perfil verificado en Raised' in pg.inner_text('#dlg-c .claim') and pg.locator('#dlg-c .claim [data-iv]').count()==1, pg.inner_text('#dlg-c .claim'))
+    ok('verified at the firm\'s domain: shown as its profile, with a link to it', 'Perfil verificado en MeetFund' in pg.inner_text('#dlg-c .claim') and pg.locator('#dlg-c .claim [data-iv]').count()==1, pg.inner_text('#dlg-c .claim'))
     pg.click('#dlg-c .claim [data-iv]'); pg.wait_for_selector('#dlg-c p.claim')
     ok('the directory profile points back to the database, with its rounds', firm[1] in pg.inner_text('#dlg-c p.claim') and ('%d rondas' % firm[3]) in pg.inner_text('#dlg-c p.claim'), pg.inner_text('#dlg-c p.claim'))
     MUT.update(id=iid, set={'dv': True, 'website': 'https://otra-web.example.org'})

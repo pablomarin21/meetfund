@@ -1,6 +1,6 @@
 """The server function and the page must know the same sectors, stages and countries, and say them with the same words:
 the request email names them in the investor's language (WORDS and CISO in the function, SE and ST in src/i18n.js, the
-countries in pipeline/world.json).
+countries in pipeline/world.json). And the site has one name everywhere a reader can see it: pages, sharing cards and emails.
 
   python3 -I scripts/test_words.py
 """
@@ -46,5 +46,16 @@ chk('every country of a profile has its code, the same as on the page', all(ciso
 chk('the function and the page list the same countries', sorted(countries) == sorted(world), sorted(set(countries) ^ set(world)))
 langs = re.search(r"const LANGS = (\[[^\]]*\]);", fn).group(1), re.search(r"const LANGS = (\[[^\]]*\]);", i18n).group(1)
 chk('the languages come in the same order', strings(langs[0]) == strings(langs[1]) == ['en', 'es', 'fr', 'de', 'it', 'pt'], langs)
+# the site's name. Until 24 December 2026 it was Raised, and the code still says so where nobody reads it (the API's address, the
+# database schema, the keys kept in the browser: changing those would sign people out). Here: nowhere a reader can see
+NAME, OLD = 'MeetFund', re.compile(r'\bRaised\b(?! in total, on record)')   # that one is the ordinary English word
+pages = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(ROOT, 'docs')) if 'logos' not in d and 'vendor' not in d
+         for f in fs if f.endswith(('.html', '.js'))]
+texts = {os.path.relpath(p, ROOT): read(os.path.relpath(p, ROOT)) for p in pages}
+texts.update({'the emails': fn, 'the Gmail sender': read('scripts', 'mail-hook.gs'), 'the sharing cards': read('scripts', 'render_og.py')})
+left = [(k, m.group(0), v[max(0, m.start() - 30):m.end() + 30]) for k, v in sorted(texts.items()) for m in OLD.finditer(v)]
+chk('no page, card or email still carries the first name', len(pages) >= 21 and not left, [len(pages), left[:4]])
+chk('every page says the name in its title and in its header', all(re.search(r'<title>[^<]*' + NAME, v) and '<i></i>' + NAME + '</a>' in v
+    for k, v in texts.items() if k.endswith('.html')), [k for k, v in texts.items() if k.endswith('.html') and not (re.search(r'<title>[^<]*' + NAME, v) and '<i></i>' + NAME + '</a>' in v)])
 print('all passed' if not bad else f'{bad} failed')
 sys.exit(1 if bad else 0)

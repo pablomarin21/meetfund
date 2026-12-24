@@ -2,7 +2,7 @@
 
 _Ultimo aggiornamento: {{updated}}_
 
-Questa informativa spiega come Raised ({{site}}) usa i dati personali. Raised non ha cookie, statistiche, pubblicità né tracker. Navigare non richiede dati; per pubblicare un profilo devi compilare i campi obbligatori.
+Questa informativa spiega come MeetFund ({{site}}) usa i dati personali. MeetFund non ha cookie, statistiche, pubblicità né tracker. Navigare non richiede dati; per pubblicare un profilo devi compilare i campi obbligatori.
 
 ## Chi è il titolare
 
@@ -33,7 +33,7 @@ Elenca i round di finanziamento delle startup riportati dalla stampa e i loro in
 - Trattamento: un modello di IA (Claude, di Anthropic, USA) legge questi articoli ed estrae i dati di ogni round. Dal solo nome, lo stesso modello distingue inoltre i business angel (persone) dalle società, per indicarli nella vista Investitori. Conserviamo solo questi dati, mai il testo degli articoli.
 - Finalità e base giuridica: un registro gratuito e pubblico dei round di finanziamento, basato sul nostro legittimo interesse, e su quello del pubblico, a informazioni già pubblicate (art. 6.1.f GDPR).
 - Destinatari: chiunque; l’elenco completo si può scaricare come rounds.json.
-- Conservazione: finché Raised è online, salvo correzione o rimozione della voce.
+- Conservazione: finché MeetFund è online, salvo correzione o rimozione della voce.
 
 Informare ogni persona singolarmente richiederebbe uno sforzo sproporzionato (art. 14.5.b GDPR). Per correggere i tuoi dati od opporti al loro uso, scrivi a [{{email}}](mailto:{{email}}) indicando il round.
 
@@ -43,7 +43,7 @@ Informare ogni persona singolarmente richiederebbe uno sforzo sproporzionato (ar
 - L’email del fondatore: chi clicca per vederla (un profilo alla volta, con un limite giornaliero per connessione) e gli investitori che la startup contatta.
 - I dati di contatto di un investitore: il titolare del profilo e le startup di cui ha accettato la richiesta (sul sito e nell’avviso via email).
 - Una richiesta di contatto: la startup e l’investitore coinvolti.
-- Tutto il resto (chiavi, ID dell’account Google, codici e registri): solo Raised e i suoi fornitori.
+- Tutto il resto (chiavi, ID dell’account Google, codici e registri): solo MeetFund e i suoi fornitori.
 
 ## Fornitori e trasferimenti internazionali
 
@@ -73,7 +73,7 @@ Non ne prendiamo nessuna con effetti giuridici o altrettanto significativi. La s
 
 ## Cookie e archiviazione locale
 
-Raised non usa cookie. Font e immagini arrivano da Raised stesso, e le pagine pubbliche non inviano nulla a terzi; lo script di Google si carica solo se clicchi su «Accedi con Google». L’archiviazione locale del tuo browser conserva:
+MeetFund non usa cookie. Font e immagini arrivano da MeetFund stesso, e le pagine pubbliche non inviano nulla a terzi; lo script di Google si carica solo se clicchi su «Accedi con Google». L’archiviazione locale del tuo browser conserva:
 
 - la tua lingua;
 - se hai scelto «investitore» o «startup»;
@@ -84,7 +84,7 @@ Puoi cancellarla dalle impostazioni del browser; poi ti servirà il link privato
 
 ## Minori
 
-Raised è pensato per un uso professionale e non è rivolto ai minori di 18 anni.
+MeetFund è pensato per un uso professionale e non è rivolto ai minori di 18 anni.
 
 ## Sicurezza
 
@@ -92,4 +92,4 @@ Salviamo solo un hash del tuo link privato, e tutte le connessioni usano HTTPS. 
 
 ## Modifiche a questa informativa
 
-Aggiorneremo questa informativa quando cambiano Raised o la legge. La data in alto indica l’ultima versione, e annunceremo sul sito le modifiche importanti.
+Aggiorneremo questa informativa quando cambiano MeetFund o la legge. La data in alto indica l’ultima versione, e annunceremo sul sito le modifiche importanti.

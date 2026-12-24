@@ -3,7 +3,7 @@ every language and view, sizes and themes. The directory API is mocked, so nothi
 
   python3 scripts/serve.py                                          # in another shell: docs/ on 8772, as GitHub Pages serves it
   python3 scripts/site_checks.py                                    # local build
-  python3 scripts/site_checks.py https://pablomarin21.github.io/raised/
+  python3 scripts/site_checks.py https://pablomarin21.github.io/meetfund/
   ONLY=C,D python3 scripts/site_checks.py                           # only those sections, in this process
 
 Every section has its own browser and its own copy of the API, so three run at the same time (JOBS=1: one after another). One that
@@ -992,7 +992,7 @@ def sec_P(b):
     chk('sign out everywhere: a new private link, kept on this device', until(pg, "() => ((document.querySelector('#plink') || {}).value || '').includes('#edit-sfin.newkey')") and
         ev(pg, "() => JSON.parse(localStorage.getItem('raised-mine')).sfin").startswith('newkey') and any(x.get('op') == 'rekey' and x.get('token') == 'tokS' for x in mock.posts))
     chk('sign out everywhere: the list is asked for fresh', any('fresh=1' in u for u in mock.gets[n0:]), mock.gets[n0:])
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    pg.keyboard.press('Escape'); until(pg, "() => !document.querySelector('#dlg').open && !/^#edit-/.test(location.hash)")  # closing puts the address back a moment later
     tk = ev(pg, "() => JSON.parse(localStorage.getItem('raised-mine')).sfin"); hash_(pg, 'edit-sfin.' + tk, 0.8)
     pg.click('#fout'); pg.wait_for_timeout(500)
     chk('sign out here: the key leaves this device, the dialog closes', ev(pg, "() => localStorage.getItem('raised-mine')") in ('{}', None) and not dlg(pg))

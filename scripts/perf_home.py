@@ -7,7 +7,7 @@ paint (what Google measures) under 2.5 s, and jumps under 0.1.
 
   python3 scripts/serve.py &                                  # docs/ on 8772, compressed like GitHub Pages
   python3 scripts/perf_home.py                                # 3 runs of es/ on the local build
-  python3 scripts/perf_home.py https://pablomarin21.github.io/raised/ 5"""
+  python3 scripts/perf_home.py https://pablomarin21.github.io/meetfund/ 5"""
 import json, statistics, sys
 from playwright.sync_api import sync_playwright
 

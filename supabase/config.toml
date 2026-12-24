@@ -1,4 +1,4 @@
-# Raised · Supabase CLI settings for this repo (so the CLI uses this folder, not a parent one).
+# MeetFund · Supabase CLI settings for this repo (so the CLI uses this folder, not a parent one).
 project_id = "raised-europe"
 
 [functions.raised-startups]

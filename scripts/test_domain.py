@@ -7,7 +7,7 @@ gives the GitHub Pages address and no CNAME.
 import os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OLD = 'pablomarin21.github.io/raised'
+OLD = 'pablomarin21.github.io/meetfund'
 NEW = 'raised.example'
 bad = 0
 
