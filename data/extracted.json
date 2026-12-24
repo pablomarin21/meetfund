@@ -42821,5 +42821,69 @@
 ],
 "sector": "Robotics & hardware",
 "what": "Develops robots with force and touch sensing capabilities."
+},
+{
+"id": 1006,
+"n": 0,
+"kind": "round",
+"company": "Dispute Buddy",
+"city": null,
+"country": "New Zealand",
+"founded": 2022,
+"amount": 680000,
+"currency": "AUD",
+"amount_text": "$680,000",
+"stage": "Seed",
+"lead_investors": [
+"Dame Theresa Gattung"
+],
+"investors": [
+"Dame Theresa Gattung",
+"Epic Angels"
+],
+"sector": "Legal & govtech",
+"what": "Legal dispute documentation tool for law enforcement and private users."
+},
+{
+"id": 1007,
+"n": 0,
+"kind": "round",
+"company": "Mainrōse",
+"city": "Gurugram",
+"country": "India",
+"founded": 2025,
+"amount": 150000000,
+"currency": "INR",
+"amount_text": "Rs 15 Cr",
+"stage": "Seed",
+"lead_investors": [
+"Unilever Ventures"
+],
+"investors": [
+"Unilever Ventures"
+],
+"sector": "Consumer & commerce",
+"what": "Fragrance-focused personal care brand with layered scent and discovery experiences."
+},
+{
+"id": 1008,
+"n": 0,
+"kind": "round",
+"company": "Five Lasercut Metal Technology",
+"city": null,
+"country": "India",
+"founded": 2022,
+"amount": 200000000,
+"currency": "INR",
+"amount_text": "Rs 20 Cr",
+"stage": "Undisclosed",
+"lead_investors": [
+"Negen Undiscovered Value Fund"
+],
+"investors": [
+"Negen Undiscovered Value Fund"
+],
+"sector": "Industrial & materials",
+"what": "Precision metal components and lightweight trailers for mining and logistics."
 }
 ]

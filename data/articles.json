@@ -38828,5 +38828,87 @@
 6000000000
 ]
 ]
+},
+{
+"id": 1006,
+"src": "sd",
+"title": "Kiwi legal tech Dispute Buddy banks $680,000 Seed raise as it hits $1 million in sales",
+"link": "https://www.startupdaily.net/topic/funding/kiwi-legal-tech-dispute-buddy-banks-680000-seed-raise-as-it-hits-1-million-in-sales/",
+"date": "2026-12-24",
+"cats": [
+"Funding",
+"Women in tech",
+"Capital Raising",
+"Dispute Buddy",
+"legal tech",
+"new zealand",
+"News",
+"seed funding"
+],
+"links": [],
+"money": [
+[
+"USD",
+680000
+],
+[
+"USD",
+1000000
+],
+[
+"AUD",
+15700000
+],
+[
+"USD",
+10000000
+]
+]
+},
+{
+"id": 1007,
+"src": "entrackr",
+"title": "Unilever Ventures leads Rs 15 Cr seed round in Mainrōse",
+"link": "https://entrackr.com/snippets/unilever-ventures-leads-rs-15-cr-seed-round-in-mainr%C5%8Dse-12943774",
+"date": "2026-12-24",
+"cats": [
+"Snippets"
+],
+"links": [],
+"money": [
+[
+"INR",
+150000000
+],
+[
+"USD",
+3000000
+]
+]
+},
+{
+"id": 1008,
+"src": "entrackr",
+"title": "Five Lasercut raises Rs 20 Cr led by Negen Capital",
+"link": "https://entrackr.com/snippets/five-lasercut-raises-rs-20-cr-led-by-negen-capital-12943070",
+"date": "2026-12-24",
+"cats": [
+"Snippets"
+],
+"links": [],
+"money": [
+[
+"INR",
+200000000
+],
+[
+"INR",
+150000000
+],
+[
+"INR",
+50000000
+]
+]
 }
 ]
