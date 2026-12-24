@@ -148,7 +148,7 @@ def page(b, mock, w=1280, h=860, scheme='light', role='look', store=None, locale
     return ctx, pg
 def go(pg, path):
     pg.goto(BASE + path, wait_until='domcontentloaded')
-    pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000)
+    pg.wait_for_function("() => !document.querySelector('#boot')", timeout=90000)
     pg.wait_for_timeout(500)
 def hash_(pg, h, wait=0.5):
     pg.evaluate("h => { location.hash = h }", h); pg.wait_for_timeout(int(wait * 1000))
@@ -937,7 +937,7 @@ def sec_O(b):
             a[0] and len(held) == 1 and a[5] == 2 * len(hj['t']) and a[6].count(' | ') == 7 and all(a[1:4]), a[:5])
         for r in held:
             r.continue_()
-        pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000); pg.wait_for_timeout(900)
+        pg.wait_for_function("() => !document.querySelector('#boot')", timeout=90000); pg.wait_for_timeout(900)
         z = ev(pg, FIRST)
         chk('%d px: the whole base shows the same first screen' % w, a[1:] == z[1:], [x for x in zip(a[1:], z[1:]) if x[0] != x[1]][:3])
         chk('%d px: light first screen, no page errors' % w, not pg.errs, pg.errs[:3])

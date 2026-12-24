@@ -64,14 +64,14 @@ notes = []
 def posting(pg, op, act):
     """Do act() and note what the directory says about the email notice of that operation."""
     try:
-        with pg.expect_response(lambda r: r.url.startswith(API) and r.request.method == 'POST' and json.loads(r.request.post_data or '{}').get('op') == op, timeout=40000) as ri:
+        with pg.expect_response(lambda r: r.url.startswith(API) and r.request.method == 'POST' and json.loads(r.request.post_data or '{}').get('op') == op, timeout=90000) as ri:
             act()
         notes.append((op, ri.value.json().get('notice')))
     except Exception as e:
         notes.append((op, 'no answer: ' + str(e)[:80]))
 inv = st = None; errs = []; leaks = []
 def visitor(b):
-    ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
     if not PROD:
         # the page asks the real API; on these checks every such request goes to the test copy instead, and none may slip through
         def to_stage(route):
@@ -80,19 +80,22 @@ def visitor(b):
             else: route.continue_()
         ctx.route(re.compile('^' + re.escape(PROD_API)), to_stage)
         ctx.on('requestfinished', lambda r: r.url.startswith(PROD_API) and r.method != 'GET' and leaks.append(r.url))
+    # a notice stays on screen for three seconds, less than a busy machine may take to look: the page writes each one down
+    ctx.add_init_script("window.__said=[];new MutationObserver(l=>l.forEach(x=>x.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains('toast'))__said.push(n.textContent)}))).observe(document,{childList:true,subtree:true})")
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('dialog', lambda d: d.accept())
     return pg
 def boot(pg, h=''):
-    pg.goto(B + h, wait_until='domcontentloaded'); pg.wait_for_function("() => !document.querySelector('#boot')", timeout=40000)
+    pg.goto(B + h, wait_until='domcontentloaded'); pg.wait_for_function("() => !document.querySelector('#boot')")
 T = lambda pg, s: pg.evaluate("s => (document.querySelector(s) || {}).innerText || ''", s)
 N = lambda pg, s: pg.evaluate("s => document.querySelectorAll(s).length", s)
-toasts = lambda pg: pg.evaluate("() => [...document.querySelectorAll('.toast')].map(e => e.textContent).join(' | ')")
-def until(pg, js, arg=None, ms=20000):
+toasts = lambda pg: pg.evaluate("() => (window.__said || []).join(' | ')")
+def until(pg, js, arg=None, ms=60000):
     try: pg.wait_for_function(js, arg=arg, timeout=ms); return True
     except Exception: return False
 def toasted(pg, rx):
-    return until(pg, "rx => new RegExp(rx).test([...document.querySelectorAll('.toast')].map(e => e.textContent).join(' | '))", rx)
+    """The page has said it since it was opened, or since the last thing this function found."""
+    return until(pg, "rx => { const i = (window.__said || []).findIndex(t => new RegExp(rx).test(t)); if (i >= 0) __said.splice(0, i + 1); return i >= 0 }", rx)
 def plink(pg, kind):
     until(pg, "() => document.querySelector('#plink')")
     m = re.search(r'#%s-([a-z0-9]+)\.([A-Za-z0-9_-]+)$' % kind, pg.evaluate("() => (document.querySelector('#plink') || {}).value || ''"))

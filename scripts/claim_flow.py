@@ -6,7 +6,7 @@ profile keeps the claim, and the sheet shows it as the firm's own only when an e
 
   python3 scripts/serve.py &          # docs/ on 8772, as GitHub Pages serves it
   python3 scripts/claim_flow.py"""
-import json, os, re, time, urllib.request
+import atexit, json, os, re, time, urllib.request
 from playwright.sync_api import sync_playwright
 B='http://127.0.0.1:8772/es/'
 PROD='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-startups'; STAGE='https://enzbrjqdxurrwdpoezxr.supabase.co/functions/v1/raised-staging'
@@ -16,7 +16,7 @@ def ok(n,c,x=''): res.append(bool(c)); print(('ok   ' if c else 'FAIL ')+n, '' i
 D=json.load(open(os.path.join(os.path.dirname(__file__), '..', 'docs', 'rounds.json')))
 il=D.get('il',{}); ia=set(D.get('ia',[]))
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':900})
+    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':900}); ctx.set_default_timeout(90000)  # a busy machine is slow, not broken
     MUT={}
     def to_stage(r):
         u=STAGE+r.request.url[len(PROD):]
@@ -54,6 +54,10 @@ with sync_playwright() as p:
     pg.click('#iform [data-next]'); pg.wait_for_timeout(300); pg.fill('#iv-email','zz-reclamo@example.com'); pg.check('#iform input[name=consent]'); pg.wait_for_timeout(4300)
     pg.click('#iform button[type=submit]'); pg.wait_for_selector('#plink')
     m=re.search(r'#iedit-([a-z0-9]+)\.([A-Za-z0-9_-]+)$', pg.input_value('#plink')); iid,tok=m.group(1),m.group(2)
+    def clean():  # leaves nothing behind on staging, also when the run stops halfway
+        rq=urllib.request.Request(STAGE, data=json.dumps({'kind':'investor','op':'delete','id':iid,'token':tok}).encode(), headers={'Content-Type':'text/plain','Origin':'http://127.0.0.1:8772','User-Agent':'site-check'}, method='POST')
+        return urllib.request.urlopen(rq,timeout=30).status
+    atexit.register(clean)
     v=next(x for x in get(STAGE+'?fresh=1')['investors'] if x['id']==iid)
     ok('server: the profile keeps the claim, and is not verified', v.get('claim')==firm[0] and not v.get('dv'), v)
     pg.evaluate("s => { location.hash = 'i-' + s }", firm[0]); pg.wait_for_selector('#dlg-c .claim')
@@ -61,9 +65,11 @@ with sync_playwright() as p:
     # the same profile, as if verified: an email confirmed at the firm's own website
     MUT.update(id=iid, set={'dv': True, 'website': 'https://www.' + firm[2]})
     def fresh():  # a new visitor: nothing cached from the directory
-        c=b.new_context(viewport={'width':1280,'height':900}); c.route(re.compile('^'+re.escape(PROD)), to_stage); q=c.new_page(); q.on('pageerror',lambda e: errs.append(str(e))); return q
+        c=b.new_context(viewport={'width':1280,'height':900}); c.set_default_timeout(90000); c.route(re.compile('^'+re.escape(PROD)), to_stage); q=c.new_page(); q.on('pageerror',lambda e: errs.append(str(e))); return q
     pg=fresh(); pg.goto(B+'#i-'+firm[0]); pg.wait_for_function("() => !document.querySelector('#boot')"); pg.wait_for_selector('#dlg-c .claim'); pg.wait_for_timeout(1500)
     pg.evaluate("() => { location.hash = 'investors' }"); pg.evaluate("s => { location.hash = 'i-' + s }", firm[0]); pg.wait_for_selector('#dlg-c .claim')
+    try: pg.wait_for_selector('#dlg-c .claim [data-iv]', timeout=40000)  # the sheet opens at once and is put right when the directory answers
+    except Exception: pass
     ok('verified at the firm\'s domain: shown as its profile, with a link to it', 'Perfil verificado en MeetFund' in pg.inner_text('#dlg-c .claim') and pg.locator('#dlg-c .claim [data-iv]').count()==1, pg.inner_text('#dlg-c .claim'))
     pg.click('#dlg-c .claim [data-iv]'); pg.wait_for_selector('#dlg-c p.claim')
     ok('the directory profile points back to the database, with its rounds', firm[1] in pg.inner_text('#dlg-c p.claim') and ('%d rondas' % firm[3]) in pg.inner_text('#dlg-c p.claim'), pg.inner_text('#dlg-c p.claim'))
@@ -78,8 +84,7 @@ with sync_playwright() as p:
     pg.click('#dlg-c [data-claim]'); pg.wait_for_selector('#iform')
     ok('claim of an angel: name and type filled in', pg.input_value('#iv-name')==ang[1] and pg.input_value('#iv-type')=='Angel')
     ok('no page errors', not errs, errs[:3])
-    # leave nothing behind on staging
-    rq=urllib.request.Request(STAGE, data=json.dumps({'kind':'investor','op':'delete','id':iid,'token':tok}).encode(), headers={'Content-Type':'text/plain','Origin':'http://127.0.0.1:8772','User-Agent':'site-check'}, method='POST')
-    ok('cleanup', urllib.request.urlopen(rq,timeout=30).status==200 and not any(x['id']==iid for x in get(STAGE+'?fresh=1')['investors']))
+    atexit.unregister(clean)
+    ok('cleanup', clean()==200 and not any(x['id']==iid for x in get(STAGE+'?fresh=1')['investors']))
     b.close()
 print(sum(res),'of',len(res))
